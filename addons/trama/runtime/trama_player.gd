@@ -55,6 +55,9 @@ signal exit_requested
 ## Shows a "Library" button on the title screen, in the pause menu and on
 ## the ending screen, which emits exit_requested (instead of "Quit").
 @export var exit_button := false
+## Skip the title screen and continue the saved game, if there is one
+## (used by TramaLibrary's "Resume").
+@export var resume_on_open := false
 @export_range(0, 300) var chars_per_second := 45.0
 @export var text_size := 24
 ## Optional overrides for interface strings, e.g. {"New Game": "Inizia"}.
@@ -188,6 +191,8 @@ func _ready() -> void:
 
 	if debug_start != "":
 		_begin("" if debug_start == "<start>" else debug_start, debug_vars)
+	elif resume_on_open and _has_save():
+		_continue()
 	elif show_title_screen:
 		_show_title()
 	else:
@@ -440,7 +445,9 @@ func _continue() -> void:
 func _autosave() -> void:
 	var all := _saves()
 	all[story_path] = runner.get_state()
-	_write_json(SAVE_PATH, {"saves": all})
+	var times := _save_times()
+	times[story_path] = int(Time.get_unix_time_from_system())
+	_write_json(SAVE_PATH, {"saves": all, "times": times})
 
 
 func _has_save() -> bool:
@@ -450,7 +457,28 @@ func _has_save() -> bool:
 func _clear_autosave() -> void:
 	var all := _saves()
 	all.erase(story_path)
-	_write_json(SAVE_PATH, {"saves": all})
+	var times := _save_times()
+	times.erase(story_path)
+	_write_json(SAVE_PATH, {"saves": all, "times": times})
+
+
+static func _save_times() -> Dictionary:
+	var data = _load_json(SAVE_PATH, {})
+	return data.get("times", {}) if data is Dictionary and data.get("times") is Dictionary else {}
+
+
+## The story with the most recent game in progress ("" if none).
+static func last_played() -> String:
+	var saves := _saves()
+	var times := _save_times()
+	var best := ""
+	var best_t := -1
+	for p in saves:
+		var t := int(times.get(p, 0))
+		if t > best_t:
+			best_t = t
+			best = p
+	return best
 
 
 ## Autosaves of every story, by story path. Older save files held a single

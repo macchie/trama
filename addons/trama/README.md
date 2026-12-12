@@ -130,10 +130,17 @@ so it fits any game.
 2. Add a `Control` scene with `runtime/trama_library.gd` (or copy `library.tscn`), set
    **Stories Folder**, make it the main scene.
 
-Each story gets a card with its cover, title, description, language, number of endings,
-estimated length, endings discovered and a *New* / *In progress* / *Completed* badge.
-Picking it opens the story in a `TramaPlayer`, whose **Library** button (title screen,
-pause menu, ending screen) comes back to the shelf.
+Each story gets a card with its cover, title, language, number of endings, estimated length,
+description, endings discovered and a *New* / *In progress* / *Completed* badge. Picking it
+opens the story in a `TramaPlayer`, whose **Library** button (title screen, pause menu,
+ending screen) comes back to the shelf. A **Continue reading** banner at the top reopens the
+last story in progress exactly where the player left it.
+
+- **Responsive:** a grid on wide screens (up to **Max Columns**), a one-column list on
+  phones (below **List Breakpoint**), safe areas (notches) respected; the whole page
+  scrolls. **Touch:** drag anywhere to scroll, a tap opens a story only if the finger didn't
+  move. Mouse wheel, keyboard and gamepad (the focused card is scrolled into view) work too.
+- Cards fade in and grow slightly on hover/focus (**Animations** off to disable).
 
 - **Covers:** **Story ▸ Library Cover Image…** in the editor, or `cover: res://…` in the text
   format (about 3:2). Stories without one get a generated typographic cover whose colour
