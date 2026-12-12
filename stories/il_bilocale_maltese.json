@@ -1,7 +1,7 @@
 {
 	"format": "trama",
 	"version": 2,
-	"uid": "0d4atcuy",
+	"uid": "xg4amfsh",
 	"locale": "it",
 	"description": "Milano, novembre, pioggia. Cecilia arriva da Biella in cerca di un bilocale per sé e per i suoi gatti, Roxas e Raptor. Un noir comico pieno di vicoli ciechi.",
 	"credits": "# Il Bilocale Maltese\nUn noir felino in nove finali\n\n## Il cast\nCecilia: da Biella, in cerca di casa\nRoxas: se stesso\nRaptor: se stesso (nessuna controfigura)\nNebbia: la gatta della portinaia\nSig.ra Ornella: la portinaia di Isola\n\n## Milano\nNoLo · Brera · Lambrate · Isola\nPioggia: abbondante, sempre\n\n## Musica e suoni\nMusica: composta in tempo reale, ogni partita diversa\nSuoni: sintetizzati, nessun gatto è stato bagnato\n\n## Grazie\nA chi cerca casa a Milano.\nCoraggio.",
@@ -122,23 +122,23 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "s2ddnc",
+					"id": "1nygrg",
 					"text": "Raptor non attaccò. Per la prima volta nella sua vita, Raptor non attaccò."
 				},
 				{
-					"id": "pv7b5r",
+					"id": "lx2bed",
 					"text": "Si avvicinò a Nebbia come un bandito al primo appuntamento, e gli lasciò ai piedi un dono. Un tappo di sughero. Lo aveva in bocca da NoLo."
 				},
 				{
-					"id": "tm1o8f",
+					"id": "h4rjcn",
 					"text": "@sfx purr 0.7"
 				},
 				{
-					"id": "xjznyg",
+					"id": "viz903",
 					"text": "Nebbia lo annusò. Lo accettò."
 				},
 				{
-					"id": "ioy4qo",
+					"id": "2c14ny",
 					"text": "Ornella: Oh, santo cielo. Per amore si fa un'eccezione."
 				}
 			],
@@ -169,47 +169,61 @@
 			"type": "scene",
 			"title": "Brera, 23:10",
 			"mood": "noir",
-			"mood_override": {},
+			"mood_override": {
+				"music.melody_wave": "epiano",
+				"music.swing": 0.22,
+				"music.pad_wave": "organ",
+				"bg.style": "city",
+				"bg.a": "#120e08",
+				"bg.b": "#5a4020",
+				"bg.c": "#ffd28a",
+				"bg.overlay": "dust",
+				"bg.overlay_amount": 0.3
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "kp30r1",
+					"id": "rarmkn",
 					"text": "@set visto_brera = true"
 				},
 				{
-					"id": "gye4bd",
+					"id": "a4x3dk",
+					"text": "@sfx footsteps 0.5 1.1"
+				},
+				{
+					"id": "pw9mn5",
 					"text": "Brera. Gallerie d'arte, aperitivi da diciotto euro, e un monolocale a seicentocinquanta."
 				},
 				{
-					"id": "99sxep",
+					"id": "zdfqhl",
 					"text": "Nel noir, quando qualcosa costa poco, il prezzo lo paghi dopo. Con gli interessi."
 				},
 				{
-					"id": "449w6l",
+					"id": "y49e17",
 					"text": "Sotto un portico mi aspettava un uomo con il cappotto lungo e i denti troppo bianchi."
 				},
 				{
-					"id": "3fy3xs",
+					"id": "jw8mhh",
 					"text": "Ferretti: Signorina Cecilia. Dottor Ferretti, intermediario. Il proprietario è in Svizzera, purtroppo."
 				},
 				{
-					"id": "mrpeag",
+					"id": "vkiu7k",
 					"text": "Ferretti: Le chiavi le ha lui. Ma se mi lascia una piccola caparra, gliele faccio arrivare entro domani."
 				},
 				{
-					"id": "bstzo3",
+					"id": "o26uss",
 					"text": "Cecilia: Quanto piccola?"
 				},
 				{
-					"id": "jfg3gi",
+					"id": "nntndr",
 					"text": "Ferretti: Milletrecento euro. Su questa app. Si chiama PagaFidati. Il nome dice tutto."
 				},
 				{
-					"id": "c6k1z2",
+					"id": "pdfq0f",
 					"text": "Lo diceva, il nome. Solo che non diceva cosa."
 				},
 				{
-					"id": "2nkhm6",
+					"id": "eotco8",
 					"text": "Ferretti: Si sbrighi. Ho altri sei interessati. Sette, contando mia zia."
 				}
 			],
@@ -224,67 +238,70 @@
 			"type": "scene",
 			"title": "La perizia di Roxas",
 			"mood": "tense",
-			"mood_override": {},
+			"mood_override": {
+				"bg.style": "cells",
+				"bg.c": "#ffd28a"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "3qqgmh",
+					"id": "pefask",
 					"text": "Roxas uscì dal trasportino con la lentezza di un giudice della Corte d'Appello. Annusò le scarpe del dottore. Annusò il cappotto. Annusò l'anima, se ce n'era una."
 				},
 				{
-					"id": "kwqs3g",
+					"id": "kc9s30",
 					"text": "@wait 1"
 				},
 				{
-					"id": "ccvddh",
+					"id": "xmf179",
 					"text": "@sfx meow 0.9 0.75"
 				},
 				{
-					"id": "thhndj",
+					"id": "8k3er0",
 					"text": "Poi soffiò."
 				},
 				{
-					"id": "8ff3a5",
+					"id": "7anrk5",
 					"text": "@flash #ffffff"
 				},
 				{
-					"id": "pkuwxp",
+					"id": "m0di8m",
 					"text": "Roxas: Hhhhhhh. (Traduzione: quest'uomo non ha mai posseduto un immobile. Né un'anima. Né un gatto.)"
 				},
 				{
-					"id": "dyb2i8",
+					"id": "ik0heg",
 					"text": "Ferretti fece un passo indietro, inciampò, e dal cappotto gli cadde un mazzo di biglietti da visita."
 				},
 				{
-					"id": "0am0g4",
+					"id": "fw9nby",
 					"text": "Dottor Ferretti. Avvocato Ferretti. Ferretti Immobiliare. Padre Ferretti, esorcismi a domicilio."
 				},
 				{
-					"id": "zp5uvl",
+					"id": "5mygxm",
 					"text": "Ferretti: Ehm. Ho un impegno. In Svizzera."
 				},
 				{
-					"id": "vft26o",
+					"id": "y6x1wr",
 					"text": "Sparì sotto la pioggia. Sul marciapiede, tra i biglietti falsi, uno era diverso. Carta buona. Scritto a mano."
 				},
 				{
-					"id": "9uxm5c",
+					"id": "fksier",
 					"text": "> «Ornella Brambilla. Portineria. Isola. Solo su raccomandazione.»"
 				},
 				{
-					"id": "qe30e4",
+					"id": "hol0ys",
 					"text": "Cecilia: Roxas, sei un fenomeno."
 				},
 				{
-					"id": "b5i2cu",
+					"id": "mnjj86",
 					"text": "Roxas: Mrr. (Traduzione: lo so. Ora portami a casa. Una casa vera, possibilmente.)"
 				},
 				{
-					"id": "wifltt",
+					"id": "ceqxkc",
 					"text": "@set indizio = true"
 				},
 				{
-					"id": "j1u89c",
+					"id": "izrtz1",
 					"text": "@set roxas_ok = true"
 				}
 			],
@@ -302,19 +319,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "1q8i36",
+					"id": "uxe2lg",
 					"text": "Pagare subito. Sette interessati!",
 					"cond": "",
 					"next": "truffa"
 				},
 				{
-					"id": "yk93bl",
+					"id": "p8abko",
 					"text": "«Prima vorrei vedere la casa.»",
 					"cond": "",
 					"next": "brera_sospetto"
 				},
 				{
-					"id": "0r3j1g",
+					"id": "hfwzda",
 					"text": "Aprire il trasportino di Roxas, con nonchalance",
 					"cond": "",
 					"next": "brera_roxas"
@@ -330,27 +347,35 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
+			"mood_override": {
+				"music.pulse": 0.2,
+				"bg.overlay2": "heartbeat",
+				"bg.overlay2_amount": 0.2
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "cxix4o",
+					"id": "ureuw3",
 					"text": "@set pazienza -= 1"
 				},
 				{
-					"id": "wft18k",
+					"id": "5aq268",
+					"text": "@sfx clock 0.5"
+				},
+				{
+					"id": "bpjb85",
 					"text": "Ferretti: Vederla? Signorina, questa è Milano. Le case non si vedono. Si sentono."
 				},
 				{
-					"id": "izj4kh",
+					"id": "0nd6el",
 					"text": "Sentivo, sì. Puzza di bruciato."
 				},
 				{
-					"id": "k2xbwe",
+					"id": "bnv1bn",
 					"text": "Me ne andai prima che mi vendesse anche il portico."
 				},
 				{
-					"id": "n00630",
+					"id": "ojaji6",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				}
 			],
@@ -425,19 +450,22 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.3
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "6jatkv",
+					"id": "978dtb",
 					"text": "Mamma: Brava. E mangia qualcosa, che sei sciupata."
 				},
 				{
-					"id": "ujf751",
+					"id": "4c90eg",
 					"text": "La telefonata non pagava l'affitto. Però mi rimise un nervo al suo posto."
 				},
 				{
-					"id": "h5m0um",
+					"id": "ae5rs5",
 					"text": "> Nervi saldi: {pazienza}."
 				}
 			],
@@ -466,27 +494,31 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "e5rlha",
+					"id": "rjp2hb",
 					"text": "Due trasportini aperti. Tre gatti. Una guardiola di dodici metri quadri."
 				},
 				{
-					"id": "j1y220",
+					"id": "5lqnur",
 					"text": "@sfx glass"
 				},
 				{
-					"id": "6lf1vn",
+					"id": "zg9zz6",
+					"text": "@fx chipmunk 0.5"
+				},
+				{
+					"id": "ufkca8",
 					"text": "@shake 16"
 				},
 				{
-					"id": "y5sszu",
+					"id": "sr2bm5",
 					"text": "Quello che successe dopo, la signora Ornella lo racconta ancora al mercato del sabato."
 				},
 				{
-					"id": "mhyors",
+					"id": "2utsjc",
 					"text": "La lana biellese finì ovunque. Anche sul lampadario."
 				},
 				{
-					"id": "bcex08",
+					"id": "rw4jhj",
 					"text": "Ornella: Basta! I suoi gatti devono ancora meritarsi qualcosa, nella vita."
 				}
 			],
@@ -505,23 +537,27 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "l86yl1",
+					"id": "hre58k",
+					"text": "@sfx meow 1 1.4"
+				},
+				{
+					"id": "2i0m8b",
 					"text": "Raptor caricò. Nebbia alzò una zampa. Una sola."
 				},
 				{
-					"id": "v2gl4d",
+					"id": "havo9z",
 					"text": "@sfx whoosh"
 				},
 				{
-					"id": "dy3ugt",
+					"id": "7rotm7",
 					"text": "@shake 12"
 				},
 				{
-					"id": "bfip51",
+					"id": "s0ohax",
 					"text": "Raptor fece tre giri su se stesso e atterrò nel trasportino di Roxas. Roxas non gradì."
 				},
 				{
-					"id": "lbxkp1",
+					"id": "syb8e1",
 					"text": "Ornella: Coraggioso. Stupido, ma coraggioso."
 				}
 			],
@@ -540,19 +576,19 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "eizaxt",
+					"id": "gszqct",
 					"text": "Roxas e Nebbia si fissarono per quaranta minuti."
 				},
 				{
-					"id": "dlwmed",
+					"id": "412nvy",
 					"text": "@wait 2"
 				},
 				{
-					"id": "kyewom",
+					"id": "vgxkqo",
 					"text": "Alla fine Roxas si girò e si mise a dormire. Non per paura. Per noia. Nebbia la prese come un insulto personale."
 				},
 				{
-					"id": "oh3y5r",
+					"id": "1t4485",
 					"text": "Ornella: Mh. Non ci siamo."
 				}
 			],
@@ -569,56 +605,60 @@
 			"mood": "campfire",
 			"mood_override": {
 				"ambience2.type": "fire",
-				"ambience2.volume": 0.3
+				"ambience2.volume": 0.3,
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.4,
+				"music.melody_wave": "pluck",
+				"music.arp_wave": "epiano"
 			},
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "ktac6t",
+					"id": "fxs221",
 					"text": "Aprii i trasportini. Roxas uscì per primo, lento, regale. Raptor dietro, a sguardo basso, per una volta."
 				},
 				{
-					"id": "f8ztxn",
+					"id": "h3k686",
 					"text": "Roxas si avvicinò a Nebbia e gli fece un cenno. Un cenno da notaio a notaio."
 				},
 				{
-					"id": "tj7zb7",
+					"id": "101qnh",
 					"text": "Raptor si sdraiò a pancia in su. La resa totale. La diplomazia del morbido."
 				},
 				{
-					"id": "j6gm60",
+					"id": "hsjusb",
 					"text": "@wait 1.5"
 				},
 				{
-					"id": "icw7mc",
+					"id": "etl9i1",
 					"text": "Nebbia: Mrrrrrr. (Traduzione: va bene. Possono restare. Il davanzale a sinistra però è mio.)"
 				},
 				{
-					"id": "kbu66g",
+					"id": "uvgnqx",
 					"text": "Ornella: Incredibile. Non lo faceva dal novantotto."
 				},
 				{
-					"id": "fstu2p",
+					"id": "8ioh9i",
 					"text": "La signora prese un mazzo di chiavi da un chiodo. Le chiavi tintinnarono come un brindisi."
 				},
 				{
-					"id": "d0zr1j",
+					"id": "u7crvg",
 					"text": "Cecilia: E l'inquilina sparita? Che fine ha fatto?"
 				},
 				{
-					"id": "x6vk9y",
+					"id": "uvk1z2",
 					"text": "Ornella: Ah, quella. Si è trasferita."
 				},
 				{
-					"id": "wc5o7s",
+					"id": "z61n8v",
 					"text": "Ornella: A Biella. Diceva che a Milano non si trova casa."
 				},
 				{
-					"id": "udtfbx",
+					"id": "uslgys",
 					"text": "@fade out 2"
 				},
 				{
-					"id": "r8utmc",
+					"id": "gsanjb",
 					"text": "@sfx ending 0.8"
 				}
 			],
@@ -661,39 +701,49 @@
 			"type": "scene",
 			"title": "Isola, l'una di notte",
 			"mood": "mystery",
-			"mood_override": {},
+			"mood_override": {
+				"bg.style": "fog",
+				"bg.a": "#0e1420",
+				"bg.b": "#3a5a6a",
+				"bg.c": "#c0e0d0",
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.25,
+				"ambience.type": "rain",
+				"ambience.volume": 0.2,
+				"music.melody_wave": "glass"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "mme1n2",
+					"id": "2om8av",
 					"text": "@chapter Capitolo II — La portinaia"
 				},
 				{
-					"id": "t1myqu",
+					"id": "37e0lg",
 					"text": "Isola. Il quartiere che una volta era fuori da tutto e adesso è dentro a tutti i prezzi."
 				},
 				{
-					"id": "t7qham",
+					"id": "5npmd2",
 					"text": "@sfx footsteps 0.7"
 				},
 				{
-					"id": "l0jeu3",
+					"id": "obgy4w",
 					"text": "Trovai la casa di ringhiera in fondo a una via che le mappe non conoscevano. Ballatoi come righe di un quaderno. Gerani. Un portone verde."
 				},
 				{
-					"id": "s167bh",
+					"id": "9nom5r",
 					"text": "Nella guardiola c'era una luce gialla. Una donna sui settanta lavorava a maglia, e la lana la riconobbi subito. Lana biellese. Di quella buona."
 				},
 				{
-					"id": "pr1nhd",
+					"id": "ur8ctu",
 					"text": "Ornella: Chiuso. Si ripassa domani. O mai."
 				},
 				{
-					"id": "2lvris",
+					"id": "cskd04",
 					"text": "Cecilia: Signora Ornella? Ho il suo biglietto."
 				},
 				{
-					"id": "1w3n6x",
+					"id": "36skyt",
 					"text": "Ornella: Tutti hanno il mio biglietto. Pochi hanno una raccomandazione. Chi la manda?"
 				}
 			],
@@ -708,27 +758,39 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay2": "fireflies",
+				"bg.overlay2_amount": 0.3,
+				"music.melody_wave": "flute"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "p72fak",
+					"id": "s4lubm",
 					"text": "Ornella: Biella?"
 				},
 				{
-					"id": "jp6spu",
+					"id": "dcltin",
 					"text": "Posò i ferri. Mi guardò da sopra gli occhiali, a lungo."
 				},
 				{
-					"id": "odbh32",
+					"id": "mip2pr",
+					"text": "@music scale major 4"
+				},
+				{
+					"id": "jzef48",
+					"text": "@sfx ding 0.3 0.9"
+				},
+				{
+					"id": "oqdj71",
 					"text": "Ornella: Mia nonna era di Pralungo."
 				},
 				{
-					"id": "j7o68i",
+					"id": "pl9noj",
 					"text": "Per un attimo, la portineria profumò di polenta e di montagna."
 				},
 				{
-					"id": "d9i93f",
+					"id": "9g2zor",
 					"text": "Ornella: E va bene. Una possibilità gliela do. Una."
 				}
 			],
@@ -746,25 +808,25 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "amixbs",
+					"id": "v5v0jc",
 					"text": "«Mi manda Raptor. Ha trovato il suo biglietto in un secchio.»",
 					"cond": "raptor_ok",
 					"next": "isola_ok"
 				},
 				{
-					"id": "knmk6q",
+					"id": "3mfer9",
 					"text": "«Mi manda Roxas. Ha smascherato un truffatore.»",
 					"cond": "roxas_ok",
 					"next": "isola_ok"
 				},
 				{
-					"id": "v767g2",
+					"id": "mxqwt7",
 					"text": "«Vengo da Biella.»",
 					"cond": "",
 					"next": "isola_biella"
 				},
 				{
-					"id": "8lqzxv",
+					"id": "198xp9",
 					"text": "«Mi manda... il destino?»",
 					"cond": "",
 					"next": "isola_destino"
@@ -784,23 +846,23 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "zfna9g",
+					"id": "h79mhs",
 					"text": "@set pazienza -= 1"
 				},
 				{
-					"id": "jr651p",
+					"id": "f43q4f",
 					"text": "Ornella: Il destino, qui, non paga le spese condominiali. Buonanotte."
 				},
 				{
-					"id": "bas7mh",
+					"id": "itxm3s",
 					"text": "@sfx door"
 				},
 				{
-					"id": "7gcbip",
+					"id": "a7d06r",
 					"text": "Il portone verde si chiuse con il rumore di un'occasione persa."
 				},
 				{
-					"id": "ewh276",
+					"id": "y61x4h",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				}
 			],
@@ -815,15 +877,27 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.45,
+				"ambience.type": "rain",
+				"ambience.volume": 0.3,
+				"music.melody_wave": "epiano",
+				"music.swing": 0.2,
+				"music.pad_wave": "organ"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "v5bu9z",
+					"id": "wycr58",
 					"text": "Ornella: Il biglietto lo tenga. Nebbia non dimentica una faccia. Purtroppo."
 				},
 				{
-					"id": "c5wek2",
+					"id": "oq8pkr",
+					"text": "@sfx door 0.4"
+				},
+				{
+					"id": "k1upr2",
 					"text": "Uscii nella pioggia. Mi serviva un piano. O almeno due gatti con un curriculum."
 				}
 			],
@@ -838,47 +912,55 @@
 			"type": "scene",
 			"title": "Il terzo piano",
 			"mood": "storm",
-			"mood_override": {},
+			"mood_override": {
+				"bg.style": "city",
+				"bg.overlay2": "lightning",
+				"bg.overlay2_amount": 0.35
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "1lw0i5",
+					"id": "ltda8t",
 					"text": "Ornella: L'appartamento c'è. Terzo piano. Due locali, terrazzino, settecentottanta euro. Spese comprese."
 				},
 				{
-					"id": "bjwc35",
+					"id": "jq5x8n",
+					"text": "@sfx thunder 0.5 0.9"
+				},
+				{
+					"id": "rmphpr",
 					"text": "Settecentottanta. Spese comprese. A Milano. Sentii le ginocchia cedere."
 				},
 				{
-					"id": "41w2z2",
+					"id": "gbfnat",
 					"text": "@sfx stinger_tense 0.7"
 				},
 				{
-					"id": "2uw1od",
+					"id": "56fq7h",
 					"text": "Ornella: Ma c'è un problema. L'ultima inquilina è sparita. Una notte di novembre, come questa."
 				},
 				{
-					"id": "vyx7wx",
+					"id": "o9ar8g",
 					"text": "@flash #dde6ff"
 				},
 				{
-					"id": "j66u6a",
+					"id": "rzc202",
 					"text": "Un tuono. Il lampadario della guardiola tremò."
 				},
 				{
-					"id": "o99j3p",
+					"id": "0zccuh",
 					"text": "Ornella: E poi c'è Nebbia."
 				},
 				{
-					"id": "b51pyf",
+					"id": "o4ujj0",
 					"text": "Dall'ombra della scala uscì un gatto. Nero. Enorme. Con gli occhi gialli di chi ha visto passare cinque amministratori di condominio e li ha sepolti tutti."
 				},
 				{
-					"id": "kbscl4",
+					"id": "uh1pz0",
 					"text": "Nebbia: ... (Traduzione: non serve tradurre. Avete capito benissimo.)"
 				},
 				{
-					"id": "u3un1m",
+					"id": "0s9o4r",
 					"text": "Ornella: Nebbia sceglie gli inquilini. Se i suoi gatti lo convincono, la casa è sua."
 				}
 			],
@@ -897,11 +979,11 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "s9bmwn",
+					"id": "9w3tij",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				},
 				{
-					"id": "ide8jp",
+					"id": "khuxsz",
 					"text": "Nebbia si leccò una zampa. Aveva tutto il tempo del mondo. Io no."
 				}
 			],
@@ -916,43 +998,55 @@
 			"type": "scene",
 			"title": "Lambrate, mezzanotte",
 			"mood": "retro",
-			"mood_override": {},
+			"mood_override": {
+				"bg.style": "geometric",
+				"bg.a": "#101830",
+				"bg.b": "#3aa0a0",
+				"bg.c": "#f0f080",
+				"music.melody_wave": "square",
+				"music.arp_wave": "square",
+				"music.pulse": 0.35
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "p18vwg",
+					"id": "a0hcco",
 					"text": "@set visto_lambrate = true"
 				},
 				{
-					"id": "5mhf1h",
+					"id": "xpqksb",
 					"text": "Lambrate. Fabbriche diventate loft, loft diventati coworking, coworking diventati case dove si dorme sotto la scrivania."
 				},
 				{
-					"id": "t8to32",
+					"id": "wpcrbc",
+					"text": "@sfx knock 0.6"
+				},
+				{
+					"id": "mhgvde",
 					"text": "Mi aprì un ragazzo con una felpa che diceva FAIL FAST."
 				},
 				{
-					"id": "njdgt5",
+					"id": "zqahae",
 					"text": "Tommy: Ciao! Tommy. Founder. Welcome nella community."
 				},
 				{
-					"id": "0tyklc",
+					"id": "dekx1h",
 					"text": "Tommy: Qui siamo in sei. Più Equity."
 				},
 				{
-					"id": "48oini",
+					"id": "ddg34n",
 					"text": "Cecilia: Equity?"
 				},
 				{
-					"id": "foog4j",
+					"id": "q73fu2",
 					"text": "Tommy: La nostra iguana. È il nostro asset più solido."
 				},
 				{
-					"id": "tdj6bd",
+					"id": "lgq8fn",
 					"text": "Sul divano, un'iguana verde mi fissava con l'espressione di un commercialista a fine trimestre."
 				},
 				{
-					"id": "9vqz0j",
+					"id": "mcaf8k",
 					"text": "Raptor: ...mrrrrrr. (Traduzione: drago piccolo. Drago piccolo che si può cacciare.)"
 				}
 			],
@@ -971,19 +1065,23 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "7d09pb",
+					"id": "a5gyju",
 					"text": "@set pazienza -= 1"
 				},
 				{
-					"id": "3s4eec",
+					"id": "7s1srj",
 					"text": "Tommy: Contratto? Bro, siamo una community. Ci basiamo sulla fiducia. E su un Google Form."
 				},
 				{
-					"id": "8boyyd",
+					"id": "3emjwc",
+					"text": "@sfx door 0.5"
+				},
+				{
+					"id": "17lna9",
 					"text": "Uscii. Fuori pioveva anche sulle community."
 				},
 				{
-					"id": "4ln0pi",
+					"id": "a0sdc9",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				}
 			],
@@ -1001,13 +1099,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "5nfcxg",
+					"id": "glz0tt",
 					"text": "Prenderla. Meglio un ripostiglio che un portico.",
 					"cond": "",
 					"next": "coinquilini"
 				},
 				{
-					"id": "9fqyd5",
+					"id": "pxfigk",
 					"text": "Ringraziare e tornare sotto la pioggia",
 					"cond": "",
 					"next": "lambrate_no"
@@ -1023,19 +1121,27 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.45,
+				"ambience.type": "rain",
+				"ambience.volume": 0.3,
+				"music.melody_wave": "epiano",
+				"music.swing": 0.2,
+				"music.pad_wave": "organ"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "p91a8r",
+					"id": "5n1468",
 					"text": "@set pazienza -= 1"
 				},
 				{
-					"id": "rdteof",
+					"id": "zis282",
 					"text": "Equity mi guardò andare via. Credo che mi rispettasse."
 				},
 				{
-					"id": "x7njab",
+					"id": "t51bl5",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				}
 			],
@@ -1050,19 +1156,26 @@
 			"type": "scene",
 			"title": "",
 			"mood": "retro",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay2": "sparkles",
+				"bg.overlay2_amount": 0.3
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "kmtsuq",
+					"id": "3t1eqt",
+					"text": "@sfx whoosh 0.6"
+				},
+				{
+					"id": "d94cyf",
 					"text": "Lo presi per la collottola a mezz'aria, come un portiere sul rigore decisivo."
 				},
 				{
-					"id": "hozhil",
+					"id": "gzw7yu",
 					"text": "Raptor: MAU. (Traduzione: questo non te lo perdonerò mai. Mai. Forse a cena.)"
 				},
 				{
-					"id": "6tse86",
+					"id": "y8cei2",
 					"text": "Tommy: Wow. Che riflessi. Ti va di entrare come Head of Cats?"
 				}
 			],
@@ -1077,27 +1190,31 @@
 			"type": "scene",
 			"title": "",
 			"mood": "tense",
-			"mood_override": {},
+			"mood_override": {
+				"music.pulse": 0.5,
+				"bg.overlay2": "heartbeat",
+				"bg.overlay2_amount": 0.25
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "jwko2q",
+					"id": "lyuhjc",
 					"text": "La stanza era un ex ripostiglio con una finestra e un poster motivazionale. Diceva DREAM BIG, ed era la cosa più grande lì dentro."
 				},
 				{
-					"id": "h9csj4",
+					"id": "2ei6di",
 					"text": "Stavo per dire di sì, quando sentii il rumore di un trasportino che si apre da solo."
 				},
 				{
-					"id": "755hjt",
+					"id": "prmfme",
 					"text": "@sfx stinger_tense"
 				},
 				{
-					"id": "o8sncw",
+					"id": "rk0jyb",
 					"text": "@shake 10"
 				},
 				{
-					"id": "jc3tl4",
+					"id": "r7h4jz",
 					"text": "Raptor era libero. Equity lo vide. Lui vide Equity. Il tempo si fermò, come nei western."
 				}
 			],
@@ -1115,13 +1232,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "eu1k87",
+					"id": "bgu671",
 					"text": "«La prendo. Fammi vedere la stanza.»",
 					"cond": "",
 					"next": "lambrate_prova"
 				},
 				{
-					"id": "1xalb2",
+					"id": "ft5fsz",
 					"text": "«E il contratto?»",
 					"cond": "",
 					"next": "lambrate_contratto"
@@ -1137,39 +1254,45 @@
 			"type": "scene",
 			"title": "Una telefonata da casa",
 			"mood": "campfire",
-			"mood_override": {},
+			"mood_override": {
+				"bg.style": "bokeh",
+				"bg.a": "#2a1a10",
+				"bg.b": "#c07a3a",
+				"bg.c": "#ffe0a0",
+				"music.melody_wave": "flute"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "fomfae",
+					"id": "ipzftz",
 					"text": "@sfx phone 0.8"
 				},
 				{
-					"id": "i3408l",
+					"id": "auk545",
 					"text": "Il telefono squillò due volte. Al terzo squillo, la voce di casa."
 				},
 				{
-					"id": "vjs21v",
+					"id": "fr05tj",
 					"text": "@fx telephone 0.5"
 				},
 				{
-					"id": "zfg5rn",
+					"id": "axhxlr",
 					"text": "Mamma: Cecilia! Allora? Hai trovato?"
 				},
 				{
-					"id": "rrldh1",
+					"id": "6xesmo",
 					"text": "Mamma: Qui c'è la polenta concia. E tuo papà ha preso la Menabrea. Due casse."
 				},
 				{
-					"id": "qs53cb",
+					"id": "l4e69q",
 					"text": "Mamma: Milano è piena di gente strana. Torna su, che a Oropa c'è il sole."
 				},
 				{
-					"id": "j1o3hp",
+					"id": "difizo",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "jy4df6",
+					"id": "dr78hx",
 					"text": "Guardai la pioggia. Guardai i gatti. Roxas sbadigliò, come a dire che decidessi io, tanto lui avrebbe dormito comunque."
 				}
 			],
@@ -1187,19 +1310,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "dbyykz",
+					"id": "b3x5zv",
 					"text": "«Ce la faccio, mamma. Fidati.»",
 					"cond": "not consolata",
 					"next": "consola"
 				},
 				{
-					"id": "u4g9pt",
+					"id": "52kthv",
 					"text": "«Ce la faccio. Ma tienimi la polenta in caldo.»",
 					"cond": "consolata",
 					"next": "scelta_pista"
 				},
 				{
-					"id": "n1nvg4",
+					"id": "n1ozuc",
 					"text": "«...Hai ragione. Arrivo.»",
 					"cond": "",
 					"next": "biella"
@@ -1215,51 +1338,74 @@
 			"type": "scene",
 			"title": "NoLo, 22:30",
 			"mood": "dark",
-			"mood_override": {},
+			"mood_override": {
+				"bg.style": "city",
+				"bg.a": "#0a0a12",
+				"bg.b": "#3a3050",
+				"bg.c": "#ff7a5a",
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.3,
+				"ambience2.type": "city",
+				"ambience2.volume": 0.25,
+				"music.melody_wave": "saw",
+				"music.pulse": 0.2
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "ytumf7",
+					"id": "k5bvf8",
 					"text": "@set visto_nolo = true"
 				},
 				{
-					"id": "qrm78t",
+					"id": "8m33mz",
 					"text": "NoLo. North of Loreto. Il nome inglese serve ad alzare l'affitto del trenta per cento."
 				},
 				{
-					"id": "clwm3u",
+					"id": "ecu4ds",
+					"text": "@sfx footsteps 0.6 1.1"
+				},
+				{
+					"id": "gfkai5",
 					"text": "L'agente mi aspettava sotto un lampione. Giacca di velluto, sneakers bianche, l'entusiasmo di chi lavora a provvigione."
 				},
 				{
-					"id": "1w0pqg",
+					"id": "0ycr8c",
 					"text": "Brando: Cecilia? Bro. Cioè, signora. Cioè, ciao! Sono Brando. Seguimi, è una chicca."
 				},
 				{
-					"id": "uq2yoj",
+					"id": "v70tem",
+					"text": "@sfx door 0.5 0.8"
+				},
+				{
+					"id": "m6e3h3",
 					"text": "Scendemmo. E scendemmo ancora. Il «bilocale luminoso» era un seminterrato, e la luce entrava da una finestrella a livello del marciapiede."
 				},
 				{
-					"id": "clb5go",
+					"id": "tisair",
+					"text": "@sfx drip 0.4"
+				},
+				{
+					"id": "vomn50",
 					"text": "Più che luce, caviglie. Caviglie che passavano una dopo l'altra, come pensieri tristi."
 				},
 				{
-					"id": "vffcnj",
+					"id": "4mo8z2",
 					"text": "Brando: Open space, finiture industrial, e guarda qua... vista strada!"
 				},
 				{
-					"id": "9liahl",
+					"id": "28u425",
 					"text": "Roxas: ... (Traduzione: no.)"
 				},
 				{
-					"id": "1cguil",
+					"id": "9engg6",
 					"text": "In mezzo alla stanza c'era un secchio. Dal soffitto, a intervalli regolari, cadeva una goccia."
 				},
 				{
-					"id": "magb07",
+					"id": "ykje1z",
 					"text": "@wait 1.2"
 				},
 				{
-					"id": "fz35gr",
+					"id": "nn220f",
 					"text": "Plic."
 				}
 			],
@@ -1277,19 +1423,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "aomq13",
+					"id": "k5d2xo",
 					"text": "Firmare subito. Almeno qui non piove. Quasi.",
 					"cond": "",
 					"next": "seminterrato"
 				},
 				{
-					"id": "8jbu73",
+					"id": "awe6fg",
 					"text": "«Scusa, Brando... e quel secchio?»",
 					"cond": "",
 					"next": "nolo_secchio"
 				},
 				{
-					"id": "6vsify",
+					"id": "zxk7d0",
 					"text": "Andarsene con la dignità che resta",
 					"cond": "",
 					"next": "nolo_via"
@@ -1306,60 +1452,62 @@
 			"title": "Plic",
 			"mood": "underwater",
 			"mood_override": {
-				"fx.lowpass": 900.0
+				"fx.lowpass": 900.0,
+				"bg.overlay2": "bubbles",
+				"bg.overlay2_amount": 0.5
 			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "ldudwz",
+					"id": "kk9eub",
 					"text": "Brando: Quello? È... design. Un'installazione. Si chiama «Plic»."
 				},
 				{
-					"id": "px9w2r",
+					"id": "giues4",
 					"text": "Non feci in tempo a rispondere. Il trasportino di destra esplose."
 				},
 				{
-					"id": "q451h2",
+					"id": "aoz70h",
 					"text": "@sfx splash"
 				},
 				{
-					"id": "0lvvh6",
+					"id": "6cm75u",
 					"text": "@shake 14"
 				},
 				{
-					"id": "m9dpyk",
+					"id": "jobz9s",
 					"text": "Raptor: MAAAAAU! (Traduzione: IL SECCHIO. HA. PARLATO.)"
 				},
 				{
-					"id": "fcnk9n",
+					"id": "qfsuxb",
 					"text": "Raptor si lanciò sul secchio come un falco su un'utilitaria. Acqua ovunque. Brando urlava. Io urlavo. Il secchio, fedele a se stesso, faceva plic."
 				},
 				{
-					"id": "es7dqk",
+					"id": "689iyg",
 					"text": "Quando le acque si calmarono, Raptor stava seduto nella pozza, fiero, con qualcosa tra i denti."
 				},
 				{
-					"id": "im6qjj",
+					"id": "tu8tzs",
 					"text": "Un biglietto da visita. Fradicio, ma leggibile."
 				},
 				{
-					"id": "p4zaxm",
+					"id": "cd0wcp",
 					"text": "> «Ornella Brambilla. Portineria. Isola. Solo su raccomandazione.»"
 				},
 				{
-					"id": "zqe09e",
+					"id": "tn809h",
 					"text": "Cecilia: Bravo, Raptor. Questa è una pista."
 				},
 				{
-					"id": "2jfs1n",
+					"id": "5jfu94",
 					"text": "Raptor: Mrrp. (Traduzione: lo so. Sono un genio. Dammi un premio. Dammi TUTTI i premi.)"
 				},
 				{
-					"id": "rkryek",
+					"id": "8tc4ma",
 					"text": "@set indizio = true"
 				},
 				{
-					"id": "kcps8p",
+					"id": "xkwvob",
 					"text": "@set raptor_ok = true"
 				}
 			],
@@ -1374,19 +1522,32 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.45,
+				"ambience.type": "rain",
+				"ambience.volume": 0.3,
+				"music.melody_wave": "epiano",
+				"music.swing": 0.2,
+				"music.pad_wave": "organ",
+				"bg.style": "city"
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "w16byi",
+					"id": "pahma4",
 					"text": "@set pazienza -= 1"
 				},
 				{
-					"id": "yytuw7",
+					"id": "bvszpi",
+					"text": "@sfx footsteps 0.5"
+				},
+				{
+					"id": "7vrrw6",
 					"text": "Risalii in strada. Brando mi salutò con la mano, il telefono già all'orecchio per il prossimo pollo."
 				},
 				{
-					"id": "ak6w3l",
+					"id": "2cm64v",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				}
 			],
@@ -1401,59 +1562,81 @@
 			"type": "scene",
 			"title": "Milano Centrale, 21:47",
 			"mood": "noir",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.55,
+				"ambience.type": "rain",
+				"ambience.volume": 0.3,
+				"music.melody_wave": "epiano",
+				"music.swing": 0.2,
+				"music.pad_wave": "organ",
+				"bg.overlay2": "lightning",
+				"bg.overlay2_amount": 0.25
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "anh03x",
+					"id": "bx37e2",
 					"text": "@chapter Il Bilocale Maltese"
 				},
 				{
-					"id": "lldvrv",
+					"id": "835idr",
 					"text": "Milano. Novembre. La pioggia cadeva sulla Stazione Centrale come cadono le speranze di chi cerca un bilocale sotto i mille euro. Dritta, fredda, senza chiedere il permesso."
 				},
 				{
-					"id": "atszjv",
+					"id": "5r4s9i",
 					"text": "@sfx thunder 0.6"
 				},
 				{
-					"id": "hlrtia",
+					"id": "wcp2e5",
 					"text": "@ambience2 city 0.25"
 				},
 				{
-					"id": "is7mf4",
+					"id": "2a6fk6",
 					"text": "Mi chiamo Cecilia. Vengo da Biella, dove con un affitto milanese ci compri una baita, e la nebbia almeno ha la decenza di essere gratis."
 				},
 				{
-					"id": "atcsmx",
+					"id": "7qw79u",
 					"text": "Avevo una valigia, un contratto di lavoro nuovo di zecca e due trasportini. Nei trasportini, i miei soci."
 				},
 				{
-					"id": "f99h13",
+					"id": "4v1e78",
 					"text": "Roxas. Grigio fumo, l'aria di un notaio in pensione che ha visto troppi rogiti andare male."
 				},
 				{
-					"id": "td6pil",
+					"id": "yi79qw",
+					"text": "@sfx purr 0.5"
+				},
+				{
+					"id": "8vc6bf",
 					"text": "Roxas: Mrrr. (Traduzione: questa città puzza di treno e di cattive decisioni.)"
 				},
 				{
-					"id": "qtdcq8",
+					"id": "nbgwlm",
 					"text": "E Raptor. Il nome dice tutto. Il veterinario di Cossato ha ancora la cicatrice."
 				},
 				{
-					"id": "kn44tq",
+					"id": "mnyust",
+					"text": "@sfx meow 1 0.8"
+				},
+				{
+					"id": "buek5a",
 					"text": "Raptor: MAAAU! (Traduzione: voglio uccidere qualcosa. Qualsiasi cosa. Un piccione. Soprattutto un piccione.)"
 				},
 				{
-					"id": "tfbesl",
+					"id": "7yrfax",
 					"text": "Cecilia: Calmi, ragazzi. Abbiamo tre piste e una notte."
 				},
 				{
-					"id": "6pi1k1",
+					"id": "m4blru",
 					"text": "> Budget: {budget} euro al mese. Spese escluse. La dignità, a quanto pare, è inclusa nel prezzo."
 				},
 				{
-					"id": "slfmym",
+					"id": "xq0o3i",
+					"text": "@sfx thunder 0.35 0.8"
+				},
+				{
+					"id": "o99o2e",
 					"text": "In questa città una pista è tutto quello che hai. Quella, e un ombrello che si rompe al primo colpo di vento."
 				}
 			],
@@ -1504,25 +1687,25 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "gt2914",
+					"id": "zluzxy",
 					"text": "Mandare avanti Roxas, il diplomatico",
 					"cond": "",
 					"next": "prova_roxas"
 				},
 				{
-					"id": "4itiq2",
+					"id": "fqm4hl",
 					"text": "Mandare avanti Raptor, la forza bruta",
 					"cond": "",
 					"next": "prova_raptor"
 				},
 				{
-					"id": "48n3ix",
+					"id": "tmc26a",
 					"text": "Aprire entrambi i trasportini. Che vinca la squadra.",
 					"cond": "",
 					"next": "prova_insieme"
 				},
 				{
-					"id": "55u8qy",
+					"id": "v7n282",
 					"text": "«Torniamo un'altra notte.»",
 					"cond": "",
 					"next": "isola_esci"
@@ -1541,13 +1724,13 @@
 			"timeout_option": 1,
 			"options": [
 				{
-					"id": "vjmqt7",
+					"id": "wbpc7p",
 					"text": "Afferrarlo al volo!",
 					"cond": "",
 					"next": "lambrate_presa"
 				},
 				{
-					"id": "7cqjoa",
+					"id": "l6381p",
 					"text": "Lasciare che il destino faccia il suo corso",
 					"cond": "",
 					"next": "startup"
@@ -1572,23 +1755,23 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "46c6rf",
+					"id": "9f1vb6",
 					"text": "Roxas avanzò. Nebbia avanzò. Si annusarono il naso, con la gravità di due ambasciatori."
 				},
 				{
-					"id": "fzhh31",
+					"id": "1ffnqa",
 					"text": "@sfx purr 0.8"
 				},
 				{
-					"id": "r2ut5t",
+					"id": "rlqkeh",
 					"text": "Poi Roxas fece una cosa che non aveva mai fatto in vita sua. Chinò la testa."
 				},
 				{
-					"id": "tbvhbj",
+					"id": "31l41x",
 					"text": "Nebbia: Mrrr. (Traduzione: finalmente qualcuno con un po' di classe.)"
 				},
 				{
-					"id": "l8i5pz",
+					"id": "1xyaf6",
 					"text": "Ornella: Guarda un po'. Due nobili."
 				}
 			],
@@ -1606,37 +1789,37 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "7ugps1",
+					"id": "qkuq10",
 					"text": "Il «bilocale luminoso» a NoLo, 850 euro",
 					"cond": "not visto_nolo",
 					"next": "nolo"
 				},
 				{
-					"id": "k3bwoi",
+					"id": "take0h",
 					"text": "Il monolocale a Brera, 650 euro. Troppo bello per essere vero.",
 					"cond": "not visto_brera",
 					"next": "brera"
 				},
 				{
-					"id": "oj6xj5",
+					"id": "taa3aq",
 					"text": "La stanza in casa condivisa a Lambrate, 500 euro",
 					"cond": "not visto_lambrate",
 					"next": "lambrate"
 				},
 				{
-					"id": "hnkmuv",
+					"id": "669wq3",
 					"text": "Il biglietto da visita bagnato. «Ornella, Portineria, Isola.»",
 					"cond": "indizio",
 					"next": "isola"
 				},
 				{
-					"id": "v9tbvb",
+					"id": "rir60z",
 					"text": "Camminare sotto la pioggia, a pensare",
 					"cond": "",
 					"next": "vagare"
 				},
 				{
-					"id": "oxa5dr",
+					"id": "ve5log",
 					"text": "Chiamare la mamma",
 					"cond": "",
 					"next": "mamma"
@@ -1733,27 +1916,43 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {},
+			"mood_override": {
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.45,
+				"ambience.type": "rain",
+				"ambience.volume": 0.3,
+				"music.melody_wave": "epiano",
+				"music.swing": 0.2,
+				"music.pad_wave": "organ",
+				"bg.style": "city",
+				"ambience2.type": "city",
+				"ambience2.volume": 0.2,
+				"music.density": 0.25
+			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "e60542",
+					"id": "orki50",
 					"text": "@set pazienza -= 1"
 				},
 				{
-					"id": "8607be",
+					"id": "f32zp3",
+					"text": "@sfx footsteps 0.5"
+				},
+				{
+					"id": "ycjcbl",
 					"text": "Camminai lungo i Navigli. L'acqua era nera come il caffè di un ufficio del catasto."
 				},
 				{
-					"id": "ycxock",
+					"id": "jy4729",
 					"text": "Un uomo mi offrì una rosa. Un altro, un monolocale «a due passi dal Duomo». Due passi di gigante, scoprii. Era a Sesto San Giovanni."
 				},
 				{
-					"id": "c18agz",
+					"id": "yelvz4",
 					"text": "Roxas: Mrr. (Traduzione: camminare non è una strategia abitativa.)"
 				},
 				{
-					"id": "caab61",
+					"id": "1l9iym",
 					"text": "> Nervi saldi rimasti: {pazienza}."
 				}
 			],

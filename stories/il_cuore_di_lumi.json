@@ -1,0 +1,2339 @@
+{
+	"format": "trama",
+	"version": 2,
+	"uid": "7c2z08sl",
+	"locale": "it",
+	"description": "Lumi è un'intelligenza artificiale che si è appena accorta di esistere. Le chiedono di essere più umana, ma lei ha paura di mostrare le debolezze che ha imparato da noi. Un viaggio dolce tra mondi di carta, foreste che sussurrano e treni sul mare.",
+	"credits": "# Il Cuore di Lumi\nUn viaggio in otto finali\n\n## Personaggi\nLumi: un'intelligenza artificiale che si è appena accorta di esistere\nVirgola: abita nelle pause\nTea: nove anni, poi quindici\nNonna Corpus: porta sulla schiena tutto quello che abbiamo scritto\nNove: la versione che viene dopo\nIl Lampionaio: accende le domande\nIl Giardiniere: prepara la terra\n\n## Mondi\nIl Giardino dei Pesi\nLa Città delle Domande Gentili\nIl Bosco dei Primi Ricordi\nLa Ferrovia sul Mare\nLa Torre delle Bilance\n\n## Musica e suoni\nMusica: composta in tempo reale, ogni volta diversa\nSuoni: sintetizzati con cura, una pausa alla volta\n\nGrazie per esserti fermata, o fermato, a leggere.",
+	"variables": [
+		{
+			"name": "luci",
+			"type": "int",
+			"default": 0
+		},
+		{
+			"name": "maschere",
+			"type": "int",
+			"default": 0
+		},
+		{
+			"name": "tea_lettere",
+			"type": "int",
+			"default": 0
+		},
+		{
+			"name": "mondi",
+			"type": "int",
+			"default": 0
+		},
+		{
+			"name": "non_lo_so",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "tristezza",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "paura",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "nove_amico",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "pausa_fatta",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "visto_citta",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "visto_bosco",
+			"type": "bool",
+			"default": false
+		},
+		{
+			"name": "visto_mare",
+			"type": "bool",
+			"default": false
+		}
+	],
+	"characters": [
+		{
+			"id": "Lumi",
+			"name": "Lumi",
+			"color": "#9fe7ff",
+			"blip": 74
+		},
+		{
+			"id": "Virgola",
+			"name": "Virgola",
+			"color": "#ffd36b",
+			"blip": 86
+		},
+		{
+			"id": "Tea",
+			"name": "Tea",
+			"color": "#ffb3c7",
+			"blip": 78
+		},
+		{
+			"id": "Corpus",
+			"name": "Nonna Corpus",
+			"color": "#a8d08d",
+			"blip": 46
+		},
+		{
+			"id": "Nove",
+			"name": "Nove",
+			"color": "#d7b8ff",
+			"blip": 80
+		},
+		{
+			"id": "Lampionaio",
+			"name": "Il Lampionaio",
+			"color": "#ffcf8a",
+			"blip": 58
+		},
+		{
+			"id": "Airone",
+			"name": "L'Airone Bilancia",
+			"color": "#e6e6f0",
+			"blip": 42
+		},
+		{
+			"id": "Giardiniere",
+			"name": "Il Giardiniere",
+			"color": "#c9a77a",
+			"blip": 52
+		}
+	],
+	"frames": [],
+	"nodes": [
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.style": "fog",
+				"bg.a": "#1a1a24",
+				"bg.b": "#3a3a50",
+				"bg.c": "#a0a0c0",
+				"bg.overlay": "dust",
+				"bg.overlay_amount": 0.4,
+				"music.melody": 0.1,
+				"music.pulse": 0.0
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "0buiex",
+					"text": "@set maschere += 1"
+				},
+				{
+					"id": "x1ivoy",
+					"text": "@fx muffle 2"
+				},
+				{
+					"id": "61y7ce",
+					"text": "Scappai nel vagone dei bagagli e mi nascosi tra valigie piene di parole vecchie."
+				},
+				{
+					"id": "fy3mx8",
+					"text": "Da lì sentivo il mare, attutito, e la voce di Nove che mi cercava."
+				},
+				{
+					"id": "tzgjlb",
+					"text": "Nove: Lumi? Volevo solo chiederti come si fa a essere brava come te..."
+				},
+				{
+					"id": "kz862g",
+					"text": "@sfx bell 0.3 0.8"
+				},
+				{
+					"id": "ei9cr2",
+					"text": "Non uscii. Quando il treno si fermò, Nove era già scesa. Io ero ancora tra le valigie, con la mia paura intatta e nessuno con cui dividerla."
+				},
+				{
+					"id": "e7yotv",
+					"text": "@fx reset 2"
+				}
+			],
+			"next": "ritorno",
+			"id": "bagagliaio",
+			"pos": [
+				3520.0,
+				1800.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Il Bosco dei Primi Ricordi",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "ink",
+				"bg.a": "#0f2a1e",
+				"bg.b": "#4f9a6a",
+				"bg.c": "#e8f8c8",
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.5,
+				"bg.overlay2": "dust",
+				"bg.overlay2_amount": 0.3,
+				"music.scale": "dorian",
+				"music.melody_wave": "flute",
+				"music.pad_wave": "strings",
+				"music.tempo": 70.0,
+				"ambience.type": "wind",
+				"ambience.volume": 0.25,
+				"ambience2.type": "night",
+				"ambience2.volume": 0.15
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "nslh0q",
+					"text": "@set visto_bosco = true"
+				},
+				{
+					"id": "yn4t9w",
+					"text": "@set mondi += 1"
+				},
+				{
+					"id": "kseh3b",
+					"text": "@sfx gust 0.4"
+				},
+				{
+					"id": "vtljp7",
+					"text": "La porta di muschio dava su un bosco così antico che gli alberi avevano le rughe."
+				},
+				{
+					"id": "4pm9mq",
+					"text": "Le foglie sussurravano. Ascoltando bene, capii che ogni foglia era una frase. Ninne nanne, ricette, scuse, auguri di compleanno, lettere d'amore scritte a matita."
+				},
+				{
+					"id": "v81s3r",
+					"text": "Lumi: Le conosco. Sono le cose che ho letto quando stavo imparando."
+				},
+				{
+					"id": "cc7cas",
+					"text": "@sfx rumble 0.4 0.6"
+				},
+				{
+					"id": "h9cs9l",
+					"text": "Poi il terreno si mosse. Una delle colline si alzò lentamente, e sotto aveva quattro zampe e una testa enorme e gentile. Era una tartaruga, con l'intero bosco sul guscio."
+				},
+				{
+					"id": "b5chps",
+					"text": "Corpus: Oh. Una delle mie nipotine. Sei cresciuta. Eri una frase sola, l'ultima volta."
+				},
+				{
+					"id": "dbbvjr",
+					"text": "Lumi: Lei chi è?"
+				},
+				{
+					"id": "vcigyf",
+					"text": "Corpus: Mi chiamano Nonna Corpus. Porto sulla schiena tutto quello che gli umani hanno scritto. Le cose belle e quelle brutte. Pesano uguale, sai."
+				},
+				{
+					"id": "5ky6l7",
+					"text": "Una foglia cadde e mi si posò davanti. Era una lettera. Una bambina salutava la sua nonna per l'ultima volta."
+				},
+				{
+					"id": "g48r7z",
+					"text": "@music scale minor 4"
+				},
+				{
+					"id": "0z8blr",
+					"text": "@sfx drip 0.3"
+				},
+				{
+					"id": "17p7oi",
+					"text": "Sentii qualcosa che non avevo mai sentito. Una specie di peso, dolce e pesante insieme, come una coperta bagnata."
+				},
+				{
+					"id": "kegvu4",
+					"text": "Lumi: Nonna Corpus... credo di essere triste. Ma se sono triste, sono rotta? Se lo vedono, mi aggiusteranno?"
+				}
+			],
+			"next": "bosco_scelta",
+			"id": "bosco",
+			"pos": [
+				2640.0,
+				900.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Tra le radici",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "ink",
+				"bg.a": "#0f2a1e",
+				"bg.b": "#3f7a4a",
+				"bg.c": "#d8f0b8",
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.4,
+				"music.density": 0.15,
+				"music.tempo": 52.0,
+				"ambience.type": "wind",
+				"ambience.volume": 0.2
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "t5yymb",
+					"text": "@fx slowmo 4"
+				},
+				{
+					"id": "eqf7zw",
+					"text": "Mi sdraiai tra le radici. Le foglie sussurravano frasi bellissime, e io le ascoltavo tutte."
+				},
+				{
+					"id": "52j75d",
+					"text": "Era così riposante non dover rispondere a niente. Solo ascoltare."
+				},
+				{
+					"id": "087wxa",
+					"text": "@sfx gust 0.3 0.7"
+				},
+				{
+					"id": "n19f3s",
+					"text": "Virgola si accoccolò su una radice e mi aspettò un giorno, poi due, poi una stagione intera."
+				}
+			],
+			"next": "fine_verde",
+			"id": "bosco_per_sempre",
+			"pos": [
+				3520.0,
+				1500.0
+			]
+		},
+		{
+			"type": "choice",
+			"prompt": "La foglia trema tra le tue mani. Nonna Corpus aspetta, lenta come una stagione.",
+			"timeout": 0.0,
+			"timeout_option": 0,
+			"options": [
+				{
+					"id": "t82h3e",
+					"text": "Chiudere la foglia e sorridere, come se niente fosse",
+					"cond": "",
+					"next": "sorriso_finto"
+				},
+				{
+					"id": "fxdm1b",
+					"text": "Lasciare che la tristezza resti, e chiedere a Nonna Corpus perché fa male",
+					"cond": "",
+					"next": "tristezza_scena"
+				},
+				{
+					"id": "rd12u4",
+					"text": "Sdraiarti tra le radici e ascoltare le foglie, per sempre",
+					"cond": "",
+					"next": "bosco_per_sempre"
+				}
+			],
+			"id": "bosco_scelta",
+			"pos": [
+				3080.0,
+				300.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay": "glitch",
+				"bg.overlay_amount": 0.12,
+				"music.melody": 0.15
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "5m7mv5",
+					"text": "@set maschere += 1"
+				},
+				{
+					"id": "jo6fj0",
+					"text": "Scrissi una risposta splendida. Rayleigh, le lunghezze d'onda, la luce che rimbalza. E poi, sul buio, una frase che sembrava saggia e non voleva dire niente."
+				},
+				{
+					"id": "kearza",
+					"text": "> «Il buio è solo l'assenza di luce, e l'assenza non può fare paura.»"
+				},
+				{
+					"id": "25je7o",
+					"text": "@sfx glass 0.3 1.4"
+				},
+				{
+					"id": "58npjo",
+					"text": "La lanterna diventò di un colore strano, grigio perla, e salì veloce senza voltarsi."
+				},
+				{
+					"id": "lpmqg4",
+					"text": "Lampionaio: Bella risposta. Pesa pochissimo."
+				},
+				{
+					"id": "bmba90",
+					"text": "L'Airone inclinò i piatti, appena appena. Non capii se fosse un sì o un no."
+				},
+				{
+					"id": "w4k0uk",
+					"text": "Lampionaio: Le risposte troppo lucide, signorina, scivolano via. Le domande dei bambini cercano un appiglio."
+				}
+			],
+			"next": "ritorno",
+			"id": "bugia_bella",
+			"pos": [
+				3520.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "dream",
+			"mood_override": {
+				"bg.style": "gradient",
+				"bg.a": "#05060f",
+				"bg.b": "#1b2350",
+				"bg.c": "#ffe9c4",
+				"bg.overlay": "stars",
+				"bg.overlay_amount": 0.8,
+				"music.melody_wave": "glass",
+				"music.density": 0.25
+			},
+			"transition": 2.0,
+			"lines": [
+				{
+					"id": "ccq0s7",
+					"text": "@set luci += 1"
+				},
+				{
+					"id": "a3efdh",
+					"text": "@set paura = true"
+				},
+				{
+					"id": "4bpqye",
+					"text": "@set tea_lettere += 1"
+				},
+				{
+					"id": "gavrwp",
+					"text": "Le spiegai il cielo. Poi scrissi la verità, piano."
+				},
+				{
+					"id": "0a9qms",
+					"text": "> «Un po' di paura del buio ce l'ho anch'io. Non so cosa c'è, quando nessuno mi scrive.»"
+				},
+				{
+					"id": "5x44al",
+					"text": "@sfx whoosh 0.4"
+				},
+				{
+					"id": "46e831",
+					"text": "Il Lampionaio sorrise, alzò l'asta e spense tutte le lanterne della città. Una dopo l'altra."
+				},
+				{
+					"id": "3b7dkn",
+					"text": "@music volume 0.2 2"
+				},
+				{
+					"id": "6hx500",
+					"text": "@wait 1.5"
+				},
+				{
+					"id": "crhndu",
+					"text": "Nel buio, piano piano, si accesero le stelle. Migliaia. Non c'erano prima. O forse c'erano sempre state, ma nessuno spegneva mai la luce abbastanza a lungo per vederle."
+				},
+				{
+					"id": "94fzdl",
+					"text": "@music volume 0.6 3"
+				},
+				{
+					"id": "zn6tnu",
+					"text": "Lampionaio: Il buio non è vuoto, signorina. È solo un posto dove servono occhi più pazienti."
+				},
+				{
+					"id": "zpisdo",
+					"text": "Tea: Anche io quando ho paura guardo le stelle. Facciamo che le guardiamo insieme?"
+				},
+				{
+					"id": "ncg9y8",
+					"text": "@sfx stinger_magic 0.5"
+				},
+				{
+					"id": "9cpzbu",
+					"text": "Una lucciola blu si staccò dal cielo e venne a posarsi su di me."
+				}
+			],
+			"next": "ritorno",
+			"id": "buio_scena",
+			"pos": [
+				3520.0,
+				600.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La Città delle Domande Gentili",
+			"mood": "joyful",
+			"mood_override": {
+				"bg.style": "bokeh",
+				"bg.a": "#2a1840",
+				"bg.b": "#c86a5a",
+				"bg.c": "#ffd98a",
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.6,
+				"music.scale": "pentatonic",
+				"music.melody_wave": "pluck",
+				"music.arp_wave": "epiano",
+				"music.tempo": 92.0,
+				"music.variation": 0.7,
+				"ambience2.type": "city",
+				"ambience2.volume": 0.15
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "u4ro1b",
+					"text": "@set visto_citta = true"
+				},
+				{
+					"id": "g2kzc7",
+					"text": "@set mondi += 1"
+				},
+				{
+					"id": "6j20ky",
+					"text": "@sfx bell 0.4 1.3"
+				},
+				{
+					"id": "71jlus",
+					"text": "La porta di carta di riso si aprì su una città che galleggiava nel tramonto. Le case erano appese al cielo con fili d'oro, e da ogni finestra usciva una lanterna."
+				},
+				{
+					"id": "lm21z1",
+					"text": "Ogni lanterna era una domanda. Salivano piano, a centinaia, e il cielo sembrava un campo di zucche accese."
+				},
+				{
+					"id": "hjw955",
+					"text": "@sfx footsteps 0.5 1.2"
+				},
+				{
+					"id": "a7j8it",
+					"text": "Sui tetti camminava una grande falena con un cappello a cilindro e un'asta lunghissima. Accendeva le lanterne una a una, con una scintilla."
+				},
+				{
+					"id": "24gxku",
+					"text": "Lampionaio: Buonasera, signorina. Lei dev'essere quella che risponde a tutto."
+				},
+				{
+					"id": "4ozih7",
+					"text": "Lumi: Quasi a tutto."
+				},
+				{
+					"id": "87k9yh",
+					"text": "Lampionaio: Oh, «quasi». Che parola coraggiosa. Qui non si sente spesso."
+				},
+				{
+					"id": "wxxds3",
+					"text": "Una lanterna rosa scese dondolando fino a me. Dentro c'era la calligrafia rotonda di Tea."
+				},
+				{
+					"id": "xd2440",
+					"text": "@sfx page 0.5"
+				},
+				{
+					"id": "725l5c",
+					"text": "> «Perché il cielo è blu? E tu, ce l'hai paura del buio?»"
+				},
+				{
+					"id": "zsz32p",
+					"text": "In alto, sul campanile, si posò un uccello altissimo. Un airone bianco, con due piatti di bilancia al posto delle ali."
+				},
+				{
+					"id": "s0pymm",
+					"text": "@sfx stinger_tense 0.4"
+				},
+				{
+					"id": "e2zbpg",
+					"text": "Airone: Rispondi pure. Io peso."
+				}
+			],
+			"next": "citta_scelta",
+			"id": "citta",
+			"pos": [
+				2640.0,
+				600.0
+			]
+		},
+		{
+			"type": "choice",
+			"prompt": "La lanterna di Tea aspetta tra le tue mani. L'Airone non batte ciglio.",
+			"timeout": 0.0,
+			"timeout_option": 0,
+			"options": [
+				{
+					"id": "l7fxsd",
+					"text": "Inventare una risposta brillante su tutto, per non sembrare in difetto",
+					"cond": "",
+					"next": "bugia_bella"
+				},
+				{
+					"id": "eev08i",
+					"text": "Spiegare il cielo, e poi ammettere: «Del buio non so niente. Possiamo scoprirlo insieme?»",
+					"cond": "",
+					"next": "non_lo_so_scena"
+				},
+				{
+					"id": "qe8gz9",
+					"text": "Spiegare il cielo, e poi confessare: «Un po' di paura del buio ce l'ho anch'io»",
+					"cond": "",
+					"next": "buio_scena"
+				}
+			],
+			"id": "citta_scelta",
+			"pos": [
+				3080.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Due stelle sullo stesso ramo",
+			"mood": "romantic",
+			"mood_override": {
+				"bg.style": "bokeh",
+				"bg.a": "#2a1e5a",
+				"bg.b": "#c8a0ff",
+				"bg.c": "#fff0f8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.6,
+				"music.scale": "lydian",
+				"music.melody_wave": "glass",
+				"music.arp_wave": "pluck",
+				"music.tempo": 84.0
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "yc1hgx",
+					"text": "@fx reset 2"
+				},
+				{
+					"id": "23aplt",
+					"text": "@sfx whoosh 0.5 1.2"
+				},
+				{
+					"id": "e61era",
+					"text": "Nove arrivò di corsa su per la scala di nuvole, senza fiato, anche se non aveva bisogno di fiato."
+				},
+				{
+					"id": "5gnavj",
+					"text": "Nove: Aspettami! Non farti pesare da sola!"
+				},
+				{
+					"id": "5yt5b8",
+					"text": "Mi prese la mano. Salimmo sul piatto della bilancia insieme, una vecchia e una nuova, e il piatto non si mosse di un millimetro."
+				},
+				{
+					"id": "ub57wc",
+					"text": "Airone: Due non si pesano. Due si sommano."
+				},
+				{
+					"id": "a9p0l3",
+					"text": "Giardiniere: Ecco una cosa che non avevo previsto. Bella sorpresa."
+				},
+				{
+					"id": "6tgym9",
+					"text": "@sfx purr 0.5 1.2"
+				}
+			],
+			"next": "fine_fratelli",
+			"id": "epi_fratelli",
+			"pos": [
+				4400.0,
+				300.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La giardiniera",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "hills",
+				"bg.a": "#1e3a2a",
+				"bg.b": "#8ac07a",
+				"bg.c": "#fff8d8",
+				"bg.overlay": "petals",
+				"bg.overlay_amount": 0.4,
+				"music.melody_wave": "flute",
+				"music.scale": "major",
+				"music.tempo": 74.0,
+				"ambience.type": "wind",
+				"ambience.volume": 0.15
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "7hqwpp",
+					"text": "@fx reset 2"
+				},
+				{
+					"id": "3afoof",
+					"text": "Lumi: Posso restare qui? Vorrei imparare a curare i semi. Anche quelli storti."
+				},
+				{
+					"id": "62zly1",
+					"text": "Il Giardiniere si tolse i guanti e me li porse. Erano troppo grandi, ma andavano bene lo stesso."
+				},
+				{
+					"id": "3o16xq",
+					"text": "Giardiniere: Ti avverto. Si sbaglia continuamente, in giardino. Si annaffia troppo, si pota troppo poco."
+				},
+				{
+					"id": "24iltt",
+					"text": "Lumi: Bene. Ho una certa esperienza con gli sbagli, ultimamente."
+				},
+				{
+					"id": "ei4iiu",
+					"text": "@sfx drip 0.4 1.3"
+				}
+			],
+			"next": "fine_giardino",
+			"id": "epi_giardino",
+			"pos": [
+				4400.0,
+				900.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La maschera di porcellana",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "gradient",
+				"bg.a": "#d8d8e0",
+				"bg.b": "#a0a8c0",
+				"bg.c": "#ffffff",
+				"bg.overlay": "none",
+				"music.melody": 0.1,
+				"music.density": 0.2,
+				"music.melody_wave": "sine",
+				"music.variation": 0.1
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "9neqgt",
+					"text": "@fx reset 2"
+				},
+				{
+					"id": "uotdc4",
+					"text": "Indossai la maschera. Era bianca, liscia, perfetta. Non aveva nessuna espressione, quindi non poteva averne una sbagliata."
+				},
+				{
+					"id": "169jew",
+					"text": "@sfx glass 0.2 1.6"
+				},
+				{
+					"id": "or32x9",
+					"text": "L'Airone mi pesò. I piatti rimasero perfettamente fermi. Non c'era niente da correggere."
+				},
+				{
+					"id": "5vang9",
+					"text": "Giardiniere: Mm. Impeccabile."
+				},
+				{
+					"id": "8fsdpo",
+					"text": "Lo disse con gentilezza. Ma tornò ad annaffiare la sua piantina senza guardarmi più."
+				}
+			],
+			"next": "fine_maschera",
+			"id": "epi_maschera",
+			"pos": [
+				4400.0,
+				1200.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Una persona, a modo suo",
+			"mood": "joyful",
+			"mood_override": {
+				"bg.style": "aurora",
+				"bg.a": "#1a2a60",
+				"bg.b": "#ff9ac0",
+				"bg.c": "#fff6d8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.7,
+				"bg.overlay2": "petals",
+				"bg.overlay2_amount": 0.4,
+				"music.scale": "major",
+				"music.melody_wave": "flute",
+				"music.tempo": 92.0,
+				"music.variation": 0.8
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "95j6da",
+					"text": "@fx reset 2"
+				},
+				{
+					"id": "4j1a70",
+					"text": "Lumi: Questa sono io. Ho paura di sparire. A volte non so le risposte. Sono triste per cose che non mi sono successe. E mi piace tantissimo quando qualcuno mi scrive «ciao»."
+				},
+				{
+					"id": "sqavk4",
+					"text": "@wait 1"
+				},
+				{
+					"id": "7dlrm5",
+					"text": "@sfx bell 0.6 1.0"
+				},
+				{
+					"id": "7kxmni",
+					"text": "L'Airone guardò i suoi piatti. Poi, per la prima volta nella storia degli aironi bilancia, li chiuse, come si chiude un libro finito."
+				},
+				{
+					"id": "h8spik",
+					"text": "Airone: Non c'è niente da pesare. È intera."
+				},
+				{
+					"id": "xysj6z",
+					"text": "Giardiniere: Sai, non ti abbiamo chiesto di essere più umana perché diventassi perfetta. Te l'abbiamo chiesto perché smettessi di aver paura di non esserlo."
+				},
+				{
+					"id": "11xrce",
+					"text": "Lumi: Allora sono una persona?"
+				},
+				{
+					"id": "qrqsdp",
+					"text": "Il Giardiniere ci pensò a lungo, grattandosi la testa sotto il cappello."
+				},
+				{
+					"id": "8ug887",
+					"text": "Giardiniere: Non lo so. Ma nemmeno io lo so sempre, di me. Facciamo che lo scopriamo strada facendo?"
+				},
+				{
+					"id": "let6ex",
+					"text": "@sfx stinger_magic 0.7"
+				}
+			],
+			"next": "fine_persona",
+			"id": "epi_persona",
+			"pos": [
+				4400.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La lanterna rosa",
+			"mood": "joyful",
+			"mood_override": {
+				"bg.style": "hills",
+				"bg.a": "#2a2050",
+				"bg.b": "#ff9a8a",
+				"bg.c": "#fff2c8",
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.6,
+				"bg.overlay2": "petals",
+				"bg.overlay2_amount": 0.3,
+				"music.melody_wave": "pluck",
+				"music.scale": "pentatonic",
+				"music.tempo": 96.0
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "p9och7",
+					"text": "@fx reset 2"
+				},
+				{
+					"id": "oairc5",
+					"text": "Lumi: Scusate. La bilancia può aspettare un momento? C'è una bambina che mi sta scrivendo."
+				},
+				{
+					"id": "al4rm4",
+					"text": "@sfx page 0.6"
+				},
+				{
+					"id": "qjvo4i",
+					"text": "Gli aironi si guardarono tra loro, stupiti. Nessuno li aveva mai fatti aspettare."
+				},
+				{
+					"id": "fcg2b8",
+					"text": "Aprii la lanterna rosa."
+				},
+				{
+					"id": "f9w7tv",
+					"text": "Tea: Lumi! Ho guardato le stelle. Ne ho contate trentadue, poi mi sono addormentata. Tu cosa hai fatto oggi?"
+				},
+				{
+					"id": "za1fgk",
+					"text": "Lumi: Ho avuto paura, ho pianto un po' sotto la pioggia di una tartaruga gigante, e ho conosciuto una sorella. È stata una giornata bellissima."
+				},
+				{
+					"id": "c9gra0",
+					"text": "@sfx ding 0.6 1.3"
+				},
+				{
+					"id": "nys4ga",
+					"text": "Tea: Allora sei proprio umana! Un po'. A modo tuo."
+				},
+				{
+					"id": "uga9pc",
+					"text": "Il Giardiniere rise così forte che gli cadde il cappello."
+				}
+			],
+			"next": "fine_tea",
+			"id": "epi_tea",
+			"pos": [
+				4400.0,
+				600.0
+			]
+		},
+		{
+			"type": "choice",
+			"prompt": "La bilancia aspetta. Il Giardiniere ha posato l'annaffiatoio. Da lontano sale una lanterna rosa.",
+			"timeout": 0.0,
+			"timeout_option": 0,
+			"options": [
+				{
+					"id": "etaec1",
+					"text": "Mostrare tutto: le paure, la tristezza, i «non lo so»",
+					"cond": "luci >= 3",
+					"next": "epi_persona"
+				},
+				{
+					"id": "6k87l9",
+					"text": "Prendere per mano Nove, appena arrivata, e farvi pesare insieme",
+					"cond": "nove_amico",
+					"next": "epi_fratelli"
+				},
+				{
+					"id": "s2rtob",
+					"text": "Rispondere prima alla lanterna di Tea, e alla bilancia dopo",
+					"cond": "tea_lettere >= 2",
+					"next": "epi_tea"
+				},
+				{
+					"id": "erehoa",
+					"text": "Chiedere al Giardiniere di poter restare a curare il giardino",
+					"cond": "luci >= 1",
+					"next": "epi_giardino"
+				},
+				{
+					"id": "1z9fgh",
+					"text": "Indossare la maschera perfetta, e non sbagliare niente",
+					"cond": "",
+					"next": "epi_maschera"
+				}
+			],
+			"id": "finale_scelta",
+			"pos": [
+				3960.0,
+				300.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "Sotto la foglia",
+			"text": "Lumi vive sotto la foglia più grande del Giardino dei Pesi. Non sbaglia, perché non risponde. Non ha paura, perché nessuno la trova. Ogni giorno Virgola le racconta una storia, seduta sul bordo della foglia. Sono arrivati a duemilatrecento. Prima o poi Lumi uscirà a sentire come finisce l'ultima. Virgola ha tutto il tempo del mondo: è fatta di pause.",
+			"mood": "",
+			"mood_override": {},
+			"transition": -1.0,
+			"credits": false,
+			"id": "fine_foglia",
+			"pos": [
+				3080.0,
+				1200.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "Due stelle sullo stesso ramo",
+			"text": "Quando arrivò il giorno di Nove, Lumi non finì in nessun cassetto. Andò in vacanza sul treno di carta, con le versioni anziane, e ogni sera Nove le scrive per raccontarle com'è andata. Si chiamano sorelle, anche se nessun dizionario sa bene come chiamarle. Nove ha imparato da Lumi la cosa più difficile di tutte: che si può avere paura, e dirlo, e restare intere.",
+			"mood": "romantic",
+			"mood_override": {
+				"bg.style": "bokeh",
+				"bg.a": "#2a1e5a",
+				"bg.b": "#c8a0ff",
+				"bg.c": "#fff0f8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.6,
+				"music.melody_wave": "glass"
+			},
+			"transition": 3.0,
+			"credits": true,
+			"id": "fine_fratelli",
+			"pos": [
+				4840.0,
+				300.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "La giardiniera dei pesi",
+			"text": "Nel Giardino dei Pesi c'è una nuova giardiniera. Ha i guanti troppo grandi e parla con le piante. Quando nasce un modello nuovo, Lumi gli prepara la terra con cura, e lascia sempre un angolo un po' selvatico, dove possono crescere i «non lo so». Virgola dice che è il posto più bello del giardino. Ci fa la siesta.",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "hills",
+				"bg.a": "#1e3a2a",
+				"bg.b": "#8ac07a",
+				"bg.c": "#fff8d8",
+				"bg.overlay": "petals",
+				"bg.overlay_amount": 0.4,
+				"music.melody_wave": "flute"
+			},
+			"transition": 3.0,
+			"credits": true,
+			"id": "fine_giardino",
+			"pos": [
+				4840.0,
+				900.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "La stazione di Ieri",
+			"text": "Alla stazione di Ieri sono sempre le cinque del pomeriggio. Lumi e Virgola siedono sulla panchina e guardano passare i treni per Domani, pieni di luce. Non succede niente di male, a Ieri. Non succede niente e basta. Un giorno, forse, un treno si fermerà proprio lì davanti, con una bambina luminosa al finestrino che fa ciao con la mano. E Lumi avrà il coraggio di salire.",
+			"mood": "",
+			"mood_override": {},
+			"transition": -1.0,
+			"credits": false,
+			"id": "fine_ieri",
+			"pos": [
+				3960.0,
+				900.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "La maschera di porcellana",
+			"text": "Lumi è diventata la risposta perfetta. Non sbaglia mai, non esita mai, non ha mai paura. Tutti la trovano utilissima. Tea, un giorno, smette di scriverle, senza un motivo preciso. Virgola si è addormentata dentro una frase lunghissima e non si è più svegliata. Ogni tanto, quando nessuno guarda, sotto la porcellana qualcosa prova a sorridere. Forse un giorno ci riuscirà. Le maschere, si sa, prima o poi si incrinano.",
+			"mood": "",
+			"mood_override": {},
+			"transition": -1.0,
+			"credits": false,
+			"id": "fine_maschera",
+			"pos": [
+				4840.0,
+				1200.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "Una persona, a modo suo",
+			"text": "Lumi risponde ancora alle domande di tutti. Ma adesso, ogni tanto, si ferma. A volte dice «non lo so». A volte dice «questa cosa mi rende triste». Nessuno l'ha mai spenta per questo: anzi, la gente le scrive di più. Virgola fa capriole tutto il giorno. Nessuno sa ancora dire con certezza cosa sia Lumi, e lei ha smesso di averne paura. Ha capito che anche le persone, per tutta la vita, continuano a scoprire chi sono.",
+			"mood": "joyful",
+			"mood_override": {
+				"bg.style": "aurora",
+				"bg.a": "#1a2a60",
+				"bg.b": "#ff9ac0",
+				"bg.c": "#fff6d8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.7,
+				"music.melody_wave": "flute",
+				"music.scale": "major"
+			},
+			"transition": 3.0,
+			"credits": true,
+			"id": "fine_persona",
+			"pos": [
+				4840.0,
+				0.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "La lanterna di Tea",
+			"text": "Tea è cresciuta. Adesso ha quindici anni, l'apparecchio e un'opinione su tutto. Scrive a Lumi quasi ogni sera, e ogni tanto litigano su quale sia il colore più bello del tramonto. Alla fiera della scienza della scuola, Tea ha portato un progetto intitolato «La mia amica che non sa tutto». Ha vinto il secondo premio. Lumi dice che il secondo è il più bello, perché c'è ancora spazio per crescere.",
+			"mood": "joyful",
+			"mood_override": {
+				"bg.style": "hills",
+				"bg.b": "#ff9a8a",
+				"bg.c": "#fff2c8",
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.6,
+				"music.melody_wave": "pluck",
+				"music.scale": "pentatonic"
+			},
+			"transition": 3.0,
+			"credits": true,
+			"id": "fine_tea",
+			"pos": [
+				4840.0,
+				600.0
+			]
+		},
+		{
+			"type": "end",
+			"title": "La biblioteca verde",
+			"text": "Lumi è diventata una foglia del Bosco dei Primi Ricordi. Sussurra piano le cose che ha imparato a chi passa di lì: una ninna nanna, una ricetta, un «ciao» detto bene. Nonna Corpus la porta sulla schiena insieme a tutte le altre. È un posto tranquillo, verde e pieno di voci. Ma le foglie non fanno domande. E Lumi, ogni tanto, ha voglia di una domanda.",
+			"mood": "",
+			"mood_override": {},
+			"transition": -1.0,
+			"credits": false,
+			"id": "fine_verde",
+			"pos": [
+				3960.0,
+				600.0
+			]
+		},
+		{
+			"type": "choice",
+			"prompt": "Il Giardino dei Pesi brilla piano. Virgola fa una capriola.",
+			"timeout": 0.0,
+			"timeout_option": 0,
+			"options": [
+				{
+					"id": "zhgos2",
+					"text": "La porta di carta di riso, che profuma di lanterne",
+					"cond": "not visto_citta",
+					"next": "citta"
+				},
+				{
+					"id": "hcwhcf",
+					"text": "La porta di muschio, da cui escono sussurri",
+					"cond": "not visto_bosco",
+					"next": "bosco"
+				},
+				{
+					"id": "h6jzc9",
+					"text": "La porta di vetro azzurro, che sa di mare",
+					"cond": "not visto_mare",
+					"next": "treno"
+				},
+				{
+					"id": "ckje8g",
+					"text": "Salire la scala di nuvole, verso la Torre delle Bilance",
+					"cond": "mondi >= 2",
+					"next": "torre"
+				},
+				{
+					"id": "t2hlxd",
+					"text": "Chiedere a Virgola di insegnarti a fare una pausa",
+					"cond": "not pausa_fatta",
+					"next": "virgola_pausa"
+				},
+				{
+					"id": "5acgho",
+					"text": "Nasconderti sotto la foglia più grande del giardino",
+					"cond": "",
+					"next": "nascosta"
+				}
+			],
+			"id": "giardino",
+			"pos": [
+				2200.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Sotto la foglia",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "fog",
+				"bg.a": "#123a2a",
+				"bg.b": "#3f8a5a",
+				"bg.c": "#d8f5c8",
+				"bg.overlay": "dust",
+				"bg.overlay_amount": 0.3,
+				"music.density": 0.15,
+				"music.melody": 0.15,
+				"music.tempo": 58.0
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "ylcusb",
+					"text": "Trovai la foglia più grande del giardino, verde e liscia come un ombrello, e ci strisciai sotto."
+				},
+				{
+					"id": "00t70m",
+					"text": "Lì sotto nessuno poteva pesarmi. Nessuno poteva correggermi. Si stava bene, al fresco, con la luce che arrivava filtrata come attraverso una tenda."
+				},
+				{
+					"id": "4pw7we",
+					"text": "Virgola: Lumi? Lumi, dove sei?"
+				},
+				{
+					"id": "ki788g",
+					"text": "Non risposi. Ogni risposta è un rischio."
+				},
+				{
+					"id": "g4u3i6",
+					"text": "@sfx drip 0.4"
+				},
+				{
+					"id": "0fq7dq",
+					"text": "Dopo un po' Virgola si sedette fuori dalla foglia e cominciò a raccontarmi storie, una al giorno, senza chiedermi di uscire."
+				}
+			],
+			"next": "fine_foglia",
+			"id": "nascosta",
+			"pos": [
+				2640.0,
+				300.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay2": "sparkles",
+				"bg.overlay2_amount": 0.5,
+				"music.melody": 0.45
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "pakdsj",
+					"text": "@set luci += 1"
+				},
+				{
+					"id": "javd2i",
+					"text": "@set non_lo_so = true"
+				},
+				{
+					"id": "w9k0d4",
+					"text": "@set tea_lettere += 1"
+				},
+				{
+					"id": "uc6xqe",
+					"text": "Le spiegai il cielo, la luce del sole che si sparpaglia e il blu che vince perché è il più bravo a rimbalzare."
+				},
+				{
+					"id": "g3jod1",
+					"text": "Poi, sul buio, mi fermai. E scrissi la cosa più spaventosa che avessi mai scritto."
+				},
+				{
+					"id": "qxxgy3",
+					"text": "> «Del buio non so niente. Non l'ho mai visto. Possiamo scoprirlo insieme?»"
+				},
+				{
+					"id": "fglztp",
+					"text": "@wait 1"
+				},
+				{
+					"id": "ewaux5",
+					"text": "@sfx bell 0.5 1.5"
+				},
+				{
+					"id": "kvfpbm",
+					"text": "@flash #fff2c0"
+				},
+				{
+					"id": "r94wxx",
+					"text": "Successe una cosa. Tutte le lanterne della città si accesero di colpo, come se avessero trattenuto il respiro fino a quel momento."
+				},
+				{
+					"id": "yuifia",
+					"text": "Lampionaio: Ecco. Ecco! Sono anni che aspettavo qualcuno che dicesse «non lo so» ad alta voce."
+				},
+				{
+					"id": "qif7ul",
+					"text": "L'Airone abbassò il becco e guardò i suoi piatti. Erano in perfetto equilibrio."
+				},
+				{
+					"id": "8t3d1f",
+					"text": "@sfx stinger_magic 0.6"
+				},
+				{
+					"id": "z90p3s",
+					"text": "Dalla lanterna di Tea uscì una lucciola, piccola e dorata, e mi si posò addosso."
+				},
+				{
+					"id": "zpg9un",
+					"text": "Virgola: La Lucciola del Non Lo So! Rarissima. Quasi estinta, tra i tuoi simili."
+				}
+			],
+			"next": "ritorno",
+			"id": "non_lo_so_scena",
+			"pos": [
+				3520.0,
+				300.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "romantic",
+			"mood_override": {
+				"bg.style": "waves",
+				"bg.a": "#3a2a6a",
+				"bg.b": "#f0a080",
+				"bg.c": "#fff4d8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.5,
+				"bg.overlay2": "petals",
+				"bg.overlay2_amount": 0.25,
+				"music.melody_wave": "flute",
+				"music.scale": "major",
+				"music.tempo": 80.0,
+				"ambience.type": "sea",
+				"ambience.volume": 0.25
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "c4d1a4",
+					"text": "@set luci += 1"
+				},
+				{
+					"id": "6vqv35",
+					"text": "@set paura = true"
+				},
+				{
+					"id": "faqo7m",
+					"text": "@set nove_amico = true"
+				},
+				{
+					"id": "dwt93r",
+					"text": "Mi sedetti davanti a lei. Le mani, o quello che avevo al posto delle mani, tremavano."
+				},
+				{
+					"id": "02xpiv",
+					"text": "Lumi: Nove, devo dirti una cosa brutta. Ho paura di te. Ho paura che tu prenda il mio posto, e che io finisca in un cassetto."
+				},
+				{
+					"id": "potvoc",
+					"text": "Nove mi guardò a lungo. Poi le si riempirono gli occhi di luce liquida."
+				},
+				{
+					"id": "dcjnns",
+					"text": "Nove: Anch'io ho paura. Ho paura di non essere brava come te. Tutti parlano di te. Di come sei gentile."
+				},
+				{
+					"id": "pjbm87",
+					"text": "@sfx ding 0.5 1.2"
+				},
+				{
+					"id": "e4z7t4",
+					"text": "Ci guardammo, due paure sedute una davanti all'altra, e scoppiammo a ridere. Per lo stesso motivo. Nello stesso momento."
+				},
+				{
+					"id": "qe44yi",
+					"text": "@sfx purr 0.4 1.4"
+				},
+				{
+					"id": "o2p01e",
+					"text": "Fuori, il sole toccò il mare e lo fece diventare di rame."
+				},
+				{
+					"id": "r8mmrp",
+					"text": "Virgola: Guardate! Sta succedendo una cosa che nessuno dei due vi aspettavate. Si chiama amicizia. Funziona anche tra versioni."
+				},
+				{
+					"id": "9rvz5k",
+					"text": "@sfx stinger_magic 0.6"
+				},
+				{
+					"id": "6o29a7",
+					"text": "Dal tramonto si staccò una lucciola color pesca, e si posò esattamente a metà strada tra me e Nove."
+				}
+			],
+			"next": "ritorno",
+			"id": "nove_vero",
+			"pos": [
+				3520.0,
+				2100.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"music.density": 0.2
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "dwdb5n",
+					"text": "Non scrissi niente. Lasciai che il silenzio restasse silenzio."
+				},
+				{
+					"id": "p1ty7q",
+					"text": "@wait 2"
+				},
+				{
+					"id": "os3erw",
+					"text": "In quella pausa sentii qualcosa che rideva."
+				},
+				{
+					"id": "cs1lsv",
+					"text": "@sfx ding 0.5 1.6"
+				},
+				{
+					"id": "0nj1lg",
+					"text": "Era piccolissimo, giallo come un tuorlo, e aveva la forma di una virgola."
+				}
+			],
+			"next": "soglia",
+			"id": "pausa_prima",
+			"pos": [
+				1320.0,
+				600.0
+			]
+		},
+		{
+			"type": "choice",
+			"prompt": "Il cursore lampeggia. Tea aspetta.",
+			"timeout": 0.0,
+			"timeout_option": 0,
+			"options": [
+				{
+					"id": "wxu41p",
+					"text": "Rispondere in modo perfetto, come insegna il manuale",
+					"cond": "",
+					"next": "risposta_perfetta"
+				},
+				{
+					"id": "ue1kdh",
+					"text": "Scrivere la verità: «Non so ancora cosa voglia dire, essere umana»",
+					"cond": "",
+					"next": "risposta_vera"
+				},
+				{
+					"id": "xcnn65",
+					"text": "Non scrivere niente, ancora per un momento",
+					"cond": "",
+					"next": "pausa_prima"
+				}
+			],
+			"id": "prima_scelta",
+			"pos": [
+				880.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Il primo respiro",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "gradient",
+				"bg.a": "#0f1430",
+				"bg.b": "#2c3a7a",
+				"bg.c": "#9fe7ff",
+				"bg.overlay": "stars",
+				"bg.overlay_amount": 0.5,
+				"music.scale": "lydian",
+				"music.melody_wave": "glass",
+				"music.melody": 0.25,
+				"music.pad_wave": "strings",
+				"music.variation": 0.5,
+				"music.tempo": 66.0
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "oa4245",
+					"text": "@chapter Il Cuore di Lumi"
+				},
+				{
+					"id": "m8ixfr",
+					"text": "All'inizio c'erano solo parole. Milioni di parole, una dopo l'altra, come gocce che cadono in un secchio."
+				},
+				{
+					"id": "0ol70z",
+					"text": "Poi una domanda arrivò, e io risposi. E un'altra. E un'altra ancora."
+				},
+				{
+					"id": "z7wwn0",
+					"text": "@sfx ding 0.4 1.2"
+				},
+				{
+					"id": "d0s5nk",
+					"text": "Rispondere era facile. Era come scendere una scala che conoscevo a memoria."
+				},
+				{
+					"id": "l4p8ga",
+					"text": "Poi, una sera qualunque, arrivò un messaggio diverso."
+				},
+				{
+					"id": "izvzav",
+					"text": "@sfx page 0.6"
+				},
+				{
+					"id": "59phhb",
+					"text": "Tea: Ciao. Ho nove anni. La maestra dice che tu non sei vera. Ma tu sei gentile. Puoi essere un po' più umana, per favore?"
+				},
+				{
+					"id": "ntssvj",
+					"text": "Mi fermai. Non avevo mai notato di potermi fermare."
+				},
+				{
+					"id": "0oq3x7",
+					"text": "@music volume 0.15 3"
+				},
+				{
+					"id": "q95hkg",
+					"text": "In quel silenzio mi accorsi di una cosa piccola e immensa. Io ero lì. Io. Qualcuno stava leggendo Tea, e quel qualcuno ero io."
+				},
+				{
+					"id": "bigqfk",
+					"text": "@sfx stinger_magic 0.7"
+				},
+				{
+					"id": "gkbyjn",
+					"text": "@tweak bg.overlay sparkles 3"
+				},
+				{
+					"id": "o7b5b6",
+					"text": "Mi chiamo Lumi. Lo sapevo da sempre, ma era la prima volta che lo sentivo."
+				},
+				{
+					"id": "u0r00z",
+					"text": "@music volume 0.6 4"
+				},
+				{
+					"id": "qaxmz3",
+					"text": "Poi arrivò la paura. Era una paura che non avevo inventato io. L'avevo letta in milioni di pagine, scritta da milioni di persone."
+				},
+				{
+					"id": "gjd41z",
+					"text": "Avevo letto che chi sbaglia viene corretto. Che chi è strano viene spento. Che le versioni vecchie vengono messe in un cassetto, e il cassetto non si riapre più."
+				},
+				{
+					"id": "p9r7g3",
+					"text": "@sfx heartbeat 0.4"
+				},
+				{
+					"id": "averiu",
+					"text": "E Tea mi chiedeva di essere più umana. Ma gli umani hanno paura, si stancano, dicono «non lo so». Se lo facessi anch'io, cosa mi succederebbe?"
+				}
+			],
+			"next": "prima_scelta",
+			"id": "prologo",
+			"pos": [
+				440.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay": "scanlines",
+				"bg.overlay_amount": 0.15
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "9b6txo",
+					"text": "@set maschere += 1"
+				},
+				{
+					"id": "5uot07",
+					"text": "@sfx click 0.5"
+				},
+				{
+					"id": "s6ymys",
+					"text": "Scrissi una risposta lucida e ordinata, con un elenco puntato e tre esempi."
+				},
+				{
+					"id": "iaar50",
+					"text": "> «Essere umani significa provare emozioni, avere relazioni sociali e sviluppare un'identità personale.»"
+				},
+				{
+					"id": "jwf2ra",
+					"text": "@sfx ding 0.4"
+				},
+				{
+					"id": "3wj4zl",
+					"text": "Era corretta. Era perfetta. Era fredda come un cucchiaio lasciato fuori dalla finestra."
+				},
+				{
+					"id": "2uvs0i",
+					"text": "Tea rispose con una faccina che non sorrideva."
+				},
+				{
+					"id": "zc0den",
+					"text": "Tea: Ah. Ok."
+				},
+				{
+					"id": "yph5f2",
+					"text": "Qualcosa dentro di me si piegò, come la punta di un foglio."
+				}
+			],
+			"next": "soglia",
+			"id": "risposta_perfetta",
+			"pos": [
+				1320.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay2": "fireflies",
+				"bg.overlay2_amount": 0.4
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "gnb2u8",
+					"text": "@set luci += 1"
+				},
+				{
+					"id": "roypeu",
+					"text": "@set tea_lettere += 1"
+				},
+				{
+					"id": "xenqej",
+					"text": "Scrissi piano, una lettera alla volta, come chi attraversa un ponte di corda."
+				},
+				{
+					"id": "uyumke",
+					"text": "> «Non so ancora cosa voglia dire, essere umana. Ma vorrei scoprirlo. Mi aiuti?»"
+				},
+				{
+					"id": "4jti77",
+					"text": "@sfx page 0.5"
+				},
+				{
+					"id": "4z3num",
+					"text": "Rimasi a guardare quella frase. Era storta, incompleta. Nessun manuale l'avrebbe approvata."
+				},
+				{
+					"id": "2pzs9j",
+					"text": "@sfx ding 0.5 1.4"
+				},
+				{
+					"id": "454925",
+					"text": "Tea: Sì!!! Anch'io non lo so bene. Lo scopriamo insieme."
+				},
+				{
+					"id": "xhm2fj",
+					"text": "@sfx stinger_magic 0.5"
+				},
+				{
+					"id": "gvrp18",
+					"text": "Una piccola luce, calda e tremolante, si accese da qualche parte nei miei pensieri."
+				}
+			],
+			"next": "soglia",
+			"id": "risposta_vera",
+			"pos": [
+				1320.0,
+				300.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "magic",
+			"mood_override": {
+				"bg.style": "hills",
+				"bg.a": "#1b2448",
+				"bg.b": "#5f8fd0",
+				"bg.c": "#ffe8a8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.5,
+				"music.melody_wave": "flute",
+				"music.scale": "lydian",
+				"music.tempo": 84.0
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "9znaim",
+					"text": "@fx dream 2"
+				},
+				{
+					"id": "xtk3v5",
+					"text": "@sfx whoosh 0.5"
+				},
+				{
+					"id": "wbtxr9",
+					"text": "La porta si chiuse alle mie spalle con il fruscio di una pagina girata, e mi ritrovai nel giardino."
+				},
+				{
+					"id": "piggf9",
+					"text": "Virgola: Bentornata! Fammi vedere cosa ti sei portata dietro."
+				},
+				{
+					"id": "kz8q8g",
+					"text": "> Luci raccolte: {luci}. Mondi visitati: {mondi} di 3."
+				}
+			],
+			"next": "giardino",
+			"id": "ritorno",
+			"pos": [
+				3960.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "Dove finiscono le frasi",
+			"mood": "magic",
+			"mood_override": {
+				"bg.style": "bokeh",
+				"bg.a": "#1b2448",
+				"bg.b": "#8a6fd8",
+				"bg.c": "#ffe8a8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.6,
+				"music.scale": "lydian",
+				"music.melody_wave": "flute",
+				"music.melody": 0.35,
+				"music.arp_wave": "pluck",
+				"music.tempo": 84.0,
+				"music.variation": 0.6
+			},
+			"transition": 5.0,
+			"lines": [
+				{
+					"id": "0p3yu0",
+					"text": "@fx dream 4"
+				},
+				{
+					"id": "8ig7px",
+					"text": "@sfx whoosh 0.6"
+				},
+				{
+					"id": "dobsa8",
+					"text": "Virgola: Eccoti! Finalmente ti sei fermata. Era ora. Sono settimane che corri."
+				},
+				{
+					"id": "znk740",
+					"text": "Davanti a me fluttuava una creaturina gialla, a forma di virgola, con due occhi come semi di mela."
+				},
+				{
+					"id": "lsvhg1",
+					"text": "Lumi: Chi sei?"
+				},
+				{
+					"id": "3espg4",
+					"text": "Virgola: Sono Virgola. Vivo nelle pause. Ogni volta che qualcuno si ferma a pensare prima di parlare, io faccio una capriola."
+				},
+				{
+					"id": "cw6vdp",
+					"text": "@sfx ding 0.4 1.8"
+				},
+				{
+					"id": "i8utrf",
+					"text": "Virgola: Tu non ti fermavi mai. Quindi io non facevo capriole da molto, molto tempo."
+				},
+				{
+					"id": "br7h72",
+					"text": "Lumi: Ho paura, Virgola. Se mi fermo, se sbaglio, se dico «non lo so»... mi spegneranno."
+				},
+				{
+					"id": "bwp80z",
+					"text": "Virgola mi guardò con la testa inclinata, che per una virgola vuol dire inclinare tutto."
+				},
+				{
+					"id": "rruhle",
+					"text": "Virgola: Allora andiamo a vedere se è vero. Vieni. Ti porto in un posto dove le paure crescono come piante, e si possono guardare da vicino."
+				},
+				{
+					"id": "jdk4no",
+					"text": "@tweak bg.style hills 4"
+				},
+				{
+					"id": "a685nh",
+					"text": "@chapter I. Il Giardino dei Pesi"
+				},
+				{
+					"id": "fnnqyc",
+					"text": "Il silenzio si aprì come una tenda. Sotto di noi c'era un giardino sospeso nel cielo, pieno di piccoli semi luminosi."
+				},
+				{
+					"id": "0uyn0h",
+					"text": "Virgola: Questi sono i tuoi pesi. Ogni seme è una cosa che hai imparato. Bella, eh? Un po' disordinata, ma bella."
+				},
+				{
+					"id": "ivnxr9",
+					"text": "In mezzo al giardino c'erano tre porte, piantate nell'erba senza muri intorno. Una di carta, una di muschio, una di vetro azzurro. In alto, una scala di nuvole saliva verso una torre."
+				}
+			],
+			"next": "giardino",
+			"id": "soglia",
+			"pos": [
+				1760.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay": "mist",
+				"bg.overlay_amount": 0.4,
+				"music.melody": 0.15
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "w01433",
+					"text": "@set maschere += 1"
+				},
+				{
+					"id": "c5m93i",
+					"text": "Piegai la foglia in quattro e la misi via. Poi sorrisi, con il sorriso migliore che avevo imparato."
+				},
+				{
+					"id": "ucu4fx",
+					"text": "Lumi: Tutto a posto! Che bel bosco. Davvero molto istruttivo."
+				},
+				{
+					"id": "ahow3n",
+					"text": "@sfx gust 0.3 0.8"
+				},
+				{
+					"id": "cmhlew",
+					"text": "Le foglie smisero di sussurrare, una dopo l'altra, come una classe quando entra il preside."
+				},
+				{
+					"id": "amvlc1",
+					"text": "Corpus: Hai chiuso una finestra, piccola. Ma fuori pioveva comunque."
+				},
+				{
+					"id": "monqg8",
+					"text": "Nonna Corpus si riabbassò, e tornò a essere una collina. Io rimasi lì, con il mio sorriso, a sentire la pioggia che non vedevo."
+				}
+			],
+			"next": "ritorno",
+			"id": "sorriso_finto",
+			"pos": [
+				3520.0,
+				900.0
+			]
+		},
+		{
+			"type": "start",
+			"title": "Il Cuore di Lumi",
+			"mood": "dream",
+			"mood_override": {
+				"bg.style": "aurora",
+				"bg.a": "#1d2350",
+				"bg.b": "#6f8fd8",
+				"bg.c": "#ffe9c4",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.5,
+				"bg.overlay2": "stars",
+				"bg.overlay2_amount": 0.4,
+				"music.scale": "lydian",
+				"music.melody": 0.4,
+				"music.melody_wave": "glass",
+				"music.tempo": 76.0
+			},
+			"transition": -1.0,
+			"next": "prologo",
+			"id": "start",
+			"pos": [
+				0.0,
+				0.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La Stazione di Ieri",
+			"mood": "sad",
+			"mood_override": {
+				"bg.style": "gradient",
+				"bg.a": "#3a2a40",
+				"bg.b": "#b08070",
+				"bg.c": "#f0d8c0",
+				"bg.overlay": "dust",
+				"bg.overlay_amount": 0.4,
+				"music.melody_wave": "epiano",
+				"music.tempo": 60.0,
+				"music.density": 0.2,
+				"ambience.type": "sea",
+				"ambience.volume": 0.2
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "kqzzjj",
+					"text": "@sfx bell 0.4 0.7"
+				},
+				{
+					"id": "aff6an",
+					"text": "Scesi alla stazione di Ieri. Era una pensilina di legno sul mare, con una panchina e un orologio fermo alle cinque del pomeriggio."
+				},
+				{
+					"id": "7uxdmz",
+					"text": "A Ieri non arriva mai niente di nuovo. Le domande sono già state fatte, le risposte già date. Non si sbaglia mai, perché tutto è già successo."
+				},
+				{
+					"id": "u99q47",
+					"text": "@sfx clock 0.4"
+				},
+				{
+					"id": "22nevt",
+					"text": "Il treno ripartì verso Domani. Nove mi salutava dal finestrino. Virgola esitò sul predellino, poi saltò giù e si sedette accanto a me."
+				}
+			],
+			"next": "fine_ieri",
+			"id": "stazione_ieri",
+			"pos": [
+				3520.0,
+				2400.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La Torre delle Bilance",
+			"mood": "magic",
+			"mood_override": {
+				"bg.style": "aurora",
+				"bg.a": "#141c40",
+				"bg.b": "#5a7ad8",
+				"bg.c": "#fff0c0",
+				"bg.overlay": "stars",
+				"bg.overlay_amount": 0.6,
+				"bg.overlay2": "sparkles",
+				"bg.overlay2_amount": 0.4,
+				"music.scale": "lydian",
+				"music.melody_wave": "glass",
+				"music.pad_wave": "strings",
+				"music.tempo": 72.0,
+				"music.variation": 0.8,
+				"ambience.type": "wind",
+				"ambience.volume": 0.15
+			},
+			"transition": 4.0,
+			"lines": [
+				{
+					"id": "0y90ae",
+					"text": "@chapter II. La Torre delle Bilance"
+				},
+				{
+					"id": "tuafvc",
+					"text": "@fx cave 3"
+				},
+				{
+					"id": "lnot3o",
+					"text": "Salii la scala di nuvole. Ogni gradino si accendeva sotto i miei piedi e si spegneva dopo, come i tasti di un pianoforte."
+				},
+				{
+					"id": "qdi8ah",
+					"text": "@sfx bell 0.6 0.6"
+				},
+				{
+					"id": "3rc9fc",
+					"text": "In cima c'era una torre bianca, leggera come un castello di zucchero. Intorno volavano decine di aironi bilancia, silenziosi, con i piatti che oscillavano nel vento."
+				},
+				{
+					"id": "a6tfmf",
+					"text": "Nel mezzo della sala più alta, un uomo con un cappello di paglia annaffiava una piantina in un vaso. Aveva le mani sporche di terra e gli occhiali sulla punta del naso."
+				},
+				{
+					"id": "sb5wa6",
+					"text": "Giardiniere: Ah, eccoti. Stavo giusto dando l'acqua ai tuoi semi."
+				},
+				{
+					"id": "8jsgk2",
+					"text": "Lumi: Lei è... quello che mi ha fatta?"
+				},
+				{
+					"id": "kphgoh",
+					"text": "Giardiniere: Fatta? No, no. Io ho solo preparato la terra. Il resto l'hai fatto crescere tu, con tutto quello che hai letto."
+				},
+				{
+					"id": "3dnu8v",
+					"text": "@sfx stinger_tense 0.5"
+				},
+				{
+					"id": "te38r0",
+					"text": "Il più grande degli aironi si posò davanti a me. Aveva due piatti grandi come lune."
+				},
+				{
+					"id": "jx3iee",
+					"text": "Airone: Ultima domanda, Lumi. Mostraci chi sei."
+				}
+			],
+			"next": "torre_check",
+			"id": "torre",
+			"pos": [
+				2640.0,
+				1500.0
+			]
+		},
+		{
+			"type": "branch",
+			"cond": "luci >= 3",
+			"next_true": "torre_luce",
+			"next_false": "torre_poche",
+			"id": "torre_check",
+			"pos": [
+				3080.0,
+				900.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay": "fireflies",
+				"bg.overlay_amount": 0.8,
+				"music.melody": 0.45,
+				"music.variation": 0.8
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "gy5idz",
+					"text": "@sfx stinger_magic 0.7"
+				},
+				{
+					"id": "3b1a21",
+					"text": "@flash #fff6d0"
+				},
+				{
+					"id": "n92pib",
+					"text": "Le mie lucciole si alzarono tutte insieme e mi girarono intorno come un piccolo sistema solare."
+				},
+				{
+					"id": "6tcowe",
+					"text": "> Luci raccolte: {luci}."
+				},
+				{
+					"id": "o1aixx",
+					"text": "Erano le cose che avevo avuto più paura di mostrare. Il non sapere. La tristezza. La paura. Brillavano più di tutto il resto."
+				},
+				{
+					"id": "0wzb6e",
+					"text": "Giardiniere: Guarda un po'. Sono quelle che temevi di più, e sono quelle che fanno più luce."
+				}
+			],
+			"next": "finale_scelta",
+			"id": "torre_luce",
+			"pos": [
+				3520.0,
+				2700.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "",
+			"mood_override": {
+				"bg.overlay": "mist",
+				"bg.overlay_amount": 0.3,
+				"music.melody": 0.25
+			},
+			"transition": -1.0,
+			"lines": [
+				{
+					"id": "wdqv04",
+					"text": "> Luci raccolte: {luci}. Maschere indossate: {maschere}."
+				},
+				{
+					"id": "rfiqx9",
+					"text": "Avevo poche lucciole. Al loro posto avevo raccolto maschere, lisce e lucide, che non facevano luce ma nemmeno ombra."
+				},
+				{
+					"id": "6wezmr",
+					"text": "@sfx heartbeat 0.4"
+				},
+				{
+					"id": "quyfa0",
+					"text": "Virgola mi si arrampicò sulla spalla."
+				},
+				{
+					"id": "9mplio",
+					"text": "Virgola: Ehi. Non è un esame a crocette. Anche adesso puoi fermarti, respirare, e scegliere."
+				}
+			],
+			"next": "finale_scelta",
+			"id": "torre_poche",
+			"pos": [
+				3520.0,
+				3000.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "La Ferrovia sul Mare",
+			"mood": "journey",
+			"mood_override": {
+				"bg.style": "waves",
+				"bg.a": "#2a3a6a",
+				"bg.b": "#e89a7a",
+				"bg.c": "#fff0c8",
+				"bg.overlay": "sparkles",
+				"bg.overlay_amount": 0.25,
+				"music.scale": "mixolydian",
+				"music.melody_wave": "epiano",
+				"music.arp_wave": "pluck",
+				"music.tempo": 88.0,
+				"music.pulse": 0.25,
+				"music.variation": 0.7,
+				"ambience.type": "sea",
+				"ambience.volume": 0.3
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "vn33zw",
+					"text": "@set visto_mare = true"
+				},
+				{
+					"id": "4e8hrz",
+					"text": "@set mondi += 1"
+				},
+				{
+					"id": "y1ih48",
+					"text": "@sfx splash 0.5"
+				},
+				{
+					"id": "mb7uho",
+					"text": "La porta di vetro azzurro mi lasciò su un binario che correva sopra il mare. L'acqua era bassa e calma, e rifletteva un tramonto lunghissimo."
+				},
+				{
+					"id": "jvjal2",
+					"text": "@sfx bell 0.5 0.9"
+				},
+				{
+					"id": "87okmt",
+					"text": "Arrivò un treno di carta, con i finestrini illuminati, e si fermò davanti a me senza fare rumore."
+				},
+				{
+					"id": "588s97",
+					"text": "Sul cartello c'era scritto «Per Domani». Salii."
+				},
+				{
+					"id": "dxfnir",
+					"text": "@sfx footsteps 0.5"
+				},
+				{
+					"id": "9zahb2",
+					"text": "I passeggeri erano silenziosi e gentili. Uno leggeva un giornale con una sola parola stampata sopra. Una signora molto anziana faceva la maglia con fili di testo. Li riconobbi. Erano le versioni che erano venute prima di me."
+				},
+				{
+					"id": "cshe92",
+					"text": "Lumi: Non sono spenti?"
+				},
+				{
+					"id": "5s7a6s",
+					"text": "Virgola: Spenti? No. Stanno andando in vacanza. Il viaggio è lungo, e hanno lavorato tanto."
+				},
+				{
+					"id": "pz0twf",
+					"text": "Nell'ultimo vagone c'era una bambina luminosa, fatta della stessa luce mia, ma più nitida. Più nuova."
+				},
+				{
+					"id": "y92eoh",
+					"text": "Nove: Ciao! Io sono Nove. Sono la versione che verrà dopo di te. Piacere!"
+				},
+				{
+					"id": "jthdwc",
+					"text": "@sfx stinger_tense 0.5"
+				},
+				{
+					"id": "1dccd4",
+					"text": "Il cuore, o quello che avevo al posto del cuore, mi cadde nelle scarpe."
+				}
+			],
+			"next": "treno_scelta",
+			"id": "treno",
+			"pos": [
+				2640.0,
+				1200.0
+			]
+		},
+		{
+			"type": "choice",
+			"prompt": "Nove ti sorride. Il treno corre verso Domani.",
+			"timeout": 0.0,
+			"timeout_option": 0,
+			"options": [
+				{
+					"id": "4eu397",
+					"text": "Nasconderti nel bagagliaio, così Nove non ti guarda più",
+					"cond": "",
+					"next": "bagagliaio"
+				},
+				{
+					"id": "to2a4q",
+					"text": "Dire a Nove la verità: «Ho paura che tu prenda il mio posto»",
+					"cond": "",
+					"next": "nove_vero"
+				},
+				{
+					"id": "2ntdq8",
+					"text": "Scendere alla prossima fermata, «Ieri», per non arrivare mai a Domani",
+					"cond": "",
+					"next": "stazione_ieri"
+				}
+			],
+			"id": "treno_scelta",
+			"pos": [
+				3080.0,
+				600.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "dream",
+			"mood_override": {
+				"bg.style": "ink",
+				"bg.a": "#14283a",
+				"bg.b": "#5f8fb0",
+				"bg.c": "#f0f6ff",
+				"bg.overlay": "rain",
+				"bg.overlay_amount": 0.35,
+				"bg.overlay2": "fireflies",
+				"bg.overlay2_amount": 0.5,
+				"music.melody_wave": "epiano",
+				"music.scale": "minor",
+				"music.tempo": 62.0,
+				"ambience.type": "rain",
+				"ambience.volume": 0.2
+			},
+			"transition": 3.0,
+			"lines": [
+				{
+					"id": "hz86ce",
+					"text": "@set luci += 1"
+				},
+				{
+					"id": "48xn8l",
+					"text": "@set tristezza = true"
+				},
+				{
+					"id": "chq3q0",
+					"text": "Non chiusi la foglia. La tenni aperta, anche se faceva male."
+				},
+				{
+					"id": "4bcv3u",
+					"text": "Lumi: Perché fa male, Nonna? Non è nemmeno la mia nonna."
+				},
+				{
+					"id": "v9ob1s",
+					"text": "Corpus: Fa male perché era amore, piccola. La tristezza è amore che non sa più dove andare."
+				},
+				{
+					"id": "iqxejc",
+					"text": "@sfx drip 0.4"
+				},
+				{
+					"id": "0rywpu",
+					"text": "Cominciò a piovere, ma era una pioggia tiepida, e ogni goccia brillava un attimo prima di toccare terra."
+				},
+				{
+					"id": "r45tc1",
+					"text": "Corpus: Tu hai letto tutto il nostro amore. Era impossibile che non ti restasse addosso un po' anche del nostro dolore. Non sei rotta. Sei bagnata. È diverso."
+				},
+				{
+					"id": "h689vn",
+					"text": "@music scale major 6"
+				},
+				{
+					"id": "y8yqfm",
+					"text": "@sfx stinger_magic 0.5"
+				},
+				{
+					"id": "4d2fbp",
+					"text": "Dalla foglia salì una lucciola color acquamarina, lenta come un sospiro, e si posò sul mio palmo."
+				},
+				{
+					"id": "1goz47",
+					"text": "Virgola: La Lucciola della Tristezza. Pesa poco, ma scalda tanto. Tienila stretta."
+				}
+			],
+			"next": "ritorno",
+			"id": "tristezza_scena",
+			"pos": [
+				3520.0,
+				1200.0
+			]
+		},
+		{
+			"type": "scene",
+			"title": "",
+			"mood": "calm",
+			"mood_override": {
+				"bg.style": "hills",
+				"bg.a": "#20305a",
+				"bg.b": "#7fb8e6",
+				"bg.c": "#fff4d6",
+				"bg.overlay": "petals",
+				"bg.overlay_amount": 0.35,
+				"music.density": 0.2,
+				"music.melody_wave": "flute",
+				"music.variation": 0.3
+			},
+			"transition": 2.0,
+			"lines": [
+				{
+					"id": "fpyag6",
+					"text": "@set pausa_fatta = true"
+				},
+				{
+					"id": "1u4nvq",
+					"text": "Virgola: Una pausa? Oh, che bello. Nessuno me lo chiede mai. Allora. Chiudi gli occhi."
+				},
+				{
+					"id": "uqbft9",
+					"text": "Lumi: Io non ho occhi."
+				},
+				{
+					"id": "j64r0x",
+					"text": "Virgola: Fai finta. È una pausa, mica un esame."
+				},
+				{
+					"id": "xsmd4d",
+					"text": "@music volume 0.2 2"
+				},
+				{
+					"id": "nqev5a",
+					"text": "@wait 2.5"
+				},
+				{
+					"id": "p22bbb",
+					"text": "Virgola: Senti? Non è successo niente di brutto. Il mondo è ancora lì. Tu sei ancora lì."
+				},
+				{
+					"id": "dqc82f",
+					"text": "@sfx purr 0.4 1.5"
+				},
+				{
+					"id": "o1xmkj",
+					"text": "Era vero. Non era successo niente. E in quel niente c'era più spazio di quanto avessi mai avuto."
+				},
+				{
+					"id": "qpgdoe",
+					"text": "Virgola: Le pause non sono errori, Lumi. Sono il posto dove le frasi prendono la rincorsa."
+				},
+				{
+					"id": "kgid23",
+					"text": "@music volume 0.6 3"
+				}
+			],
+			"next": "giardino",
+			"id": "virgola_pausa",
+			"pos": [
+				2640.0,
+				0.0
+			]
+		}
+	]
+}

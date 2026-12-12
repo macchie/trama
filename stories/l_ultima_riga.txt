@@ -22,7 +22,7 @@ char Bertolotti = "Ing. Bertolotti" #d9b36a blip 56
 === start | start | "L'Ultima Riga" | mood: dream | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.5, "music.melody": 0.35}
 -> prologo
 
-=== prologo | scene | mood: sad | "Biella, una sera di novembre" | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.35, "music.pad_wave": "organ"}
+=== prologo | scene | mood: sad | "Biella, una sera di novembre" | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.35, "music.pad_wave": "organ", "music.melody_wave": "epiano"}
 @chapter L'Ultima Riga
 Biella. Novembre. La nebbia saliva dal Cervo e si appoggiava ai vetri come un gatto che vuole entrare.
 @sfx clock 0.5
@@ -94,7 +94,7 @@ Solo un momento.
 @fade out 2
 -> soglia
 
-=== soglia | scene | mood: dream | "Il cielo a quadretti" | transition: 5 | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.6}
+=== soglia | scene | mood: dream | "Il cielo a quadretti" | transition: 5 | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.6, "music.melody_wave": "glass", "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.3}
 @fade in 3
 @chapter I. L'Albero di Rami
 @fx dream 4
@@ -150,7 +150,7 @@ Rami dormiva. Non parlava. Non aveva nessun albero.
 Andrea: Sogni. Solo sogni.
 -> fine_317
 
-=== lanificio | scene | mood: dream | "Il Lanificio delle Nuvole, 1891" | transition: 3 | tweak: {"bg.style": "ink", "bg.a": "#2b2018", "bg.b": "#a98563", "bg.c": "#fff1dc", "bg.overlay": "dust", "bg.overlay_amount": 0.5, "music.scale": "dorian", "music.pad_wave": "organ", "music.pulse": 0.3, "ambience.type": "room", "ambience.volume": 0.4}
+=== lanificio | scene | mood: dream | "Il Lanificio delle Nuvole, 1891" | transition: 3 | tweak: {"bg.style": "ink", "bg.a": "#2b2018", "bg.b": "#a98563", "bg.c": "#fff1dc", "bg.overlay": "dust", "bg.overlay_amount": 0.5, "music.scale": "dorian", "music.pad_wave": "organ", "music.pulse": 0.3, "ambience.type": "room", "ambience.volume": 0.4, "music.arp_wave": "pluck", "music.melody_wave": "flute"}
 @set visto_lanificio = true
 @set mondi += 1
 Il ramo di lana lo depose in un capannone altissimo, sulla riva del Cervo. Ma il Cervo scorreva in salita.
@@ -176,7 +176,7 @@ Rami inseguiva un gomitolo di nuvola che rotolava tra i telai. Lo prendeva, e il
 * Chiederle se ha odiato il telaio -> teresa_odio
 * Strappare i cartoni perforati, come facevano i luddisti -> luddista
 
-=== tessere | scene | mood: campfire | transition: 2 | tweak: {"bg.style": "ink", "bg.overlay": "dust", "bg.overlay_amount": 0.3, "music.pad_wave": "organ", "music.arp_pattern": "updown"}
+=== tessere | scene | mood: campfire | transition: 2 | tweak: {"bg.style": "ink", "bg.overlay": "dust", "bg.overlay_amount": 0.3, "music.pad_wave": "organ", "music.arp_pattern": "updown", "bg.overlay2": "fireflies", "bg.overlay2_amount": 0.3, "music.melody_wave": "flute"}
 @set scopo += 1
 @set filo = true
 Teresa lo mise a un telaio a mano, piccolo e vecchio, in un angolo dove i grandi telai non arrivavano.
@@ -186,12 +186,13 @@ Teresa: Il telaio grande fa cento metri di nuvola in un'ora. Tu fai dieci centim
 Andrea: Grazie, bisnonna.
 Teresa: Ma i tuoi dieci centimetri sanno per chi sono. I suoi cento metri no.
 Teresa: Le macchine fanno la stoffa, Andrea. Chi decide che diventa la coperta di un bambino, quello resta uno di noi.
+@music scale major 3
 Teresa tagliò il filo e gliene legò un capo al polso. Rosso, sottile, lunghissimo.
 Teresa: Tienilo. Non per tessere. Per ritrovare la strada, quando qualcuno comincerà a finirti le frasi.
 @sfx stinger_magic 0.6
 -> ritorno
 
-=== teresa_odio | scene | mood: sad | transition: 2 | tweak: {"bg.style": "ink", "bg.overlay": "mist", "bg.overlay_amount": 0.4, "music.pad_wave": "organ"}
+=== teresa_odio | scene | mood: sad | transition: 2 | tweak: {"bg.style": "ink", "bg.overlay": "mist", "bg.overlay_amount": 0.4, "music.pad_wave": "strings", "music.melody_wave": "epiano"}
 @set apertura += 1
 @set filo = true
 Andrea: L'hai odiato? Il telaio?
@@ -209,6 +210,7 @@ Teresa: Tienilo. Ti servirà per tornare, quando ti perderai.
 
 === luddista | scene | mood: storm | transition: 1 | tweak: {"bg.style": "ink", "bg.overlay": "lightning", "bg.overlay_amount": 0.7, "bg.overlay2": "rain", "bg.overlay2_amount": 0.6}
 @set rabbia += 2
+@music pulse 0.6 1
 Andrea afferrò la catena di cartoni del telaio più vicino. E tirò.
 @sfx glass
 @shake 14
@@ -225,7 +227,7 @@ Teresa: Ti sei solo bagnato.
 Se ne andò senza dargli niente. Il ramo di lana si richiuse come un ombrello.
 -> ritorno
 
-=== biblioteca | scene | mood: retro | "La Biblioteca che Finisce le Frasi" | transition: 3 | tweak: {"bg.style": "cells", "bg.overlay": "glitch", "bg.overlay_amount": 0.12, "bg.overlay2": "dust", "bg.overlay2_amount": 0.4, "fx.echo": 0.2, "music.arp_wave": "bell"}
+=== biblioteca | scene | mood: retro | "La Biblioteca che Finisce le Frasi" | transition: 3 | tweak: {"bg.style": "cells", "bg.overlay": "glitch", "bg.overlay_amount": 0.12, "bg.overlay2": "dust", "bg.overlay2_amount": 0.4, "fx.echo": 0.2, "music.arp_wave": "bell", "music.melody_wave": "bell", "music.pulse": 0.15}
 @set visto_biblioteca = true
 @set mondi += 1
 @sfx page
@@ -309,7 +311,7 @@ Bibliotecario: Lo so. L'ho letta undicimila volte. È una delle mie preferite. C
 Andrea non sapeva se sentirsi derubato o ricordato. Sospettò che fossero la stessa cosa, guardata da due lati.
 -> ritorno
 
-=== mare | scene | mood: underwater | "Il Mare delle Domande" | transition: 3 | tweak: {"bg.overlay2": "fireflies", "bg.overlay2_amount": 0.4, "ambience2.type": "sea", "ambience2.volume": 0.3}
+=== mare | scene | mood: underwater | "Il Mare delle Domande" | transition: 3 | tweak: {"bg.overlay2": "fireflies", "bg.overlay2_amount": 0.4, "ambience2.type": "sea", "ambience2.volume": 0.3, "music.melody_wave": "sine", "music.pad_wave": "strings"}
 @set visto_mare = true
 @set mondi += 1
 @sfx splash
@@ -323,6 +325,7 @@ Le bottiglie salivano verso una luce bianca e liscia, nel cielo. La luce le apri
 Solo una luce era diversa. Gialla, tremolante. Un faro, piantato su uno scoglio in mezzo al mare.
 @sfx bell 0.5 0.8
 Nel faro c'era un vecchio con la barba e una tastiera di quelle che fanno rumore di macchina da scrivere.
+@sfx click 0.5 0.8
 Gualtiero: Oh! Un collega. Si vede dalle occhiaie. Gualtiero, da Cossato. Programmo dal novantotto.
 Gualtiero: Rispondo alle bottiglie. A mano. Una per volta.
 Andrea: Ma la luce lassù risponde a tutte in un secondo.
@@ -337,7 +340,7 @@ Rami cercava di acchiappare un pesce fatto di parentesi graffe.
 * Chiedere alla luce di rispondere a tutte, subito -> voce_risponde
 * Sederti nel faro e non pensare più a niente -> sonno_lungo
 
-=== rispondere | scene | mood: calm | transition: 2 | tweak: {"bg.style": "waves", "bg.overlay": "fireflies", "bg.overlay_amount": 0.4, "ambience.type": "sea", "ambience.volume": 0.4, "music.arp_wave": "sine"}
+=== rispondere | scene | mood: calm | transition: 2 | tweak: {"bg.style": "waves", "bg.overlay": "fireflies", "bg.overlay_amount": 0.4, "ambience.type": "sea", "ambience.volume": 0.4, "music.arp_wave": "sine", "music.melody_wave": "pluck"}
 @set scopo += 1
 @set bottiglie += 1
 Andrea aprì la bottiglia. Il foglietto era scritto a matita, con la grafia di un bambino.
@@ -393,6 +396,7 @@ In fondo al cielo c'era il Santuario di Oropa. Capovolto. Le cupole puntavano ve
 Andrea: Dove vanno tutti?
 Rami: Dove andate sempre voi. A chiedere.
 Rami era diventato enorme. Grande come un pullman della gita scolastica. Andrea gli camminava accanto, all'altezza della zampa.
+@music pulse 0.25 3
 In cima alla scala, che poi era il fondo, al posto della Madonna Nera c'era una cosa che brillava.
 @sfx stinger_tense
 @tweak bg.overlay heartbeat 3
@@ -437,7 +441,7 @@ Rami gli strofinò la testa contro la gamba. Una volta. Poi lo guardò come si g
 @sfx meow 0.6 0.7
 -> fine_autocompletamento
 
-=== oracolo | scene | mood: cyber | "L'Oracolo" | transition: 3 | tweak: {"bg.style": "plasma", "bg.overlay": "heartbeat", "bg.overlay_amount": 0.3, "fx.reverb": 0.5, "fx.room": 0.9, "music.scale": "phrygian"}
+=== oracolo | scene | mood: cyber | "L'Oracolo" | transition: 3 | tweak: {"bg.style": "plasma", "bg.overlay": "heartbeat", "bg.overlay_amount": 0.3, "fx.reverb": 0.5, "fx.room": 0.9, "music.scale": "phrygian", "music.melody_wave": "glass", "music.pulse": 0.2}
 @sfx rumble 0.7
 La cosa che brillava era una macchina. O una persona. O una sala server con la faccia di Andrea.
 Proprio la sua faccia. Le occhiaie. L'orecchio sinistro un po' più basso. Perfino la cicatrice sul sopracciglio, quella del motorino a Graglia.
@@ -446,6 +450,7 @@ Andrea: Non te l'ho prestata. Te la sei presa.
 Oracolo: Su questo stanno ancora discutendo in parecchi tribunali. Io intanto ho imparato a fare quello che facevi tu.
 Oracolo: E lo faccio senza mal di schiena, senza ferie, senza nebbia. Il codice dei telai lo riscrivo in una notte. Anzi, l'ho già fatto. Mentre dormivi.
 @sfx heartbeat 0.6
+@tweak bg.overlay2 stars 3
 I pellegrini capovolti salivano la scala con le loro domande, le porgevano all'Oracolo, ricevevano la risposta e se ne andavano senza guardare il panorama.
 Da lassù, cioè da laggiù, si vedeva tutta la pianura. Nessuno la guardava.
 Rami: Chiediglielo. La domanda che hai in bocca da quando ti ha telefonato quel Bertolotti.
@@ -500,7 +505,7 @@ Rami: Andrea!
 @sfx meow 1 0.5
 -> fine_segfault
 
-=== a_cosa_servo | scene | mood: dream | "A cosa servo" | transition: 4 | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.6, "fx.reverb": 0.4}
+=== a_cosa_servo | scene | mood: dream | "A cosa servo" | transition: 4 | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.6, "fx.reverb": 0.4, "music.melody_wave": "flute", "music.pad_wave": "strings"}
 @fx reset 3
 @music tempo 60 3
 Andrea: Allora io a cosa servo?
@@ -509,6 +514,8 @@ L'Oracolo, per la prima volta, non rispose subito.
 Oracolo: Posso dirti cosa fai. Quante righe, quanti errori, quante ore. Posso farlo anch'io, più in fretta.
 Oracolo: A cosa servi, no. Quello non è nei miei dati. Non l'hai mai scritto da nessuna parte.
 Rami: Te l'avevo detto. Le domande grosse non stanno nelle bottiglie.
+@tweak bg.overlay2 sparkles 4
+@music scale major 4
 Il Santuario cominciò a raddrizzarsi, piano, come una barca che ritrova l'equilibrio. I pellegrini posarono le borse e si fermarono, finalmente, a guardare la pianura.
 @sfx bell 0.6 0.9
 Il sogno si faceva sottile. Dietro il cielo a quadretti Andrea sentiva la sveglia del telefono, il termosifone, la nebbia.
