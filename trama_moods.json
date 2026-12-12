@@ -1,0 +1,61 @@
+{
+	"moods": {
+		"calm": {
+			"bg": {
+				"overlay_amount": 0.5,
+				"speed": 0.025
+			},
+			"music": {
+				"arp": 0.86,
+				"arp_wave": "square",
+				"pad": 0.59,
+				"root": 44,
+				"scale": "harmonic_minor",
+				"tempo": 141.0
+			}
+		},
+		"custom": {
+			"bg": {
+				"grain": 0.2,
+				"overlay": "rain",
+				"overlay_amount": 1.0,
+				"scale": 7.0,
+				"speed": 0.04,
+				"style": "fog",
+				"vignette": 0.0
+			},
+			"extends": "calm",
+			"music": {
+				"volume": 0.6
+			}
+		},
+		"dark": {
+			"bg": {
+				"grain": 0.075,
+				"scale": 3.4,
+				"speed": 0.015
+			},
+			"music": {
+				"density": 0.21,
+				"pulse": 0.02,
+				"seed": 619.0,
+				"tempo": 51.0,
+				"volume": 0.59
+			}
+		},
+		"sad": {
+			"bg": {
+				"overlay_amount": 0.31,
+				"scale": 2.1
+			},
+			"music": {
+				"pulse": 0.01,
+				"root": 46.0,
+				"seed": 0.0,
+				"space": 0.79,
+				"tempo": 57.0,
+				"volume": 0.61
+			}
+		}
+	}
+}

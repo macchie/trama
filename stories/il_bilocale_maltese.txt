@@ -1,0 +1,387 @@
+title: Il Bilocale Maltese
+locale: it
+description: Milano, novembre, pioggia. Cecilia arriva da Biella in cerca di un bilocale per sé e per i suoi gatti, Roxas e Raptor. Un noir comico pieno di vicoli ciechi.
+var budget: int = 900
+var pazienza: int = 3
+var indizio: bool = false
+var roxas_ok: bool = false
+var raptor_ok: bool = false
+var consolata: bool = false
+var visto_nolo: bool = false
+var visto_brera: bool = false
+var visto_lambrate: bool = false
+char Cecilia = "Cecilia" #ff9ec4 blip 67
+char Roxas = "Roxas" #b8c4d6 blip 76
+char Raptor = "Raptor" #ff7a45 blip 58
+char Brando = "Brando" #7fd1ff blip 62
+char Ferretti = "Dott. Ferretti" #c9b27a blip 50
+char Tommy = "Tommy" #7dff9a blip 64
+char Ornella = "Sig.ra Ornella" #e0a3d8 blip 55
+char Mamma = "La mamma" #ffd27a blip 60
+char Nebbia = "Nebbia" #9a9aa8 blip 45
+
+=== start | start
+-> prologo
+
+=== prologo | scene | mood: noir | "Milano Centrale, 21:47"
+@chapter Il Bilocale Maltese
+Milano. Novembre. La pioggia cadeva sulla Stazione Centrale come cadono le speranze di chi cerca un bilocale sotto i mille euro. Dritta, fredda, senza chiedere il permesso.
+@sfx thunder 0.6
+@ambience2 city 0.25
+Mi chiamo Cecilia. Vengo da Biella, dove con un affitto milanese ci compri una baita, e la nebbia almeno ha la decenza di essere gratis.
+Avevo una valigia, un contratto di lavoro nuovo di zecca e due trasportini. Nei trasportini, i miei soci.
+Roxas. Grigio fumo, l'aria di un notaio in pensione che ha visto troppi rogiti andare male.
+Roxas: Mrrr. (Traduzione: questa città puzza di treno e di cattive decisioni.)
+E Raptor. Il nome dice tutto. Il veterinario di Cossato ha ancora la cicatrice.
+Raptor: MAAAU! (Traduzione: voglio uccidere qualcosa. Qualsiasi cosa. Un piccione. Soprattutto un piccione.)
+Cecilia: Calmi, ragazzi. Abbiamo tre piste e una notte.
+> Budget: {budget} euro al mese. Spese escluse. La dignità, a quanto pare, è inclusa nel prezzo.
+In questa città una pista è tutto quello che hai. Quella, e un ombrello che si rompe al primo colpo di vento.
+-> scelta_pista
+
+=== scelta_pista | choice | "Tre annunci sul telefono. Batteria al 14%. Dove vai?"
+* Il «bilocale luminoso» a NoLo, 850 euro [if not visto_nolo] -> nolo
+* Il monolocale a Brera, 650 euro. Troppo bello per essere vero. [if not visto_brera] -> brera
+* La stanza in casa condivisa a Lambrate, 500 euro [if not visto_lambrate] -> lambrate
+* Il biglietto da visita bagnato. «Ornella, Portineria, Isola.» [if indizio] -> isola
+* Camminare sotto la pioggia, a pensare -> vagare
+* Chiamare la mamma -> mamma
+
+=== vagare | scene | mood: noir
+@set pazienza -= 1
+Camminai lungo i Navigli. L'acqua era nera come il caffè di un ufficio del catasto.
+Un uomo mi offrì una rosa. Un altro, un monolocale «a due passi dal Duomo». Due passi di gigante, scoprii. Era a Sesto San Giovanni.
+Roxas: Mrr. (Traduzione: camminare non è una strategia abitativa.)
+> Nervi saldi rimasti: {pazienza}.
+-> check_pazienza
+
+=== check_pazienza | branch: pazienza <= 0
+true -> tram
+false -> scelta_pista
+
+=== mamma | scene | mood: campfire | "Una telefonata da casa"
+@sfx phone 0.8
+Il telefono squillò due volte. Al terzo squillo, la voce di casa.
+@fx telephone 0.5
+Mamma: Cecilia! Allora? Hai trovato?
+Mamma: Qui c'è la polenta concia. E tuo papà ha preso la Menabrea. Due casse.
+Mamma: Milano è piena di gente strana. Torna su, che a Oropa c'è il sole.
+@fx reset 1
+Guardai la pioggia. Guardai i gatti. Roxas sbadigliò, come a dire che decidessi io, tanto lui avrebbe dormito comunque.
+-> mamma_scelta
+
+=== mamma_scelta | choice | "La mamma aspetta, in linea."
+* «Ce la faccio, mamma. Fidati.» [if not consolata] -> consola
+* «Ce la faccio. Ma tienimi la polenta in caldo.» [if consolata] -> scelta_pista
+* «...Hai ragione. Arrivo.» -> biella
+
+=== consola | set
+pazienza += 1
+consolata = true
+-> consola_scena
+
+=== consola_scena | scene
+Mamma: Brava. E mangia qualcosa, che sei sciupata.
+La telefonata non pagava l'affitto. Però mi rimise un nervo al suo posto.
+> Nervi saldi: {pazienza}.
+-> scelta_pista
+
+=== nolo | scene | mood: dark | "NoLo, 22:30"
+@set visto_nolo = true
+NoLo. North of Loreto. Il nome inglese serve ad alzare l'affitto del trenta per cento.
+L'agente mi aspettava sotto un lampione. Giacca di velluto, sneakers bianche, l'entusiasmo di chi lavora a provvigione.
+Brando: Cecilia? Bro. Cioè, signora. Cioè, ciao! Sono Brando. Seguimi, è una chicca.
+Scendemmo. E scendemmo ancora. Il «bilocale luminoso» era un seminterrato, e la luce entrava da una finestrella a livello del marciapiede.
+Più che luce, caviglie. Caviglie che passavano una dopo l'altra, come pensieri tristi.
+Brando: Open space, finiture industrial, e guarda qua... vista strada!
+Roxas: ... (Traduzione: no.)
+In mezzo alla stanza c'era un secchio. Dal soffitto, a intervalli regolari, cadeva una goccia.
+@wait 1.2
+Plic.
+-> nolo_scelta
+
+=== nolo_scelta | choice | "Brando sorride. Il secchio fa plic."
+* Firmare subito. Almeno qui non piove. Quasi. -> seminterrato
+* «Scusa, Brando... e quel secchio?» -> nolo_secchio
+* Andarsene con la dignità che resta -> nolo_via
+
+=== nolo_secchio | scene | mood: underwater | "Plic" | tweak: {"fx.lowpass": 900.0}
+Brando: Quello? È... design. Un'installazione. Si chiama «Plic».
+Non feci in tempo a rispondere. Il trasportino di destra esplose.
+@sfx splash
+@shake 14
+Raptor: MAAAAAU! (Traduzione: IL SECCHIO. HA. PARLATO.)
+Raptor si lanciò sul secchio come un falco su un'utilitaria. Acqua ovunque. Brando urlava. Io urlavo. Il secchio, fedele a se stesso, faceva plic.
+Quando le acque si calmarono, Raptor stava seduto nella pozza, fiero, con qualcosa tra i denti.
+Un biglietto da visita. Fradicio, ma leggibile.
+> «Ornella Brambilla. Portineria. Isola. Solo su raccomandazione.»
+Cecilia: Bravo, Raptor. Questa è una pista.
+Raptor: Mrrp. (Traduzione: lo so. Sono un genio. Dammi un premio. Dammi TUTTI i premi.)
+@set indizio = true
+@set raptor_ok = true
+-> nolo_via
+
+=== nolo_via | scene | mood: noir
+@set pazienza -= 1
+Risalii in strada. Brando mi salutò con la mano, il telefono già all'orecchio per il prossimo pollo.
+> Nervi saldi rimasti: {pazienza}.
+-> check_pazienza
+
+=== brera | scene | mood: noir | "Brera, 23:10"
+@set visto_brera = true
+Brera. Gallerie d'arte, aperitivi da diciotto euro, e un monolocale a seicentocinquanta.
+Nel noir, quando qualcosa costa poco, il prezzo lo paghi dopo. Con gli interessi.
+Sotto un portico mi aspettava un uomo con il cappotto lungo e i denti troppo bianchi.
+Ferretti: Signorina Cecilia. Dottor Ferretti, intermediario. Il proprietario è in Svizzera, purtroppo.
+Ferretti: Le chiavi le ha lui. Ma se mi lascia una piccola caparra, gliele faccio arrivare entro domani.
+Cecilia: Quanto piccola?
+Ferretti: Milletrecento euro. Su questa app. Si chiama PagaFidati. Il nome dice tutto.
+Lo diceva, il nome. Solo che non diceva cosa.
+Ferretti: Si sbrighi. Ho altri sei interessati. Sette, contando mia zia.
+-> brera_scelta
+
+=== brera_scelta | choice | "Ferretti guarda l'orologio. Il tempo stringe." | timeout: 8 -> 1
+* Pagare subito. Sette interessati! -> truffa
+* «Prima vorrei vedere la casa.» -> brera_sospetto
+* Aprire il trasportino di Roxas, con nonchalance -> brera_roxas
+
+=== brera_sospetto | scene
+@set pazienza -= 1
+Ferretti: Vederla? Signorina, questa è Milano. Le case non si vedono. Si sentono.
+Sentivo, sì. Puzza di bruciato.
+Me ne andai prima che mi vendesse anche il portico.
+> Nervi saldi rimasti: {pazienza}.
+-> check_pazienza
+
+=== brera_roxas | scene | mood: tense | "La perizia di Roxas"
+Roxas uscì dal trasportino con la lentezza di un giudice della Corte d'Appello. Annusò le scarpe del dottore. Annusò il cappotto. Annusò l'anima, se ce n'era una.
+@wait 1
+@sfx meow 0.9 0.75
+Poi soffiò.
+@flash #ffffff
+Roxas: Hhhhhhh. (Traduzione: quest'uomo non ha mai posseduto un immobile. Né un'anima. Né un gatto.)
+Ferretti fece un passo indietro, inciampò, e dal cappotto gli cadde un mazzo di biglietti da visita.
+Dottor Ferretti. Avvocato Ferretti. Ferretti Immobiliare. Padre Ferretti, esorcismi a domicilio.
+Ferretti: Ehm. Ho un impegno. In Svizzera.
+Sparì sotto la pioggia. Sul marciapiede, tra i biglietti falsi, uno era diverso. Carta buona. Scritto a mano.
+> «Ornella Brambilla. Portineria. Isola. Solo su raccomandazione.»
+Cecilia: Roxas, sei un fenomeno.
+Roxas: Mrr. (Traduzione: lo so. Ora portami a casa. Una casa vera, possibilmente.)
+@set indizio = true
+@set roxas_ok = true
+-> scelta_pista
+
+=== lambrate | scene | mood: retro | "Lambrate, mezzanotte"
+@set visto_lambrate = true
+Lambrate. Fabbriche diventate loft, loft diventati coworking, coworking diventati case dove si dorme sotto la scrivania.
+Mi aprì un ragazzo con una felpa che diceva FAIL FAST.
+Tommy: Ciao! Tommy. Founder. Welcome nella community.
+Tommy: Qui siamo in sei. Più Equity.
+Cecilia: Equity?
+Tommy: La nostra iguana. È il nostro asset più solido.
+Sul divano, un'iguana verde mi fissava con l'espressione di un commercialista a fine trimestre.
+Raptor: ...mrrrrrr. (Traduzione: drago piccolo. Drago piccolo che si può cacciare.)
+-> lambrate_scelta
+
+=== lambrate_scelta | choice | "Tommy aspetta, entusiasta come un pitch alle tre di notte."
+* «La prendo. Fammi vedere la stanza.» -> lambrate_prova
+* «E il contratto?» -> lambrate_contratto
+
+=== lambrate_contratto | scene
+@set pazienza -= 1
+Tommy: Contratto? Bro, siamo una community. Ci basiamo sulla fiducia. E su un Google Form.
+Uscii. Fuori pioveva anche sulle community.
+> Nervi saldi rimasti: {pazienza}.
+-> check_pazienza
+
+=== lambrate_prova | scene | mood: tense
+La stanza era un ex ripostiglio con una finestra e un poster motivazionale. Diceva DREAM BIG, ed era la cosa più grande lì dentro.
+Stavo per dire di sì, quando sentii il rumore di un trasportino che si apre da solo.
+@sfx stinger_tense
+@shake 10
+Raptor era libero. Equity lo vide. Lui vide Equity. Il tempo si fermò, come nei western.
+-> raptor_scelta
+
+=== raptor_scelta | choice | "Raptor sta per saltare!" | timeout: 4 -> 2
+* Afferrarlo al volo! -> lambrate_presa
+* Lasciare che il destino faccia il suo corso -> startup
+
+=== lambrate_presa | scene | mood: retro
+Lo presi per la collottola a mezz'aria, come un portiere sul rigore decisivo.
+Raptor: MAU. (Traduzione: questo non te lo perdonerò mai. Mai. Forse a cena.)
+Tommy: Wow. Che riflessi. Ti va di entrare come Head of Cats?
+-> lambrate_finale
+
+=== lambrate_finale | choice | "La stanza è tua, se la vuoi."
+* Prenderla. Meglio un ripostiglio che un portico. -> coinquilini
+* Ringraziare e tornare sotto la pioggia -> lambrate_no
+
+=== lambrate_no | scene | mood: noir
+@set pazienza -= 1
+Equity mi guardò andare via. Credo che mi rispettasse.
+> Nervi saldi rimasti: {pazienza}.
+-> check_pazienza
+
+=== isola | scene | mood: mystery | "Isola, l'una di notte"
+@chapter Capitolo II — La portinaia
+Isola. Il quartiere che una volta era fuori da tutto e adesso è dentro a tutti i prezzi.
+@sfx footsteps 0.7
+Trovai la casa di ringhiera in fondo a una via che le mappe non conoscevano. Ballatoi come righe di un quaderno. Gerani. Un portone verde.
+Nella guardiola c'era una luce gialla. Una donna sui settanta lavorava a maglia, e la lana la riconobbi subito. Lana biellese. Di quella buona.
+Ornella: Chiuso. Si ripassa domani. O mai.
+Cecilia: Signora Ornella? Ho il suo biglietto.
+Ornella: Tutti hanno il mio biglietto. Pochi hanno una raccomandazione. Chi la manda?
+-> isola_chi
+
+=== isola_chi | choice | "Gli occhi della portinaia ti pesano addosso."
+* «Mi manda Raptor. Ha trovato il suo biglietto in un secchio.» [if raptor_ok] -> isola_ok
+* «Mi manda Roxas. Ha smascherato un truffatore.» [if roxas_ok] -> isola_ok
+* «Vengo da Biella.» -> isola_biella
+* «Mi manda... il destino?» -> isola_destino
+
+=== isola_destino | scene
+@set pazienza -= 1
+Ornella: Il destino, qui, non paga le spese condominiali. Buonanotte.
+@sfx door
+Il portone verde si chiuse con il rumore di un'occasione persa.
+> Nervi saldi rimasti: {pazienza}.
+-> check_pazienza
+
+=== isola_biella | scene
+Ornella: Biella?
+Posò i ferri. Mi guardò da sopra gli occhiali, a lungo.
+Ornella: Mia nonna era di Pralungo.
+Per un attimo, la portineria profumò di polenta e di montagna.
+Ornella: E va bene. Una possibilità gliela do. Una.
+-> isola_ok
+
+=== isola_ok | scene | mood: storm | "Il terzo piano"
+Ornella: L'appartamento c'è. Terzo piano. Due locali, terrazzino, settecentottanta euro. Spese comprese.
+Settecentottanta. Spese comprese. A Milano. Sentii le ginocchia cedere.
+@sfx stinger_tense 0.7
+Ornella: Ma c'è un problema. L'ultima inquilina è sparita. Una notte di novembre, come questa.
+@flash #dde6ff
+Un tuono. Il lampadario della guardiola tremò.
+Ornella: E poi c'è Nebbia.
+Dall'ombra della scala uscì un gatto. Nero. Enorme. Con gli occhi gialli di chi ha visto passare cinque amministratori di condominio e li ha sepolti tutti.
+Nebbia: ... (Traduzione: non serve tradurre. Avete capito benissimo.)
+Ornella: Nebbia sceglie gli inquilini. Se i suoi gatti lo convincono, la casa è sua.
+-> prova_scelta
+
+=== prova_scelta | choice | "Nebbia vi osserva. Nessuno respira."
+* Mandare avanti Roxas, il diplomatico -> prova_roxas
+* Mandare avanti Raptor, la forza bruta -> prova_raptor
+* Aprire entrambi i trasportini. Che vinca la squadra. -> prova_insieme
+* «Torniamo un'altra notte.» -> isola_esci
+
+=== isola_esci | scene | mood: noir
+Ornella: Il biglietto lo tenga. Nebbia non dimentica una faccia. Purtroppo.
+Uscii nella pioggia. Mi serviva un piano. O almeno due gatti con un curriculum.
+-> scelta_pista
+
+=== prova_roxas | branch: roxas_ok
+true -> regno_nebbia
+false -> fallita_roxas
+
+=== prova_raptor | branch: raptor_ok
+true -> amore_scena
+false -> fallita_raptor
+
+=== prova_insieme | branch: roxas_ok and raptor_ok
+true -> finale_casa
+false -> fallita_caos
+
+=== fallita_roxas | scene
+Roxas e Nebbia si fissarono per quaranta minuti.
+@wait 2
+Alla fine Roxas si girò e si mise a dormire. Non per paura. Per noia. Nebbia la prese come un insulto personale.
+Ornella: Mh. Non ci siamo.
+-> fallita
+
+=== fallita_raptor | scene
+Raptor caricò. Nebbia alzò una zampa. Una sola.
+@sfx whoosh
+@shake 12
+Raptor fece tre giri su se stesso e atterrò nel trasportino di Roxas. Roxas non gradì.
+Ornella: Coraggioso. Stupido, ma coraggioso.
+-> fallita
+
+=== fallita_caos | scene | mood: tense
+Due trasportini aperti. Tre gatti. Una guardiola di dodici metri quadri.
+@sfx glass
+@shake 16
+Quello che successe dopo, la signora Ornella lo racconta ancora al mercato del sabato.
+La lana biellese finì ovunque. Anche sul lampadario.
+Ornella: Basta! I suoi gatti devono ancora meritarsi qualcosa, nella vita.
+-> fallita
+
+=== fallita | set
+pazienza -= 1
+-> check_isola
+
+=== check_isola | branch: pazienza <= 0
+true -> tram
+false -> isola_riprova
+
+=== isola_riprova | scene
+> Nervi saldi rimasti: {pazienza}.
+Nebbia si leccò una zampa. Aveva tutto il tempo del mondo. Io no.
+-> prova_scelta
+
+=== regno_nebbia | scene | mood: magic | transition: 3 | tweak: {"bg.overlay2": "sparkles", "bg.overlay2_amount": 0.4, "fx.reverb": 0.35, "fx.room": 0.8}
+Roxas avanzò. Nebbia avanzò. Si annusarono il naso, con la gravità di due ambasciatori.
+@sfx purr 0.8
+Poi Roxas fece una cosa che non aveva mai fatto in vita sua. Chinò la testa.
+Nebbia: Mrrr. (Traduzione: finalmente qualcuno con un po' di classe.)
+Ornella: Guarda un po'. Due nobili.
+-> fine_nebbia
+
+=== amore_scena | scene | mood: romantic | transition: 3 | tweak: {"fx.chorus": 0.2, "music.arp_pattern": "updown", "music.swing": 0.25}
+Raptor non attaccò. Per la prima volta nella sua vita, Raptor non attaccò.
+Si avvicinò a Nebbia come un bandito al primo appuntamento, e gli lasciò ai piedi un dono. Un tappo di sughero. Lo aveva in bocca da NoLo.
+@sfx purr 0.7
+Nebbia lo annusò. Lo accettò.
+Ornella: Oh, santo cielo. Per amore si fa un'eccezione.
+-> fine_amore
+
+=== finale_casa | scene | mood: campfire | "Terzo piano, interno 7" | transition: 4 | tweak: {"ambience2.type": "fire", "ambience2.volume": 0.3}
+Aprii i trasportini. Roxas uscì per primo, lento, regale. Raptor dietro, a sguardo basso, per una volta.
+Roxas si avvicinò a Nebbia e gli fece un cenno. Un cenno da notaio a notaio.
+Raptor si sdraiò a pancia in su. La resa totale. La diplomazia del morbido.
+@wait 1.5
+Nebbia: Mrrrrrr. (Traduzione: va bene. Possono restare. Il davanzale a sinistra però è mio.)
+Ornella: Incredibile. Non lo faceva dal novantotto.
+La signora prese un mazzo di chiavi da un chiodo. Le chiavi tintinnarono come un brindisi.
+Cecilia: E l'inquilina sparita? Che fine ha fatto?
+Ornella: Ah, quella. Si è trasferita.
+Ornella: A Biella. Diceva che a Milano non si trova casa.
+@fade out 2
+@sfx ending 0.8
+-> casa
+
+=== casa | end | "Casa, finalmente"
+Terzo piano, terrazzino, settecentottanta euro spese comprese. Roxas dorme sul davanzale di destra. Raptor caccia i piccioni dal terrazzino senza prenderne mai uno. Nebbia passa a controllare ogni sera. La domenica la signora Ornella sale con il caffè, e tu porti la Menabrea. Fuori piove. Dentro, per la prima volta, no.
+
+=== fine_nebbia | end | "Il Regno di Nebbia"
+Hai la casa. Hai anche due padroni. Il divano è loro, il letto è loro, il terrazzino è zona diplomatica. Raptor dorme nella vasca da bagno, in esilio politico. Tu dormi dove capita. Ma dormi a Isola, a settecentottanta euro. Nessuno si lamenta. Tranne Raptor.
+
+=== fine_amore | end | "Raptor innamorato"
+Hai la casa, per grazia ricevuta. Raptor passa le notti sul ballatoio a guardare la porta di Nebbia, come un poeta maledetto. Roxas finge di non conoscerlo. Il tappo di sughero è ancora lì, sullo zerbino. Nessuno ha il coraggio di toglierlo.
+
+=== seminterrato | end | "Il Seminterrato"
+Hai firmato. Hai una casa. Col tempo, i gatti hanno sviluppato occhi enormi, come pesci degli abissi. Raptor caccia caviglie dalla finestrella. Roxas ha smesso di parlarti. Il secchio fa ancora plic. Lo hai chiamato Brando.
+
+=== truffa | end | "La Truffa di Brera"
+Il bonifico partì. Il Dottor Ferretti anche. Il monolocale di Brera, scoprirai dopo, è una galleria d'arte che espone un'installazione intitolata «Caparra». Roxas non ti rivolge la parola da tre giorni. Raptor ti guarda come si guarda una preda ferita.
+
+=== coinquilini | end | "Head of Cats"
+Hai una stanza. Hai anche cinque coinquilini, un'iguana e un nuovo ruolo su LinkedIn. A colazione qualcuno dice «sinergia». Raptor ed Equity hanno firmato una tregua armata. Roxas dorme sul router, perché è caldo. Il Wi-Fi non funziona più. Nessuno sa perché.
+
+=== startup | end | "Raptor & Equity"
+Raptor saltò. Equity non scappò. Si guardarono. E nacque un'amicizia. Tommy filmò tutto: tre milioni di visualizzazioni in una notte. Oggi «Raptor & Equity» è un marchio di crocchette. Tu hai il trenta per cento delle quote e un attico a CityLife. A volte, di notte, rimpiangi il secchio.
+
+=== biella | end | "Ritorno a Biella"
+Presi il primo treno del mattino. A Santhià cambiai, come si è sempre fatto. A Biella non pioveva: nevicava, che è diverso. La mamma aveva tenuto la polenta in caldo. Roxas si addormentò sul termosifone in undici secondi. Raptor trovò un topo in cantina in dieci minuti. Milano può aspettare. Gli affitti, a quanto pare, no.
+
+=== tram | end | "Il Tram delle 2:14"
+I nervi cedettero alle due e quattordici, su un tram della linea 9 che girava intorno alla città come un pensiero fisso. Mi addormentai con un trasportino per braccio. Mi svegliò il tranviere, al deposito. «Signorina, capolinea.» Lo era, in tutti i sensi. Ma i gatti dormivano, e la pioggia aveva smesso. Domani, mi dissi. Domani ci riprovo.

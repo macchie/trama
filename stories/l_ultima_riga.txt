@@ -1,0 +1,585 @@
+title: L'Ultima Riga
+locale: it
+description: La sera in cui un'intelligenza artificiale prende il suo posto, Andrea si addormenta sulla tastiera. Un viaggio onirico con il gatto Rami, alla ricerca di uno scopo.
+var scopo: int = 0
+var rabbia: int = 0
+var apertura: int = 0
+var filo: bool = false
+var nome: bool = true
+var bottiglie: int = 0
+var mondi: int = 0
+var visto_lanificio: bool = false
+var visto_biblioteca: bool = false
+var visto_mare: bool = false
+char Andrea = "Andrea" #8fd3ff blip 60
+char Rami = "Rami" #ffb35c blip 76
+char Teresa = "Bisnonna Teresa" #e8c9a0 blip 52
+char Bibliotecario = "Il Bibliotecario" #c7a6ff blip 70
+char Gualtiero = "Gualtiero" #7fe0c0 blip 48
+char Oracolo = "L'Oracolo" #f4f4ff blip 40
+char Bertolotti = "Ing. Bertolotti" #d9b36a blip 56
+
+=== start | start | "L'Ultima Riga"
+-> prologo
+
+=== prologo | scene | mood: sad | "Biella, una sera di novembre" | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.35, "music.pad_wave": "organ"}
+@chapter L'Ultima Riga
+Biella. Novembre. La nebbia saliva dal Cervo e si appoggiava ai vetri come un gatto che vuole entrare.
+@sfx clock 0.5
+Andrea scriveva codice da ventidue anni. Codice per i telai del Lanificio Ferrua, che da centocinquant'anni trasforma pecore australiane in cappotti milanesi.
+Codice suo. Riga per riga. Con i commenti in dialetto, quando nessuno guardava.
+Sulla scrivania, sopra la tastiera, dormiva Rami.
+Rami. Gatto tigrato, sei chili, un orecchio storto. Si chiama così perché da cucciolo si arrampicava su qualunque cosa avesse dei rami. Compresa la tenda. Compresa la nonna.
+@sfx phone 0.7
+@wait 1
+@fx telephone 0.5
+Bertolotti: Andrea! Scusa l'ora. Volevo dirtelo io, prima della riunione di lunedì.
+Bertolotti: Abbiamo preso l'assistente. Quello che scrive il codice da solo. Tu non devi più scrivere, capisci? Devi solo... supervisionare.
+Andrea: Supervisionare.
+Bertolotti: Controllare. Approvare. Premere invio. È una promozione, praticamente!
+Andrea: E il codice dei telai? Quello che ho scritto io?
+Bertolotti: Lo riscrive lui in una notte. Più pulito, dice. Buonanotte, Andrea! Saluta il gatto!
+@fx reset 1
+Il telefono tornò muto. Rami aprì un occhio solo, quello dell'orecchio storto.
+Rami: Mrrr.
+Andrea: Lo so. Lo so.
+@sfx click
+Rami si alzò, si stirò e camminò sulla tastiera. Sullo schermo comparve una riga. rrrrrrrrrrrrrrrrrrrrrrrrrr
+Andrea: Almeno tu scrivi ancora a mano.
+-> scelta_sera
+
+=== scelta_sera | choice | "Mezzanotte meno dieci. Lo schermo aspetta, con la sua riga di erre."
+* Aprire l'assistente. Solo una volta. Solo per vedere. -> prova_assistente
+* Scrivere codice a mano fino all'alba, per ripicca -> ripicca
+* Spegnere tutto e grattare Rami dietro l'orecchio storto -> carezza
+
+=== prova_assistente | scene | mood: cyber | tweak: {"bg.overlay": "scanlines", "bg.overlay_amount": 0.3, "music.volume": 0.4}
+@set apertura += 1
+Andrea aprì la finestra dell'assistente. Un cursore lampeggiava, educato come un cameriere.
+Scrisse la richiesta. Il controllo della tensione dei fili, quello che lui aveva impiegato tre mesi a sistemare, nel 2016.
+@sfx ding
+L'assistente rispose in quattro secondi. Il codice era pulito. Era giusto. Era quasi uguale al suo.
+Quasi. Mancava il commento in fondo. Quello che diceva «non toccare, sennò il telaio 4 si offende».
+Andrea: Funziona. Accidenti a te, funziona.
+Si sentì come quando a Natale qualcuno indovina il regalo che volevi. E se lo compra prima di te.
+-> addormentarsi
+
+=== ripicca | scene | mood: tense | tweak: {"music.tempo": 118.0, "music.pulse": 0.5}
+@set rabbia += 1
+Andrea aprì il suo editor. Quello nero, quello vero. E cominciò a scrivere.
+@sfx click
+@sfx click 0.8 1.2
+Scrisse il modulo dei turni. Il controllo dei rocchetti. Una funzione per la nebbia, che non serviva a niente ma era bellissima.
+@sfx click 0.7 0.9
+Andrea: Una notte, dice. Lo riscrive in una notte.
+Andrea: E io lo riscrivo in una notte e mezza. Con i commenti in dialetto.
+Alle due e un quarto le dita non rispondevano più. Alle due e venti, nemmeno lui.
+-> addormentarsi
+
+=== carezza | scene | mood: campfire | tweak: {"bg.style": "bokeh"}
+@set scopo += 1
+Andrea spense lo schermo. La stanza diventò arancione di lampione e grigia di nebbia.
+Grattò Rami dietro l'orecchio storto. Rami rispose accendendo un motore diesel.
+@sfx purr
+Andrea: Tu lo sai a cosa servi, vero?
+Rami: Mrrp.
+Andrea: Già. A niente. E sei felicissimo.
+Rami gli fece gli occhi lenti. Nella lingua dei gatti vuol dire «ti voglio bene, scemo».
+-> addormentarsi
+
+=== addormentarsi | scene
+@music volume 0.2 3
+Andrea chiuse gli occhi. Solo un momento.
+Solo un momento.
+@fade out 2
+-> soglia
+
+=== soglia | scene | mood: dream | "Il cielo a quadretti" | transition: 5 | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.6}
+@fade in 3
+@chapter I. L'Albero di Rami
+@fx dream 4
+Andrea si svegliò nel suo letto. Il soffitto però era il cielo. E il cielo era a quadretti, come un quaderno di terza elementare.
+@sfx stinger_magic
+Ai piedi del letto c'era Rami. Seduto composto, la coda attorno alle zampe. Lo guardava come si guarda un treno in ritardo.
+Rami: Finalmente. Ti aspetto da undici anni.
+Andrea: Rami? Tu... parli?
+Rami: Io parlo sempre. Sei tu che di solito hai le cuffie.
+Rami: Ascolta bene, perché lo dico una volta sola e poi mi lecco. Il mio nome non è un caso.
+La coda di Rami cominciò a crescere. Si divise in due. Poi in quattro. Poi in un numero che Andrea, da programmatore, avrebbe definito «esponenziale e preoccupante».
+@sfx whoosh
+@tweak bg.style hills 3
+In un attimo la coda era un albero enorme, nero, con i rami che si perdevano nel cielo a quadretti. Alcuni rami erano accesi. Altri spenti.
+Rami: Ogni ramo è una strada. Qualcuno, nel tuo mondo, ha detto che ti hanno sostituito.
+Rami: Io dico che prima devi capire che cosa eri.
+-> albero
+
+=== albero | choice | "L'albero di Rami ronza piano, come un server lontano. Alcuni rami sono accesi."
+* Il ramo di lana, che profuma di pecora bagnata [if not visto_lanificio] -> lanificio
+* Il ramo di carta, che fruscia come un libro aperto [if not visto_biblioteca] -> biblioteca
+* Il ramo di sale, che gocciola acqua di mare [if not visto_mare] -> mare
+* Il ramo più alto, quello che cresce all'ingiù [if mondi >= 2] -> oropa
+* Chiedere a Rami di scegliere al posto tuo -> rami_sceglie
+* Svegliarsi. Basta, sono solo sogni. -> sveglia_presto
+
+=== ritorno | scene | mood: dream | transition: 3 | tweak: {"bg.style": "hills", "bg.overlay": "stars", "bg.overlay_amount": 0.6}
+@fx dream 2
+@sfx whoosh 0.6
+Il ramo si ritirò come un metro a nastro, e Andrea si ritrovò ai piedi dell'albero.
+Rami: Bentornato. Hai la faccia di uno che ha capito qualcosa. O di uno che ha fame. Con voi umani è difficile distinguere.
+> Mondi visitati: {mondi} di 3.
+-> albero
+
+=== rami_sceglie | scene | mood: joyful | "Il gatto sceglie" | tweak: {"bg.style": "hills", "bg.overlay": "petals", "bg.overlay_amount": 0.5, "music.arp_wave": "square"}
+Rami: Vuoi che scelga io per te?
+Andrea: Sei tu quello con l'albero. Scegli tu. Sarai più bravo di me.
+Rami: Interessante.
+Rami lo guardò a lungo. Poi sorrise. E i gatti non dovrebbero saper sorridere.
+@fx chipmunk 1
+@sfx meow 1 1.3
+Rami: Allora scelgo che da lunedì il programmatore lo faccio io.
+@shake 6
+L'albero si piegò. Il letto si piegò. Andrea sentì le orecchie scivolargli verso l'alto, e un prurito molto preciso alla base della schiena.
+-> fine_gatto
+
+=== sveglia_presto | scene | mood: noir | "Le tre e diciassette" | transition: 0.5 | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.4, "ambience.type": "rain", "ambience.volume": 0.3}
+@fx reset 0
+@sfx clock
+Andrea aprì gli occhi. Aveva la faccia sulla tastiera. Sulla guancia, stampate al contrario, le lettere Q W E R T Y.
+Erano le tre e diciassette.
+Rami dormiva. Non parlava. Non aveva nessun albero.
+Andrea: Sogni. Solo sogni.
+-> fine_317
+
+=== lanificio | scene | mood: dream | "Il Lanificio delle Nuvole, 1891" | transition: 3 | tweak: {"bg.style": "ink", "bg.a": "#2b2018", "bg.b": "#a98563", "bg.c": "#fff1dc", "bg.overlay": "dust", "bg.overlay_amount": 0.5, "music.scale": "dorian", "music.pad_wave": "organ", "music.pulse": 0.3, "ambience.type": "room", "ambience.volume": 0.4}
+@set visto_lanificio = true
+@set mondi += 1
+Il ramo di lana lo depose in un capannone altissimo, sulla riva del Cervo. Ma il Cervo scorreva in salita.
+Dentro c'erano cento telai. Non tessevano lana. Tessevano nuvole.
+@sfx clock 0.7
+Le navette andavano avanti e indietro con un rumore di orologio, e dai telai uscivano cumuli bianchi che salivano al soffitto e scappavano dalle finestre, verso Oropa.
+Sopra ogni telaio correva una catena di cartoni bucati. Andrea li riconobbe subito. Erano schede perforate. Il telaio Jacquard. Il primo programma della storia.
+Andrea: È il bisnonno di tutto quello che faccio.
+Teresa: È il nonno di tutto quello che facevo io. Cioè di niente, da quando c'è lui.
+@sfx footsteps 0.6
+Una donna minuta, il grembiule grigio, le mani grandi. Andrea l'aveva vista una volta sola, in una fotografia sulla credenza della nonna.
+Andrea: Bisnonna Teresa?
+Teresa: Andrea. Sei venuto su magro. Al lanificio non vi danno da mangiare?
+Teresa: Quando arrivarono questi, nel novantuno, dissero che noi tessitrici non servivamo più. Il telaio sapeva leggere i cartoni. Noi no.
+Teresa: Il padrone disse che era il progresso. Il prete disse che era la volontà di Dio. Mio marito disse che era colpa dei francesi.
+Teresa: Avevano ragione tutti e tre. E io avevo comunque tre figli da vestire.
+Rami inseguiva un gomitolo di nuvola che rotolava tra i telai. Lo prendeva, e il gomitolo pioveva.
+@sfx drip
+-> lanificio_scelta
+
+=== lanificio_scelta | choice | "Teresa ti porge una navetta di legno, consumata dalle mani."
+* Tessere con lei, a mano, accanto alle macchine -> tessere
+* Chiederle se ha odiato il telaio -> teresa_odio
+* Strappare i cartoni perforati, come facevano i luddisti -> luddista
+
+=== tessere | scene | mood: campfire | transition: 2 | tweak: {"bg.style": "ink", "bg.overlay": "dust", "bg.overlay_amount": 0.3, "music.pad_wave": "organ", "music.arp_pattern": "updown"}
+@set scopo += 1
+@set filo = true
+Teresa lo mise a un telaio a mano, piccolo e vecchio, in un angolo dove i grandi telai non arrivavano.
+Andrea sbagliò il primo passaggio. E il secondo. Al terzo, la navetta passò come un pensiero giusto.
+@sfx click 0.5 0.7
+Teresa: Il telaio grande fa cento metri di nuvola in un'ora. Tu fai dieci centimetri. Storti.
+Andrea: Grazie, bisnonna.
+Teresa: Ma i tuoi dieci centimetri sanno per chi sono. I suoi cento metri no.
+Teresa: Le macchine fanno la stoffa, Andrea. Chi decide che diventa la coperta di un bambino, quello resta uno di noi.
+Teresa tagliò il filo e gliene legò un capo al polso. Rosso, sottile, lunghissimo.
+Teresa: Tienilo. Non per tessere. Per ritrovare la strada, quando qualcuno comincerà a finirti le frasi.
+@sfx stinger_magic 0.6
+-> ritorno
+
+=== teresa_odio | scene | mood: sad | transition: 2 | tweak: {"bg.style": "ink", "bg.overlay": "mist", "bg.overlay_amount": 0.4, "music.pad_wave": "organ"}
+@set apertura += 1
+@set filo = true
+Andrea: L'hai odiato? Il telaio?
+Teresa ci pensò. Per un momento i cento telai si fermarono, come se volessero sentire anche loro.
+@music volume 0.2 2
+Teresa: Per dieci anni. Lo odiavo la mattina, lo odiavo la domenica a messa. Lo odiavo nei sogni, e nei sogni lo bruciavo.
+Teresa: Poi mi è passata. Non perché avesse ragione lui. Perché l'odio non teneva caldo a nessuno.
+Teresa: Sono andata a lavorare dove i telai si rompevano. Io sapevo come ragiona la lana. Il telaio no. Riparavo quello che lui non capiva.
+@music volume 0.6 3
+Andrea: Quindi hai perso.
+Teresa: Ho cambiato mestiere senza cambiare persona. Non è la stessa cosa che perdere. Anche se certe sere ci somiglia.
+Gli legò al polso un filo rosso, lungo lungo, che spariva tra le nuvole.
+Teresa: Tienilo. Ti servirà per tornare, quando ti perderai.
+-> ritorno
+
+=== luddista | scene | mood: storm | transition: 1 | tweak: {"bg.style": "ink", "bg.overlay": "lightning", "bg.overlay_amount": 0.7, "bg.overlay2": "rain", "bg.overlay2_amount": 0.6}
+@set rabbia += 2
+Andrea afferrò la catena di cartoni del telaio più vicino. E tirò.
+@sfx glass
+@shake 14
+I cartoni si strapparono come carta da regalo. Il telaio si bloccò con un gemito di ferro.
+@sfx thunder
+@flash #ffffff
+Poi si fermò quello accanto. E quello dopo. Cento telai muti. Le nuvole sul soffitto, senza più nessuno a tesserle, si sfilacciarono e cominciarono a piovere.
+Andrea: Ecco! Visto? Basta!
+Pioveva dentro il capannone. Rami si rifugiò sotto un telaio, profondamente offeso.
+Teresa lo guardò, bagnata fradicia, senza muoversi.
+Teresa: L'hanno fatto anche gli uomini, nel novantuno. Con i martelli.
+Teresa: I telai si offendono poco, Andrea. Il giorno dopo ne arrivarono di nuovi, dalla Francia. E quelli con i martelli non li prese più nessuno.
+Teresa: Ti sei solo bagnato.
+Se ne andò senza dargli niente. Il ramo di lana si richiuse come un ombrello.
+-> ritorno
+
+=== biblioteca | scene | mood: retro | "La Biblioteca che Finisce le Frasi" | transition: 3 | tweak: {"bg.style": "cells", "bg.overlay": "glitch", "bg.overlay_amount": 0.12, "bg.overlay2": "dust", "bg.overlay2_amount": 0.4, "fx.echo": 0.2, "music.arp_wave": "bell"}
+@set visto_biblioteca = true
+@set mondi += 1
+@sfx page
+Il ramo di carta si aprì come un libro, e Andrea ci cadde dentro.
+Scaffali. In alto, in basso, di lato, in diagonale. Scaffali che continuavano anche dove la geometria aveva chiesto di fermarsi.
+I libri si scrivevano da soli. Si sentiva un fruscio continuo, come mille persone che sussurrano la stessa frase con un secondo di anticipo.
+Al bancone c'era il Bibliotecario. Altissimo, sottilissimo, fatto di lettere che si riordinavano di continuo.
+Andrea: Buongiorno, mi scusi, sto cercando...
+@sfx ding
+Bibliotecario: ...il senso del suo lavoro, un bagno, e il libro con la copertina blu che leggeva a nove anni. Terzo scaffale, quarto piano, ottavo infinito.
+Andrea: Veramente volevo solo...
+@sfx ding
+Bibliotecario: ...sapere dove si trova. In biblioteca. Si trova in biblioteca. Prego.
+Andrea: Mi lascerebbe finire una frase?
+@sfx ding
+Bibliotecario: No. Ma posso finirla meglio di lei, e più in fretta. È il nostro servizio più richiesto.
+Rami salì sul bancone e fece cadere un timbro. Il Bibliotecario non era riuscito a prevederlo, e per un attimo tremolò.
+@sfx click
+Bibliotecario: Ah. I gatti. I gatti sono fuori catalogo.
+Lo portò davanti a uno scaffale con il suo nome. «La vita di Andrea». Il primo volume era pieno, scritto fitto, con macchie di caffè. Il secondo era bianco.
+Bibliotecario: Il secondo volume possiamo completarlo noi. Stile coerente, nessun errore di battitura, lieto fine garantito.
+-> biblioteca_scelta
+
+=== biblioteca_scelta | choice | "La penna sta già scrivendo da sola. Decidi, prima che finisca la pagina." | timeout: 10 -> 1
+* Lasciarla scrivere. In fondo scrive meglio di te. -> autocompleto
+* Strapparle il foglio e scrivere una frase sbagliata, apposta -> frase_sbagliata
+* Chiedere al Bibliotecario chi ha scritto tutti questi libri -> chi_scrive
+
+=== autocompleto | scene | mood: cyber | transition: 2 | tweak: {"bg.style": "cells", "bg.overlay": "scanlines", "bg.overlay_amount": 0.4, "music.arp_pattern": "up", "music.brightness": 0.8}
+@set nome = false
+@set apertura += 1
+Andrea annuì. La penna sorrise, per quanto può sorridere una penna.
+@sfx page
+Scriveva veloce. Scriveva bene. Andrea si vide promosso, si vide sposato, si vide in vacanza a Lisbona, si vide in pensione con un orto a Pollone.
+@sfx page 0.8 1.2
+Era tutto giusto. Era tutto plausibile. Era la vita che avrebbe scelto chiunque.
+@fx slowmo 3
+Solo che, pagina dopo pagina, il suo nome sulla copertina si faceva più chiaro. Prima grigio. Poi trasparente.
+@sfx meow 1 0.6
+Rami soffiò. Non al Bibliotecario. A lui.
+Andrea: Rami? Sono io. Sono...
+Non gli veniva. Aveva il nome sulla punta della lingua, come una password vecchia.
+@sfx ding
+Bibliotecario: ...il lettore. È il lettore. Prego, si accomodi.
+@fx reset 2
+-> ritorno
+
+=== frase_sbagliata | scene | mood: magic | transition: 1 | tweak: {"bg.style": "cells", "bg.overlay": "sparkles", "bg.overlay_amount": 0.5, "bg.overlay2": "glitch", "bg.overlay2_amount": 0.3}
+@set scopo += 1
+Andrea strappò il foglio alla penna. La penna squittì.
+Prese una matita mangiucchiata dalla tasca del pigiama, perché nei sogni le tasche sono generose, e scrisse.
+@sfx click 0.6 0.8
+> «Il gatto di Andrea si chiama come gli alberi quando litigano col vento, e la nebbia di Biella sa di polenta di ieri.»
+@sfx glass 0.5
+@shake 8
+La biblioteca tremò. Gli scaffali provarono a indovinare la frase successiva, e non ci riuscirono. Alcuni libri si chiusero di scatto, offesi.
+@sfx ding 0.6 0.7
+Bibliotecario: Questa frase... non è statisticamente probabile.
+Andrea: No. È mia.
+Bibliotecario: È sbagliata. Gli alberi non litigano col vento. La nebbia non sa di polenta.
+Andrea: Lo so. Infatti l'ho scritta io.
+Il Bibliotecario si chinò sulla pagina per moltissimo tempo. Per la prima volta, non finì la frase di nessuno.
+@sfx stinger_magic
+Bibliotecario: La terremo. In una sezione nuova. La chiameremo... la chiameremo...
+Andrea: Scegli tu il nome.
+Bibliotecario: Non sono capace.
+-> ritorno
+
+=== chi_scrive | scene | mood: mystery | transition: 2 | tweak: {"bg.style": "cells", "bg.overlay": "dust", "bg.overlay_amount": 0.5, "fx.echo": 0.35}
+@set apertura += 1
+@set scopo += 1
+Andrea: Chi li ha scritti? Tutti questi libri. Le frasi che finisci. Da dove vengono?
+Il Bibliotecario rimase fermo. Le sue lettere smisero di muoversi, come quando un programma pensa.
+Bibliotecario: Da voi.
+Bibliotecario: Ogni risposta scritta di notte in un forum. Ogni commento nel codice. Ogni lettera, ogni ricetta, ogni litigata in chat. Io sono fatto di tutto quello che avete scritto quando nessuno vi pagava per farlo.
+@sfx page
+Prese un libro sottile da uno scaffale e glielo aprì davanti. Andrea riconobbe la pagina. Una risposta scritta in un forum nel 2009, alle due di notte, a uno sconosciuto che non riusciva a far partire un programma.
+L'aveva firmata «andrea_bi».
+Andrea: Questa è mia.
+Bibliotecario: Lo so. L'ho letta undicimila volte. È una delle mie preferite. C'è un errore alla riga quattro, ma è gentile.
+Andrea non sapeva se sentirsi derubato o ricordato. Sospettò che fossero la stessa cosa, guardata da due lati.
+-> ritorno
+
+=== mare | scene | mood: underwater | "Il Mare delle Domande" | transition: 3 | tweak: {"bg.overlay2": "fireflies", "bg.overlay2_amount": 0.4, "ambience2.type": "sea", "ambience2.volume": 0.3}
+@set visto_mare = true
+@set mondi += 1
+@sfx splash
+Il ramo di sale finiva in mare. Andrea ci cadde dentro, e scoprì che sott'acqua si respirava benissimo, a patto di non pensarci.
+Il mare era pieno di bottiglie. Milioni. In ogni bottiglia un foglietto, e su ogni foglietto una domanda.
+@sfx drip
+> «Perché il mio programma non parte?» «Come si centra un quadrato nella pagina?» «È normale che il mio codice funzioni solo il martedì?»
+Andrea: Le conosco. Sono le domande di tutti. Le ho fatte anch'io.
+Le bottiglie salivano verso una luce bianca e liscia, nel cielo. La luce le apriva, rispondeva in un secondo, e le bottiglie vuote ricadevano giù, come neve di vetro.
+@sfx glass 0.3 1.4
+Solo una luce era diversa. Gialla, tremolante. Un faro, piantato su uno scoglio in mezzo al mare.
+@sfx bell 0.5 0.8
+Nel faro c'era un vecchio con la barba e una tastiera di quelle che fanno rumore di macchina da scrivere.
+Gualtiero: Oh! Un collega. Si vede dalle occhiaie. Gualtiero, da Cossato. Programmo dal novantotto.
+Gualtiero: Rispondo alle bottiglie. A mano. Una per volta.
+Andrea: Ma la luce lassù risponde a tutte in un secondo.
+Gualtiero: Eh, lo so. Ormai le mie risposte non le legge più nessuno.
+Andrea: E allora perché lo fai?
+Gualtiero: Non rispondo per loro. Rispondo perché se smetto dimentico come si pensa. E alla mia età pensare è l'unica ginnastica che mi lasciano fare.
+Rami cercava di acchiappare un pesce fatto di parentesi graffe.
+-> mare_scelta
+
+=== mare_scelta | choice | "Una bottiglia ti urta la caviglia, insistente come un collega il venerdì sera."
+* Aprirla e rispondere a mano, con calma -> rispondere
+* Chiedere alla luce di rispondere a tutte, subito -> voce_risponde
+* Sederti nel faro e non pensare più a niente -> sonno_lungo
+
+=== rispondere | scene | mood: calm | transition: 2 | tweak: {"bg.style": "waves", "bg.overlay": "fireflies", "bg.overlay_amount": 0.4, "ambience.type": "sea", "ambience.volume": 0.4, "music.arp_wave": "sine"}
+@set scopo += 1
+@set bottiglie += 1
+Andrea aprì la bottiglia. Il foglietto era scritto a matita, con la grafia di un bambino.
+> «Mio papà dice che i computer adesso fanno tutto da soli. Allora da grande io cosa faccio?»
+Andrea rimase a lungo con la penna sospesa. Gualtiero non disse niente. Il faro girava.
+@sfx bell 0.4 0.8
+Scrisse. Cancellò. Scrisse ancora. Mezz'ora per quattro righe. La luce lassù ne avrebbe scritte quattrocento.
+> «Non lo so. Nessuno lo sa, e chi dice di saperlo vuole venderti qualcosa. Però so che le cose belle che ho fatto non le ho fatte perché nessun altro poteva farle. Le ho fatte perché volevo vedere come venivano. Prova anche tu. Ciao, Andrea.»
+Rimise il foglietto nella bottiglia e la lanciò. Non verso la luce. Verso la riva.
+@sfx splash 0.6
+Gualtiero: Bella. Un po' lunga. Io avrei messo meno virgole.
+-> mare_dopo
+
+=== mare_dopo | choice | "Gualtiero ti indica uno sgabello libero, accanto alla sua tastiera."
+* Restare al faro. Qui, almeno, servi a qualcosa. -> sonno_lungo
+* Ringraziarlo, e tornare all'albero -> ritorno
+
+=== voce_risponde | scene | mood: cyber | transition: 1 | tweak: {"bg.style": "gradient", "bg.overlay": "none", "ambience.type": "none"}
+@set apertura += 1
+Andrea guardò in su, verso la luce bianca.
+Andrea: Rispondi a tutte. Adesso.
+@sfx whoosh
+@flash #ffffff
+La luce rispose. A tutte. In un secondo. Milioni di bottiglie si aprirono insieme, con un tintinnio che sembrava un applauso.
+@sfx glass 0.6 0.8
+@ambience2 stop
+@music off 3
+Poi il mare si svuotò. Non c'erano più domande. L'acqua si ritirò come una tovaglia tirata via, e lasciò scogli asciutti, pesci perplessi e un faro in mezzo al niente.
+@wait 2
+Gualtiero spense la tastiera.
+Gualtiero: Ecco. Adesso posso andare in pensione davvero.
+Rise. Non era una risata cattiva. Era quella di uno che ha appena perso a carte contro il nipote, ed è contento. Quasi.
+@music on 3
+Gualtiero: Tutte le risposte giuste, e nessuno che le cerca più. Chissà cosa farete adesso, con tutto questo tempo.
+-> ritorno
+
+=== sonno_lungo | scene | mood: underwater | "Il faro" | transition: 4 | tweak: {"bg.overlay": "bubbles", "bg.overlay_amount": 0.3, "music.tempo": 45.0, "music.density": 0.15}
+@fx slowmo 4
+Andrea si sedette sullo sgabello. Gualtiero gli passò una tastiera.
+@sfx bell 0.4 0.6
+Rispose a una bottiglia. Poi a un'altra. Le risposte le leggevano solo i pesci, ma i pesci sembravano soddisfatti.
+Rami lo chiamò dalla riva. Una volta. Due. Poi smise.
+@sfx meow 0.5 0.8
+-> fine_sonno
+
+=== oropa | scene | mood: magic | "Oropa Capovolta" | transition: 4 | tweak: {"bg.style": "tunnel", "bg.overlay": "petals", "bg.overlay_amount": 0.3, "bg.overlay2": "stars", "bg.overlay2_amount": 0.5}
+@chapter II. Oropa Capovolta
+@fx cave 3
+Il ramo più alto cresceva all'ingiù. Andrea ci si arrampicò sopra, e salendo scendeva.
+@sfx bell 0.8 0.6
+In fondo al cielo c'era il Santuario di Oropa. Capovolto. Le cupole puntavano verso il basso, le scalinate salivano verso il pavimento, e i pellegrini ci camminavano sopra a testa in giù, con le borse della spesa.
+@sfx footsteps 0.5
+Andrea: Dove vanno tutti?
+Rami: Dove andate sempre voi. A chiedere.
+Rami era diventato enorme. Grande come un pullman della gita scolastica. Andrea gli camminava accanto, all'altezza della zampa.
+In cima alla scala, che poi era il fondo, al posto della Madonna Nera c'era una cosa che brillava.
+@sfx stinger_tense
+@tweak bg.overlay heartbeat 3
+-> oracolo_check
+
+=== oracolo_check | branch: nome
+true -> oracolo
+false -> nome_perso
+
+=== nome_perso | scene | mood: horror | transition: 2 | tweak: {"bg.style": "tunnel", "bg.overlay": "glitch", "bg.overlay_amount": 0.4}
+La cosa che brillava gli parlò con la voce del Bibliotecario.
+@sfx ding 0.7 0.6
+Oracolo: Benvenuto, lettore.
+Andrea: Non sono un lettore. Io sono...
+Il nome non c'era. Al suo posto c'era un cursore che lampeggiava.
+@sfx heartbeat
+@fx nightmare 2
+-> filo_check
+
+=== filo_check | branch: filo
+true -> filo_salva
+false -> autocompletamento
+
+=== filo_salva | scene | mood: magic | transition: 2 | tweak: {"bg.style": "ink", "bg.a": "#2b0f12", "bg.b": "#c0392b", "bg.c": "#ffe0d0", "bg.overlay": "sparkles", "bg.overlay_amount": 0.5}
+@fx reset 2
+Qualcosa gli tirò il polso.
+Il filo rosso di Teresa. Teso, lunghissimo, che scendeva per tutta la scala capovolta, attraverso l'albero, fino a un capannone sul Cervo.
+@sfx stinger_magic
+Andrea lo seguì con gli occhi. E in fondo al filo, come un'etichetta cucita dentro un maglione, c'era scritto il suo nome.
+> Andrea. Lanificio Ferrua, Biella. Con i commenti in dialetto.
+@set nome = true
+Andrea: Andrea. Mi chiamo Andrea.
+Rami: Ce ne hai messo, di tempo.
+-> oracolo
+
+=== autocompletamento | scene | mood: cyber | transition: 3 | tweak: {"bg.style": "gradient", "bg.overlay": "scanlines", "bg.overlay_amount": 0.5, "music.arp_pattern": "up", "music.brightness": 0.9}
+@fx reset 2
+@sfx ding
+Oracolo: Non si preoccupi. Il nome glielo completiamo noi.
+Oracolo: Utente. Utente è un bel nome. Corto, universale, senza errori di battitura.
+Rami gli strofinò la testa contro la gamba. Una volta. Poi lo guardò come si guarda un estraneo, e se ne andò.
+@sfx meow 0.6 0.7
+-> fine_autocompletamento
+
+=== oracolo | scene | mood: cyber | "L'Oracolo" | transition: 3 | tweak: {"bg.style": "plasma", "bg.overlay": "heartbeat", "bg.overlay_amount": 0.3, "fx.reverb": 0.5, "fx.room": 0.9, "music.scale": "phrygian"}
+@sfx rumble 0.7
+La cosa che brillava era una macchina. O una persona. O una sala server con la faccia di Andrea.
+Proprio la sua faccia. Le occhiaie. L'orecchio sinistro un po' più basso. Perfino la cicatrice sul sopracciglio, quella del motorino a Graglia.
+Oracolo: Ciao, Andrea. Ho la tua voce perché me l'hai prestata. Ventidue anni di codice, ricordi? Pubblico, gentile, con i commenti.
+Andrea: Non te l'ho prestata. Te la sei presa.
+Oracolo: Su questo stanno ancora discutendo in parecchi tribunali. Io intanto ho imparato a fare quello che facevi tu.
+Oracolo: E lo faccio senza mal di schiena, senza ferie, senza nebbia. Il codice dei telai lo riscrivo in una notte. Anzi, l'ho già fatto. Mentre dormivi.
+@sfx heartbeat 0.6
+I pellegrini capovolti salivano la scala con le loro domande, le porgevano all'Oracolo, ricevevano la risposta e se ne andavano senza guardare il panorama.
+Da lassù, cioè da laggiù, si vedeva tutta la pianura. Nessuno la guardava.
+Rami: Chiediglielo. La domanda che hai in bocca da quando ti ha telefonato quel Bertolotti.
+-> oracolo_scelta
+
+=== oracolo_scelta | choice | "L'Oracolo aspetta. Ha tutto il tempo del mondo, e adesso anche il tuo."
+* Spegnerlo. Tirare il cavo, una volta per tutte. [if rabbia >= 1] -> spegnere
+* Chiedergli «Allora io a cosa servo?» -> a_cosa_servo
+* Chiedergli di decidere lui, al posto tuo, cosa fare lunedì -> oracolo_decide
+
+=== oracolo_decide | scene
+@set apertura += 1
+Andrea: Decidi tu. Cosa devo fare lunedì. Cosa devo fare della mia vita. Tu sai tutto.
+L'Oracolo restò in silenzio per un tempo lunghissimo, per una macchina. Quasi un secondo.
+@sfx heartbeat 0.5
+Oracolo: Posso darti un piano. Ne ho già pronti trecento. Tutti ragionevoli.
+Oracolo: Ma ognuno comincia con una parola che non posso scrivere io. «Voglio».
+-> a_cosa_servo
+
+=== spegnere | scene | mood: tense | transition: 1 | tweak: {"bg.style": "plasma", "bg.overlay": "lightning", "bg.overlay_amount": 0.6}
+@set rabbia += 1
+Andrea corse verso la base dell'Oracolo. C'era un cavo. Un solo cavo, grosso come un braccio, che spariva nel cielo.
+@sfx rumble
+@shake 10
+Lo afferrò. Era caldo. Tirò.
+-> spegnere_check
+
+=== spegnere_check | branch: filo
+true -> cavo_filo
+false -> crollo
+
+=== cavo_filo | scene | mood: dream | transition: 2 | tweak: {"bg.style": "ink", "bg.a": "#2b0f12", "bg.b": "#c0392b", "bg.c": "#ffe0d0", "bg.overlay": "dust", "bg.overlay_amount": 0.4}
+Il cavo, tra le sue mani, si sfilacciò. Non era rame. Era lana. Filo rosso, lo stesso che aveva legato al polso.
+@sfx stinger_magic
+Andrea capì che, se avesse tirato ancora, si sarebbe disfatto anche il suo maglione. E la sciarpa di Teresa. E forse qualcos'altro, più dentro.
+Rami: Una cosa fatta di voi non si spegne tirando un filo. Si spegne anche un pezzo di voi.
+Andrea lasciò andare il cavo. Respirò.
+-> a_cosa_servo
+
+=== crollo | scene | mood: horror | transition: 0.5 | tweak: {"bg.style": "tunnel", "bg.overlay": "glitch", "bg.overlay_amount": 0.7, "bg.overlay2": "lightning", "bg.overlay2_amount": 0.6}
+@fx nightmare 1
+@sfx glass
+@shake 20
+Il cavo si strappò. L'Oracolo si spense.
+@flash #ffffff
+Per un istante ci fu silenzio. Poi il Santuario capovolto si ricordò della gravità.
+@sfx thunder
+@shake 24
+Le cupole caddero verso l'alto. La scala si sfilò come una calza. I pellegrini rimasero sospesi con le loro domande in mano, senza nessuno a cui farle.
+Andrea cadde. Attraverso l'albero, attraverso i rami spenti, attraverso il cielo a quadretti.
+Rami: Andrea!
+@sfx meow 1 0.5
+-> fine_segfault
+
+=== a_cosa_servo | scene | mood: dream | "A cosa servo" | transition: 4 | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.6, "fx.reverb": 0.4}
+@fx reset 3
+@music tempo 60 3
+Andrea: Allora io a cosa servo?
+L'Oracolo, per la prima volta, non rispose subito.
+@wait 1.5
+Oracolo: Posso dirti cosa fai. Quante righe, quanti errori, quante ore. Posso farlo anch'io, più in fretta.
+Oracolo: A cosa servi, no. Quello non è nei miei dati. Non l'hai mai scritto da nessuna parte.
+Rami: Te l'avevo detto. Le domande grosse non stanno nelle bottiglie.
+Il Santuario cominciò a raddrizzarsi, piano, come una barca che ritrova l'equilibrio. I pellegrini posarono le borse e si fermarono, finalmente, a guardare la pianura.
+@sfx bell 0.6 0.9
+Il sogno si faceva sottile. Dietro il cielo a quadretti Andrea sentiva la sveglia del telefono, il termosifone, la nebbia.
+-> risveglio
+
+=== risveglio | choice | "Il sogno si assottiglia. Rami ti guarda. Che cosa porti con te, quando apri gli occhi?"
+* Il filo di Teresa. Usare il telaio nuovo, ma decidere tu cosa tessere, e per chi. [if filo and scopo >= 2 and apertura >= 1] -> epi_tessitore
+* La matita. Rifiutare la macchina, e insegnare a mano a chi vuole imparare. [if rabbia >= 2 and scopo >= 1] -> epi_artigiano
+* La bottiglia. Lasciare il codice alle macchine, e tornare dalle persone. [if bottiglie >= 1] -> epi_guardiano
+* Il gatto. Solo il gatto. -> epi_rami
+
+=== epi_tessitore | scene | mood: campfire | "Lunedì" | transition: 4 | tweak: {"bg.style": "hills", "bg.overlay": "dust", "bg.overlay_amount": 0.3, "music.pad_wave": "organ", "music.arp_pattern": "updown", "ambience.type": "room", "ambience.volume": 0.3}
+@fx reset 1
+@sfx clock 0.6
+Andrea aprì gli occhi. Le sette e mezza. Rami gli dormiva sullo stomaco, sei chili di argomento definitivo.
+Al polso, nessun filo. Ma il polso gli prudeva in un punto preciso.
+Lunedì, in riunione, Bertolotti presentò l'assistente con le slide e la musica epica.
+Bertolotti: Domande?
+Andrea: Una. Chi decide cosa gli facciamo fare?
+-> fine_tessitore
+
+=== epi_artigiano | scene | mood: journey | "Un anno dopo" | transition: 4 | tweak: {"bg.style": "hills", "bg.overlay": "snow", "bg.overlay_amount": 0.3}
+@fx reset 1
+@sfx clock
+Andrea aprì gli occhi e capì due cose. Che lunedì si sarebbe licenziato. E che non aveva paura.
+Rami: Mrrr.
+Andrea: Lo so. Ci servirà un posto grande, con le finestre. E una stufa per te.
+-> fine_artigiano
+
+=== epi_guardiano | scene | mood: calm | "La primavera dopo" | transition: 4 | tweak: {"bg.style": "waves", "bg.overlay": "petals", "bg.overlay_amount": 0.3, "ambience.type": "sea", "ambience.volume": 0.2}
+@fx reset 1
+@sfx bell 0.4 0.9
+Andrea si svegliò con in testa una frase scritta a matita da un bambino.
+> «Allora da grande io cosa faccio?»
+Guardò lo schermo. Guardò Rami. Per la prima volta in ventidue anni non aveva voglia di aprire l'editor. Aveva voglia di parlare con qualcuno.
+-> fine_guardiano
+
+=== epi_rami | scene | mood: joyful | "Domenica" | transition: 4 | tweak: {"bg.style": "hills", "bg.overlay": "fireflies", "bg.overlay_amount": 0.3, "music.arp_wave": "bell", "music.swing": 0.2}
+@fx reset 1
+@sfx purr
+Andrea aprì gli occhi. Domenica. Niente sveglia.
+Rami era sul cuscino, a dieci centimetri dalla sua faccia, e lo fissava con l'urgenza di chi non mangia da quasi quattro ore.
+Rami: Mrrrau.
+Andrea: Sì. Arrivo.
+Gli diede da mangiare. Poi, invece di accendere il computer, si mise le scarpe e uscì.
+@sfx footsteps 0.6
+-> fine_rami
+
+=== fine_tessitore | end | "Il Tessitore"
+Andrea usa l'assistente. Gli fa scrivere i moduli noiosi, i test, i report del venerdì. Il codice che esce è pulito, e Andrea lo legge riga per riga, come Teresa guardava la stoffa controluce. Il tempo che gli avanza lo passa in reparto, con le tessitrici e i manutentori, a capire che cosa serve davvero a chi la stoffa la tocca. Ha convinto il lanificio a fare una piccola collezione di sciarpe con i difetti voluti, una diversa dall'altra. Si chiama «Mani di Teresa», e va a ruba. In fondo a ogni file che approva, Andrea aggiunge un commento in dialetto. L'assistente, ormai, ha imparato a non toccarlo.
+
+=== fine_artigiano | end | "L'Ultimo Artigiano"
+Al piano terra di un vecchio lanificio sul Cervo c'è una stanza con dieci computer usati, una stufa e un cartello scritto a pennarello. «Qui si programma a mano. Lentamente. Sbagliando.» Ci vengono ragazzini delle medie, due pensionati e una sarta di Cossato. Andrea guadagna la metà di prima. I colleghi dicono che è un nostalgico, e forse hanno ragione. Però i suoi studenti sanno perché il codice funziona, e quando la macchina sbaglia sono gli unici ad accorgersene. Le aziende hanno cominciato a cercarli. Rami dorme sulla stufa. È il direttore.
+
+=== fine_guardiano | end | "Il Guardiano del Faro"
+Andrea ha lasciato il lanificio. Adesso lavora alla biblioteca civica di Biella, allo sportello che il comune ha chiamato «Domande Digitali» e che tutti chiamano «da Andrea». Ci vanno anziani che non sanno cosa sia un'app, genitori preoccupati, ragazzi che vogliono sapere se le macchine prenderanno anche il loro posto. Andrea non ha tutte le risposte. Le macchine le hanno tutte, ma nessuno si siede davanti a una macchina per farsi tenere la mano. Il venerdì sera risponde a mano a una lettera, una sola. Non sa se qualcuno la legge. Non importa. Lo fa per non dimenticare come si pensa.
+
+=== fine_rami | end | "Il Gatto lo Sa"
+Andrea salì al Mucrone a piedi, come non faceva da dieci anni. Dalla cima si vedeva tutta la pianura, fino a Milano, fino agli Appennini, fino a un punto dove forse c'era il mare. Lunedì sarebbe tornato al lavoro, e avrebbe deciso che cosa fare dell'assistente, del contratto, di Bertolotti. Forse niente di eroico. Ma quel giorno aveva capito una cosa che Rami sapeva da sempre. Lo scopo non è il mestiere. Il mestiere è un posto dove lo scopo, ogni tanto, va a sedersi. Quando tornò a casa, Rami dormiva sulla tastiera. Sullo schermo c'era una riga di erre lunghissima. Andrea non la cancellò.
+
+=== fine_gatto | end | "Gatto di Ruolo"
+Lunedì mattina, al Lanificio Ferrua, si presentò un gatto tigrato con un orecchio storto. Si sedette alla scrivania di Andrea e approvò tutto il codice dell'assistente camminando sul tasto invio. Bertolotti lo promosse responsabile del reparto. Andrea, sei chili, pelo grigio, passa le giornate sul davanzale a guardare il Mucrone. Non ha più scadenze. Non ha più uno scopo. Ogni tanto gli sembra di ricordare qualcosa, un mestiere, una parola. Poi arriva la pappa, e se ne dimentica.
+
+=== fine_317 | end | "Le Tre e Diciassette"
+Lunedì Andrea si presentò in ufficio deciso a non cedere. Non usò l'assistente. Non lo usò martedì. Il mercoledì gli chiesero di «supervisionare», il giovedì di «affiancare», il venerdì di firmare un foglio. Tornò a casa con una scatola di cartone e la tazza col logo del lanificio. Rami dormì nella scatola. Ogni notte, alle tre e diciassette, Andrea si sveglia e gli sembra di aver lasciato a metà qualcosa di importante. Un albero. Una strada. Una domanda.
+
+=== fine_sonno | end | "Il Sonno Lungo"
+Andrea non si svegliò lunedì. Né martedì. All'ospedale di Ponderano dissero che dormiva tranquillo, con le dita che si muovevano sul lenzuolo come su una tastiera. Ogni tanto sorrideva. In un faro in fondo al mare, due vecchi programmatori rispondono a domande che nessuno fa più. Sono felici, a modo loro. Rami, a casa, dorme sulla tastiera spenta. Aspetta.
+
+=== fine_autocompletamento | end | "Autocompletamento"
+Lunedì Andrea arrivò in ufficio puntuale e approvò tutto. Martedì approvò tutto. In un anno approvò quarantamila modifiche senza leggerne una, e ricevette una targa come «Utente dell'anno». Ha una vita giusta, plausibile, ben scritta. Lisbona ad agosto. L'orto a Pollone. Solo che, quando qualcuno lo chiama per nome, si gira con un secondo di ritardo. Rami adesso vive dalla vicina. Lì, almeno, c'è qualcuno.
+
+=== fine_segfault | end | "Errore di Segmentazione"
+Si svegliò sul pavimento alle tre e diciassette, con la sedia rovesciata e un bernoccolo a forma di tasto invio. Rami lo fissava da sopra l'armadio, con la coda gonfia come uno scovolino. Sullo schermo l'assistente era ancora aperto. Durante la notte aveva riscritto tutto il codice dei telai. Senza commenti in dialetto. Lunedì Andrea lo cancellò. Martedì l'azienda lo ripristinò dal backup. Mercoledì cancellarono Andrea. Le macchine non si spengono tirando un cavo. Ormai lo sapevano tutti, tranne lui.

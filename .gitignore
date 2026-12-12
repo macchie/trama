@@ -1,0 +1,57 @@
+# --- Godot 4 ---------------------------------------------------------------
+# Editor cache, imported assets, shader cache and Trama's play-from-editor
+# handoff file (.godot/trama_debug.json). Always regenerated.
+.godot/
+
+# Godot 3 leftovers, in case the project is ever opened by an older editor
+.import/
+
+# Export presets can contain keystore paths and passwords (Android/iOS signing).
+# Commit a sanitized copy instead if you want to share presets.
+export_presets.cfg
+export_credentials.cfg
+
+# Exported game builds
+build/
+builds/
+export/
+exports/
+*.pck
+*.apk
+*.aab
+*.ipa
+*.x86_64
+*.exe
+
+# C# / .NET (only if the project ever adds C# scripts)
+.mono/
+.vs/
+data_*/
+mono_crash.*.json
+*.csproj.user
+
+# Crash logs and Godot backup files written by some tools
+*.translation.tmp
+*.tmp
+*.bak
+*~
+
+# --- OS ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*
+
+# --- Editors / IDEs ---------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Tooling ----------------------------------------------------------------
+# Scratch folder created by the Claude desktop app
+Claude outputs/
+
+# Dist
+dist/
