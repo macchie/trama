@@ -26,6 +26,11 @@ var _ping_f := [3000.0, 3000.0]
 var _gust := [0.0, 0.0]
 var _rumble := [0.0, 0.0]
 var _rumble_lp := [0.0, 0.0]
+# stereo: the right channel is a decorrelated mix of the signal and a short
+# delay of it (about 11 ms), so beds feel wide instead of coming from the centre
+var _wide := PackedFloat32Array()
+var _wide_i := 0
+var _wide_lp := 0.0
 
 
 func _ready() -> void:
@@ -81,6 +86,12 @@ func _render(n: int) -> PackedVector2Array:
 	if _type == "none" and (_fade >= 1.0 or _prev_type == "none"):
 		return out  # silent layer: skip the synthesis
 	var fade_inc := 1.0 / (RATE * 2.5)
+	if _wide.is_empty():
+		_wide.resize(int(RATE * 0.011))
+	var wide := _wide
+	var wn := wide.size()
+	var wi := _wide_i
+	var wlp := _wide_lp
 	for i in n:
 		_t += 1.0 / RATE
 		var s := 0.0
@@ -92,7 +103,15 @@ func _render(n: int) -> PackedVector2Array:
 			_fade = minf(_fade + fade_inc, 1.0)
 		s *= _volume
 		s = s / (1.0 + absf(s))  # soft limiter
-		out[i] = Vector2(s, s)
+		var d := wide[wi]
+		wide[wi] = s
+		wi += 1
+		if wi >= wn:
+			wi = 0
+		wlp += (d - wlp) * 0.5
+		out[i] = Vector2(s * 0.85 + wlp * 0.25, s * 0.45 + d * 0.65)
+	_wide_i = wi
+	_wide_lp = wlp
 	return out
 
 

@@ -31,6 +31,8 @@ var uid: String = ""
 var locale: String = "en"
 ## Short blurb shown in a story library (TramaLibrary). Optional.
 var description: String = ""
+## Optional cover image (res:// path) for a story library card.
+var cover: String = ""
 var variables: Array = []   # [{name, type, default}]
 var characters: Array = []  # [{id, name, color, blip}]
 var frames: Array = []      # editor comment frames [{id, title, pos, size, color, nodes}]
@@ -315,6 +317,8 @@ func to_dict() -> Dictionary:
 	var out := {"format": FORMAT, "version": VERSION, "uid": uid, "locale": locale}
 	if description != "":
 		out["description"] = description
+	if cover != "":
+		out["cover"] = cover
 	out.merge({"variables": variables, "characters": characters, "frames": frames, "nodes": arr})
 	return out
 
@@ -326,6 +330,7 @@ static func from_dict(data: Dictionary) -> TramaStory:
 	s.variables = data.get("variables", [])
 	s.locale = data.get("locale", "en")
 	s.description = str(data.get("description", ""))
+	s.cover = str(data.get("cover", ""))
 	s.characters = data.get("characters", [])
 	s.frames = data.get("frames", [])
 	for n in data.get("nodes", []):

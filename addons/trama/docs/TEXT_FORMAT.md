@@ -89,6 +89,7 @@ All header lines are optional. Blank lines and lines starting with `//` are igno
 | `title: …` | Story title (shown on the title screen) | `title: Night Train` |
 | `locale: …` | Language the story is written in (see Localization in the README) | `locale: it` |
 | `description: …` | Short blurb for the story's card in a story library (`TramaLibrary`) | `description: A lighthouse, a storm, one night.` |
+| `cover: …` | Cover image for the story's card in a story library (res:// path, about 3:2) | `cover: res://covers/lighthouse.png` |
 | `var name: type = value` | Declares a variable with its type and starting value | `var gold: int = 10` |
 | `var name = value` | Same, with the type worked out from the value | `var met_anna = false` |
 | `char id = "Name" #rrggbb blip N` | Declares a character | `char K = "Old Keeper" #ffcc66 blip 60` |

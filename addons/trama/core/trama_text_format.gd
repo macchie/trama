@@ -7,6 +7,7 @@ extends RefCounted
 ##   title: The Last Light
 ##   locale: en
 ##   description: A lighthouse, a storm, one night.   (optional, for libraries)
+##   cover: res://covers/lighthouse.png                (optional, for libraries)
 ##   var oil: int = 2
 ##   char K = "Old Keeper" #ffcc66 blip 60
 ##
@@ -56,6 +57,8 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 	out.append("locale: " + s.locale)
 	if s.description != "":
 		out.append("description: " + s.description)
+	if s.cover != "":
+		out.append("cover: " + s.cover)
 	for v in s.variables:
 		out.append("var %s: %s = %s" % [v["name"], v["type"], TramaScript.literal(v["default"])])
 	for ch in s.characters:
@@ -169,6 +172,8 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 				s.locale = line.substr(7).strip_edges()
 			elif line.begins_with("description:"):
 				s.description = line.substr(12).strip_edges()
+			elif line.begins_with("cover:"):
+				s.cover = line.substr(6).strip_edges()
 			elif line.begins_with("var "):
 				var m := RegEx.create_from_string("^var\\s+(\\w+)\\s*(?::\\s*(\\w+))?\\s*=\\s*(.+)$").search(line)
 				if m == null:

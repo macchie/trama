@@ -450,6 +450,7 @@ func _build_toolbar() -> void:
 	sm.add_item("Export Translations (CSV)…", 2)
 	sm.add_item("Story Language…", 3)
 	sm.add_item("Library Description…", 5)
+	sm.add_item("Library Cover Image…", 6)
 	sm.add_separator()
 	sm.add_item("Export Web Build", 4)
 	sm.id_pressed.connect(_on_story_menu)
@@ -1036,6 +1037,14 @@ func _on_story_menu(id: int) -> void:
 			_ask("A short description shown on this story's card in a story library (TramaLibrary). One or two sentences.", story.description, func(t):
 				story.description = t.strip_edges()
 				commit("Set library description"))
+		6:
+			_ask("Cover image for this story's card in a story library (a res:// path to a PNG, JPG or WebP; about 3:2). Leave empty for a generated cover.", story.cover, func(t):
+				var p: String = str(t).strip_edges()
+				if p != "" and not ResourceLoader.exists(p):
+					_show_info("No image at %s." % p)
+					return
+				story.cover = p
+				commit("Set library cover"))
 
 
 func _import_text(path: String) -> void:

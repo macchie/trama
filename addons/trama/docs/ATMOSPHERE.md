@@ -189,6 +189,30 @@ name in the **Sounds** tab (`@sfx typewriter`, `@track theme`). Names are stored
 
 ---
 
+## 6b. How the procedural music works
+
+The music is a small song generated from the mood, not a loop.
+
+- **Song form.** A song has sections (A, B and, with high *Variation*, a breakdown C with no
+  drums or bass). Each section has its own chord progression (the B section picks another
+  one; the second half of a section swaps some chords for relatives), bass pattern,
+  arpeggio rhythm, drum pattern and pad style (sustained, re-struck or stabs). The first
+  bars are an intro: pad only, then bass and arpeggio, then the melody.
+- **Melody.** A two-bar motif in the mood's scale, built on the chords: it's played, then
+  answered (the same shape moved, ending on the home note), and slowly mutated on later
+  passes. The arpeggio gets thinner while the melody plays.
+- **Groove.** Bass patterns from long roots to walking lines; drums with kick, snare, hats,
+  ghost notes, fills at the end of a section and a soft cymbal at the start of the next.
+- **Variation** (0–1) sets how much of this happens: 0 is one steady loop, 1 a song that
+  keeps moving. **Seed** picks a different song in the same style.
+
+**Instruments** (for pad, arpeggio, bass and melody): `pad` and `strings` (detuned, slow,
+filtered), `sine`, `square`, `saw`, `organ`, `bass`, `bell`, `epiano` and `glass` (FM
+synthesis), `pluck` (a plucked string, Karplus-Strong) and `flute` (breathy, with vibrato).
+Every note has an ADSR envelope and its own low-pass filter that follows the envelope
+(*Brightness* moves all the filters); voices are spread in stereo, and the arpeggio and
+melody feed a tempo-synced ping-pong echo (*Reverb* sets its amount).
+
 ## 7. Every setting
 
 ### Background
@@ -222,16 +246,19 @@ name in the **Sounds** tab (`@sfx typewriter`, `@track theme`). Names are stored
 | `music.density` | Density | 0.0 – 1.0 | `0.4` | How many notes the arpeggio plays. |
 | `music.brightness` | Brightness | 0.0 – 1.0 | `0.5` | Tone: low = soft and muffled, high = bright. |
 | `music.pad` | Pad | 0.0 – 1.0 | `0.6` | Volume of the sustained chords. |
-| `music.pad_wave` | Pad sound | pad, sine, square, saw, bell, bass, organ | `"pad"` | Instrument of the sustained chords. |
-| `music.arp` | Arpeggio | 0.0 – 1.0 | `0.4` | Volume of the melody notes. |
-| `music.arp_wave` | Arpeggio sound | pad, sine, square, saw, bell, bass, organ | `"bell"` | Instrument of the melody notes. |
-| `music.arp_pattern` | Arpeggio pattern | random, up, down, updown, chord | `"random"` | Order of the melody notes. |
+| `music.pad_wave` | Pad sound | pad, sine, square, saw, bell, bass, organ, strings, epiano, pluck, glass, flute | `"pad"` | Instrument of the sustained chords. |
+| `music.arp` | Arpeggio | 0.0 – 1.0 | `0.4` | Volume of the arpeggio (broken chords). |
+| `music.arp_wave` | Arpeggio sound | pad, sine, square, saw, bell, bass, organ, strings, epiano, pluck, glass, flute | `"bell"` | Instrument of the arpeggio. |
+| `music.arp_pattern` | Arpeggio pattern | random, up, down, updown, chord | `"random"` | Order of the arpeggio notes. |
 | `music.bass` | Bass | 0.0 – 1.0 | `0.4` | Volume of the bass line. |
-| `music.bass_wave` | Bass sound | pad, sine, square, saw, bell, bass, organ | `"bass"` | Instrument of the bass line. |
+| `music.bass_wave` | Bass sound | pad, sine, square, saw, bell, bass, organ, strings, epiano, pluck, glass, flute | `"bass"` | Instrument of the bass line. |
+| `music.melody` | Melody | 0.0 – 1.0 | `0.3` | Volume of the lead melody, built from a motif that answers and varies itself. |
+| `music.melody_wave` | Melody sound | auto, pad, sine, square, saw, bell, bass, organ, strings, epiano, pluck, glass, flute | `"auto"` | Instrument of the melody; auto picks one from the seed. |
 | `music.pulse` | Pulse (drums) | 0.0 – 1.0 | `0.0` | Soft kick and hi-hat. |
 | `music.swing` | Swing | 0.0 – 0.5 | `0.0` | Shuffle feel: delays every other note. |
-| `music.space` | Reverb | 0.0 – 1.0 | `0.6` | Room size of the procedural music. |
-| `music.seed` | Variation | 0.0 – 999.0 | `1` | Changes the melody and chords while keeping the style. |
+| `music.space` | Reverb | 0.0 – 1.0 | `0.6` | Room size and echo of the procedural music. |
+| `music.variation` | Variation | 0.0 – 1.0 | `0.5` | How much the music changes over time: 0 = one steady loop, 1 = a song with sections, breakdowns, fills and new chords. |
+| `music.seed` | Seed | 0.0 – 999.0 | `1` | Picks a different song (melody, chords, patterns) in the same style. |
 
 ### Background track
 
@@ -283,8 +310,10 @@ editor shows the note name).
 
 ## 8. Performance and the web
 
-- Everything runs in real time on one CPU thread: procedural music is about 3–6 % of one
-  core, each ambience layer about 1–2 %, effects only when on. Built-in sounds are rendered
+- Everything runs in real time on one CPU thread: procedural music is about 5–11 % of one
+  desktop core (busy moods with drums and many voices cost most; browsers are slower), each
+  ambience layer about 1–2 %, effects only when on. Lower *Density* or *Variation*, or turn
+  the music off for a scene, on very slow devices. Built-in sounds are rendered
   once on a background thread when a story that uses them starts.
 - On the web all audio is played as a stream (Godot's "Sample" playback can't do generated
   sound or effects). Browsers only start audio after the first click or key, which the title

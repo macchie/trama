@@ -88,9 +88,12 @@ Each scene has an atmosphere that changes smoothly from scene to scene. Full gui
   lit windows). **Overlays (14), two slots that stack** (e.g. rain + lightning): rain, snow,
   stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch,
   sparkles, heartbeat.
-- **Procedural music:** key, scale, octave, tempo, chord progression, density, brightness,
-  pad / arpeggio / bass with a choice of 7 instrument sounds, arpeggio patterns, drums,
-  swing, reverb, variation seed. Can be turned off per mood, per scene or with `@music off`.
+- **Procedural music:** a small generated song, not a loop: sections with their own chords,
+  bass and drum patterns, fills, breakdowns and a melody that develops a motif. Key, scale,
+  octave, tempo, chord progression, density, brightness, variation, pad / arpeggio / bass /
+  melody with 12 synthesized instruments (detuned pads and strings, FM electric piano, bell
+  and glass, plucked string, breathy flute…), arpeggio patterns, drums, swing, reverb and
+  echo, seed. Can be turned off per mood, per scene or with `@music off`.
 - **Background track:** your own ogg/mp3/wav, with volume, loop, fade in/out and start
   position. The same track continues across scenes; a new one crossfades.
 - **Ambience, two layers:** rain, wind, sea, fire, room, night, storm (with thunder), city,
@@ -109,26 +112,31 @@ time.
 
 ## Story library (several stories in one game)
 `TramaLibrary` is a ready-made main menu for a game with more than one story: a digital
-shelf of interactive stories.
+shelf of interactive stories. It is neutral on purpose: it doesn't use the stories' moods,
+so it fits any game.
 
 1. Put the stories in a folder, e.g. `res://stories/` (sub-folders are scanned too).
 2. Add a `Control` scene with `runtime/trama_library.gd` (or copy `library.tscn`), set
    **Stories Folder**, make it the main scene.
 
-Each story gets a card with an animated cover (its first scene's mood), title,
-description, language, number of endings, estimated length, endings discovered and a
-*New* / *In progress* / *Completed* badge. Hovering a card turns the shelf's background and
-music into that story's atmosphere. Picking it opens the story in a `TramaPlayer`, whose
-**Library** button (title screen, pause menu, ending screen) comes back to the shelf.
+Each story gets a card with its cover, title, description, language, number of endings,
+estimated length, endings discovered and a *New* / *In progress* / *Completed* badge.
+Picking it opens the story in a `TramaPlayer`, whose **Library** button (title screen,
+pause menu, ending screen) comes back to the shelf.
 
+- **Covers:** **Story ▸ Library Cover Image…** in the editor, or `cover: res://…` in the text
+  format (about 3:2). Stories without one get a generated typographic cover whose colour
+  comes from the title.
+- **Descriptions:** **Story ▸ Library Description…**, or `description:` in the text format.
+- **Look:** it follows your project's Theme (fonts, label and button colours), plus
+  **Background Color / Image**, **Accent Color** (focus, badges, progress), **Card Color**
+  and the generated covers' saturation and brightness. For full control, add a
+  `LibraryCard` type to the Theme with `normal` / `hover` / `pressed` / `focus` styleboxes.
+- **Music:** an optional audio file of your own (**Music**), paused while a story plays.
 - Chapter files (reached by another story's Jump or Call node) are not listed on their own.
-- Descriptions: **Story ▸ Library Description…** in the editor, or `description:` in the
-  text format.
 - Each story keeps its own autosave, save slots and endings, so players can have several
   stories in progress.
-- Options: heading and subtitle, interface language, cards per row, animated covers on/off,
-  shelf music on/off, and **Player Scene** to open stories with your own `TramaPlayer`
-  settings (theme, text speed…).
+- **Player Scene:** open stories with your own `TramaPlayer` settings (theme, text speed…).
 
 ## Text format
 Full guide, with every node type, workflows and troubleshooting: **[docs/TEXT_FORMAT.md](docs/TEXT_FORMAT.md)**.
@@ -211,5 +219,5 @@ too.
 - `runtime/trama_background.gd` + `mood_background.gdshader`: procedural backgrounds
 - `runtime/audio/`: `TramaAudioDirector` (plays an atmosphere: music, tracks, ambience,
   effects bus), the music/ambience synthesizers, `TramaSfx` and `TramaSoundLibrary`
-  (generated sound effects). Real time, about 3–6% of one CPU core
+  (generated sound effects). Real time, about 5–11% of one CPU core for the music
 - `editor/`: the main-screen editor and its side panels

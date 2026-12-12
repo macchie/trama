@@ -5,19 +5,27 @@ extends Control
 ## folder that holds the stories (.json, sub-folders included) and make it
 ## the main scene.
 ##
-## Each story gets a card with an animated cover (its first mood), title,
-## description, language, number of endings, estimated length, endings
-## discovered and an "in progress" badge. Picking a card opens the story in
-## a TramaPlayer; its "Library" button brings the player back here.
+## The library is deliberately neutral: it doesn't use the stories' moods.
+## Its look comes from the project's Theme (fonts, buttons, labels, the
+## Theme set on this node or on the project) plus a few properties:
+## background colour or image, accent colour, card colour and an optional
+## music file. To restyle the cards completely, add a "LibraryCard" type
+## (a Button variation: normal/hover/pressed/focus styleboxes) to the Theme.
+##
+## Each story gets a card: its cover image (Story ▸ Library Cover Image… in
+## the editor, or "cover:" in the text format) or a generated typographic
+## cover, title, description, language, number of endings, estimated length,
+## endings discovered and a New / In progress / Completed badge. Picking a
+## card opens the story in a TramaPlayer; its "Library" button comes back.
 ##
 ## Files that other stories reach through Jump or Call nodes (chapters) are
-## not listed on their own. Set a story's description in the editor
-## (Story ▸ Library Description…) or with "description:" in the text format.
+## not listed on their own.
 
 ## Emitted when a story is opened / closed.
 signal story_opened(path: String)
 signal story_closed(path: String)
 
+const CARD_TYPE := "LibraryCard"
 const UI := {
 	"it": {
 		"Library": "Biblioteca", "%d interactive stories": "%d racconti interattivi",
@@ -41,53 +49,99 @@ const LANGUAGES := {"it": "Italiano", "en": "English", "fr": "Français", "de": 
 @export var ui_locale := ""
 ## Most cards per row on wide screens.
 @export_range(1, 6) var max_columns := 3
-## Animated covers (turn off on very slow devices).
-@export var animated_covers := true
-## Plays the highlighted story's music on the shelf.
-@export var shelf_music := true
 ## Optional scene with a TramaPlayer at its root, to open stories with your
 ## own player settings (theme, text speed...). Empty = a default TramaPlayer.
 @export var player_scene: PackedScene
 @export var responsive := true
+@export_group("Look")
+@export var background_color := Color(0.075, 0.08, 0.095)
+## Optional background image (covers the screen; the colour shows through
+## transparent parts).
+@export var background_image: Texture2D
+## Colour of focus borders, badges and progress bars.
+@export var accent_color := Color(0.95, 0.78, 0.45)
+@export var card_color := Color(1, 1, 1, 0.06)
+## Saturation and brightness of the generated covers (the hue comes from
+## each story's title).
+@export_range(0, 1) var cover_saturation := 0.35
+@export_range(0, 1) var cover_value := 0.42
+@export_group("Audio")
+## Optional music for the shelf (stops while a story plays).
+@export var music: AudioStream
+@export_range(0, 1) var music_volume := 0.6
 
-var entries: Array = []  # [{path, title, description, locale, preset, endings, words, minutes}]
+var entries: Array = []  # [{path, title, description, locale, cover, endings, words, minutes}]
 
-var _bg: TramaBackground
-var _shelf: Control
+var _bg: ColorRect
+var _bg_image: TextureRect
+var _shelf: MarginContainer
 var _grid: GridContainer
 var _scroll: ScrollContainer
 var _heading: Label
 var _sub: Label
 var _quit: Button
-var _audio: TramaAudioDirector
+var _music: AudioStreamPlayer
 var _player: Node
 var _cards: Array = []
-var _focused := ""
 var _last_opened := ""
-var _cover_timer: Timer
+
+
+## A generated cover: a two-tone gradient from the title's hue, thin
+## diagonal lines and the title's initial.
+class Cover extends Control:
+	var base := Color.GRAY
+	var initial := ""
+	var font_px := 72
+
+	func _draw() -> void:
+		var top := base.lightened(0.12)
+		var bottom := base.darkened(0.35)
+		var steps := 24
+		for i in steps:
+			var y0 := size.y * i / steps
+			draw_rect(Rect2(0, y0, size.x, size.y / steps + 1.0), top.lerp(bottom, float(i) / (steps - 1)))
+		var line := Color(1, 1, 1, 0.05)
+		var gap := 18.0
+		var x := -size.y
+		while x < size.x:
+			draw_line(Vector2(x, size.y), Vector2(x + size.y, 0), line, 2.0)
+			x += gap
+		var font := get_theme_default_font()
+		if font and initial != "":
+			var px := int(minf(font_px, size.y * 0.6))
+			var ts := font.get_string_size(initial, HORIZONTAL_ALIGNMENT_LEFT, -1, px)
+			draw_string(font, Vector2(size.x - ts.x - 20.0, size.y - 18.0), initial,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(1, 1, 1, 0.22))
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	# the library itself must not catch clicks: the story player opened on top
+	# of it reads them in _unhandled_input (cards are buttons and get theirs)
+	mouse_filter = MOUSE_FILTER_IGNORE
 	_configure_window()
-	_bg = TramaBackground.new()
-	_bg.set_anchors_preset(PRESET_FULL_RECT)
+	_bg = ColorRect.new()
+	_bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_bg.color = background_color
+	_bg.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_bg)
-	var shade := ColorRect.new()
-	shade.set_anchors_preset(PRESET_FULL_RECT)
-	shade.color = Color(0, 0, 0, 0.35)
-	shade.mouse_filter = MOUSE_FILTER_IGNORE
-	add_child(shade)
+	if background_image:
+		_bg_image = TextureRect.new()
+		_bg_image.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		_bg_image.texture = background_image
+		_bg_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_bg_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_bg_image.mouse_filter = MOUSE_FILTER_IGNORE
+		add_child(_bg_image)
 	_build_shelf()
-	if shelf_music:
-		_audio = TramaAudioDirector.new()
-		add_child(_audio)
-		_apply_volumes()
-	_cover_timer = Timer.new()
-	_cover_timer.one_shot = true
-	_cover_timer.wait_time = 0.25
-	_cover_timer.timeout.connect(_show_focused_mood)
-	add_child(_cover_timer)
+	if music:
+		_music = AudioStreamPlayer.new()
+		_music.stream = music
+		_music.volume_db = linear_to_db(maxf(music_volume, 0.0001))
+		if _music.stream is AudioStreamOggVorbis or _music.stream is AudioStreamMP3:
+			_music.stream.loop = true
+		add_child(_music)
+		_music.play()
 	get_viewport().size_changed.connect(func():
 		_configure_window()
 		_layout.call_deferred())
@@ -117,8 +171,6 @@ func refresh() -> void:
 	for c in _cards:
 		if c.get_meta("path") == target:
 			c.grab_focus.call_deferred()
-	_focused = target
-	_show_focused_mood()
 
 
 ## Every story in a folder (recursively) that isn't a chapter of another one.
@@ -137,9 +189,8 @@ static func scan(folder: String) -> Array:
 				reached[str(d["story"])] = true
 	var out: Array = []
 	for f in stories:
-		if reached.has(f):
-			continue
-		out.append(_describe(stories[f]))
+		if not reached.has(f):
+			out.append(_describe(stories[f]))
 	out.sort_custom(func(a, b): return str(a["title"]).naturalnocasecmp_to(str(b["title"])) < 0)
 	return out
 
@@ -158,19 +209,6 @@ static func _collect(dir: String, out: Array) -> void:
 
 
 static func _describe(s: TramaStory) -> Dictionary:
-	# cover: the first scene's atmosphere
-	var mood := "calm"
-	var ov := {}
-	var id := s.get_start_id()
-	for i in 12:
-		if not s.nodes.has(id):
-			break
-		var d: Dictionary = s.nodes[id]
-		if d["type"] == "scene" and str(d.get("mood", "")) != "":
-			mood = d["mood"]
-			ov = d.get("mood_override", {})
-			break
-		id = str(d.get("next", ""))
 	# length: the longest of the shortest routes to each ending (a full
 	# playthrough, roughly), read at 180 words per minute
 	var ex := TramaExplorer.new()
@@ -194,8 +232,7 @@ static func _describe(s: TramaStory) -> Dictionary:
 			if d["type"] in ["jump", "call"] and str(d.get("story", "")) != "":
 				queue.append(d["story"])
 	return {"path": s.path, "title": s.get_title(), "description": s.description, "locale": s.locale,
-		"preset": TramaMoods.get_preset(mood if TramaMoods.names().has(mood) else "calm", ov),
-		"endings": endings, "words": words, "minutes": maxi(1, int(round(words / 180.0)))}
+		"cover": s.cover, "endings": endings, "words": words, "minutes": maxi(1, int(round(words / 180.0)))}
 
 
 ## Opens a story in a player. Called by the cards; usable from code too.
@@ -203,17 +240,18 @@ func open_story(path: String) -> void:
 	if _player:
 		return
 	_last_opened = path
-	if _audio:
-		_audio.stop_all()
 	_player = player_scene.instantiate() if player_scene else TramaPlayer.new()
 	_player.story_path = path
 	_player.exit_button = true
 	_player.exit_requested.connect(_close_story, CONNECT_DEFERRED)
 	var tw := create_tween()
 	tw.tween_property(_shelf, "modulate:a", 0.0, 0.25)
+	if _music:
+		tw.parallel().tween_property(_music, "volume_db", -60.0, 0.25)
 	await tw.finished
+	if _music:
+		_music.stop()
 	_shelf.hide()
-	_bg.hide()
 	add_child(_player)
 	_player.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	story_opened.emit(path)
@@ -227,12 +265,13 @@ func _close_story() -> void:
 	_player = null
 	await get_tree().process_frame
 	_configure_window()
-	_bg.show()
 	_shelf.show()
 	_shelf.modulate.a = 0.0
-	_apply_volumes()
 	refresh()
 	create_tween().tween_property(_shelf, "modulate:a", 1.0, 0.35)
+	if _music:
+		_music.volume_db = linear_to_db(maxf(music_volume, 0.0001))
+		_music.play()
 	story_closed.emit(path)
 
 
@@ -240,7 +279,8 @@ func _close_story() -> void:
 
 func _build_shelf() -> void:
 	_shelf = MarginContainer.new()
-	_shelf.set_anchors_preset(PRESET_FULL_RECT)
+	_shelf.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_shelf.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_shelf)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
@@ -253,7 +293,7 @@ func _build_shelf() -> void:
 	_heading = _label("", 44)
 	titles.add_child(_heading)
 	_sub = _label("", 18)
-	_sub.modulate.a = 0.7
+	_sub.modulate.a = 0.65
 	titles.add_child(_sub)
 	if not OS.has_feature("web"):
 		_quit = Button.new()
@@ -276,33 +316,72 @@ func _build_shelf() -> void:
 	_scroll.add_child(_grid)
 
 
+## The Theme in use that defines the "LibraryCard" type (or null).
+func _card_theme() -> Theme:
+	var node: Control = self
+	while node:
+		if node.theme and node.theme.has_stylebox("normal", CARD_TYPE):
+			return node.theme
+		node = node.get_parent() as Control
+	var pt := ThemeDB.get_project_theme()
+	return pt if pt != null and pt.has_stylebox("normal", CARD_TYPE) else null
+
+
 func _card(e: Dictionary) -> Button:
 	var b := Button.new()
 	b.set_meta("path", e["path"])
 	b.focus_mode = FOCUS_ALL
 	b.clip_contents = true
-	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.04, 0.04, 0.06, 0.78 if st == "normal" else 0.9)
-		sb.set_corner_radius_all(14)
-		if st in ["hover", "focus"]:
-			sb.border_color = Color(1, 1, 1, 0.85 if st == "focus" else 0.4)
-			sb.set_border_width_all(2)
-			if st == "focus":
-				sb.draw_center = false
-		b.add_theme_stylebox_override(st, sb)
+	b.theme_type_variation = CARD_TYPE
+	var ct := _card_theme()
+	if ct:
+		# read the styles directly: works whether or not the Theme declares
+		# LibraryCard as a Button variation
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			if ct.has_stylebox(st, CARD_TYPE):
+				b.add_theme_stylebox_override(st, ct.get_stylebox(st, CARD_TYPE))
+	else:
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = card_color if st == "normal" else card_color.lightened(0.06) * Color(1, 1, 1, 1.6)
+			sb.set_corner_radius_all(12)
+			if st in ["hover", "focus"]:
+				sb.border_color = accent_color if st == "focus" else Color(accent_color, 0.45)
+				sb.set_border_width_all(2)
+				if st == "focus":
+					sb.draw_center = false
+			b.add_theme_stylebox_override(st, sb)
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(PRESET_FULL_RECT)
+	v.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	v.add_theme_constant_override("separation", 6)
 	v.mouse_filter = MOUSE_FILTER_IGNORE
 	b.add_child(v)
 
-	var cover := TramaBackground.new()
-	cover.name = "Cover"
-	cover.custom_minimum_size.y = 150
-	cover.apply(e["preset"]["bg"], true)
-	cover.force_redraw = animated_covers
-	v.add_child(cover)
+	var cover_box := Control.new()
+	cover_box.custom_minimum_size.y = 150
+	cover_box.clip_contents = true
+	cover_box.mouse_filter = MOUSE_FILTER_IGNORE
+	v.add_child(cover_box)
+	var tex: Texture2D = null
+	if str(e["cover"]) != "" and ResourceLoader.exists(e["cover"]):
+		tex = load(e["cover"]) as Texture2D
+	if tex:
+		var tr := TextureRect.new()
+		tr.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.mouse_filter = MOUSE_FILTER_IGNORE
+		cover_box.add_child(tr)
+	else:
+		var c := Cover.new()
+		c.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		c.mouse_filter = MOUSE_FILTER_IGNORE
+		var h := float(absi(hash(str(e["title"]))) % 360) / 360.0
+		c.base = Color.from_hsv(h, cover_saturation, cover_value)
+		c.initial = str(e["title"]).strip_edges().left(1).to_upper()
+		cover_box.add_child(c)
+
 	var found := 0
 	for id in TramaPlayer.endings_found(e["path"]):
 		if e["endings"].has(id):
@@ -316,15 +395,20 @@ func _card(e: Dictionary) -> Button:
 	elif found == 0:
 		badge = _t("New")
 	if badge != "":
-		var bl := _label("  " + badge + "  ", 13)
+		var bl := _label(badge, 13)
 		var bs := StyleBoxFlat.new()
-		bs.bg_color = Color(0, 0, 0, 0.6)
-		bs.set_corner_radius_all(8)
+		bs.bg_color = Color(0, 0, 0, 0.55)
+		bs.border_color = Color(accent_color, 0.8)
+		bs.border_width_left = 3
+		bs.set_corner_radius_all(6)
+		bs.content_margin_left = 8
+		bs.content_margin_right = 8
 		bs.content_margin_top = 2
 		bs.content_margin_bottom = 2
 		bl.add_theme_stylebox_override("normal", bs)
+		bl.add_theme_color_override("font_color", Color(1, 1, 1, 0.95))
 		bl.position = Vector2(10, 10)
-		cover.add_child(bl)
+		cover_box.add_child(bl)
 
 	var inner := MarginContainer.new()
 	inner.mouse_filter = MOUSE_FILTER_IGNORE
@@ -346,7 +430,7 @@ func _card(e: Dictionary) -> Button:
 		meta.append(_t("1 ending") if total == 1 else _t("%d endings") % total)
 	meta.append(_t("~%d min") % e["minutes"])
 	var ml := _label("  ·  ".join(meta), 14)
-	ml.modulate.a = 0.65
+	ml.modulate.a = 0.6
 	iv.add_child(ml)
 	if str(e["description"]) != "":
 		var d := _label(e["description"], 16)
@@ -358,7 +442,7 @@ func _card(e: Dictionary) -> Button:
 		iv.add_child(d)
 	if total > 0:
 		var pl := _label(_t("Endings discovered: %d / %d") % [found, total], 14)
-		pl.modulate.a = 0.65
+		pl.modulate.a = 0.6
 		iv.add_child(pl)
 		var bar := ProgressBar.new()
 		bar.show_percentage = false
@@ -367,30 +451,16 @@ func _card(e: Dictionary) -> Button:
 		bar.value = found
 		bar.mouse_filter = MOUSE_FILTER_IGNORE
 		var bg_sb := StyleBoxFlat.new()
-		bg_sb.bg_color = Color(1, 1, 1, 0.15)
+		bg_sb.bg_color = Color(0.5, 0.5, 0.5, 0.25)
 		bg_sb.set_corner_radius_all(2)
 		var fill := StyleBoxFlat.new()
-		fill.bg_color = Color(1, 1, 1, 0.75)
+		fill.bg_color = accent_color
 		fill.set_corner_radius_all(2)
 		bar.add_theme_stylebox_override("background", bg_sb)
 		bar.add_theme_stylebox_override("fill", fill)
 		iv.add_child(bar)
-
 	b.pressed.connect(open_story.bind(e["path"]))
-	var hl := func():
-		_focused = e["path"]
-		_cover_timer.start()
-	b.focus_entered.connect(hl)
-	b.mouse_entered.connect(hl)
 	return b
-
-
-func _show_focused_mood() -> void:
-	for e in entries:
-		if e["path"] == _focused:
-			_bg.apply(e["preset"]["bg"], false, 1.2)
-			if _audio and _player == null:
-				_audio.apply(e["preset"], 2.0)
 
 
 func _layout() -> void:
@@ -415,13 +485,6 @@ func _layout() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_layout.call_deferred()
-
-
-func _apply_volumes() -> void:
-	var s = TramaPlayer._load_json(TramaPlayer.SETTINGS_PATH, {})
-	if not (s is Dictionary):
-		s = {}
-	TramaAudioDirector.set_volumes(float(s.get("music", 0.8)), float(s.get("ambience", 0.8)), float(s.get("sfx", 0.8)))
 
 
 func _configure_window() -> void:

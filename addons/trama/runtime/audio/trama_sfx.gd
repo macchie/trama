@@ -64,9 +64,12 @@ func prewarm(names: Array) -> void:
 func blip(note: int, volume := 0.5) -> void:
 	if not _blips.has(note):
 		var f := TramaAudio.midi_freq(note)
-		_blips[note] = TramaAudio.render_wav(0.05, func(t):
-			var env: float = 1.0 - t / 0.05
-			return (1.0 if fmod(t * f, 1.0) < 0.5 else -1.0) * 0.18 * env * env)
+		# a short, soft "tick": sine + a little third harmonic, a quick
+		# pitch drop and a fast attack/decay (no harsh square edges)
+		_blips[note] = TramaAudio.render_wav(0.06, func(t):
+			var env: float = minf(t / 0.002, 1.0) * exp(-t * 70.0)
+			var ph: float = f * (t - 0.04 * t * t / 0.06)
+			return (sin(TAU * ph) + 0.25 * sin(TAU * ph * 3.0) * exp(-t * 120.0)) * 0.3 * env)
 	var p := _players[_next]
 	_next = (_next + 1) % POOL
 	p.stream = _blips[note]

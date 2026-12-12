@@ -41,6 +41,7 @@ static func table(kind: String) -> PackedFloat32Array:
 		"square": harmonics = [[1, 1.0], [3, 0.33], [5, 0.2], [7, 0.14], [9, 0.11], [11, 0.09], [13, 0.077]]
 		"saw": harmonics = [[1, 1.0], [2, 0.5], [3, 0.33], [4, 0.25], [5, 0.2], [6, 0.17], [7, 0.14], [8, 0.125], [9, 0.11]]
 		"organ": harmonics = [[1, 1.0], [2, 0.7], [4, 0.45], [8, 0.2], [3, 0.15]]
+		"flute": harmonics = [[1, 1.0], [2, 0.2], [3, 0.08], [4, 0.025]]
 		_: harmonics = [[1, 1.0]]
 	var peak := 0.0
 	for i in TABLE_SIZE:
