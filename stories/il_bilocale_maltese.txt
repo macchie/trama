@@ -20,7 +20,7 @@ char Ornella = "Sig.ra Ornella" #e0a3d8 blip 55
 char Mamma = "La mamma" #ffd27a blip 60
 char Nebbia = "Nebbia" #9a9aa8 blip 45
 
-=== start | start
+=== start | start | mood: noir | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.5, "ambience.type": "rain", "ambience.volume": 0.3}
 -> prologo
 
 === prologo | scene | mood: noir | "Milano Centrale, 21:47"
@@ -359,29 +359,52 @@ Ornella: A Biella. Diceva che a Milano non si trova casa.
 @sfx ending 0.8
 -> casa
 
-=== casa | end | "Casa, finalmente"
+=== casa | end | "Casa, finalmente" | mood: campfire | transition: 3
 Terzo piano, terrazzino, settecentottanta euro spese comprese. Roxas dorme sul davanzale di destra. Raptor caccia i piccioni dal terrazzino senza prenderne mai uno. Nebbia passa a controllare ogni sera. La domenica la signora Ornella sale con il caffè, e tu porti la Menabrea. Fuori piove. Dentro, per la prima volta, no.
 
-=== fine_nebbia | end | "Il Regno di Nebbia"
+=== fine_nebbia | end | "Il Regno di Nebbia" | mood: magic | transition: 3
 Hai la casa. Hai anche due padroni. Il divano è loro, il letto è loro, il terrazzino è zona diplomatica. Raptor dorme nella vasca da bagno, in esilio politico. Tu dormi dove capita. Ma dormi a Isola, a settecentottanta euro. Nessuno si lamenta. Tranne Raptor.
 
-=== fine_amore | end | "Raptor innamorato"
+=== fine_amore | end | "Raptor innamorato" | mood: romantic | transition: 3
 Hai la casa, per grazia ricevuta. Raptor passa le notti sul ballatoio a guardare la porta di Nebbia, come un poeta maledetto. Roxas finge di non conoscerlo. Il tappo di sughero è ancora lì, sullo zerbino. Nessuno ha il coraggio di toglierlo.
 
-=== seminterrato | end | "Il Seminterrato"
+=== seminterrato | end | "Il Seminterrato" | mood: dark | transition: 3 | tweak: {"bg.overlay": "bubbles", "bg.overlay_amount": 0.3}
 Hai firmato. Hai una casa. Col tempo, i gatti hanno sviluppato occhi enormi, come pesci degli abissi. Raptor caccia caviglie dalla finestrella. Roxas ha smesso di parlarti. Il secchio fa ancora plic. Lo hai chiamato Brando.
 
-=== truffa | end | "La Truffa di Brera"
+=== truffa | end | "La Truffa di Brera" | mood: noir | transition: 3
 Il bonifico partì. Il Dottor Ferretti anche. Il monolocale di Brera, scoprirai dopo, è una galleria d'arte che espone un'installazione intitolata «Caparra». Roxas non ti rivolge la parola da tre giorni. Raptor ti guarda come si guarda una preda ferita.
 
-=== coinquilini | end | "Head of Cats"
+=== coinquilini | end | "Head of Cats" | mood: joyful | transition: 3
 Hai una stanza. Hai anche cinque coinquilini, un'iguana e un nuovo ruolo su LinkedIn. A colazione qualcuno dice «sinergia». Raptor ed Equity hanno firmato una tregua armata. Roxas dorme sul router, perché è caldo. Il Wi-Fi non funziona più. Nessuno sa perché.
 
-=== startup | end | "Raptor & Equity"
+=== startup | end | "Raptor & Equity" | mood: retro | transition: 3
 Raptor saltò. Equity non scappò. Si guardarono. E nacque un'amicizia. Tommy filmò tutto: tre milioni di visualizzazioni in una notte. Oggi «Raptor & Equity» è un marchio di crocchette. Tu hai il trenta per cento delle quote e un attico a CityLife. A volte, di notte, rimpiangi il secchio.
 
-=== biella | end | "Ritorno a Biella"
+=== biella | end | "Ritorno a Biella" | mood: journey | transition: 3 | tweak: {"bg.style": "hills"}
 Presi il primo treno del mattino. A Santhià cambiai, come si è sempre fatto. A Biella non pioveva: nevicava, che è diverso. La mamma aveva tenuto la polenta in caldo. Roxas si addormentò sul termosifone in undici secondi. Raptor trovò un topo in cantina in dieci minuti. Milano può aspettare. Gli affitti, a quanto pare, no.
 
-=== tram | end | "Il Tram delle 2:14"
+=== tram | end | "Il Tram delle 2:14" | mood: sad | transition: 3 | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.4}
 I nervi cedettero alle due e quattordici, su un tram della linea 9 che girava intorno alla città come un pensiero fisso. Mi addormentai con un trasportino per braccio. Mi svegliò il tranviere, al deposito. «Signorina, capolinea.» Lo era, in tutti i sensi. Ma i gatti dormivano, e la pioggia aveva smesso. Domani, mi dissi. Domani ci riprovo.
+
+=== credits
+# Il Bilocale Maltese
+Un noir felino in nove finali
+
+## Il cast
+Cecilia: da Biella, in cerca di casa
+Roxas: se stesso
+Raptor: se stesso (nessuna controfigura)
+Nebbia: la gatta della portinaia
+Sig.ra Ornella: la portinaia di Isola
+
+## Milano
+NoLo · Brera · Lambrate · Isola
+Pioggia: abbondante, sempre
+
+## Musica e suoni
+Musica: composta in tempo reale, ogni partita diversa
+Suoni: sintetizzati, nessun gatto è stato bagnato
+
+## Grazie
+A chi cerca casa a Milano.
+Coraggio.

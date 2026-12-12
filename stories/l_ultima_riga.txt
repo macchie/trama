@@ -19,7 +19,7 @@ char Gualtiero = "Gualtiero" #7fe0c0 blip 48
 char Oracolo = "L'Oracolo" #f4f4ff blip 40
 char Bertolotti = "Ing. Bertolotti" #d9b36a blip 56
 
-=== start | start | "L'Ultima Riga"
+=== start | start | "L'Ultima Riga" | mood: dream | tweak: {"bg.style": "aurora", "bg.overlay": "stars", "bg.overlay_amount": 0.5, "music.melody": 0.35}
 -> prologo
 
 === prologo | scene | mood: sad | "Biella, una sera di novembre" | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.35, "music.pad_wave": "organ"}
@@ -557,29 +557,53 @@ Gli diede da mangiare. Poi, invece di accendere il computer, si mise le scarpe e
 @sfx footsteps 0.6
 -> fine_rami
 
-=== fine_tessitore | end | "Il Tessitore"
+=== fine_tessitore | end | "Il Tessitore" | mood: campfire | transition: 4 | tweak: {"bg.style": "ink", "music.pad_wave": "organ"}
 Andrea usa l'assistente. Gli fa scrivere i moduli noiosi, i test, i report del venerdì. Il codice che esce è pulito, e Andrea lo legge riga per riga, come Teresa guardava la stoffa controluce. Il tempo che gli avanza lo passa in reparto, con le tessitrici e i manutentori, a capire che cosa serve davvero a chi la stoffa la tocca. Ha convinto il lanificio a fare una piccola collezione di sciarpe con i difetti voluti, una diversa dall'altra. Si chiama «Mani di Teresa», e va a ruba. In fondo a ogni file che approva, Andrea aggiunge un commento in dialetto. L'assistente, ormai, ha imparato a non toccarlo.
 
-=== fine_artigiano | end | "L'Ultimo Artigiano"
+=== fine_artigiano | end | "L'Ultimo Artigiano" | mood: journey | transition: 4 | tweak: {"bg.style": "hills", "bg.overlay": "snow", "bg.overlay_amount": 0.3}
 Al piano terra di un vecchio lanificio sul Cervo c'è una stanza con dieci computer usati, una stufa e un cartello scritto a pennarello. «Qui si programma a mano. Lentamente. Sbagliando.» Ci vengono ragazzini delle medie, due pensionati e una sarta di Cossato. Andrea guadagna la metà di prima. I colleghi dicono che è un nostalgico, e forse hanno ragione. Però i suoi studenti sanno perché il codice funziona, e quando la macchina sbaglia sono gli unici ad accorgersene. Le aziende hanno cominciato a cercarli. Rami dorme sulla stufa. È il direttore.
 
-=== fine_guardiano | end | "Il Guardiano del Faro"
+=== fine_guardiano | end | "Il Guardiano del Faro" | mood: calm | transition: 4 | tweak: {"bg.style": "waves", "ambience.type": "sea", "ambience.volume": 0.25}
 Andrea ha lasciato il lanificio. Adesso lavora alla biblioteca civica di Biella, allo sportello che il comune ha chiamato «Domande Digitali» e che tutti chiamano «da Andrea». Ci vanno anziani che non sanno cosa sia un'app, genitori preoccupati, ragazzi che vogliono sapere se le macchine prenderanno anche il loro posto. Andrea non ha tutte le risposte. Le macchine le hanno tutte, ma nessuno si siede davanti a una macchina per farsi tenere la mano. Il venerdì sera risponde a mano a una lettera, una sola. Non sa se qualcuno la legge. Non importa. Lo fa per non dimenticare come si pensa.
 
-=== fine_rami | end | "Il Gatto lo Sa"
+=== fine_rami | end | "Il Gatto lo Sa" | mood: joyful | transition: 4 | tweak: {"bg.style": "hills", "bg.overlay": "fireflies", "bg.overlay_amount": 0.3}
 Andrea salì al Mucrone a piedi, come non faceva da dieci anni. Dalla cima si vedeva tutta la pianura, fino a Milano, fino agli Appennini, fino a un punto dove forse c'era il mare. Lunedì sarebbe tornato al lavoro, e avrebbe deciso che cosa fare dell'assistente, del contratto, di Bertolotti. Forse niente di eroico. Ma quel giorno aveva capito una cosa che Rami sapeva da sempre. Lo scopo non è il mestiere. Il mestiere è un posto dove lo scopo, ogni tanto, va a sedersi. Quando tornò a casa, Rami dormiva sulla tastiera. Sullo schermo c'era una riga di erre lunghissima. Andrea non la cancellò.
 
-=== fine_gatto | end | "Gatto di Ruolo"
+=== fine_gatto | end | "Gatto di Ruolo" | mood: joyful | transition: 3 | tweak: {"bg.style": "hills", "bg.overlay": "petals", "bg.overlay_amount": 0.4}
 Lunedì mattina, al Lanificio Ferrua, si presentò un gatto tigrato con un orecchio storto. Si sedette alla scrivania di Andrea e approvò tutto il codice dell'assistente camminando sul tasto invio. Bertolotti lo promosse responsabile del reparto. Andrea, sei chili, pelo grigio, passa le giornate sul davanzale a guardare il Mucrone. Non ha più scadenze. Non ha più uno scopo. Ogni tanto gli sembra di ricordare qualcosa, un mestiere, una parola. Poi arriva la pappa, e se ne dimentica.
 
-=== fine_317 | end | "Le Tre e Diciassette"
+=== fine_317 | end | "Le Tre e Diciassette" | mood: noir | transition: 3 | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.3}
 Lunedì Andrea si presentò in ufficio deciso a non cedere. Non usò l'assistente. Non lo usò martedì. Il mercoledì gli chiesero di «supervisionare», il giovedì di «affiancare», il venerdì di firmare un foglio. Tornò a casa con una scatola di cartone e la tazza col logo del lanificio. Rami dormì nella scatola. Ogni notte, alle tre e diciassette, Andrea si sveglia e gli sembra di aver lasciato a metà qualcosa di importante. Un albero. Una strada. Una domanda.
 
 === fine_sonno | end | "Il Sonno Lungo"
 Andrea non si svegliò lunedì. Né martedì. All'ospedale di Ponderano dissero che dormiva tranquillo, con le dita che si muovevano sul lenzuolo come su una tastiera. Ogni tanto sorrideva. In un faro in fondo al mare, due vecchi programmatori rispondono a domande che nessuno fa più. Sono felici, a modo loro. Rami, a casa, dorme sulla tastiera spenta. Aspetta.
 
-=== fine_autocompletamento | end | "Autocompletamento"
+=== fine_autocompletamento | end | "Autocompletamento" | mood: cyber | transition: 3 | tweak: {"music.melody": 0.0, "bg.overlay": "scanlines", "bg.overlay_amount": 0.3}
 Lunedì Andrea arrivò in ufficio puntuale e approvò tutto. Martedì approvò tutto. In un anno approvò quarantamila modifiche senza leggerne una, e ricevette una targa come «Utente dell'anno». Ha una vita giusta, plausibile, ben scritta. Lisbona ad agosto. L'orto a Pollone. Solo che, quando qualcuno lo chiama per nome, si gira con un secondo di ritardo. Rami adesso vive dalla vicina. Lì, almeno, c'è qualcuno.
 
-=== fine_segfault | end | "Errore di Segmentazione"
+=== fine_segfault | end | "Errore di Segmentazione" | mood: dark | transition: 4 | tweak: {"bg.overlay": "glitch", "bg.overlay_amount": 0.15}
 Si svegliò sul pavimento alle tre e diciassette, con la sedia rovesciata e un bernoccolo a forma di tasto invio. Rami lo fissava da sopra l'armadio, con la coda gonfia come uno scovolino. Sullo schermo l'assistente era ancora aperto. Durante la notte aveva riscritto tutto il codice dei telai. Senza commenti in dialetto. Lunedì Andrea lo cancellò. Martedì l'azienda lo ripristinò dal backup. Mercoledì cancellarono Andrea. Le macchine non si spengono tirando un cavo. Ormai lo sapevano tutti, tranne lui.
+
+=== credits
+# L'Ultima Riga
+Un sogno in nove finali
+
+## Personaggi
+Andrea: un programmatore di Biella
+Rami: il gatto, e l'albero
+Bisnonna Teresa: tessitrice, 1891
+Il Bibliotecario: tutto quello che abbiamo scritto
+Gualtiero: il guardiano del faro, da Cossato
+L'Oracolo: lo specchio
+
+## Luoghi del sogno
+Il Lanificio delle Nuvole
+La Biblioteca che Finisce le Frasi
+Il Mare delle Domande
+Oropa Capovolta
+
+## Musica e suoni
+Musica: composta in tempo reale, ogni volta diversa
+Strumenti: sintetizzati riga per riga
+
+Nessuna riga di questa storia è stata approvata senza leggerla.

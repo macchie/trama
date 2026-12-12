@@ -110,6 +110,17 @@ Project changes, new moods and sound names are saved in `res://trama_moods.json`
 No audio or image files are needed: everything except your own tracks is generated in real
 time.
 
+## Title screen and credits
+- **Title screen atmosphere:** select the **Start** node and pick a mood (plus any setting)
+  in its *Title screen atmosphere* panel, like a scene. Default: calm.
+- **Credits:** written once, on the Start node (or **Story ▸ Credits…**): `# Big title`,
+  `## Section`, `Role: Name` (two columns), plain lines. After an ending the player gets a
+  **Credits** button that rolls them; the title screen has one too.
+- **A different look for every ending:** each **Ending** node has its own atmosphere
+  (*Ending & credits atmosphere*: mood, settings, transition), used by its ending screen and
+  its credits; "keep the last scene's" by default. Untick *Roll the credits after this
+  ending* for endings (dead ends, say) that shouldn't show them.
+
 ## Story library (several stories in one game)
 `TramaLibrary` is a ready-made main menu for a game with more than one story: a digital
 shelf of interactive stories. It is neutral on purpose: it doesn't use the stories' moods,
@@ -175,7 +186,8 @@ registers it in Project Settings. Re-exporting keeps existing translations and m
 lines as `changed` in the `_status` column. Players choose the language in Settings.
 
 ## Player features
-Title screen (Continue / New / Load / Settings), typewriter text with character colours and
+Title screen (Continue / New / Load / Settings / Credits) with its own atmosphere (the
+Start node's mood), rolling credits after the endings, typewriter text with character colours and
 voice blips, rewind (wheel up / Backspace), history (H), auto (A), skip read text (Ctrl),
 6 save slots + quick save (F5/F9) + autosave, settings (text speed/size, volumes, high-contrast
 box, read aloud via text-to-speech, fullscreen, language), timed choices, ending screen and

@@ -33,6 +33,11 @@ var locale: String = "en"
 var description: String = ""
 ## Optional cover image (res:// path) for a story library card.
 var cover: String = ""
+## Credits, written once for the whole story and rolled after the endings
+## (each ending picks the mood). One entry per line: "# Big title",
+## "## Section", "Role: Name" (shown in two columns), plain text, or an
+## empty line for space.
+var credits: String = ""
 var variables: Array = []   # [{name, type, default}]
 var characters: Array = []  # [{id, name, color, blip}]
 var frames: Array = []      # editor comment frames [{id, title, pos, size, color, nodes}]
@@ -65,7 +70,8 @@ static func create_default() -> TramaStory:
 static func make_node(type: String) -> Dictionary:
 	match type:
 		"start":
-			return {"type": "start", "title": "My Story", "next": ""}
+			# mood: atmosphere of the title screen ("" = calm)
+			return {"type": "start", "title": "My Story", "mood": "", "mood_override": {}, "transition": -1.0, "next": ""}
 		"scene":
 			return {"type": "scene", "title": "", "mood": "", "mood_override": {}, "transition": -1.0, "lines": [], "next": ""}
 		"choice":
@@ -81,7 +87,9 @@ static func make_node(type: String) -> Dictionary:
 		"return":
 			return {"type": "return"}
 		"end":
-			return {"type": "end", "title": "The End", "text": ""}
+			# mood: atmosphere of this ending's screen and of the credits
+			# ("" = keep the last scene's); credits: roll the story's credits
+			return {"type": "end", "title": "The End", "text": "", "mood": "", "mood_override": {}, "transition": -1.0, "credits": true}
 	return {}
 
 
@@ -319,6 +327,8 @@ func to_dict() -> Dictionary:
 		out["description"] = description
 	if cover != "":
 		out["cover"] = cover
+	if credits != "":
+		out["credits"] = credits
 	out.merge({"variables": variables, "characters": characters, "frames": frames, "nodes": arr})
 	return out
 
@@ -331,6 +341,7 @@ static func from_dict(data: Dictionary) -> TramaStory:
 	s.locale = data.get("locale", "en")
 	s.description = str(data.get("description", ""))
 	s.cover = str(data.get("cover", ""))
+	s.credits = str(data.get("credits", ""))
 	s.characters = data.get("characters", [])
 	s.frames = data.get("frames", [])
 	for n in data.get("nodes", []):
@@ -440,6 +451,14 @@ func validate(resolve: Callable = Callable()) -> Array:
 						add.call(id, "Nothing to continue with after the call returns.")
 					_:
 						add.call(id, "Has no next node.")
+		if t in ["scene", "start", "end"]:
+			if d.get("mood", "") != "" and not TramaMoods.names().has(d["mood"]):
+				add.call(id, "Unknown mood '%s'." % d["mood"])
+			var ov: Dictionary = d.get("mood_override", {})
+			for key in ov:
+				var err := TramaMoods.check_value(key, ov[key])
+				if err != "":
+					add.call(id, "Atmosphere: " + err)
 		match t:
 			"choice":
 				if d["options"].is_empty():
@@ -468,13 +487,6 @@ func validate(resolve: Callable = Callable()) -> Array:
 							add.call(id, "%s  (%s)" % [err, tx])
 					elif is_text_line(tx):
 						_check_interp(add, id, tx, names)
-				if d.get("mood", "") != "" and not TramaMoods.names().has(d["mood"]):
-					add.call(id, "Unknown mood '%s'." % d["mood"])
-				var ov: Dictionary = d.get("mood_override", {})
-				for key in ov:
-					var err := TramaMoods.check_value(key, ov[key])
-					if err != "":
-						add.call(id, "Atmosphere: " + err)
 			"jump", "call":
 				var target_story := self
 				if str(d.get("story", "")) != "":

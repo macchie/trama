@@ -70,6 +70,15 @@ In the text format the same data is the `transition:` and `tweak:` header fields
 
 ---
 
+### Title screen and endings
+
+The **Start** node and every **Ending** node have the same Atmosphere panel:
+
+- Start: the **title screen's** atmosphere (calm when no mood is picked).
+- Ending: the atmosphere of that **ending's screen and of the credits** rolled after it
+  ("keep the last scene's" by default). The credits are written once for the story, so each
+  ending changes only how they look and sound.
+
 ## 3. Moods (the Moods tab)
 
 - Pick a mood to edit it with a live preview. Built-in moods can be changed: only the

@@ -37,6 +37,7 @@ func build(d: Dictionary) -> GraphNode:
 	match type:
 		"start":
 			gn.add_child(row("Title", line_edit(d, "title", "Story title")))
+			gn.add_child(row("Menu mood", mood_picker(d, "(calm)")))
 			var n: int = ed.story.variables.size()
 			gn.add_child(hint("%d variable%s  ·  edit in the Variables tab" % [n, "" if n == 1 else "s"]))
 			gn.set_slot(0, false, 0, col_in, true, 0, col_out)
@@ -116,6 +117,9 @@ func build(d: Dictionary) -> GraphNode:
 			gn.set_slot(0, true, 0, col_in, false, 0, col_out)
 		"end":
 			gn.add_child(line_edit(d, "title", "Ending title"))
+			gn.add_child(row("Mood", mood_picker(d, "(keep the scene's)")))
+			if not bool(d.get("credits", true)):
+				gn.add_child(hint("no credits for this ending"))
 			gn.add_child(preview(d))
 			gn.set_slot(0, true, 0, col_in, false, 0, col_out)
 	return gn
@@ -236,17 +240,19 @@ func line_edit(data: Dictionary, key: String, placeholder: String, action := "")
 	return le
 
 
-func mood_picker(d: Dictionary) -> OptionButton:
+func mood_picker(d: Dictionary, empty_label := "(keep current)") -> OptionButton:
 	var ob := OptionButton.new()
 	var names := TramaMoods.names()
-	ob.add_item("(keep current)")
+	ob.add_item(empty_label)
 	for n in names:
 		ob.add_item(n)
 	var idx := names.find(d.get("mood", ""))
 	ob.select(idx + 1 if idx >= 0 else 0)
 	ob.item_selected.connect(func(i):
 		d["mood"] = "" if i == 0 else names[i - 1]
-		ed.commit("Change mood"))
+		ed.commit("Change mood")
+		if ed.side and ed.side.has_method("show_node") and ed.side._shown == d.get("id", ""):
+			ed.side.show_node.call_deferred(d["id"]))
 	return ob
 
 

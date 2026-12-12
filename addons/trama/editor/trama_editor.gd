@@ -288,8 +288,9 @@ func build_scene_extras(d: Dictionary, box: VBoxContainer) -> void:
 	if not d.has("mood_override"):
 		d["mood_override"] = {}
 	var ov: Dictionary = d["mood_override"]
+	var kind: String = d.get("type", "scene")
 	var head := Label.new()
-	head.text = "ATMOSPHERE"
+	head.text = {"start": "TITLE SCREEN ATMOSPHERE", "end": "ENDING & CREDITS ATMOSPHERE"}.get(kind, "ATMOSPHERE")
 	head.modulate.a = 0.6
 	box.add_child(head)
 
@@ -301,7 +302,7 @@ func build_scene_extras(d: Dictionary, box: VBoxContainer) -> void:
 	grid.add_child(ml)
 	var mood_pick := OptionButton.new()
 	mood_pick.size_flags_horizontal = SIZE_EXPAND_FILL
-	mood_pick.add_item("(keep current: add to the previous scene)")
+	mood_pick.add_item({"start": "(default: calm)", "end": "(keep the last scene's)"}.get(kind, "(keep current: add to the previous scene)"))
 	var names := TramaMoods.names()
 	for n in names:
 		mood_pick.add_item(n)
@@ -345,11 +346,15 @@ func build_scene_extras(d: Dictionary, box: VBoxContainer) -> void:
 		return TramaMoods.get_preset(base_mood.call(), ov)
 	var refresh := func():
 		var n := ov.size()
-		if d.get("mood", "") == "":
-			summary.text = ("Keeps the previous scene's atmosphere" + (", changing %d setting%s." % [n, "" if n == 1 else "s"] if n > 0 else " unchanged.")
+		var what: String = {"start": "the title screen", "end": "this ending"}.get(kind, "this scene")
+		if d.get("mood", "") == "" and kind == "start":
+			summary.text = "Calm" + (", with %d setting%s changed." % [n, "" if n == 1 else "s"] if n > 0 else ".")
+		elif d.get("mood", "") == "":
+			summary.text = ("Keeps the %s atmosphere" % ("last scene's" if kind == "end" else "previous scene's")
+				+ (", changing %d setting%s." % [n, "" if n == 1 else "s"] if n > 0 else " unchanged.")
 				+ " Preview shown on top of 'calm'.")
 		else:
-			summary.text = "Mood '%s'%s." % [d["mood"], " with %d setting%s changed for this scene" % [n, "" if n == 1 else "s"] if n > 0 else ", unchanged"]
+			summary.text = "Mood '%s'%s." % [d["mood"], " with %d setting%s changed for %s" % [n, "" if n == 1 else "s", what] if n > 0 else ", unchanged"]
 		reset_all.disabled = n == 0
 		preview.show_preset(effective.call())
 		refresh_preview(d["id"])
@@ -451,6 +456,7 @@ func _build_toolbar() -> void:
 	sm.add_item("Story Language…", 3)
 	sm.add_item("Library Description…", 5)
 	sm.add_item("Library Cover Image…", 6)
+	sm.add_item("Credits…", 7)
 	sm.add_separator()
 	sm.add_item("Export Web Build", 4)
 	sm.id_pressed.connect(_on_story_menu)
@@ -1037,6 +1043,11 @@ func _on_story_menu(id: int) -> void:
 			_ask("A short description shown on this story's card in a story library (TramaLibrary). One or two sentences.", story.description, func(t):
 				story.description = t.strip_edges()
 				commit("Set library description"))
+		7:
+			# the credits are edited on the Start node, with the title screen's mood
+			var sid := story.get_start_id()
+			_select(sid)
+			side.current_tab = 0
 		6:
 			_ask("Cover image for this story's card in a story library (a res:// path to a PNG, JPG or WebP; about 3:2). Leave empty for a generated cover.", story.cover, func(t):
 				var p: String = str(t).strip_edges()

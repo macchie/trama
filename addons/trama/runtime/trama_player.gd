@@ -42,7 +42,7 @@ const UI := {
 		"Solid text box (high contrast)": "Riquadro pieno (alto contrasto)",
 		"Read text aloud": "Leggi il testo ad alta voce", " (no voices found)": " (nessuna voce trovata)",
 		"Fullscreen": "Schermo intero", "Language": "Lingua", "(default)": "(predefinita)", "Error": "Errore",
-		"Library": "Biblioteca", "Back to library": "Torna alla biblioteca",
+		"Library": "Biblioteca", "Back to library": "Torna alla biblioteca", "Credits": "Titoli di coda",
 	},
 }
 
@@ -138,6 +138,12 @@ var _flash: ColorRect
 var _fade: ColorRect
 var _chapter: Label
 var _auto_btn: Button
+var _credits_layer: Control
+var _credits_box: VBoxContainer
+var _credits_tween: Tween
+var _credits_from := ""
+var _credits_title_btn: Button
+var _credits_end_btn: Button
 var _skip_btn: Button
 
 
@@ -229,6 +235,12 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _state == "credits":
+		var click: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+		if click or event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			_end_credits()
+		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if not _overlay_hidden():
@@ -376,6 +388,7 @@ func _exit() -> void:
 func _show_title() -> void:
 	_state = "title"
 	_close_overlay()
+	_credits_layer.hide()
 	_title_layer.show()
 	_game_layer.hide()
 	_end_layer.hide()
@@ -386,8 +399,12 @@ func _show_title() -> void:
 	var total := _all_endings().size()
 	_endings_label.text = _t("Endings discovered: %d / %d") % [found, total] if total > 0 else ""
 	_continue_btn.visible = _has_save()
+	_credits_title_btn.visible = _credits_text() != ""
 	(_continue_btn if _continue_btn.visible else _title_layer.find_child("NewGame", true, false)).grab_focus()
-	_apply_mood("calm")
+	# the title screen's atmosphere is the Start node's (calm if it has none)
+	var st: Dictionary = story.nodes.get(story.get_start_id(), {})
+	var m := str(st.get("mood", ""))
+	_apply_mood(m if TramaMoods.names().has(m) else "calm", false, st.get("mood_override", {}), float(st.get("transition", -1.0)))
 
 
 func _begin(from_id := "", overrides := {}) -> void:
@@ -401,6 +418,7 @@ func _enter_game() -> void:
 	_end_layer.hide()
 	_game_layer.show()
 	_close_overlay()
+	_credits_layer.hide()
 	_queue.clear()
 	_blocked = ""
 	_rewind.clear()
@@ -575,7 +593,107 @@ func _on_end(id: String, title: String, text: String) -> void:
 	_end_kicker.text = _t("ENDING  ·  %d / %d discovered") % [found, _all_endings().size()] if id != "" else _t("THE END")
 	_end_title.text = _t(title) if title == "The End" else title
 	_end_text.text = text
-	_end_layer.find_child("BackBtn", true, false).grab_focus()
+	var node: Dictionary = runner.cur.nodes.get(id, {}) if runner.cur else {}
+	_credits_end_btn.visible = _credits_text() != "" and bool(node.get("credits", true))
+	(_credits_end_btn if _credits_end_btn.visible else _end_layer.find_child("BackBtn", true, false)).grab_focus()
+
+
+# --- credits ----------------------------------------------------------------------------
+
+## The story's credits (the main file's; a chapter file's if the main has none).
+func _credits_text() -> String:
+	if story and story.credits.strip_edges() != "":
+		return story.credits
+	if runner and runner.cur and runner.cur.credits.strip_edges() != "":
+		return runner.cur.credits
+	return ""
+
+
+## Rolls the credits over the current atmosphere (the ending's, or the title
+## screen's). from: "end" or "title" (where to go back afterwards).
+func _roll_credits(from: String) -> void:
+	var text := _credits_text()
+	if text == "":
+		return
+	_credits_from = from
+	_state = "credits"
+	_close_overlay()
+	_title_layer.hide()
+	_end_layer.hide()
+	for c in _credits_box.get_children():
+		c.queue_free()
+	var width := minf(720.0, _ui["w"] - 2.0 * _ui["margin"])
+	_credits_box.custom_minimum_size.x = width
+	for raw in text.split("\n"):
+		_credits_box.add_child(_credit_line(raw.strip_edges(), width))
+	_credits_box.add_child(_spacer(40))
+	_credits_layer.show()
+	_credits_layer.modulate.a = 0.0
+	_credits_box.position = Vector2((_ui["w"] - width) / 2.0, _ui["h"])
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if _state != "credits":
+		return
+	var h := _credits_box.get_combined_minimum_size().y
+	_credits_box.size.y = h
+	var secs: float = (h + float(_ui["h"])) / 42.0  # about 42 px per second
+	create_tween().tween_property(_credits_layer, "modulate:a", 1.0, 0.6)
+	_credits_tween = create_tween()
+	_credits_tween.tween_property(_credits_box, "position:y", -h, secs)
+	_credits_tween.finished.connect(_end_credits)
+
+
+## One credits line: "# Big title", "## Section", "Role: Name", text, or
+## an empty line (space).
+func _credit_line(line: String, width: float) -> Control:
+	if line == "":
+		return _spacer(28)
+	if line.begins_with("## "):
+		var h2 := _label(line.substr(3).to_upper(), 16, HORIZONTAL_ALIGNMENT_CENTER)
+		h2.modulate.a = 0.6
+		var v := VBoxContainer.new()
+		v.mouse_filter = MOUSE_FILTER_IGNORE
+		v.add_child(_spacer(18))
+		v.add_child(h2)
+		return v
+	if line.begins_with("# "):
+		var h1 := _label(line.substr(2), 44, HORIZONTAL_ALIGNMENT_CENTER)
+		h1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		h1.custom_minimum_size.x = width
+		return h1
+	var colon := line.find(": ")
+	if colon > 0 and colon < 40:
+		var row := HBoxContainer.new()
+		row.mouse_filter = MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", 24)
+		var role := _label(line.substr(0, colon), 20, HORIZONTAL_ALIGNMENT_RIGHT)
+		role.modulate.a = 0.6
+		role.size_flags_horizontal = SIZE_EXPAND_FILL
+		role.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var who := _label(line.substr(colon + 2), 20, HORIZONTAL_ALIGNMENT_LEFT)
+		who.size_flags_horizontal = SIZE_EXPAND_FILL
+		who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(role)
+		row.add_child(who)
+		return row
+	var l := _label(line, 22, HORIZONTAL_ALIGNMENT_CENTER)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = width
+	return l
+
+
+func _end_credits() -> void:
+	if _state != "credits":
+		return
+	if _credits_tween and _credits_tween.is_valid():
+		_credits_tween.kill()
+	_credits_layer.hide()
+	if _credits_from == "end":
+		_state = "end"
+		_end_layer.show()
+		_end_layer.find_child("BackBtn", true, false).grab_focus()
+	else:
+		_show_title()
 
 
 func _show_error(msg: String) -> void:
@@ -1213,6 +1331,8 @@ func _build_ui() -> void:
 	tv.add_child(ng)
 	tv.add_child(_menu_button("Load", _show_slots.bind(false)))
 	tv.add_child(_menu_button("Settings", _show_settings))
+	_credits_title_btn = _menu_button("Credits", _roll_credits.bind("title"))
+	tv.add_child(_credits_title_btn)
 	if exit_button:
 		tv.add_child(_menu_button("Library", _exit))
 	elif not OS.has_feature("web"):  # browsers can't be closed by the game
@@ -1331,6 +1451,9 @@ func _build_ui() -> void:
 	_end_text.custom_minimum_size.x = 720
 	ev.add_child(_end_text)
 	ev.add_child(_spacer(24))
+	_credits_end_btn = _menu_button("Credits", _roll_credits.bind("end"))
+	_credits_end_btn.size_flags_horizontal = SIZE_SHRINK_CENTER
+	ev.add_child(_credits_end_btn)
 	var back := _menu_button("Back to title", _show_title)
 	back.name = "BackBtn"
 	back.size_flags_horizontal = SIZE_SHRINK_CENTER
@@ -1339,6 +1462,18 @@ func _build_ui() -> void:
 		var lib := _menu_button("Back to library", _exit)
 		lib.size_flags_horizontal = SIZE_SHRINK_CENTER
 		ev.add_child(lib)
+
+	# Credits: a column of text that rolls up the screen
+	_credits_layer = Control.new()
+	_full(_credits_layer)
+	_credits_layer.clip_contents = true
+	_credits_layer.mouse_filter = MOUSE_FILTER_IGNORE
+	_credits_layer.hide()
+	add_child(_credits_layer)
+	_credits_box = VBoxContainer.new()
+	_credits_box.add_theme_constant_override("separation", 8)
+	_credits_box.mouse_filter = MOUSE_FILTER_IGNORE
+	_credits_layer.add_child(_credits_box)
 
 	# Effects
 	_flash = ColorRect.new()

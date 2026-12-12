@@ -37,11 +37,21 @@ extends RefCounted
 ##   === elsewhere | jump: res://chapter2.json
 ##   === back | return
 ##
-##   === good_end | end | "The Light Holds"
+##   === good_end | end | "The Light Holds" | mood: joyful
 ##   Epilogue text, any number of lines.
 ##
 ## Optional per-node fields: "at: x,y" (canvas position), "tweak: {json}"
-## (scene atmosphere overrides, dotted keys), "transition: 3" (seconds).
+## (atmosphere overrides, dotted keys), "transition: 3" (seconds); "mood:",
+## "tweak:" and "transition:" also work on start (the title screen) and end
+## (the ending screen and its credits) nodes; "credits: off" on an end skips
+## the credits for that ending.
+##
+## The credits are written once, in a block at the end of the file:
+##   === credits
+##   # The Last Light
+##   ## Story
+##   Writing: Ada
+##   Thanks for playing.
 ## Trailing "#id:xxxx" tags keep line/option ids stable; lines without one
 ## get a new id. Nodes without "at:" are laid out automatically.
 
@@ -76,17 +86,20 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 					target += (" @ " if target != "" else "@ ") + str(d["target"])
 				head.append(d["type"] + (": " + target if target != "" else ""))
 			_: head.append(d["type"])
-		if d["type"] == "scene" and str(d.get("mood", "")) != "":
+		var atmo: bool = d["type"] in ["scene", "start", "end"]
+		if atmo and str(d.get("mood", "")) != "":
 			head.append("mood: " + d["mood"])
 		var title := str(d.get("prompt", "")) if d["type"] == "choice" else str(d.get("title", ""))
 		if title != "" and d["type"] in ["scene", "choice", "end", "start"]:
 			head.append(JSON.stringify(title))
 		if d["type"] == "choice" and float(d.get("timeout", 0.0)) > 0.0:
 			head.append("timeout: %s -> %d" % [str(d["timeout"]), int(d.get("timeout_option", 0)) + 1])
-		if d["type"] == "scene" and float(d.get("transition", -1.0)) >= 0.0:
+		if atmo and float(d.get("transition", -1.0)) >= 0.0:
 			head.append("transition: " + str(d["transition"]))
-		if d["type"] == "scene" and not d.get("mood_override", {}).is_empty():
+		if atmo and not d.get("mood_override", {}).is_empty():
 			head.append("tweak: " + JSON.stringify(d["mood_override"]))
+		if d["type"] == "end" and not bool(d.get("credits", true)):
+			head.append("credits: off")
 		if include_pos:
 			var p := TramaStory.get_pos(d)
 			head.append("at: %d,%d" % [int(p.x), int(p.y)])
@@ -121,6 +134,10 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 			"end":
 				if str(d.get("text", "")) != "":
 					out.append(d["text"])
+	if s.credits.strip_edges() != "":
+		out.append("")
+		out.append("=== credits")
+		out.append(s.credits.strip_edges())
 	return "\n".join(out) + "\n"
 
 
@@ -140,6 +157,8 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 	var lines := text.replace("\r", "").split("\n")
 	var placed := {}
 	var skipping := false
+	var in_credits := false
+	var credits := PackedStringArray()
 	for n in lines.size():
 		var raw: String = lines[n]
 		var line := raw.strip_edges()
@@ -147,6 +166,12 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 			if not cur.is_empty():
 				_finish_node(s, cur, body, errors)
 			body.clear()
+			# the story's credits: "=== credits", then the lines as they are
+			in_credits = line.substr(4).strip_edges() in ["credits", "credits | credits"]
+			if in_credits:
+				cur = {}
+				skipping = false
+				continue
 			cur = _parse_header(line.substr(4), n + 1, errors)
 			skipping = cur.is_empty()
 			if cur.is_empty():
@@ -160,6 +185,9 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 				placed[cur["id"]] = true
 			cur.erase("_at")
 			s.nodes[cur["id"]] = cur
+			continue
+		if in_credits:
+			credits.append(line)
 			continue
 		if skipping:
 			continue
@@ -197,6 +225,7 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 		body.append(raw)
 	if not cur.is_empty():
 		_finish_node(s, cur, body, errors)
+	s.credits = "\n".join(credits).strip_edges()
 	if s.get_start_id() == "":
 		var st := s.add_node("start", Vector2.ZERO)
 		errors.append("No start node: added '%s'." % st["id"])
@@ -247,6 +276,8 @@ static func _parse_header(h: String, line_no: int, errors: Array) -> Dictionary:
 			var tv := p.substr(8).split("->")
 			d["timeout"] = tv[0].strip_edges().to_float()
 			d["timeout_option"] = max(0, tv[1].strip_edges().to_int() - 1) if tv.size() > 1 else 0
+		elif p.begins_with("credits:"):
+			d["credits"] = not (p.substr(8).strip_edges().to_lower() in ["off", "no", "false", "0"])
 		elif p.begins_with("transition:"):
 			var tv := p.substr(11).strip_edges()
 			if tv.is_valid_float():

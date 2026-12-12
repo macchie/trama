@@ -224,6 +224,7 @@ func _goto(id: String) -> void:
 				_show_choice(d)
 				return
 			"end":
+				_node_atmosphere(d)
 				_finish(id, _tr("title", d.get("title", ""), d), _tr("text", d.get("text", ""), d))
 				return
 			_:
@@ -237,6 +238,18 @@ func _goto(id: String) -> void:
 ##  - "keep current" -> keep everything from before, adding the scene's
 ##                      overrides on top (empty = no change at all)
 func _enter_scene(d: Dictionary) -> void:
+	_node_atmosphere(d)
+	_lines = d.get("lines", [])
+	_line_i = 0
+	_shown_i = 0
+	scene_entered.emit(current, _tr("title", d.get("title", ""), d))
+	advance()
+
+
+## Applies a scene's or an ending's atmosphere: a mood replaces the
+## atmosphere (mood + the node's overrides); no mood keeps the current one,
+## with the node's overrides added on top.
+func _node_atmosphere(d: Dictionary) -> void:
 	var m: String = d.get("mood", "")
 	var ov: Dictionary = d.get("mood_override", {})
 	var t := float(d.get("transition", -1.0))
@@ -251,11 +264,6 @@ func _enter_scene(d: Dictionary) -> void:
 		mood = m
 		mood_override = ov.duplicate()
 		_emit_mood(t)
-	_lines = d.get("lines", [])
-	_line_i = 0
-	_shown_i = 0
-	scene_entered.emit(current, _tr("title", d.get("title", ""), d))
-	advance()
 
 
 func _show_choice(d: Dictionary) -> void:
