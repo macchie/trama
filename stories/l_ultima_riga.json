@@ -1,7 +1,7 @@
 {
 	"format": "trama",
 	"version": 2,
-	"uid": "prx8nokl",
+	"uid": "gk13jf0a",
 	"locale": "it",
 	"description": "La sera in cui un'intelligenza artificiale prende il suo posto, Andrea si addormenta sulla tastiera. Un viaggio onirico con il gatto Rami, alla ricerca di uno scopo.",
 	"credits": "# L'Ultima Riga\nUn sogno in nove finali\n\n## Personaggi\nAndrea: un programmatore di Biella\nRami: il gatto, e l'albero\nBisnonna Teresa: tessitrice, 1891\nIl Bibliotecario: tutto quello che abbiamo scritto\nGualtiero: il guardiano del faro, da Cossato\nL'Oracolo: lo specchio\n\n## Luoghi del sogno\nIl Lanificio delle Nuvole\nLa Biblioteca che Finisce le Frasi\nIl Mare delle Domande\nOropa Capovolta\n\n## Musica e suoni\nMusica: composta in tempo reale, ogni volta diversa\nStrumenti: sintetizzati riga per riga\n\nNessuna riga di questa storia è stata approvata senza leggerla.",
@@ -101,16 +101,157 @@
 			"blip": 56
 		}
 	],
-	"frames": [],
+	"frames": [
+		{
+			"title": "Biella, novembre",
+			"color": "#3a4a5a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"prologo",
+				"scelta_sera",
+				"prova_assistente",
+				"ripicca",
+				"carezza",
+				"addormentarsi"
+			],
+			"id": "frame_1"
+		},
+		{
+			"title": "Il cielo a quadretti",
+			"color": "#4a3a5a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"soglia",
+				"albero",
+				"ritorno",
+				"rami_sceglie",
+				"sveglia_presto"
+			],
+			"id": "frame_2"
+		},
+		{
+			"title": "Il Lanificio delle Nuvole",
+			"color": "#3a5a4a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"lanificio",
+				"lanificio_scelta",
+				"tessere",
+				"teresa_odio",
+				"luddista"
+			],
+			"id": "frame_3"
+		},
+		{
+			"title": "La Biblioteca",
+			"color": "#5a4a3a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"biblioteca",
+				"biblioteca_scelta",
+				"autocompleto",
+				"frase_sbagliata",
+				"chi_scrive"
+			],
+			"id": "frame_4"
+		},
+		{
+			"title": "Il Mare delle Domande",
+			"color": "#3a5a5a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"mare",
+				"mare_scelta",
+				"rispondere",
+				"mare_dopo",
+				"voce_risponde",
+				"sonno_lungo"
+			],
+			"id": "frame_5"
+		},
+		{
+			"title": "Oropa Capovolta",
+			"color": "#5a3a4a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"oropa",
+				"oracolo_check",
+				"nome_perso",
+				"filo_check",
+				"filo_salva",
+				"autocompletamento",
+				"oracolo",
+				"oracolo_scelta",
+				"oracolo_decide",
+				"spegnere",
+				"spegnere_check",
+				"cavo_filo",
+				"crollo",
+				"a_cosa_servo"
+			],
+			"id": "frame_6"
+		},
+		{
+			"title": "Il risveglio",
+			"color": "#3a4a5a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"risveglio",
+				"epi_tessitore",
+				"epi_artigiano",
+				"epi_guardiano",
+				"epi_rami"
+			],
+			"id": "frame_7"
+		},
+		{
+			"title": "Finali",
+			"color": "#4a3a5a",
+			"pos": [
+				0,
+				0
+			],
+			"nodes": [
+				"fine_tessitore",
+				"fine_artigiano",
+				"fine_guardiano",
+				"fine_rami",
+				"fine_gatto",
+				"fine_317",
+				"fine_sonno",
+				"fine_autocompletamento",
+				"fine_segfault"
+			],
+			"id": "frame_8"
+		}
+	],
 	"nodes": [
 		{
 			"type": "scene",
 			"title": "A cosa servo",
-			"mood": "dream",
+			"mood": "space",
 			"mood_override": {
-				"bg.style": "aurora",
-				"bg.overlay": "stars",
-				"bg.overlay_amount": 0.6,
 				"fx.reverb": 0.4,
 				"music.melody_wave": "flute",
 				"music.pad_wave": "strings"
@@ -118,63 +259,63 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "w7ogcr",
+					"id": "1z19oc",
 					"text": "@fx reset 3"
 				},
 				{
-					"id": "akwc1b",
+					"id": "zr2f7g",
 					"text": "@music tempo 60 3"
 				},
 				{
-					"id": "p1ztus",
+					"id": "ma3izl",
 					"text": "Andrea: Allora io a cosa servo?"
 				},
 				{
-					"id": "v3lyps",
+					"id": "i73zu9",
 					"text": "L'Oracolo, per la prima volta, non rispose subito."
 				},
 				{
-					"id": "pvuakl",
+					"id": "f0jymp",
 					"text": "@wait 1.5"
 				},
 				{
-					"id": "83o20v",
+					"id": "5bz8wq",
 					"text": "Oracolo: Posso dirti cosa fai. Quante righe, quanti errori, quante ore. Posso farlo anch'io, più in fretta."
 				},
 				{
-					"id": "gtb721",
+					"id": "4059rt",
 					"text": "Oracolo: A cosa servi, no. Quello non è nei miei dati. Non l'hai mai scritto da nessuna parte."
 				},
 				{
-					"id": "g5uaki",
+					"id": "6m9mz5",
 					"text": "Rami: Te l'avevo detto. Le domande grosse non stanno nelle bottiglie."
 				},
 				{
-					"id": "rjfqch",
+					"id": "oc59s4",
 					"text": "@tweak bg.overlay2 sparkles 4"
 				},
 				{
-					"id": "qer5yc",
+					"id": "tzoehb",
 					"text": "@music scale major 4"
 				},
 				{
-					"id": "lywan8",
+					"id": "iyrnm7",
 					"text": "Il Santuario cominciò a raddrizzarsi, piano, come una barca che ritrova l'equilibrio. I pellegrini posarono le borse e si fermarono, finalmente, a guardare la pianura."
 				},
 				{
-					"id": "9zmoyp",
+					"id": "lqqinp",
 					"text": "@sfx bell 0.6 0.9"
 				},
 				{
-					"id": "pyxg9i",
+					"id": "l3o8e5",
 					"text": "Il sogno si faceva sottile. Dietro il cielo a quadretti Andrea sentiva la sveglia del telefono, il termosifone, la nebbia."
 				}
 			],
 			"next": "risveglio",
 			"id": "a_cosa_servo",
 			"pos": [
-				4840.0,
-				1200.0
+				1840.0,
+				8018.0
 			]
 		},
 		{
@@ -185,27 +326,27 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "r1w2nh",
+					"id": "mv33wl",
 					"text": "@music volume 0.2 3"
 				},
 				{
-					"id": "dyqcei",
+					"id": "iu3ti8",
 					"text": "Andrea chiuse gli occhi. Solo un momento."
 				},
 				{
-					"id": "cgcqv7",
+					"id": "qglmq4",
 					"text": "Solo un momento."
 				},
 				{
-					"id": "wop926",
+					"id": "r5ej3c",
 					"text": "@fade out 2"
 				}
 			],
 			"next": "soglia",
 			"id": "addormentarsi",
 			"pos": [
-				1760.0,
-				0.0
+				1380.0,
+				350.0
 			]
 		},
 		{
@@ -215,37 +356,37 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "hdlllm",
+					"id": "lo8293",
 					"text": "Il ramo di lana, che profuma di pecora bagnata",
 					"cond": "not visto_lanificio",
 					"next": "lanificio"
 				},
 				{
-					"id": "s1gwre",
+					"id": "kc097h",
 					"text": "Il ramo di carta, che fruscia come un libro aperto",
 					"cond": "not visto_biblioteca",
 					"next": "biblioteca"
 				},
 				{
-					"id": "vtb1zw",
+					"id": "z0i3g9",
 					"text": "Il ramo di sale, che gocciola acqua di mare",
 					"cond": "not visto_mare",
 					"next": "mare"
 				},
 				{
-					"id": "xuuaes",
+					"id": "ip3uhg",
 					"text": "Il ramo più alto, quello che cresce all'ingiù",
 					"cond": "mondi >= 2",
 					"next": "oropa"
 				},
 				{
-					"id": "uq8296",
+					"id": "fuwfnm",
 					"text": "Chiedere a Rami di scegliere al posto tuo",
 					"cond": "",
 					"next": "rami_sceglie"
 				},
 				{
-					"id": "3cq7sa",
+					"id": "k908b1",
 					"text": "Svegliarsi. Basta, sono solo sogni.",
 					"cond": "",
 					"next": "sveglia_presto"
@@ -253,8 +394,8 @@
 			],
 			"id": "albero",
 			"pos": [
-				2640.0,
-				0.0
+				460.0,
+				1662.0
 			]
 		},
 		{
@@ -271,35 +412,35 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "w0i3vb",
+					"id": "lh6jon",
 					"text": "@fx reset 2"
 				},
 				{
-					"id": "emslpo",
+					"id": "bod67v",
 					"text": "@sfx ding"
 				},
 				{
-					"id": "klea1x",
+					"id": "qzblrk",
 					"text": "Oracolo: Non si preoccupi. Il nome glielo completiamo noi."
 				},
 				{
-					"id": "hwnu7l",
+					"id": "u2fiol",
 					"text": "Oracolo: Utente. Utente è un bel nome. Corto, universale, senza errori di battitura."
 				},
 				{
-					"id": "bxwjkg",
+					"id": "9798ke",
 					"text": "Rami gli strofinò la testa contro la gamba. Una volta. Poi lo guardò come si guarda un estraneo, e se ne andò."
 				},
 				{
-					"id": "6z32vy",
+					"id": "jukdg8",
 					"text": "@sfx meow 0.6 0.7"
 				}
 			],
 			"next": "fine_autocompletamento",
 			"id": "autocompletamento",
 			"pos": [
-				4840.0,
-				300.0
+				1840.0,
+				6910.0
 			]
 		},
 		{
@@ -316,75 +457,79 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "ymcec8",
+					"id": "rbmfox",
 					"text": "@set nome = false"
 				},
 				{
-					"id": "mfjt03",
+					"id": "d1brrq",
 					"text": "@set apertura += 1"
 				},
 				{
-					"id": "065u37",
+					"id": "22sjjq",
 					"text": "Andrea annuì. La penna sorrise, per quanto può sorridere una penna."
 				},
 				{
-					"id": "tv1o14",
+					"id": "w4eemg",
 					"text": "@sfx page"
 				},
 				{
-					"id": "nngnjv",
+					"id": "71pdur",
 					"text": "Scriveva veloce. Scriveva bene. Andrea si vide promosso, si vide sposato, si vide in vacanza a Lisbona, si vide in pensione con un orto a Pollone."
 				},
 				{
-					"id": "d94vb1",
+					"id": "q994ra",
 					"text": "@sfx page 0.8 1.2"
 				},
 				{
-					"id": "2ga6uh",
+					"id": "g78r43",
+					"text": "@tweak bg.overlay data 2"
+				},
+				{
+					"id": "23hdgq",
 					"text": "Era tutto giusto. Era tutto plausibile. Era la vita che avrebbe scelto chiunque."
 				},
 				{
-					"id": "tumrud",
+					"id": "vthgo2",
 					"text": "@fx slowmo 3"
 				},
 				{
-					"id": "ftc5oi",
+					"id": "wearx2",
 					"text": "Solo che, pagina dopo pagina, il suo nome sulla copertina si faceva più chiaro. Prima grigio. Poi trasparente."
 				},
 				{
-					"id": "ufkbwb",
+					"id": "r4szj9",
 					"text": "@sfx meow 1 0.6"
 				},
 				{
-					"id": "wewxr3",
+					"id": "wcugdu",
 					"text": "Rami soffiò. Non al Bibliotecario. A lui."
 				},
 				{
-					"id": "diht7a",
+					"id": "gnf4ga",
 					"text": "Andrea: Rami? Sono io. Sono..."
 				},
 				{
-					"id": "keriha",
+					"id": "zdf9mk",
 					"text": "Non gli veniva. Aveva il nome sulla punta della lingua, come una password vecchia."
 				},
 				{
-					"id": "cxkmsw",
+					"id": "vabmgi",
 					"text": "@sfx ding"
 				},
 				{
-					"id": "w040nc",
+					"id": "4flsdg",
 					"text": "Bibliotecario: ...il lettore. È il lettore. Prego, si accomodi."
 				},
 				{
-					"id": "xv7obm",
+					"id": "azodie",
 					"text": "@fx reset 2"
 				}
 			],
 			"next": "ritorno",
 			"id": "autocompleto",
 			"pos": [
-				3960.0,
-				900.0
+				920.0,
+				3902.0
 			]
 		},
 		{
@@ -405,95 +550,95 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "mesr55",
+					"id": "lfjnof",
 					"text": "@set visto_biblioteca = true"
 				},
 				{
-					"id": "czj9dl",
+					"id": "2ocnc3",
 					"text": "@set mondi += 1"
 				},
 				{
-					"id": "envl64",
+					"id": "67rjds",
 					"text": "@sfx page"
 				},
 				{
-					"id": "62idl1",
+					"id": "ew32f6",
 					"text": "Il ramo di carta si aprì come un libro, e Andrea ci cadde dentro."
 				},
 				{
-					"id": "3daxkr",
+					"id": "jmg6li",
 					"text": "Scaffali. In alto, in basso, di lato, in diagonale. Scaffali che continuavano anche dove la geometria aveva chiesto di fermarsi."
 				},
 				{
-					"id": "0lpgy1",
+					"id": "99fku6",
 					"text": "I libri si scrivevano da soli. Si sentiva un fruscio continuo, come mille persone che sussurrano la stessa frase con un secondo di anticipo."
 				},
 				{
-					"id": "0rovis",
+					"id": "hfhbfo",
 					"text": "Al bancone c'era il Bibliotecario. Altissimo, sottilissimo, fatto di lettere che si riordinavano di continuo."
 				},
 				{
-					"id": "c82zd7",
+					"id": "37bdbl",
 					"text": "Andrea: Buongiorno, mi scusi, sto cercando..."
 				},
 				{
-					"id": "u9u03k",
+					"id": "zlr6uk",
 					"text": "@sfx ding"
 				},
 				{
-					"id": "udb7cf",
+					"id": "6hqhzu",
 					"text": "Bibliotecario: ...il senso del suo lavoro, un bagno, e il libro con la copertina blu che leggeva a nove anni. Terzo scaffale, quarto piano, ottavo infinito."
 				},
 				{
-					"id": "abvria",
+					"id": "8597ff",
 					"text": "Andrea: Veramente volevo solo..."
 				},
 				{
-					"id": "lh0aha",
+					"id": "utf7vh",
 					"text": "@sfx ding"
 				},
 				{
-					"id": "nafcw9",
+					"id": "1mak9e",
 					"text": "Bibliotecario: ...sapere dove si trova. In biblioteca. Si trova in biblioteca. Prego."
 				},
 				{
-					"id": "wn275j",
+					"id": "kdmy6f",
 					"text": "Andrea: Mi lascerebbe finire una frase?"
 				},
 				{
-					"id": "wu25y3",
+					"id": "xwye73",
 					"text": "@sfx ding"
 				},
 				{
-					"id": "51b7p2",
+					"id": "4vam4n",
 					"text": "Bibliotecario: No. Ma posso finirla meglio di lei, e più in fretta. È il nostro servizio più richiesto."
 				},
 				{
-					"id": "4czi4c",
+					"id": "p58tzr",
 					"text": "Rami salì sul bancone e fece cadere un timbro. Il Bibliotecario non era riuscito a prevederlo, e per un attimo tremolò."
 				},
 				{
-					"id": "n97avh",
+					"id": "fte25q",
 					"text": "@sfx click"
 				},
 				{
-					"id": "3rfjcv",
+					"id": "yr4but",
 					"text": "Bibliotecario: Ah. I gatti. I gatti sono fuori catalogo."
 				},
 				{
-					"id": "ppjkgc",
+					"id": "yjkzcj",
 					"text": "Lo portò davanti a uno scaffale con il suo nome. «La vita di Andrea». Il primo volume era pieno, scritto fitto, con macchie di caffè. Il secondo era bianco."
 				},
 				{
-					"id": "7hshcr",
+					"id": "4gmkib",
 					"text": "Bibliotecario: Il secondo volume possiamo completarlo noi. Stile coerente, nessun errore di battitura, lieto fine garantito."
 				}
 			],
 			"next": "biblioteca_scelta",
 			"id": "biblioteca",
 			"pos": [
-				3080.0,
-				900.0
+				0.0,
+				3902.0
 			]
 		},
 		{
@@ -503,19 +648,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "b64wyl",
+					"id": "domcqi",
 					"text": "Lasciarla scrivere. In fondo scrive meglio di te.",
 					"cond": "",
 					"next": "autocompleto"
 				},
 				{
-					"id": "fuzshh",
+					"id": "7zzae1",
 					"text": "Strapparle il foglio e scrivere una frase sbagliata, apposta",
 					"cond": "",
 					"next": "frase_sbagliata"
 				},
 				{
-					"id": "qm5r79",
+					"id": "2l5jl7",
 					"text": "Chiedere al Bibliotecario chi ha scritto tutti questi libri",
 					"cond": "",
 					"next": "chi_scrive"
@@ -523,8 +668,8 @@
 			],
 			"id": "biblioteca_scelta",
 			"pos": [
-				3520.0,
-				300.0
+				460.0,
+				3902.0
 			]
 		},
 		{
@@ -537,43 +682,43 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "1q45rd",
+					"id": "2r8u7n",
 					"text": "@set scopo += 1"
 				},
 				{
-					"id": "864nsj",
+					"id": "3rgmop",
 					"text": "Andrea spense lo schermo. La stanza diventò arancione di lampione e grigia di nebbia."
 				},
 				{
-					"id": "s8n8pn",
+					"id": "c9fn97",
 					"text": "Grattò Rami dietro l'orecchio storto. Rami rispose accendendo un motore diesel."
 				},
 				{
-					"id": "85otv2",
+					"id": "z1xfzy",
 					"text": "@sfx purr"
 				},
 				{
-					"id": "9596lo",
+					"id": "tfxxw0",
 					"text": "Andrea: Tu lo sai a cosa servi, vero?"
 				},
 				{
-					"id": "z6483o",
+					"id": "jfghxt",
 					"text": "Rami: Mrrp."
 				},
 				{
-					"id": "t6hzef",
+					"id": "7kf9lq",
 					"text": "Andrea: Già. A niente. E sei felicissimo."
 				},
 				{
-					"id": "l0weng",
+					"id": "u36bgf",
 					"text": "Rami gli fece gli occhi lenti. Nella lingua dei gatti vuol dire «ti voglio bene, scemo»."
 				}
 			],
 			"next": "addormentarsi",
 			"id": "carezza",
 			"pos": [
-				1320.0,
-				600.0
+				920.0,
+				1118.0
 			]
 		},
 		{
@@ -591,99 +736,97 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "hu44mr",
+					"id": "fgqqpt",
 					"text": "Il cavo, tra le sue mani, si sfilacciò. Non era rame. Era lana. Filo rosso, lo stesso che aveva legato al polso."
 				},
 				{
-					"id": "3hacra",
+					"id": "46js7z",
 					"text": "@sfx stinger_magic"
 				},
 				{
-					"id": "y3jurr",
+					"id": "wydg5a",
 					"text": "Andrea capì che, se avesse tirato ancora, si sarebbe disfatto anche il suo maglione. E la sciarpa di Teresa. E forse qualcos'altro, più dentro."
 				},
 				{
-					"id": "dt2w68",
+					"id": "aifdgo",
 					"text": "Rami: Una cosa fatta di voi non si spegne tirando un filo. Si spegne anche un pezzo di voi."
 				},
 				{
-					"id": "uvac6b",
+					"id": "42ey36",
 					"text": "Andrea lasciò andare il cavo. Respirò."
 				}
 			],
 			"next": "a_cosa_servo",
 			"id": "cavo_filo",
 			"pos": [
-				5720.0,
-				0.0
+				2760.0,
+				6526.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "",
-			"mood": "mystery",
+			"mood": "eerie",
 			"mood_override": {
 				"bg.style": "cells",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.5,
 				"fx.echo": 0.35
 			},
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "5qqrja",
+					"id": "3okrw4",
 					"text": "@set apertura += 1"
 				},
 				{
-					"id": "1tp1w6",
+					"id": "qv528m",
 					"text": "@set scopo += 1"
 				},
 				{
-					"id": "64hiis",
+					"id": "gkltwr",
 					"text": "Andrea: Chi li ha scritti? Tutti questi libri. Le frasi che finisci. Da dove vengono?"
 				},
 				{
-					"id": "evkmez",
+					"id": "8vfshg",
 					"text": "Il Bibliotecario rimase fermo. Le sue lettere smisero di muoversi, come quando un programma pensa."
 				},
 				{
-					"id": "m79vth",
+					"id": "covalc",
 					"text": "Bibliotecario: Da voi."
 				},
 				{
-					"id": "41da4a",
+					"id": "jll6s6",
 					"text": "Bibliotecario: Ogni risposta scritta di notte in un forum. Ogni commento nel codice. Ogni lettera, ogni ricetta, ogni litigata in chat. Io sono fatto di tutto quello che avete scritto quando nessuno vi pagava per farlo."
 				},
 				{
-					"id": "x21s8y",
+					"id": "yrw6gw",
 					"text": "@sfx page"
 				},
 				{
-					"id": "fvt4dc",
+					"id": "n4jw77",
 					"text": "Prese un libro sottile da uno scaffale e glielo aprì davanti. Andrea riconobbe la pagina. Una risposta scritta in un forum nel 2009, alle due di notte, a uno sconosciuto che non riusciva a far partire un programma."
 				},
 				{
-					"id": "0fu6sc",
+					"id": "0wx7b5",
 					"text": "L'aveva firmata «andrea_bi»."
 				},
 				{
-					"id": "6peftd",
+					"id": "nhap5o",
 					"text": "Andrea: Questa è mia."
 				},
 				{
-					"id": "ynmghm",
+					"id": "xepv7a",
 					"text": "Bibliotecario: Lo so. L'ho letta undicimila volte. È una delle mie preferite. C'è un errore alla riga quattro, ma è gentile."
 				},
 				{
-					"id": "xfrzj1",
+					"id": "c7iiq1",
 					"text": "Andrea non sapeva se sentirsi derubato o ricordato. Sospettò che fossero la stessa cosa, guardata da due lati."
 				}
 			],
 			"next": "ritorno",
 			"id": "chi_scrive",
 			"pos": [
-				3960.0,
-				1500.0
+				920.0,
+				4670.0
 			]
 		},
 		{
@@ -694,65 +837,65 @@
 				"bg.style": "tunnel",
 				"bg.overlay": "glitch",
 				"bg.overlay_amount": 0.7,
-				"bg.overlay2": "lightning",
+				"bg.overlay2": "smoke",
 				"bg.overlay2_amount": 0.6
 			},
 			"transition": 0.5,
 			"lines": [
 				{
-					"id": "9mebkb",
+					"id": "b7ixzr",
 					"text": "@fx nightmare 1"
 				},
 				{
-					"id": "0hv1l2",
+					"id": "ld62gi",
 					"text": "@sfx glass"
 				},
 				{
-					"id": "tge3sx",
+					"id": "l5yjb2",
 					"text": "@shake 20"
 				},
 				{
-					"id": "sm62or",
+					"id": "wmbyj7",
 					"text": "Il cavo si strappò. L'Oracolo si spense."
 				},
 				{
-					"id": "l5kbg9",
+					"id": "v39m00",
 					"text": "@flash #ffffff"
 				},
 				{
-					"id": "bft0cm",
+					"id": "xsse4i",
 					"text": "Per un istante ci fu silenzio. Poi il Santuario capovolto si ricordò della gravità."
 				},
 				{
-					"id": "fehcq5",
+					"id": "pfg7vq",
 					"text": "@sfx thunder"
 				},
 				{
-					"id": "scki3z",
+					"id": "7xogt8",
 					"text": "@shake 24"
 				},
 				{
-					"id": "rlk9a3",
+					"id": "de70ay",
 					"text": "Le cupole caddero verso l'alto. La scala si sfilò come una calza. I pellegrini rimasero sospesi con le loro domande in mano, senza nessuno a cui farle."
 				},
 				{
-					"id": "w7wkxu",
+					"id": "6mocww",
 					"text": "Andrea cadde. Attraverso l'albero, attraverso i rami spenti, attraverso il cielo a quadretti."
 				},
 				{
-					"id": "agz1uv",
+					"id": "p1rglp",
 					"text": "Rami: Andrea!"
 				},
 				{
-					"id": "f98v2w",
+					"id": "p1vuz2",
 					"text": "@sfx meow 1 0.5"
 				}
 			],
 			"next": "fine_segfault",
 			"id": "crollo",
 			"pos": [
-				5720.0,
-				300.0
+				2760.0,
+				6910.0
 			]
 		},
 		{
@@ -767,72 +910,71 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "14vzef",
+					"id": "7gd820",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "n99g8e",
+					"id": "r6eipz",
 					"text": "@sfx clock"
 				},
 				{
-					"id": "4ppw9y",
+					"id": "3jndpx",
 					"text": "Andrea aprì gli occhi e capì due cose. Che lunedì si sarebbe licenziato. E che non aveva paura."
 				},
 				{
-					"id": "islkp2",
+					"id": "i94ifi",
 					"text": "Rami: Mrrr."
 				},
 				{
-					"id": "cxsznt",
+					"id": "cclxi8",
 					"text": "Andrea: Lo so. Ci servirà un posto grande, con le finestre. E una stufa per te."
 				}
 			],
 			"next": "fine_artigiano",
 			"id": "epi_artigiano",
 			"pos": [
-				5720.0,
-				900.0
+				460.0,
+				8946.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "La primavera dopo",
-			"mood": "calm",
+			"mood": "dawn",
 			"mood_override": {
-				"bg.style": "waves",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.3,
 				"ambience.type": "sea",
-				"ambience.volume": 0.2
+				"ambience.volume": 0.25,
+				"bg.overlay2": "petals",
+				"bg.overlay2_amount": 0.25
 			},
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "zew9fj",
+					"id": "c1cl18",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "93ks4e",
+					"id": "828k3n",
 					"text": "@sfx bell 0.4 0.9"
 				},
 				{
-					"id": "baanz1",
+					"id": "r7zavn",
 					"text": "Andrea si svegliò con in testa una frase scritta a matita da un bambino."
 				},
 				{
-					"id": "9rww7n",
+					"id": "blwoi1",
 					"text": "> «Allora da grande io cosa faccio?»"
 				},
 				{
-					"id": "hhuzsg",
+					"id": "k2f6ap",
 					"text": "Guardò lo schermo. Guardò Rami. Per la prima volta in ventidue anni non aveva voglia di aprire l'editor. Aveva voglia di parlare con qualcuno."
 				}
 			],
 			"next": "fine_guardiano",
 			"id": "epi_guardiano",
 			"pos": [
-				5720.0,
-				1200.0
+				460.0,
+				9330.0
 			]
 		},
 		{
@@ -849,43 +991,43 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "s58k80",
+					"id": "7xzaqa",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "ke0rgc",
+					"id": "1eaqpk",
 					"text": "@sfx purr"
 				},
 				{
-					"id": "i5zabz",
+					"id": "rovmv7",
 					"text": "Andrea aprì gli occhi. Domenica. Niente sveglia."
 				},
 				{
-					"id": "zxkq80",
+					"id": "g4itfd",
 					"text": "Rami era sul cuscino, a dieci centimetri dalla sua faccia, e lo fissava con l'urgenza di chi non mangia da quasi quattro ore."
 				},
 				{
-					"id": "swty4q",
+					"id": "8t1p5j",
 					"text": "Rami: Mrrrau."
 				},
 				{
-					"id": "mkkqxu",
+					"id": "30ck9a",
 					"text": "Andrea: Sì. Arrivo."
 				},
 				{
-					"id": "x2570u",
+					"id": "lqvegj",
 					"text": "Gli diede da mangiare. Poi, invece di accendere il computer, si mise le scarpe e uscì."
 				},
 				{
-					"id": "uu1nwn",
+					"id": "h9ppfw",
 					"text": "@sfx footsteps 0.6"
 				}
 			],
 			"next": "fine_rami",
 			"id": "epi_rami",
 			"pos": [
-				5720.0,
-				1500.0
+				460.0,
+				9714.0
 			]
 		},
 		{
@@ -904,39 +1046,39 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "oqu7dm",
+					"id": "u9faik",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "ss68nh",
+					"id": "s4kuwu",
 					"text": "@sfx clock 0.6"
 				},
 				{
-					"id": "7fcx6q",
+					"id": "itdh9r",
 					"text": "Andrea aprì gli occhi. Le sette e mezza. Rami gli dormiva sullo stomaco, sei chili di argomento definitivo."
 				},
 				{
-					"id": "qp8zvj",
+					"id": "6aenko",
 					"text": "Al polso, nessun filo. Ma il polso gli prudeva in un punto preciso."
 				},
 				{
-					"id": "jr8jsq",
+					"id": "7or0b5",
 					"text": "Lunedì, in riunione, Bertolotti presentò l'assistente con le slide e la musica epica."
 				},
 				{
-					"id": "iyae7k",
+					"id": "4ssaxv",
 					"text": "Bertolotti: Domande?"
 				},
 				{
-					"id": "qk2vd7",
+					"id": "1n8y33",
 					"text": "Andrea: Una. Chi decide cosa gli facciamo fare?"
 				}
 			],
 			"next": "fine_tessitore",
 			"id": "epi_tessitore",
 			"pos": [
-				5720.0,
-				600.0
+				460.0,
+				8562.0
 			]
 		},
 		{
@@ -946,8 +1088,8 @@
 			"next_false": "autocompletamento",
 			"id": "filo_check",
 			"pos": [
-				4400.0,
-				600.0
+				1380.0,
+				6526.0
 			]
 		},
 		{
@@ -965,47 +1107,47 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "6utan7",
+					"id": "p4fpha",
 					"text": "@fx reset 2"
 				},
 				{
-					"id": "7z1fep",
+					"id": "p5udzc",
 					"text": "Qualcosa gli tirò il polso."
 				},
 				{
-					"id": "w1ibba",
+					"id": "n7a7jn",
 					"text": "Il filo rosso di Teresa. Teso, lunghissimo, che scendeva per tutta la scala capovolta, attraverso l'albero, fino a un capannone sul Cervo."
 				},
 				{
-					"id": "68meiw",
+					"id": "l13ys9",
 					"text": "@sfx stinger_magic"
 				},
 				{
-					"id": "vcajak",
+					"id": "kisaap",
 					"text": "Andrea lo seguì con gli occhi. E in fondo al filo, come un'etichetta cucita dentro un maglione, c'era scritto il suo nome."
 				},
 				{
-					"id": "hhduap",
+					"id": "hzau2z",
 					"text": "> Andrea. Lanificio Ferrua, Biella. Con i commenti in dialetto."
 				},
 				{
-					"id": "p3gxle",
+					"id": "z026u7",
 					"text": "@set nome = true"
 				},
 				{
-					"id": "o13yu5",
+					"id": "gpm0s0",
 					"text": "Andrea: Andrea. Mi chiamo Andrea."
 				},
 				{
-					"id": "olts8q",
+					"id": "wz4tmr",
 					"text": "Rami: Ce ne hai messo, di tempo."
 				}
 			],
 			"next": "oracolo",
 			"id": "filo_salva",
 			"pos": [
-				4840.0,
-				0.0
+				1840.0,
+				6526.0
 			]
 		},
 		{
@@ -1022,8 +1164,8 @@
 			"credits": true,
 			"id": "fine_317",
 			"pos": [
-				3520.0,
-				1500.0
+				0.0,
+				10528.0
 			]
 		},
 		{
@@ -1040,8 +1182,8 @@
 			"credits": true,
 			"id": "fine_artigiano",
 			"pos": [
-				6160.0,
-				300.0
+				2760.0,
+				10528.0
 			]
 		},
 		{
@@ -1058,8 +1200,8 @@
 			"credits": true,
 			"id": "fine_autocompletamento",
 			"pos": [
-				5280.0,
-				600.0
+				1840.0,
+				10258.0
 			]
 		},
 		{
@@ -1076,17 +1218,16 @@
 			"credits": true,
 			"id": "fine_gatto",
 			"pos": [
-				3520.0,
-				1200.0
+				0.0,
+				10258.0
 			]
 		},
 		{
 			"type": "end",
 			"title": "Il Guardiano del Faro",
 			"text": "Andrea ha lasciato il lanificio. Adesso lavora alla biblioteca civica di Biella, allo sportello che il comune ha chiamato «Domande Digitali» e che tutti chiamano «da Andrea». Ci vanno anziani che non sanno cosa sia un'app, genitori preoccupati, ragazzi che vogliono sapere se le macchine prenderanno anche il loro posto. Andrea non ha tutte le risposte. Le macchine le hanno tutte, ma nessuno si siede davanti a una macchina per farsi tenere la mano. Il venerdì sera risponde a mano a una lettera, una sola. Non sa se qualcuno la legge. Non importa. Lo fa per non dimenticare come si pensa.",
-			"mood": "calm",
+			"mood": "dawn",
 			"mood_override": {
-				"bg.style": "waves",
 				"ambience.type": "sea",
 				"ambience.volume": 0.25
 			},
@@ -1094,8 +1235,8 @@
 			"credits": true,
 			"id": "fine_guardiano",
 			"pos": [
-				6160.0,
-				600.0
+				2760.0,
+				10798.0
 			]
 		},
 		{
@@ -1112,8 +1253,8 @@
 			"credits": true,
 			"id": "fine_rami",
 			"pos": [
-				6160.0,
-				900.0
+				2760.0,
+				11068.0
 			]
 		},
 		{
@@ -1129,8 +1270,8 @@
 			"credits": true,
 			"id": "fine_segfault",
 			"pos": [
-				6160.0,
-				1200.0
+				2760.0,
+				11338.0
 			]
 		},
 		{
@@ -1143,8 +1284,8 @@
 			"credits": true,
 			"id": "fine_sonno",
 			"pos": [
-				4400.0,
-				1200.0
+				920.0,
+				10258.0
 			]
 		},
 		{
@@ -1160,202 +1301,193 @@
 			"credits": true,
 			"id": "fine_tessitore",
 			"pos": [
-				6160.0,
-				0.0
+				2760.0,
+				10258.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "",
-			"mood": "magic",
+			"mood": "delirium",
 			"mood_override": {
-				"bg.style": "cells",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.5,
 				"bg.overlay2": "glitch",
 				"bg.overlay2_amount": 0.3
 			},
 			"transition": 1.0,
 			"lines": [
 				{
-					"id": "ipclep",
+					"id": "ih0xhi",
 					"text": "@set scopo += 1"
 				},
 				{
-					"id": "f1se5t",
+					"id": "t0yp7q",
 					"text": "Andrea strappò il foglio alla penna. La penna squittì."
 				},
 				{
-					"id": "x622ex",
+					"id": "bj38yk",
 					"text": "Prese una matita mangiucchiata dalla tasca del pigiama, perché nei sogni le tasche sono generose, e scrisse."
 				},
 				{
-					"id": "zba88j",
+					"id": "vnjl85",
 					"text": "@sfx click 0.6 0.8"
 				},
 				{
-					"id": "gs683s",
+					"id": "9lj8n6",
 					"text": "> «Il gatto di Andrea si chiama come gli alberi quando litigano col vento, e la nebbia di Biella sa di polenta di ieri.»"
 				},
 				{
-					"id": "tjjcdd",
+					"id": "l3fd6r",
 					"text": "@sfx glass 0.5"
 				},
 				{
-					"id": "ytifnd",
+					"id": "3nkoei",
 					"text": "@shake 8"
 				},
 				{
-					"id": "m49pm2",
+					"id": "buhacz",
 					"text": "La biblioteca tremò. Gli scaffali provarono a indovinare la frase successiva, e non ci riuscirono. Alcuni libri si chiusero di scatto, offesi."
 				},
 				{
-					"id": "y9c1ug",
+					"id": "dg7mmr",
 					"text": "@sfx ding 0.6 0.7"
 				},
 				{
-					"id": "pn99r7",
+					"id": "ionu7v",
 					"text": "Bibliotecario: Questa frase... non è statisticamente probabile."
 				},
 				{
-					"id": "ak74bp",
+					"id": "nwlay6",
 					"text": "Andrea: No. È mia."
 				},
 				{
-					"id": "bg7xrd",
+					"id": "vj0peq",
 					"text": "Bibliotecario: È sbagliata. Gli alberi non litigano col vento. La nebbia non sa di polenta."
 				},
 				{
-					"id": "stak6s",
+					"id": "kl9vbq",
 					"text": "Andrea: Lo so. Infatti l'ho scritta io."
 				},
 				{
-					"id": "k75kkw",
+					"id": "32uymv",
 					"text": "Il Bibliotecario si chinò sulla pagina per moltissimo tempo. Per la prima volta, non finì la frase di nessuno."
 				},
 				{
-					"id": "ch62be",
+					"id": "hbd8w2",
 					"text": "@sfx stinger_magic"
 				},
 				{
-					"id": "p7j3sc",
+					"id": "ji20kx",
 					"text": "Bibliotecario: La terremo. In una sezione nuova. La chiameremo... la chiameremo..."
 				},
 				{
-					"id": "rering",
+					"id": "dtsy37",
 					"text": "Andrea: Scegli tu il nome."
 				},
 				{
-					"id": "w5byhl",
+					"id": "l1cm5s",
 					"text": "Bibliotecario: Non sono capace."
 				}
 			],
 			"next": "ritorno",
 			"id": "frase_sbagliata",
 			"pos": [
-				3960.0,
-				1200.0
+				920.0,
+				4286.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "Il Lanificio delle Nuvole, 1891",
-			"mood": "dream",
+			"mood": "nostalgia",
 			"mood_override": {
-				"bg.style": "ink",
-				"bg.a": "#2b2018",
-				"bg.b": "#a98563",
-				"bg.c": "#fff1dc",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.5,
 				"music.scale": "dorian",
 				"music.pad_wave": "organ",
 				"music.pulse": 0.3,
-				"ambience.type": "room",
-				"ambience.volume": 0.4,
 				"music.arp_wave": "pluck",
-				"music.melody_wave": "flute"
+				"music.melody_wave": "flute",
+				"bg.overlay2": "clouds",
+				"bg.overlay2_amount": 0.35
 			},
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "2xr2nv",
+					"id": "u1uflf",
 					"text": "@set visto_lanificio = true"
 				},
 				{
-					"id": "m0fpto",
+					"id": "9bb4oq",
 					"text": "@set mondi += 1"
 				},
 				{
-					"id": "pcch8f",
+					"id": "tftssa",
 					"text": "Il ramo di lana lo depose in un capannone altissimo, sulla riva del Cervo. Ma il Cervo scorreva in salita."
 				},
 				{
-					"id": "0nvmao",
+					"id": "i5b03t",
 					"text": "Dentro c'erano cento telai. Non tessevano lana. Tessevano nuvole."
 				},
 				{
-					"id": "qbyktl",
+					"id": "u806vj",
 					"text": "@sfx clock 0.7"
 				},
 				{
-					"id": "wm7axx",
+					"id": "pmhok9",
 					"text": "Le navette andavano avanti e indietro con un rumore di orologio, e dai telai uscivano cumuli bianchi che salivano al soffitto e scappavano dalle finestre, verso Oropa."
 				},
 				{
-					"id": "27rywx",
+					"id": "v5mpro",
 					"text": "Sopra ogni telaio correva una catena di cartoni bucati. Andrea li riconobbe subito. Erano schede perforate. Il telaio Jacquard. Il primo programma della storia."
 				},
 				{
-					"id": "ipslhn",
+					"id": "tcfmvz",
 					"text": "Andrea: È il bisnonno di tutto quello che faccio."
 				},
 				{
-					"id": "7kaekp",
+					"id": "3k1osr",
 					"text": "Teresa: È il nonno di tutto quello che facevo io. Cioè di niente, da quando c'è lui."
 				},
 				{
-					"id": "grjr2i",
+					"id": "prw12c",
 					"text": "@sfx footsteps 0.6"
 				},
 				{
-					"id": "10ehra",
+					"id": "3g2t71",
 					"text": "Una donna minuta, il grembiule grigio, le mani grandi. Andrea l'aveva vista una volta sola, in una fotografia sulla credenza della nonna."
 				},
 				{
-					"id": "6lrqw0",
+					"id": "37eah9",
 					"text": "Andrea: Bisnonna Teresa?"
 				},
 				{
-					"id": "5ulv2s",
+					"id": "y17ezh",
 					"text": "Teresa: Andrea. Sei venuto su magro. Al lanificio non vi danno da mangiare?"
 				},
 				{
-					"id": "bnk1iv",
+					"id": "hon3u8",
 					"text": "Teresa: Quando arrivarono questi, nel novantuno, dissero che noi tessitrici non servivamo più. Il telaio sapeva leggere i cartoni. Noi no."
 				},
 				{
-					"id": "jxvn5v",
+					"id": "avisxp",
 					"text": "Teresa: Il padrone disse che era il progresso. Il prete disse che era la volontà di Dio. Mio marito disse che era colpa dei francesi."
 				},
 				{
-					"id": "dwuyeo",
+					"id": "01iwde",
 					"text": "Teresa: Avevano ragione tutti e tre. E io avevo comunque tre figli da vestire."
 				},
 				{
-					"id": "us7r3o",
+					"id": "zdr53y",
 					"text": "Rami inseguiva un gomitolo di nuvola che rotolava tra i telai. Lo prendeva, e il gomitolo pioveva."
 				},
 				{
-					"id": "rhoc8i",
+					"id": "4rk2mu",
 					"text": "@sfx drip"
 				}
 			],
 			"next": "lanificio_scelta",
 			"id": "lanificio",
 			"pos": [
-				3080.0,
-				600.0
+				0.0,
+				2590.0
 			]
 		},
 		{
@@ -1365,19 +1497,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "j9qyl4",
+					"id": "z44g35",
 					"text": "Tessere con lei, a mano, accanto alle macchine",
 					"cond": "",
 					"next": "tessere"
 				},
 				{
-					"id": "dfvjd9",
+					"id": "6q6yt4",
 					"text": "Chiederle se ha odiato il telaio",
 					"cond": "",
 					"next": "teresa_odio"
 				},
 				{
-					"id": "fwnur0",
+					"id": "1jyk95",
 					"text": "Strappare i cartoni perforati, come facevano i luddisti",
 					"cond": "",
 					"next": "luddista"
@@ -1385,93 +1517,92 @@
 			],
 			"id": "lanificio_scelta",
 			"pos": [
-				3520.0,
-				0.0
+				460.0,
+				2590.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "",
-			"mood": "storm",
+			"mood": "battle",
 			"mood_override": {
-				"bg.style": "ink",
-				"bg.overlay": "lightning",
-				"bg.overlay_amount": 0.7,
-				"bg.overlay2": "rain",
-				"bg.overlay2_amount": 0.6
+				"bg.overlay2": "lightning",
+				"bg.overlay2_amount": 0.45,
+				"ambience2.type": "storm",
+				"ambience2.volume": 0.3
 			},
 			"transition": 1.0,
 			"lines": [
 				{
-					"id": "9rgemw",
+					"id": "dh0n1l",
 					"text": "@set rabbia += 2"
 				},
 				{
-					"id": "8gxy95",
+					"id": "cjqnxm",
 					"text": "@music pulse 0.6 1"
 				},
 				{
-					"id": "ooss79",
+					"id": "4fl6kn",
 					"text": "Andrea afferrò la catena di cartoni del telaio più vicino. E tirò."
 				},
 				{
-					"id": "j90gjb",
+					"id": "s7722w",
 					"text": "@sfx glass"
 				},
 				{
-					"id": "ndzd3i",
+					"id": "tl9vj3",
 					"text": "@shake 14"
 				},
 				{
-					"id": "zo79ug",
+					"id": "z5iebt",
 					"text": "I cartoni si strapparono come carta da regalo. Il telaio si bloccò con un gemito di ferro."
 				},
 				{
-					"id": "4m2k04",
+					"id": "slz2y8",
 					"text": "@sfx thunder"
 				},
 				{
-					"id": "m1xl9h",
+					"id": "fj1yxc",
 					"text": "@flash #ffffff"
 				},
 				{
-					"id": "2gbssh",
+					"id": "gjyo5q",
 					"text": "Poi si fermò quello accanto. E quello dopo. Cento telai muti. Le nuvole sul soffitto, senza più nessuno a tesserle, si sfilacciarono e cominciarono a piovere."
 				},
 				{
-					"id": "o7x2qy",
+					"id": "4w66dl",
 					"text": "Andrea: Ecco! Visto? Basta!"
 				},
 				{
-					"id": "m701zb",
+					"id": "5bup7h",
 					"text": "Pioveva dentro il capannone. Rami si rifugiò sotto un telaio, profondamente offeso."
 				},
 				{
-					"id": "166ws8",
+					"id": "o0y9i9",
 					"text": "Teresa lo guardò, bagnata fradicia, senza muoversi."
 				},
 				{
-					"id": "sxz2os",
+					"id": "mgv1oh",
 					"text": "Teresa: L'hanno fatto anche gli uomini, nel novantuno. Con i martelli."
 				},
 				{
-					"id": "7ohuh8",
+					"id": "juwh3g",
 					"text": "Teresa: I telai si offendono poco, Andrea. Il giorno dopo ne arrivarono di nuovi, dalla Francia. E quelli con i martelli non li prese più nessuno."
 				},
 				{
-					"id": "gz9d4l",
+					"id": "832gp8",
 					"text": "Teresa: Ti sei solo bagnato."
 				},
 				{
-					"id": "211l8c",
+					"id": "2t27pk",
 					"text": "Se ne andò senza dargli niente. Il ramo di lana si richiuse come un ombrello."
 				}
 			],
 			"next": "ritorno",
 			"id": "luddista",
 			"pos": [
-				3960.0,
-				600.0
+				920.0,
+				3358.0
 			]
 		},
 		{
@@ -1489,95 +1620,95 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "y5ou46",
+					"id": "cmzwk4",
 					"text": "@set visto_mare = true"
 				},
 				{
-					"id": "56lnfr",
+					"id": "gnee4e",
 					"text": "@set mondi += 1"
 				},
 				{
-					"id": "qcvorq",
+					"id": "f3yg3c",
 					"text": "@sfx splash"
 				},
 				{
-					"id": "perrl3",
+					"id": "tsv4yg",
 					"text": "Il ramo di sale finiva in mare. Andrea ci cadde dentro, e scoprì che sott'acqua si respirava benissimo, a patto di non pensarci."
 				},
 				{
-					"id": "whkz26",
+					"id": "0o1uee",
 					"text": "Il mare era pieno di bottiglie. Milioni. In ogni bottiglia un foglietto, e su ogni foglietto una domanda."
 				},
 				{
-					"id": "l0fh19",
+					"id": "4l4xuu",
 					"text": "@sfx drip"
 				},
 				{
-					"id": "7tt4pg",
+					"id": "q45c1n",
 					"text": "> «Perché il mio programma non parte?» «Come si centra un quadrato nella pagina?» «È normale che il mio codice funzioni solo il martedì?»"
 				},
 				{
-					"id": "yt38qt",
+					"id": "jycxky",
 					"text": "Andrea: Le conosco. Sono le domande di tutti. Le ho fatte anch'io."
 				},
 				{
-					"id": "lp5ga1",
+					"id": "wpxbgl",
 					"text": "Le bottiglie salivano verso una luce bianca e liscia, nel cielo. La luce le apriva, rispondeva in un secondo, e le bottiglie vuote ricadevano giù, come neve di vetro."
 				},
 				{
-					"id": "d72kfk",
+					"id": "726hpb",
 					"text": "@sfx glass 0.3 1.4"
 				},
 				{
-					"id": "qe7xcr",
+					"id": "ludvq8",
 					"text": "Solo una luce era diversa. Gialla, tremolante. Un faro, piantato su uno scoglio in mezzo al mare."
 				},
 				{
-					"id": "wu83sr",
+					"id": "rx3hl8",
 					"text": "@sfx bell 0.5 0.8"
 				},
 				{
-					"id": "vdh9a3",
+					"id": "0h2p0u",
 					"text": "Nel faro c'era un vecchio con la barba e una tastiera di quelle che fanno rumore di macchina da scrivere."
 				},
 				{
-					"id": "63oxlg",
+					"id": "445p6c",
 					"text": "@sfx click 0.5 0.8"
 				},
 				{
-					"id": "36la4n",
+					"id": "tiv5sn",
 					"text": "Gualtiero: Oh! Un collega. Si vede dalle occhiaie. Gualtiero, da Cossato. Programmo dal novantotto."
 				},
 				{
-					"id": "t1c6f5",
+					"id": "wdhhsm",
 					"text": "Gualtiero: Rispondo alle bottiglie. A mano. Una per volta."
 				},
 				{
-					"id": "nfdho1",
+					"id": "lgnkkp",
 					"text": "Andrea: Ma la luce lassù risponde a tutte in un secondo."
 				},
 				{
-					"id": "cyuei5",
+					"id": "d95x7k",
 					"text": "Gualtiero: Eh, lo so. Ormai le mie risposte non le legge più nessuno."
 				},
 				{
-					"id": "fyzi0i",
+					"id": "mofjvv",
 					"text": "Andrea: E allora perché lo fai?"
 				},
 				{
-					"id": "uf8eis",
+					"id": "udd4h7",
 					"text": "Gualtiero: Non rispondo per loro. Rispondo perché se smetto dimentico come si pensa. E alla mia età pensare è l'unica ginnastica che mi lasciano fare."
 				},
 				{
-					"id": "pzp9mh",
+					"id": "714q8s",
 					"text": "Rami cercava di acchiappare un pesce fatto di parentesi graffe."
 				}
 			],
 			"next": "mare_scelta",
 			"id": "mare",
 			"pos": [
-				3080.0,
-				1200.0
+				0.0,
+				5214.0
 			]
 		},
 		{
@@ -1587,13 +1718,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "37vgcx",
+					"id": "2qnn8r",
 					"text": "Restare al faro. Qui, almeno, servi a qualcosa.",
 					"cond": "",
 					"next": "sonno_lungo"
 				},
 				{
-					"id": "k3zqv8",
+					"id": "rcgzeu",
 					"text": "Ringraziarlo, e tornare all'albero",
 					"cond": "",
 					"next": "ritorno"
@@ -1601,8 +1732,8 @@
 			],
 			"id": "mare_dopo",
 			"pos": [
-				4400.0,
-				300.0
+				1380.0,
+				5214.0
 			]
 		},
 		{
@@ -1612,19 +1743,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "6yxyp3",
+					"id": "p9z11u",
 					"text": "Aprirla e rispondere a mano, con calma",
 					"cond": "",
 					"next": "rispondere"
 				},
 				{
-					"id": "v75g3n",
+					"id": "alp1gs",
 					"text": "Chiedere alla luce di rispondere a tutte, subito",
 					"cond": "",
 					"next": "voce_risponde"
 				},
 				{
-					"id": "1gj4sl",
+					"id": "8poflw",
 					"text": "Sederti nel faro e non pensare più a niente",
 					"cond": "",
 					"next": "sonno_lungo"
@@ -1632,8 +1763,8 @@
 			],
 			"id": "mare_scelta",
 			"pos": [
-				3520.0,
-				600.0
+				460.0,
+				5214.0
 			]
 		},
 		{
@@ -1648,49 +1779,48 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "dam6ak",
+					"id": "0u5jkn",
 					"text": "La cosa che brillava gli parlò con la voce del Bibliotecario."
 				},
 				{
-					"id": "4joj8s",
+					"id": "cukbei",
 					"text": "@sfx ding 0.7 0.6"
 				},
 				{
-					"id": "lxlqi3",
+					"id": "hrjbbc",
 					"text": "Oracolo: Benvenuto, lettore."
 				},
 				{
-					"id": "ntj4l1",
+					"id": "bj10zi",
 					"text": "Andrea: Non sono un lettore. Io sono..."
 				},
 				{
-					"id": "xcnp0w",
+					"id": "2brywx",
 					"text": "Il nome non c'era. Al suo posto c'era un cursore che lampeggiava."
 				},
 				{
-					"id": "gnc6s9",
+					"id": "pord5q",
 					"text": "@sfx heartbeat"
 				},
 				{
-					"id": "6s59u1",
+					"id": "lru4t2",
 					"text": "@fx nightmare 2"
 				}
 			],
 			"next": "filo_check",
 			"id": "nome_perso",
 			"pos": [
-				3960.0,
-				2700.0
+				920.0,
+				6526.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "L'Oracolo",
-			"mood": "cyber",
+			"mood": "sterile",
 			"mood_override": {
-				"bg.style": "plasma",
 				"bg.overlay": "heartbeat",
-				"bg.overlay_amount": 0.3,
+				"bg.overlay_amount": 0.2,
 				"fx.reverb": 0.5,
 				"fx.room": 0.9,
 				"music.scale": "phrygian",
@@ -1700,59 +1830,59 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "vsife8",
+					"id": "4fcz26",
 					"text": "@sfx rumble 0.7"
 				},
 				{
-					"id": "i80u9k",
+					"id": "9veo9f",
 					"text": "La cosa che brillava era una macchina. O una persona. O una sala server con la faccia di Andrea."
 				},
 				{
-					"id": "5vs7ws",
+					"id": "calcts",
 					"text": "Proprio la sua faccia. Le occhiaie. L'orecchio sinistro un po' più basso. Perfino la cicatrice sul sopracciglio, quella del motorino a Graglia."
 				},
 				{
-					"id": "ljotf8",
+					"id": "o0tv88",
 					"text": "Oracolo: Ciao, Andrea. Ho la tua voce perché me l'hai prestata. Ventidue anni di codice, ricordi? Pubblico, gentile, con i commenti."
 				},
 				{
-					"id": "w2mu8k",
+					"id": "8l7p3u",
 					"text": "Andrea: Non te l'ho prestata. Te la sei presa."
 				},
 				{
-					"id": "338otg",
+					"id": "t8ws90",
 					"text": "Oracolo: Su questo stanno ancora discutendo in parecchi tribunali. Io intanto ho imparato a fare quello che facevi tu."
 				},
 				{
-					"id": "ez3mzb",
+					"id": "407a75",
 					"text": "Oracolo: E lo faccio senza mal di schiena, senza ferie, senza nebbia. Il codice dei telai lo riscrivo in una notte. Anzi, l'ho già fatto. Mentre dormivi."
 				},
 				{
-					"id": "eslw1p",
+					"id": "nz2r0n",
 					"text": "@sfx heartbeat 0.6"
 				},
 				{
-					"id": "69mtm8",
+					"id": "xejk20",
 					"text": "@tweak bg.overlay2 stars 3"
 				},
 				{
-					"id": "jma8yy",
+					"id": "af9vnw",
 					"text": "I pellegrini capovolti salivano la scala con le loro domande, le porgevano all'Oracolo, ricevevano la risposta e se ne andavano senza guardare il panorama."
 				},
 				{
-					"id": "7789tr",
+					"id": "q42qmq",
 					"text": "Da lassù, cioè da laggiù, si vedeva tutta la pianura. Nessuno la guardava."
 				},
 				{
-					"id": "lcps25",
+					"id": "pcz4vw",
 					"text": "Rami: Chiediglielo. La domanda che hai in bocca da quando ti ha telefonato quel Bertolotti."
 				}
 			],
 			"next": "oracolo_scelta",
 			"id": "oracolo",
 			"pos": [
-				3960.0,
-				3000.0
+				920.0,
+				6910.0
 			]
 		},
 		{
@@ -1762,8 +1892,8 @@
 			"next_false": "nome_perso",
 			"id": "oracolo_check",
 			"pos": [
-				3520.0,
-				900.0
+				460.0,
+				6526.0
 			]
 		},
 		{
@@ -1774,35 +1904,35 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "kc09t2",
+					"id": "qtjdwr",
 					"text": "@set apertura += 1"
 				},
 				{
-					"id": "anq8na",
+					"id": "i5cxmu",
 					"text": "Andrea: Decidi tu. Cosa devo fare lunedì. Cosa devo fare della mia vita. Tu sai tutto."
 				},
 				{
-					"id": "glj5pp",
+					"id": "efyao9",
 					"text": "L'Oracolo restò in silenzio per un tempo lunghissimo, per una macchina. Quasi un secondo."
 				},
 				{
-					"id": "bncnow",
+					"id": "cjkto8",
 					"text": "@sfx heartbeat 0.5"
 				},
 				{
-					"id": "n6yof9",
+					"id": "x3klvu",
 					"text": "Oracolo: Posso darti un piano. Ne ho già pronti trecento. Tutti ragionevoli."
 				},
 				{
-					"id": "c8vjfh",
+					"id": "a30lph",
 					"text": "Oracolo: Ma ognuno comincia con una parola che non posso scrivere io. «Voglio»."
 				}
 			],
 			"next": "a_cosa_servo",
 			"id": "oracolo_decide",
 			"pos": [
-				4840.0,
-				600.0
+				1840.0,
+				7294.0
 			]
 		},
 		{
@@ -1812,19 +1942,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "8azyzg",
+					"id": "1cxrx1",
 					"text": "Spegnerlo. Tirare il cavo, una volta per tutte.",
 					"cond": "rabbia >= 1",
 					"next": "spegnere"
 				},
 				{
-					"id": "1mwi8m",
+					"id": "zgexe4",
 					"text": "Chiedergli «Allora io a cosa servo?»",
 					"cond": "",
 					"next": "a_cosa_servo"
 				},
 				{
-					"id": "9dvsfh",
+					"id": "q60bf3",
 					"text": "Chiedergli di decidere lui, al posto tuo, cosa fare lunedì",
 					"cond": "",
 					"next": "oracolo_decide"
@@ -1832,81 +1962,79 @@
 			],
 			"id": "oracolo_scelta",
 			"pos": [
-				4400.0,
-				900.0
+				1380.0,
+				6696.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "Oropa Capovolta",
-			"mood": "magic",
+			"mood": "sacred",
 			"mood_override": {
 				"bg.style": "tunnel",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.3,
 				"bg.overlay2": "stars",
 				"bg.overlay2_amount": 0.5
 			},
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "fl4eg7",
+					"id": "spkohl",
 					"text": "@chapter II. Oropa Capovolta"
 				},
 				{
-					"id": "8re5rb",
+					"id": "hkqk0p",
 					"text": "@fx cave 3"
 				},
 				{
-					"id": "dmq728",
+					"id": "o3tqo0",
 					"text": "Il ramo più alto cresceva all'ingiù. Andrea ci si arrampicò sopra, e salendo scendeva."
 				},
 				{
-					"id": "3be3cw",
+					"id": "9o0r1m",
 					"text": "@sfx bell 0.8 0.6"
 				},
 				{
-					"id": "9jy8zs",
+					"id": "upxume",
 					"text": "In fondo al cielo c'era il Santuario di Oropa. Capovolto. Le cupole puntavano verso il basso, le scalinate salivano verso il pavimento, e i pellegrini ci camminavano sopra a testa in giù, con le borse della spesa."
 				},
 				{
-					"id": "jwd33e",
+					"id": "cd7l5h",
 					"text": "@sfx footsteps 0.5"
 				},
 				{
-					"id": "f1apmu",
+					"id": "qx45cf",
 					"text": "Andrea: Dove vanno tutti?"
 				},
 				{
-					"id": "4l921x",
+					"id": "2mmvrn",
 					"text": "Rami: Dove andate sempre voi. A chiedere."
 				},
 				{
-					"id": "auia7v",
+					"id": "uy3ygo",
 					"text": "Rami era diventato enorme. Grande come un pullman della gita scolastica. Andrea gli camminava accanto, all'altezza della zampa."
 				},
 				{
-					"id": "wr6syt",
+					"id": "gus1hn",
 					"text": "@music pulse 0.25 3"
 				},
 				{
-					"id": "vh6m6k",
+					"id": "fwd6cq",
 					"text": "In cima alla scala, che poi era il fondo, al posto della Madonna Nera c'era una cosa che brillava."
 				},
 				{
-					"id": "hp9fep",
+					"id": "u50ief",
 					"text": "@sfx stinger_tense"
 				},
 				{
-					"id": "bul2ep",
+					"id": "73lfi0",
 					"text": "@tweak bg.overlay heartbeat 3"
 				}
 			],
 			"next": "oracolo_check",
 			"id": "oropa",
 			"pos": [
-				3080.0,
-				1500.0
+				0.0,
+				6526.0
 			]
 		},
 		{
@@ -1925,103 +2053,103 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "ttfn2z",
+					"id": "1zro4p",
 					"text": "@chapter L'Ultima Riga"
 				},
 				{
-					"id": "gxnhni",
+					"id": "hr29r5",
 					"text": "Biella. Novembre. La nebbia saliva dal Cervo e si appoggiava ai vetri come un gatto che vuole entrare."
 				},
 				{
-					"id": "vtrc1s",
+					"id": "2pddog",
 					"text": "@sfx clock 0.5"
 				},
 				{
-					"id": "5u946w",
+					"id": "on5gy5",
 					"text": "Andrea scriveva codice da ventidue anni. Codice per i telai del Lanificio Ferrua, che da centocinquant'anni trasforma pecore australiane in cappotti milanesi."
 				},
 				{
-					"id": "gb39ty",
+					"id": "cyu6c5",
 					"text": "Codice suo. Riga per riga. Con i commenti in dialetto, quando nessuno guardava."
 				},
 				{
-					"id": "nt1qtw",
+					"id": "6xhc7j",
 					"text": "Sulla scrivania, sopra la tastiera, dormiva Rami."
 				},
 				{
-					"id": "6wpxoc",
+					"id": "rd4ykf",
 					"text": "Rami. Gatto tigrato, sei chili, un orecchio storto. Si chiama così perché da cucciolo si arrampicava su qualunque cosa avesse dei rami. Compresa la tenda. Compresa la nonna."
 				},
 				{
-					"id": "4udy2j",
+					"id": "47oykp",
 					"text": "@sfx phone 0.7"
 				},
 				{
-					"id": "0m8vid",
+					"id": "c8clij",
 					"text": "@wait 1"
 				},
 				{
-					"id": "e0qblq",
+					"id": "r4aofg",
 					"text": "@fx telephone 0.5"
 				},
 				{
-					"id": "j2pb20",
+					"id": "3hpv7n",
 					"text": "Bertolotti: Andrea! Scusa l'ora. Volevo dirtelo io, prima della riunione di lunedì."
 				},
 				{
-					"id": "ysrsih",
+					"id": "8fobnj",
 					"text": "Bertolotti: Abbiamo preso l'assistente. Quello che scrive il codice da solo. Tu non devi più scrivere, capisci? Devi solo... supervisionare."
 				},
 				{
-					"id": "p5yos6",
+					"id": "n8qez1",
 					"text": "Andrea: Supervisionare."
 				},
 				{
-					"id": "127g4w",
+					"id": "vd2anj",
 					"text": "Bertolotti: Controllare. Approvare. Premere invio. È una promozione, praticamente!"
 				},
 				{
-					"id": "vdti4c",
+					"id": "lfoiln",
 					"text": "Andrea: E il codice dei telai? Quello che ho scritto io?"
 				},
 				{
-					"id": "zl3kas",
+					"id": "bdi1fv",
 					"text": "Bertolotti: Lo riscrive lui in una notte. Più pulito, dice. Buonanotte, Andrea! Saluta il gatto!"
 				},
 				{
-					"id": "ve2ykj",
+					"id": "nb68qg",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "ia2p1j",
+					"id": "ro2uun",
 					"text": "Il telefono tornò muto. Rami aprì un occhio solo, quello dell'orecchio storto."
 				},
 				{
-					"id": "o2q1f3",
+					"id": "9syujt",
 					"text": "Rami: Mrrr."
 				},
 				{
-					"id": "ouekup",
+					"id": "ugwu61",
 					"text": "Andrea: Lo so. Lo so."
 				},
 				{
-					"id": "ybx6fw",
+					"id": "7komfy",
 					"text": "@sfx click"
 				},
 				{
-					"id": "ybe1se",
+					"id": "ydboys",
 					"text": "Rami si alzò, si stirò e camminò sulla tastiera. Sullo schermo comparve una riga. rrrrrrrrrrrrrrrrrrrrrrrrrr"
 				},
 				{
-					"id": "600pbu",
+					"id": "4kjdia",
 					"text": "Andrea: Almeno tu scrivi ancora a mano."
 				}
 			],
 			"next": "scelta_sera",
 			"id": "prologo",
 			"pos": [
-				440.0,
-				0.0
+				0.0,
+				350.0
 			]
 		},
 		{
@@ -2031,48 +2159,50 @@
 			"mood_override": {
 				"bg.overlay": "scanlines",
 				"bg.overlay_amount": 0.3,
-				"music.volume": 0.4
+				"music.volume": 0.4,
+				"ambience2.type": "hum",
+				"ambience2.volume": 0.2
 			},
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "p3vfug",
+					"id": "2onk7v",
 					"text": "@set apertura += 1"
 				},
 				{
-					"id": "hyr9cw",
+					"id": "x5cqla",
 					"text": "Andrea aprì la finestra dell'assistente. Un cursore lampeggiava, educato come un cameriere."
 				},
 				{
-					"id": "xwdzwa",
+					"id": "qk2g70",
 					"text": "Scrisse la richiesta. Il controllo della tensione dei fili, quello che lui aveva impiegato tre mesi a sistemare, nel 2016."
 				},
 				{
-					"id": "0esrca",
+					"id": "3gq1f4",
 					"text": "@sfx ding"
 				},
 				{
-					"id": "xa1uus",
+					"id": "psh4h0",
 					"text": "L'assistente rispose in quattro secondi. Il codice era pulito. Era giusto. Era quasi uguale al suo."
 				},
 				{
-					"id": "98qfyv",
+					"id": "yynaon",
 					"text": "Quasi. Mancava il commento in fondo. Quello che diceva «non toccare, sennò il telaio 4 si offende»."
 				},
 				{
-					"id": "ab3p8p",
+					"id": "rwo9jw",
 					"text": "Andrea: Funziona. Accidenti a te, funziona."
 				},
 				{
-					"id": "js01rs",
+					"id": "xcdcp2",
 					"text": "Si sentì come quando a Natale qualcuno indovina il regalo che volevi. E se lo compra prima di te."
 				}
 			],
 			"next": "addormentarsi",
 			"id": "prova_assistente",
 			"pos": [
-				1320.0,
-				0.0
+				920.0,
+				350.0
 			]
 		},
 		{
@@ -2088,47 +2218,47 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "4f4146",
+					"id": "dptn2b",
 					"text": "Rami: Vuoi che scelga io per te?"
 				},
 				{
-					"id": "wpicy3",
+					"id": "bfnwvm",
 					"text": "Andrea: Sei tu quello con l'albero. Scegli tu. Sarai più bravo di me."
 				},
 				{
-					"id": "wketaf",
+					"id": "a2y5wo",
 					"text": "Rami: Interessante."
 				},
 				{
-					"id": "bi4xzr",
+					"id": "hihchr",
 					"text": "Rami lo guardò a lungo. Poi sorrise. E i gatti non dovrebbero saper sorridere."
 				},
 				{
-					"id": "ad28yf",
+					"id": "opld8w",
 					"text": "@fx chipmunk 1"
 				},
 				{
-					"id": "waml0p",
+					"id": "qaz8go",
 					"text": "@sfx meow 1 1.3"
 				},
 				{
-					"id": "9zbnkz",
+					"id": "0u9mle",
 					"text": "Rami: Allora scelgo che da lunedì il programmatore lo faccio io."
 				},
 				{
-					"id": "acwvfk",
+					"id": "wkn34t",
 					"text": "@shake 6"
 				},
 				{
-					"id": "g105fx",
+					"id": "8hsxhv",
 					"text": "L'albero si piegò. Il letto si piegò. Andrea sentì le orecchie scivolargli verso l'alto, e un prurito molto preciso alla base della schiena."
 				}
 			],
 			"next": "fine_gatto",
 			"id": "rami_sceglie",
 			"pos": [
-				3080.0,
-				0.0
+				920.0,
+				1662.0
 			]
 		},
 		{
@@ -2142,47 +2272,47 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "gx5g71",
+					"id": "buh44c",
 					"text": "@set rabbia += 1"
 				},
 				{
-					"id": "olufbx",
+					"id": "90vqal",
 					"text": "Andrea aprì il suo editor. Quello nero, quello vero. E cominciò a scrivere."
 				},
 				{
-					"id": "v69w8z",
+					"id": "e3lge3",
 					"text": "@sfx click"
 				},
 				{
-					"id": "drhdcv",
+					"id": "g3mxnd",
 					"text": "@sfx click 0.8 1.2"
 				},
 				{
-					"id": "kr7mrc",
+					"id": "umokzn",
 					"text": "Scrisse il modulo dei turni. Il controllo dei rocchetti. Una funzione per la nebbia, che non serviva a niente ma era bellissima."
 				},
 				{
-					"id": "2plxzu",
+					"id": "6ufayv",
 					"text": "@sfx click 0.7 0.9"
 				},
 				{
-					"id": "wsx8bj",
+					"id": "fbowht",
 					"text": "Andrea: Una notte, dice. Lo riscrive in una notte."
 				},
 				{
-					"id": "jh37ed",
+					"id": "vl1283",
 					"text": "Andrea: E io lo riscrivo in una notte e mezza. Con i commenti in dialetto."
 				},
 				{
-					"id": "rxzrys",
+					"id": "0amr85",
 					"text": "Alle due e un quarto le dita non rispondevano più. Alle due e venti, nemmeno lui."
 				}
 			],
 			"next": "addormentarsi",
 			"id": "ripicca",
 			"pos": [
-				1320.0,
-				300.0
+				920.0,
+				734.0
 			]
 		},
 		{
@@ -2201,55 +2331,55 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "vp6334",
+					"id": "ti88l0",
 					"text": "@set scopo += 1"
 				},
 				{
-					"id": "i8tsjy",
+					"id": "z8x3xu",
 					"text": "@set bottiglie += 1"
 				},
 				{
-					"id": "lrobfr",
+					"id": "mjbxd6",
 					"text": "Andrea aprì la bottiglia. Il foglietto era scritto a matita, con la grafia di un bambino."
 				},
 				{
-					"id": "1j5pl8",
+					"id": "krap0e",
 					"text": "> «Mio papà dice che i computer adesso fanno tutto da soli. Allora da grande io cosa faccio?»"
 				},
 				{
-					"id": "i2hsv9",
+					"id": "du0sox",
 					"text": "Andrea rimase a lungo con la penna sospesa. Gualtiero non disse niente. Il faro girava."
 				},
 				{
-					"id": "0jsrgd",
+					"id": "zxofyl",
 					"text": "@sfx bell 0.4 0.8"
 				},
 				{
-					"id": "vp88qs",
+					"id": "yd9r31",
 					"text": "Scrisse. Cancellò. Scrisse ancora. Mezz'ora per quattro righe. La luce lassù ne avrebbe scritte quattrocento."
 				},
 				{
-					"id": "ubcugn",
+					"id": "ya80l4",
 					"text": "> «Non lo so. Nessuno lo sa, e chi dice di saperlo vuole venderti qualcosa. Però so che le cose belle che ho fatto non le ho fatte perché nessun altro poteva farle. Le ho fatte perché volevo vedere come venivano. Prova anche tu. Ciao, Andrea.»"
 				},
 				{
-					"id": "wabvrg",
+					"id": "u4sl89",
 					"text": "Rimise il foglietto nella bottiglia e la lanciò. Non verso la luce. Verso la riva."
 				},
 				{
-					"id": "1k5csg",
+					"id": "8kh9o0",
 					"text": "@sfx splash 0.6"
 				},
 				{
-					"id": "iwo1q6",
+					"id": "tirz7w",
 					"text": "Gualtiero: Bella. Un po' lunga. Io avrei messo meno virgole."
 				}
 			],
 			"next": "mare_dopo",
 			"id": "rispondere",
 			"pos": [
-				3960.0,
-				1800.0
+				920.0,
+				5214.0
 			]
 		},
 		{
@@ -2259,25 +2389,25 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "m6n9ys",
+					"id": "z758pa",
 					"text": "Il filo di Teresa. Usare il telaio nuovo, ma decidere tu cosa tessere, e per chi.",
 					"cond": "filo and scopo >= 2 and apertura >= 1",
 					"next": "epi_tessitore"
 				},
 				{
-					"id": "xojeft",
+					"id": "xcy2zs",
 					"text": "La matita. Rifiutare la macchina, e insegnare a mano a chi vuole imparare.",
 					"cond": "rabbia >= 2 and scopo >= 1",
 					"next": "epi_artigiano"
 				},
 				{
-					"id": "tvesx5",
+					"id": "o6trvl",
 					"text": "La bottiglia. Lasciare il codice alle macchine, e tornare dalle persone.",
 					"cond": "bottiglie >= 1",
 					"next": "epi_guardiano"
 				},
 				{
-					"id": "fcs611",
+					"id": "tdtogc",
 					"text": "Il gatto. Solo il gatto.",
 					"cond": "",
 					"next": "epi_rami"
@@ -2285,8 +2415,8 @@
 			],
 			"id": "risveglio",
 			"pos": [
-				5280.0,
-				300.0
+				0.0,
+				8562.0
 			]
 		},
 		{
@@ -2301,31 +2431,31 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "gzw728",
+					"id": "d2kfiy",
 					"text": "@fx dream 2"
 				},
 				{
-					"id": "6psl56",
+					"id": "garnmx",
 					"text": "@sfx whoosh 0.6"
 				},
 				{
-					"id": "8u8ch3",
+					"id": "aik6nq",
 					"text": "Il ramo si ritirò come un metro a nastro, e Andrea si ritrovò ai piedi dell'albero."
 				},
 				{
-					"id": "co683l",
+					"id": "3qfl93",
 					"text": "Rami: Bentornato. Hai la faccia di uno che ha capito qualcosa. O di uno che ha fame. Con voi umani è difficile distinguere."
 				},
 				{
-					"id": "m79azn",
+					"id": "8io7ui",
 					"text": "> Mondi visitati: {mondi} di 3."
 				}
 			],
 			"next": "albero",
 			"id": "ritorno",
 			"pos": [
-				4400.0,
-				0.0
+				2300.0,
+				1662.0
 			]
 		},
 		{
@@ -2335,19 +2465,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "r6k69k",
+					"id": "mldb0y",
 					"text": "Aprire l'assistente. Solo una volta. Solo per vedere.",
 					"cond": "",
 					"next": "prova_assistente"
 				},
 				{
-					"id": "blerao",
+					"id": "jxksou",
 					"text": "Scrivere codice a mano fino all'alba, per ripicca",
 					"cond": "",
 					"next": "ripicca"
 				},
 				{
-					"id": "7btt4k",
+					"id": "xnr7xl",
 					"text": "Spegnere tutto e grattare Rami dietro l'orecchio storto",
 					"cond": "",
 					"next": "carezza"
@@ -2355,8 +2485,8 @@
 			],
 			"id": "scelta_sera",
 			"pos": [
-				880.0,
-				0.0
+				460.0,
+				350.0
 			]
 		},
 		{
@@ -2374,75 +2504,75 @@
 			"transition": 5.0,
 			"lines": [
 				{
-					"id": "mvccjr",
+					"id": "4inwfw",
 					"text": "@fade in 3"
 				},
 				{
-					"id": "3v3l83",
+					"id": "7136u4",
 					"text": "@chapter I. L'Albero di Rami"
 				},
 				{
-					"id": "620z0k",
+					"id": "tpvmvh",
 					"text": "@fx dream 4"
 				},
 				{
-					"id": "n2goxi",
+					"id": "jenhmp",
 					"text": "Andrea si svegliò nel suo letto. Il soffitto però era il cielo. E il cielo era a quadretti, come un quaderno di terza elementare."
 				},
 				{
-					"id": "p2ru24",
+					"id": "v1cu5w",
 					"text": "@sfx stinger_magic"
 				},
 				{
-					"id": "a1bon3",
+					"id": "yy4z54",
 					"text": "Ai piedi del letto c'era Rami. Seduto composto, la coda attorno alle zampe. Lo guardava come si guarda un treno in ritardo."
 				},
 				{
-					"id": "buc6ga",
+					"id": "owx3ir",
 					"text": "Rami: Finalmente. Ti aspetto da undici anni."
 				},
 				{
-					"id": "f9qdqy",
+					"id": "p94ret",
 					"text": "Andrea: Rami? Tu... parli?"
 				},
 				{
-					"id": "rdal5v",
+					"id": "ivqsq6",
 					"text": "Rami: Io parlo sempre. Sei tu che di solito hai le cuffie."
 				},
 				{
-					"id": "etkt3q",
+					"id": "9n80nu",
 					"text": "Rami: Ascolta bene, perché lo dico una volta sola e poi mi lecco. Il mio nome non è un caso."
 				},
 				{
-					"id": "ojbj56",
+					"id": "0j3e6v",
 					"text": "La coda di Rami cominciò a crescere. Si divise in due. Poi in quattro. Poi in un numero che Andrea, da programmatore, avrebbe definito «esponenziale e preoccupante»."
 				},
 				{
-					"id": "c4qkcd",
+					"id": "rj2uph",
 					"text": "@sfx whoosh"
 				},
 				{
-					"id": "87lgbb",
+					"id": "cxtslc",
 					"text": "@tweak bg.style hills 3"
 				},
 				{
-					"id": "c3zb7l",
+					"id": "t22aay",
 					"text": "In un attimo la coda era un albero enorme, nero, con i rami che si perdevano nel cielo a quadretti. Alcuni rami erano accesi. Altri spenti."
 				},
 				{
-					"id": "58gtkv",
+					"id": "uvzjh7",
 					"text": "Rami: Ogni ramo è una strada. Qualcuno, nel tuo mondo, ha detto che ti hanno sostituito."
 				},
 				{
-					"id": "sn3n19",
+					"id": "sa97p6",
 					"text": "Rami: Io dico che prima devi capire che cosa eri."
 				}
 			],
 			"next": "albero",
 			"id": "soglia",
 			"pos": [
-				2200.0,
-				0.0
+				0.0,
+				1662.0
 			]
 		},
 		{
@@ -2458,35 +2588,35 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "lchzjn",
+					"id": "j2ni8h",
 					"text": "@fx slowmo 4"
 				},
 				{
-					"id": "rvxz0z",
+					"id": "liclpp",
 					"text": "Andrea si sedette sullo sgabello. Gualtiero gli passò una tastiera."
 				},
 				{
-					"id": "89zrym",
+					"id": "ms26gm",
 					"text": "@sfx bell 0.4 0.6"
 				},
 				{
-					"id": "p0aywc",
+					"id": "xyca7x",
 					"text": "Rispose a una bottiglia. Poi a un'altra. Le risposte le leggevano solo i pesci, ma i pesci sembravano soddisfatti."
 				},
 				{
-					"id": "36jv9w",
+					"id": "q9sjr3",
 					"text": "Rami lo chiamò dalla riva. Una volta. Due. Poi smise."
 				},
 				{
-					"id": "d73vzs",
+					"id": "sfjzny",
 					"text": "@sfx meow 0.5 0.8"
 				}
 			],
 			"next": "fine_sonno",
 			"id": "sonno_lungo",
 			"pos": [
-				3960.0,
-				2400.0
+				920.0,
+				5982.0
 			]
 		},
 		{
@@ -2501,31 +2631,31 @@
 			"transition": 1.0,
 			"lines": [
 				{
-					"id": "r224ca",
+					"id": "0b01at",
 					"text": "@set rabbia += 1"
 				},
 				{
-					"id": "s34t2k",
+					"id": "f08j8z",
 					"text": "Andrea corse verso la base dell'Oracolo. C'era un cavo. Un solo cavo, grosso come un braccio, che spariva nel cielo."
 				},
 				{
-					"id": "tvtufq",
+					"id": "1h3uol",
 					"text": "@sfx rumble"
 				},
 				{
-					"id": "q33lfs",
+					"id": "cgy191",
 					"text": "@shake 10"
 				},
 				{
-					"id": "9d2s1d",
+					"id": "6rugxh",
 					"text": "Lo afferrò. Era caldo. Tirò."
 				}
 			],
 			"next": "spegnere_check",
 			"id": "spegnere",
 			"pos": [
-				4840.0,
-				900.0
+				1840.0,
+				7678.0
 			]
 		},
 		{
@@ -2535,8 +2665,8 @@
 			"next_false": "crollo",
 			"id": "spegnere_check",
 			"pos": [
-				5280.0,
-				0.0
+				2300.0,
+				6526.0
 			]
 		},
 		{
@@ -2571,35 +2701,35 @@
 			"transition": 0.5,
 			"lines": [
 				{
-					"id": "lblwwb",
+					"id": "5hp9l5",
 					"text": "@fx reset 0"
 				},
 				{
-					"id": "76rrs9",
+					"id": "yuhj1w",
 					"text": "@sfx clock"
 				},
 				{
-					"id": "lq46fu",
+					"id": "2c5dpv",
 					"text": "Andrea aprì gli occhi. Aveva la faccia sulla tastiera. Sulla guancia, stampate al contrario, le lettere Q W E R T Y."
 				},
 				{
-					"id": "pioxem",
+					"id": "6h0o42",
 					"text": "Erano le tre e diciassette."
 				},
 				{
-					"id": "kh13pk",
+					"id": "j9wmub",
 					"text": "Rami dormiva. Non parlava. Non aveva nessun albero."
 				},
 				{
-					"id": "1yt4k1",
+					"id": "i447r0",
 					"text": "Andrea: Sogni. Solo sogni."
 				}
 			],
 			"next": "fine_317",
 			"id": "sveglia_presto",
 			"pos": [
-				3080.0,
-				300.0
+				920.0,
+				2046.0
 			]
 		},
 		{
@@ -2616,73 +2746,70 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "4ht9k0",
+					"id": "gtaeww",
 					"text": "@set apertura += 1"
 				},
 				{
-					"id": "jdy0gj",
+					"id": "6ks09w",
 					"text": "@set filo = true"
 				},
 				{
-					"id": "dj26c0",
+					"id": "s6tc0s",
 					"text": "Andrea: L'hai odiato? Il telaio?"
 				},
 				{
-					"id": "8uyxrc",
+					"id": "5kzs4s",
 					"text": "Teresa ci pensò. Per un momento i cento telai si fermarono, come se volessero sentire anche loro."
 				},
 				{
-					"id": "ybiq22",
+					"id": "rg0fts",
 					"text": "@music volume 0.2 2"
 				},
 				{
-					"id": "2b972r",
+					"id": "fyffww",
 					"text": "Teresa: Per dieci anni. Lo odiavo la mattina, lo odiavo la domenica a messa. Lo odiavo nei sogni, e nei sogni lo bruciavo."
 				},
 				{
-					"id": "awejr7",
+					"id": "1474s2",
 					"text": "Teresa: Poi mi è passata. Non perché avesse ragione lui. Perché l'odio non teneva caldo a nessuno."
 				},
 				{
-					"id": "ylmr7b",
+					"id": "guh5w3",
 					"text": "Teresa: Sono andata a lavorare dove i telai si rompevano. Io sapevo come ragiona la lana. Il telaio no. Riparavo quello che lui non capiva."
 				},
 				{
-					"id": "pg2cne",
+					"id": "iuchuq",
 					"text": "@music volume 0.6 3"
 				},
 				{
-					"id": "c321as",
+					"id": "zmco05",
 					"text": "Andrea: Quindi hai perso."
 				},
 				{
-					"id": "6qrkkz",
+					"id": "kujpyl",
 					"text": "Teresa: Ho cambiato mestiere senza cambiare persona. Non è la stessa cosa che perdere. Anche se certe sere ci somiglia."
 				},
 				{
-					"id": "6xjllk",
+					"id": "zfnhha",
 					"text": "Gli legò al polso un filo rosso, lungo lungo, che spariva tra le nuvole."
 				},
 				{
-					"id": "4haewk",
+					"id": "03ibtu",
 					"text": "Teresa: Tienilo. Ti servirà per tornare, quando ti perderai."
 				}
 			],
 			"next": "ritorno",
 			"id": "teresa_odio",
 			"pos": [
-				3960.0,
-				300.0
+				920.0,
+				2974.0
 			]
 		},
 		{
 			"type": "scene",
 			"title": "",
-			"mood": "campfire",
+			"mood": "nostalgia",
 			"mood_override": {
-				"bg.style": "ink",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.3,
 				"music.pad_wave": "organ",
 				"music.arp_pattern": "updown",
 				"bg.overlay2": "fireflies",
@@ -2692,63 +2819,63 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "6w8z6s",
+					"id": "5l5mns",
 					"text": "@set scopo += 1"
 				},
 				{
-					"id": "72ztxd",
+					"id": "d7x7zn",
 					"text": "@set filo = true"
 				},
 				{
-					"id": "who5sn",
+					"id": "ldzyjn",
 					"text": "Teresa lo mise a un telaio a mano, piccolo e vecchio, in un angolo dove i grandi telai non arrivavano."
 				},
 				{
-					"id": "820vtw",
+					"id": "i652ir",
 					"text": "Andrea sbagliò il primo passaggio. E il secondo. Al terzo, la navetta passò come un pensiero giusto."
 				},
 				{
-					"id": "503gqm",
+					"id": "y0ck34",
 					"text": "@sfx click 0.5 0.7"
 				},
 				{
-					"id": "abx9zh",
+					"id": "onwrs7",
 					"text": "Teresa: Il telaio grande fa cento metri di nuvola in un'ora. Tu fai dieci centimetri. Storti."
 				},
 				{
-					"id": "jmffip",
+					"id": "oyfeka",
 					"text": "Andrea: Grazie, bisnonna."
 				},
 				{
-					"id": "nufshu",
+					"id": "033wq6",
 					"text": "Teresa: Ma i tuoi dieci centimetri sanno per chi sono. I suoi cento metri no."
 				},
 				{
-					"id": "qb1wjg",
+					"id": "p5fwy2",
 					"text": "Teresa: Le macchine fanno la stoffa, Andrea. Chi decide che diventa la coperta di un bambino, quello resta uno di noi."
 				},
 				{
-					"id": "1buo3g",
+					"id": "m81wxj",
 					"text": "@music scale major 3"
 				},
 				{
-					"id": "vjhodu",
+					"id": "3j8bq2",
 					"text": "Teresa tagliò il filo e gliene legò un capo al polso. Rosso, sottile, lunghissimo."
 				},
 				{
-					"id": "znz0gj",
+					"id": "9mv65h",
 					"text": "Teresa: Tienilo. Non per tessere. Per ritrovare la strada, quando qualcuno comincerà a finirti le frasi."
 				},
 				{
-					"id": "cca3bk",
+					"id": "r36mtz",
 					"text": "@sfx stinger_magic 0.6"
 				}
 			],
 			"next": "ritorno",
 			"id": "tessere",
 			"pos": [
-				3960.0,
-				0.0
+				920.0,
+				2590.0
 			]
 		},
 		{
@@ -2763,75 +2890,75 @@
 			"transition": 1.0,
 			"lines": [
 				{
-					"id": "bj93aa",
+					"id": "jw7x9p",
 					"text": "@set apertura += 1"
 				},
 				{
-					"id": "anj08c",
+					"id": "y9vm91",
 					"text": "Andrea guardò in su, verso la luce bianca."
 				},
 				{
-					"id": "2l1c2r",
+					"id": "wvpoph",
 					"text": "Andrea: Rispondi a tutte. Adesso."
 				},
 				{
-					"id": "42ch94",
+					"id": "hj8dh3",
 					"text": "@sfx whoosh"
 				},
 				{
-					"id": "txcbm9",
+					"id": "mslgu3",
 					"text": "@flash #ffffff"
 				},
 				{
-					"id": "quo5pr",
+					"id": "nfnv7z",
 					"text": "La luce rispose. A tutte. In un secondo. Milioni di bottiglie si aprirono insieme, con un tintinnio che sembrava un applauso."
 				},
 				{
-					"id": "kcywwf",
+					"id": "6faksy",
 					"text": "@sfx glass 0.6 0.8"
 				},
 				{
-					"id": "p9bjez",
+					"id": "hgnpro",
 					"text": "@ambience2 stop"
 				},
 				{
-					"id": "wd66l7",
+					"id": "mhx7y2",
 					"text": "@music off 3"
 				},
 				{
-					"id": "slwnr9",
+					"id": "kc65la",
 					"text": "Poi il mare si svuotò. Non c'erano più domande. L'acqua si ritirò come una tovaglia tirata via, e lasciò scogli asciutti, pesci perplessi e un faro in mezzo al niente."
 				},
 				{
-					"id": "onyil3",
+					"id": "897hyj",
 					"text": "@wait 2"
 				},
 				{
-					"id": "orsifz",
+					"id": "ub9n8c",
 					"text": "Gualtiero spense la tastiera."
 				},
 				{
-					"id": "yvhabs",
+					"id": "24mmou",
 					"text": "Gualtiero: Ecco. Adesso posso andare in pensione davvero."
 				},
 				{
-					"id": "y1i05v",
+					"id": "yld4h8",
 					"text": "Rise. Non era una risata cattiva. Era quella di uno che ha appena perso a carte contro il nipote, ed è contento. Quasi."
 				},
 				{
-					"id": "9zurkr",
+					"id": "p2tlda",
 					"text": "@music on 3"
 				},
 				{
-					"id": "lypave",
+					"id": "63wczc",
 					"text": "Gualtiero: Tutte le risposte giuste, e nessuno che le cerca più. Chissà cosa farete adesso, con tutto questo tempo."
 				}
 			],
 			"next": "ritorno",
 			"id": "voce_risponde",
 			"pos": [
-				3960.0,
-				2100.0
+				920.0,
+				5598.0
 			]
 		}
 	]

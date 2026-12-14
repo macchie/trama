@@ -11,6 +11,8 @@ const C_COMMENT := Color(0.5, 0.5, 0.5)
 const C_EXPR := Color(0.55, 0.9, 0.55)
 const C_TAG := Color(0.78, 0.6, 1.0)
 const C_MARK := Color(0.6, 0.6, 0.6)
+const C_HEADER := Color(1.0, 0.82, 0.4)
+const C_HEADER_ID := Color(1.0, 0.95, 0.75)
 
 static var _speaker_re := RegEx.create_from_string("^(\\s*)([^:\\[\\]{}>@#]{1,40}):\\s")
 
@@ -20,6 +22,14 @@ func _get_line_syntax_highlighting(line: int) -> Dictionary:
 	var out := {}
 	var stripped := text.strip_edges(true, false)
 	var indent := text.length() - stripped.length()
+	if text.begins_with("==="):
+		# node header in the script view: === id | type | fields
+		out[0] = {"color": C_MARK}
+		out[4] = {"color": C_HEADER_ID}
+		var bar := text.find("|")
+		if bar != -1:
+			out[bar] = {"color": C_HEADER}
+		return out
 	if stripped.begins_with("#"):
 		out[indent] = {"color": C_COMMENT}
 		return out

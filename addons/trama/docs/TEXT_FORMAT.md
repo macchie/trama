@@ -6,9 +6,12 @@ control, or send to a co-writer who doesn't use Godot.
 
 - **Story ▸ Import From Text…** reads a `.txt` file and turns it into the node graph.
 - **Story ▸ Export As Text…** writes the current graph as a `.txt` file.
+- **Script** (toolbar), or double-clicking a node, opens the same text **beside the graph**,
+  live: what you type reaches the graph after a short pause, graph changes rewrite the text.
+  It leaves out the `#id:` tags and `at:` positions (Trama keeps them for you).
 
-Exporting and importing again gives back the same story: nodes, links, positions, variables,
-characters, moods, timed choices and the ids that keep translations working.
+Exporting and importing again gives back the same story: nodes, links, positions, chapters,
+variables, characters, moods, timed choices and the ids that keep translations working.
 
 ---
 
@@ -302,8 +305,9 @@ look and sound different. The title screen gets a **Credits** button too.
 | `mood: name` | scene, start, end | Mood to switch to (`calm`, `tense`, `storm`, or one of your own) | `mood: noir` |
 | `timeout: S -> N` | choice | Time limit in seconds and the option picked when it runs out (1-based) | `timeout: 6 -> 2` |
 | `transition: S` | scene, start, end | Seconds to change into this scene's atmosphere (`0` = cut; default about 1.5) | `transition: 3` |
-| `tweak: {json}` | scene, start, end | Atmosphere overrides for this node only (any setting of the Moods tab) | `tweak: {"bg.overlay": "rain", "fx.reverb": 0.4}` |
+| `tweak: {json}` | scene, start, end | Atmosphere overrides for this node only (any setting of the Atmosphere ▸ Moods tab) | `tweak: {"bg.overlay": "rain", "fx.reverb": 0.4}` |
 | `credits: off` | end | Don't roll the credits after this ending | `credits: off` |
+| `chapter: "Name"` | any | The chapter (named frame on the canvas) the node belongs to; nodes with the same name are grouped, chapters appear in the order they are first named | `chapter: "Act One"` |
 | `at: x,y` | any | Position on the canvas | `at: 340,200` |
 
 Quoted text uses JSON-style escaping: `\"` for a quote inside the title, `\n` for a new line.
@@ -376,10 +380,13 @@ Write one `.txt` per chapter, import each into its own story file, and connect t
 ## 8. What import does exactly
 
 - **It replaces the open story completely** with what the text describes. Nodes that aren't
-  in the text are removed. The story's file path, comment frames and (unless the text has a
+  in the text are removed. The story's file path, chapters (unless the text names some with
+  `chapter:`, which then replace them; a chapter with the same name keeps its colour, place
+  and folding) and (unless the text has a
   `locale:` line) language are kept from the open story.
 - **Positions:** `at:` wins; otherwise a node whose id already exists in the open story keeps
-  its position; anything else is laid out automatically to the right of the positioned nodes.
+  its position; anything else is laid out automatically to the right of the positioned nodes,
+  in columns by distance from the start (one band per chapter, so their frames don't overlap).
 - **Ids:** `#id:` tags are kept; missing or duplicate tags get new ids.
 - **Missing start:** if there's no `start` node, one is created at the left, without a link.
 - **It doesn't save.** The story is marked as changed; press **Save** when you're happy.

@@ -40,7 +40,8 @@ extends RefCounted
 ##   === good_end | end | "The Light Holds" | mood: joyful
 ##   Epilogue text, any number of lines.
 ##
-## Optional per-node fields: "at: x,y" (canvas position), "tweak: {json}"
+## Optional per-node fields: "at: x,y" (canvas position), "chapter: \"Name\""
+## (the chapter frame it belongs to), "tweak: {json}"
 ## (atmosphere overrides, dotted keys), "transition: 3" (seconds); "mood:",
 ## "tweak:" and "transition:" also work on start (the title screen) and end
 ## (the ending screen and its credits) nodes; "credits: off" on an end skips
@@ -57,6 +58,8 @@ extends RefCounted
 
 const ID_TAG := "  #id:"
 
+## Colours given to chapters that are new in the text.
+const CHAPTER_COLORS := ["#3a4a5a", "#4a3a5a", "#3a5a4a", "#5a4a3a", "#3a5a5a", "#5a3a4a"]
 static var _id_re := RegEx.create_from_string("\\s+#id:([a-z0-9]+)\\s*$")
 static var _opt_re := RegEx.create_from_string("^\\*\\s*(.*?)\\s*(?:\\[if\\s+(.*)\\])?\\s*->\\s*(\\S*)\\s*$")
 
@@ -73,6 +76,10 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 		out.append("var %s: %s = %s" % [v["name"], v["type"], TramaScript.literal(v["default"])])
 	for ch in s.characters:
 		out.append("char %s = %s %s blip %d" % [ch.get("id", ""), JSON.stringify(ch.get("name", "")), ch.get("color", "#ffffff"), int(ch.get("blip", 64))])
+	var chapter_of := {}
+	for f in s.frames:
+		for n in f.get("nodes", []):
+			chapter_of[n] = str(f.get("title", ""))
 	var ids := _ordered_ids(s)
 	for id in ids:
 		var d: Dictionary = s.nodes[id]
@@ -100,6 +107,8 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 			head.append("tweak: " + JSON.stringify(d["mood_override"]))
 		if d["type"] == "end" and not bool(d.get("credits", true)):
 			head.append("credits: off")
+		if chapter_of.has(id):
+			head.append("chapter: " + JSON.stringify(chapter_of[id]))
 		if include_pos:
 			var p := TramaStory.get_pos(d)
 			head.append("at: %d,%d" % [int(p.x), int(p.y)])
@@ -156,6 +165,7 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 	var body := PackedStringArray()
 	var lines := text.replace("\r", "").split("\n")
 	var placed := {}
+	var chapters: Array = []  # [[title, [ids]]] in order of appearance
 	var skipping := false
 	var in_credits := false
 	var credits := PackedStringArray()
@@ -184,6 +194,16 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 				cur["pos"] = base.nodes[cur["id"]]["pos"]
 				placed[cur["id"]] = true
 			cur.erase("_at")
+			if cur.has("_chapter"):
+				var ct: String = cur["_chapter"]
+				var found := false
+				for c in chapters:
+					if c[0] == ct:
+						c[1].append(cur["id"])
+						found = true
+				if not found:
+					chapters.append([ct, [cur["id"]]])
+				cur.erase("_chapter")
 			s.nodes[cur["id"]] = cur
 			continue
 		if in_credits:
@@ -231,7 +251,56 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 		errors.append("No start node: added '%s'." % st["id"])
 	if title != "":
 		s.nodes[s.get_start_id()]["title"] = title
-	_auto_layout(s, placed)
+	_auto_layout(s, placed, chapters)
+	# chapters written in the text replace the base's (which keep their
+	# colour, place and folding when the title matches)
+	if not chapters.is_empty():
+		var frames := []
+		for i in chapters.size():
+			var f := {}
+			if base:
+				for bf in base.frames:
+					if str(bf.get("title", "")) == chapters[i][0]:
+						f = bf.duplicate(true)
+			if f.is_empty():
+				f = {"title": chapters[i][0], "color": CHAPTER_COLORS[i % CHAPTER_COLORS.size()], "pos": [0, 0]}
+			# keep the base's order of nodes, new ones after
+			var listed: Array = chapters[i][1]
+			var ordered := []
+			for nid in f.get("nodes", []):
+				if listed.has(nid):
+					ordered.append(nid)
+			for nid in listed:
+				if not ordered.has(nid):
+					ordered.append(nid)
+			f["nodes"] = ordered
+			frames.append(f)
+		# and the base's order of chapters
+		if base:
+			var order := {}
+			for k in base.frames.size():
+				order[str(base.frames[k].get("title", ""))] = k
+			var idx := {}
+			for k in frames.size():
+				idx[frames[k]] = k
+			frames.sort_custom(func(x, y):
+				var ox: int = order.get(str(x["title"]), 1000 + idx[x])
+				var oy: int = order.get(str(y["title"]), 1000 + idx[y])
+				return ox < oy)
+		var used := {}
+		for f in frames:
+			if f.has("id") and not used.has(f["id"]):
+				used[f["id"]] = true
+			else:
+				f.erase("id")
+		var n := 1
+		for f in frames:
+			if not f.has("id"):
+				while used.has("frame_%d" % n):
+					n += 1
+				f["id"] = "frame_%d" % n
+				used[f["id"]] = true
+		s.frames = frames
 	return {"story": s, "errors": errors}
 
 
@@ -276,6 +345,10 @@ static func _parse_header(h: String, line_no: int, errors: Array) -> Dictionary:
 			var tv := p.substr(8).split("->")
 			d["timeout"] = tv[0].strip_edges().to_float()
 			d["timeout_option"] = max(0, tv[1].strip_edges().to_int() - 1) if tv.size() > 1 else 0
+		elif p.begins_with("chapter:"):
+			var cv := p.substr(8).strip_edges()
+			var v = JSON.parse_string(cv) if cv.begins_with("\"") else cv
+			d["_chapter"] = str(v)
 		elif p.begins_with("credits:"):
 			d["credits"] = not (p.substr(8).strip_edges().to_lower() in ["off", "no", "false", "0"])
 		elif p.begins_with("transition:"):
@@ -380,7 +453,10 @@ static func _finish_node(s: TramaStory, d: Dictionary, body: PackedStringArray, 
 
 
 ## Places nodes without a position in columns by distance from the start.
-static func _auto_layout(s: TramaStory, placed: Dictionary) -> void:
+## Places nodes without a position: columns by distance from the start,
+## each column stacked by the nodes' (estimated) heights. With chapters,
+## every chapter gets its own band, so their frames don't overlap.
+static func _auto_layout(s: TramaStory, placed: Dictionary, chapters: Array = []) -> void:
 	var depth := {s.get_start_id(): 0}
 	var queue := [s.get_start_id()]
 	while not queue.is_empty():
@@ -391,19 +467,59 @@ static func _auto_layout(s: TramaStory, placed: Dictionary) -> void:
 			if t != "" and s.nodes.has(t) and not depth.has(t):
 				depth[t] = depth[id] + 1
 				queue.append(t)
+	var deepest: int = depth.values().max() if not depth.is_empty() else 0
 	var max_x := 0.0
 	for id in placed:
 		max_x = max(max_x, TramaStory.get_pos(s.nodes[id]).x)
-	var offset_x := max_x + 480.0 if not placed.is_empty() else 0.0
-	var column_count := {}
-	var ids := s.nodes.keys()
-	for id in ids:
-		if placed.has(id):
-			continue
-		var col: int = depth.get(id, depth.values().max() + 1 if not depth.is_empty() else 0)
-		var row: int = column_count.get(col, 0)
-		column_count[col] = row + 1
-		s.nodes[id]["pos"] = [offset_x + col * 440.0, row * 300.0]
+	var offset_x := max_x + 520.0 if not placed.is_empty() else 0.0
+	# groups of unplaced nodes: one per chapter, then the rest
+	var groups := []
+	var grouped := {}
+	for c in chapters:
+		var g := []
+		for id in c[1]:
+			if s.nodes.has(id) and not placed.has(id) and not grouped.has(id):
+				g.append(id)
+				grouped[id] = true
+		if not g.is_empty():
+			groups.append(g)
+	var rest := []
+	for id in _ordered_ids(s):
+		if not placed.has(id) and not grouped.has(id):
+			rest.append(id)
+	if not rest.is_empty():
+		groups.push_front(rest)  # the start and anything outside chapters, first
+	var y := 0.0
+	for g in groups:
+		var min_col := 1 << 30
+		for id in g:
+			min_col = mini(min_col, depth.get(id, deepest + 1))
+		var heights := {}
+		var band := 0.0
+		for id in g:
+			var col: int = depth.get(id, deepest + 1) - (min_col if not chapters.is_empty() else 0)
+			var top: float = heights.get(col, 0.0)
+			s.nodes[id]["pos"] = [offset_x + col * 460.0, y + top]
+			heights[col] = top + _estimated_height(s.nodes[id]) + 40.0
+			band = maxf(band, heights[col])
+		y += band + (160.0 if not chapters.is_empty() else 0.0)
+
+
+## Roughly how tall the editor draws a node (for the automatic layout).
+static func _estimated_height(d: Dictionary) -> float:
+	match d["type"]:
+		"start": return 150.0
+		"scene":
+			var text := 0
+			for l in d.get("lines", []):
+				if TramaStory.is_text_line(l["text"]):
+					text += 1
+			return 190.0 + mini(text, 3) * 44.0 + 22.0
+		"choice": return 110.0 + 34.0 * d.get("options", []).size()
+		"end": return 230.0
+		"branch", "set": return 130.0
+		"jump", "call": return 140.0
+	return 90.0
 
 
 static func _ordered_ids(s: TramaStory) -> Array:

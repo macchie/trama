@@ -8,7 +8,7 @@ You control it at three levels, from broad to precise:
 
 | Level | Where | Use it for |
 |---|---|---|
-| **Moods** | Moods tab, `res://trama_moods.json` | Reusable presets: "noir", "storm", your own "office_night" |
+| **Moods** | Atmosphere ▸ Moods tab, `res://trama_moods.json` | Reusable presets: "noir", "storm", your own "office_night" |
 | **Scene atmosphere** | Node tab → *Atmosphere*, `tweak:` in text | One scene that is "noir, but with rain and an echo" |
 | **Commands** | `@mood`, `@tweak`, `@music`, `@track`, `@ambience`, `@fx`, `@sfx` in the scene text | Changes at an exact line: thunder now, the radio turns on now |
 
@@ -23,7 +23,7 @@ From bottom to top, later layers win:
 
 1. **Defaults** of every setting (tables in section 7).
 2. **The mood**: built-in values, or `extends` + your values for project moods.
-3. **Your project's changes** to that mood (Moods tab).
+3. **Your project's changes** to that mood (Atmosphere ▸ Moods tab).
 4. **The scene's overrides** (Atmosphere panel / `tweak:`).
 5. **Commands** run in the scene (`@tweak`, `@fx`, …).
 
@@ -79,7 +79,7 @@ The **Start** node and every **Ending** node have the same Atmosphere panel:
   ("keep the last scene's" by default). The credits are written once for the story, so each
   ending changes only how they look and sound.
 
-## 3. Moods (the Moods tab)
+## 3. Moods (the Atmosphere ▸ Moods tab)
 
 - Pick a mood to edit it with a live preview. Built-in moods can be changed: only the
   differences are saved, and **Reset** brings back the original. Changed settings show
@@ -98,9 +98,45 @@ The **Start** node and every **Ending** node have the same Atmosphere panel:
 }
 ```
 
-**Built-in moods (17):** calm, mystery, tense, joyful, sad, dark, dream, romantic, horror,
-underwater, noir, magic, storm, retro, journey, cyber, campfire. Some of them use effects
-already (underwater is muffled, dream and horror have reverb).
+**Built-in moods (31).** Each one covers a different situation, so that two moods never
+look and sound the same; pick the closest one and tweak it.
+
+| Group | Mood | For | Looks / sounds like |
+|---|---|---|---|
+| Feelings | calm | quiet moments, everyday life | teal fog, soft pads |
+| | joyful | good news, light comedy | warm waves, bright major tune |
+| | sad | loss, rain at the window | blue-grey, slow, rain |
+| | romantic | love, tenderness | pink bokeh, petals |
+| | tense | suspense indoors, a countdown | red shapes, faint heartbeat, fast pulse |
+| | dark | grim and heavy, not frightening | near black, dust, low drone |
+| | horror | fear, monsters | red ink, low dissonant music |
+| Mind | dream | dreams, softness, floating | violet shapes, clouds, chorus |
+| | delirium | fever, intoxication, madness | warped plasma, ripples, wobbly pitch |
+| | nostalgia | memories, flashbacks | sepia ink, dust, muffled sound |
+| | mystery | curiosity, investigation | dim violet bokeh, glass melody |
+| | eerie | liminal places, "something is wrong" | pale green fog, hum, slightly out of tune |
+| Wonder | magic | wonder, spells, sparkles | aurora, stars |
+| | sacred | temples, rituals, revelations | light shafts, organ, big reverb |
+| | space | the cosmos, sci-fi exploration | nebula, shooting stars, hum |
+| Action | heroic | victory, rescue, big decisions | gold waves, light shafts, strings |
+| | battle | fights, chases, sieges | smoke and embers, drums, crowd |
+| Fun | whimsical | comedy, mischief, children's stories | pastel shapes, bubbles, swing |
+| | festive | parties, holidays, weddings | confetti, epiano, crowd |
+| Places | underwater | under the sea | caustics, bubbles, muffled |
+| | storm | weather outside | rain and lightning, thunder |
+| | winter | snow and cold | snowy hills, bells, wind |
+| | desert | heat, sand, ruins | dunes, blowing sand |
+| | forest | woods and nature | trees, falling leaves, birds |
+| | campfire | warmth, stories by the fire | embers, crackling fire |
+| | journey | travel, open roads | hills at sunset |
+| | dawn | new beginnings, epilogues | sunrise sky, clouds, birds |
+| | noir | detective, city at night | skyline, rain |
+| | cyber | hacking, neon tech | tunnel, falling code, machine hum |
+| | retro | synthwave, old screens | scanlines, arcade music |
+| | sterile | hospitals, labs, offices | cold white, sparse, hum |
+
+Some of them use effects already (underwater is muffled, nostalgia is filtered, sacred and
+dream have reverb, eerie and delirium bend the pitch).
 
 ---
 
@@ -228,7 +264,7 @@ melody feed a tempo-synced ping-pong echo (*Reverb* sets its amount).
 
 | Key | Setting | Values | Default | What it does |
 |---|---|---|---|---|
-| `bg.style` | Style | fog, gradient, geometric, waves, aurora, bokeh, plasma, cells, tunnel, ink, hills, city | `"fog"` | The kind of procedural background. |
+| `bg.style` | Style | fog, gradient, geometric, waves, aurora, bokeh, plasma, cells, tunnel, ink, hills, city, sky, nebula, forest | `"fog"` | The kind of procedural background. |
 | `bg.a` | Dark colour | `#rrggbb` | `#12293b` | Darkest colour of the background. |
 | `bg.b` | Mid colour | `#rrggbb` | `#2e6e7d` | Main colour of the background. |
 | `bg.c` | Light colour | `#rrggbb` | `#9ed4c7` | Highlights, lights and overlay colour. |
@@ -236,9 +272,9 @@ melody feed a tempo-synced ping-pong echo (*Reverb* sets its amount).
 | `bg.scale` | Scale | 0.5 – 8.0 | `2.5` | Size of the shapes: higher = smaller, busier. |
 | `bg.grain` | Film grain | 0.0 – 0.2 | `0.03` | Noise on top of the image. |
 | `bg.vignette` | Vignette | 0.0 – 2.0 | `0.9` | How much the edges darken. |
-| `bg.overlay` | Overlay | none, rain, snow, stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles, heartbeat | `"none"` | Animated layer on top: weather, particles, effects. |
+| `bg.overlay` | Overlay | none, rain, snow, stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles, heartbeat, rays, clouds, smoke, confetti, leaves, sand, shooting_stars, data, ripples | `"none"` | Animated layer on top: weather, particles, effects. |
 | `bg.overlay_amount` | Overlay amount | 0.0 – 1.0 | `0.0` | Strength of the overlay (0 = invisible). |
-| `bg.overlay2` | Second overlay | none, rain, snow, stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles, heartbeat | `"none"` | A second overlay, e.g. rain + lightning. |
+| `bg.overlay2` | Second overlay | none, rain, snow, stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles, heartbeat, rays, clouds, smoke, confetti, leaves, sand, shooting_stars, data, ripples | `"none"` | A second overlay, e.g. rain + lightning. |
 | `bg.overlay2_amount` | Second amount | 0.0 – 1.0 | `0.0` | Strength of the second overlay. |
 
 ### Procedural music
@@ -284,14 +320,14 @@ melody feed a tempo-synced ping-pong echo (*Reverb* sets its amount).
 
 | Key | Setting | Values | Default | What it does |
 |---|---|---|---|---|
-| `ambience.type` | Type | none, rain, wind, sea, fire, room, night, storm, city, underwater | `"none"` | Procedural ambience bed. |
+| `ambience.type` | Type | none, rain, wind, sea, fire, room, night, storm, city, underwater, forest, hum, crowd | `"none"` | Procedural ambience bed. |
 | `ambience.volume` | Volume | 0.0 – 1.0 | `0.5` | Volume of this ambience layer. |
 
 ### Ambience (second layer)
 
 | Key | Setting | Values | Default | What it does |
 |---|---|---|---|---|
-| `ambience2.type` | Type | none, rain, wind, sea, fire, room, night, storm, city, underwater | `"none"` | Procedural ambience bed. |
+| `ambience2.type` | Type | none, rain, wind, sea, fire, room, night, storm, city, underwater, forest, hum, crowd | `"none"` | Procedural ambience bed. |
 | `ambience2.volume` | Volume | 0.0 – 1.0 | `0.5` | Volume of this ambience layer. |
 
 ### Audio effects

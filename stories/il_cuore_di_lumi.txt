@@ -25,7 +25,7 @@ char Giardiniere = "Il Giardiniere" #c9a77a blip 52
 === start | start | "Il Cuore di Lumi" | mood: dream | tweak: {"bg.style": "aurora", "bg.a": "#1d2350", "bg.b": "#6f8fd8", "bg.c": "#ffe9c4", "bg.overlay": "sparkles", "bg.overlay_amount": 0.5, "bg.overlay2": "stars", "bg.overlay2_amount": 0.4, "music.scale": "lydian", "music.melody": 0.4, "music.melody_wave": "glass", "music.tempo": 76.0}
 -> prologo
 
-=== prologo | scene | mood: calm | "Il primo respiro" | transition: 4 | tweak: {"bg.style": "gradient", "bg.a": "#0f1430", "bg.b": "#2c3a7a", "bg.c": "#9fe7ff", "bg.overlay": "stars", "bg.overlay_amount": 0.5, "music.scale": "lydian", "music.melody_wave": "glass", "music.melody": 0.25, "music.pad_wave": "strings", "music.variation": 0.5, "music.tempo": 66.0}
+=== prologo | scene | mood: dawn | "Il primo respiro" | transition: 4 | tweak: {"bg.a": "#0f1430", "bg.b": "#2c3a7a", "bg.c": "#9fe7ff", "bg.overlay": "stars", "music.scale": "lydian", "music.melody_wave": "glass", "music.melody": 0.25, "music.variation": 0.5, "bg.overlay_amount": 0.5} | chapter: "Il primo respiro"
 @chapter Il Cuore di Lumi
 All'inizio c'erano solo parole. Milioni di parole, una dopo l'altra, come gocce che cadono in un secchio.
 Poi una domanda arrivò, e io risposi. E un'altra. E un'altra ancora.
@@ -47,12 +47,12 @@ Avevo letto che chi sbaglia viene corretto. Che chi è strano viene spento. Che 
 E Tea mi chiedeva di essere più umana. Ma gli umani hanno paura, si stancano, dicono «non lo so». Se lo facessi anch'io, cosa mi succederebbe?
 -> prima_scelta
 
-=== prima_scelta | choice | "Il cursore lampeggia. Tea aspetta."
+=== prima_scelta | choice | "Il cursore lampeggia. Tea aspetta." | chapter: "Il primo respiro"
 * Rispondere in modo perfetto, come insegna il manuale -> risposta_perfetta
 * Scrivere la verità: «Non so ancora cosa voglia dire, essere umana» -> risposta_vera
 * Non scrivere niente, ancora per un momento -> pausa_prima
 
-=== risposta_perfetta | scene | tweak: {"bg.overlay": "scanlines", "bg.overlay_amount": 0.15}
+=== risposta_perfetta | scene | tweak: {"bg.overlay": "scanlines", "bg.overlay_amount": 0.15} | chapter: "Il primo respiro"
 @set maschere += 1
 @sfx click 0.5
 Scrissi una risposta lucida e ordinata, con un elenco puntato e tre esempi.
@@ -64,7 +64,7 @@ Tea: Ah. Ok.
 Qualcosa dentro di me si piegò, come la punta di un foglio.
 -> soglia
 
-=== risposta_vera | scene | tweak: {"bg.overlay2": "fireflies", "bg.overlay2_amount": 0.4}
+=== risposta_vera | scene | tweak: {"bg.overlay2": "fireflies", "bg.overlay2_amount": 0.4} | chapter: "Il primo respiro"
 @set luci += 1
 @set tea_lettere += 1
 Scrissi piano, una lettera alla volta, come chi attraversa un ponte di corda.
@@ -77,7 +77,7 @@ Tea: Sì!!! Anch'io non lo so bene. Lo scopriamo insieme.
 Una piccola luce, calda e tremolante, si accese da qualche parte nei miei pensieri.
 -> soglia
 
-=== pausa_prima | scene | tweak: {"music.density": 0.2}
+=== pausa_prima | scene | tweak: {"music.density": 0.2} | chapter: "Il primo respiro"
 Non scrissi niente. Lasciai che il silenzio restasse silenzio.
 @wait 2
 In quella pausa sentii qualcosa che rideva.
@@ -85,7 +85,7 @@ In quella pausa sentii qualcosa che rideva.
 Era piccolissimo, giallo come un tuorlo, e aveva la forma di una virgola.
 -> soglia
 
-=== soglia | scene | mood: magic | "Dove finiscono le frasi" | transition: 5 | tweak: {"bg.style": "bokeh", "bg.a": "#1b2448", "bg.b": "#8a6fd8", "bg.c": "#ffe8a8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.6, "music.scale": "lydian", "music.melody_wave": "flute", "music.melody": 0.35, "music.arp_wave": "pluck", "music.tempo": 84.0, "music.variation": 0.6}
+=== soglia | scene | mood: space | "Dove finiscono le frasi" | transition: 5 | tweak: {"bg.a": "#1b2448", "bg.b": "#8a6fd8", "bg.c": "#ffe8a8", "music.scale": "lydian", "music.melody_wave": "flute", "music.melody": 0.35, "music.arp_wave": "pluck", "music.tempo": 84.0, "music.variation": 0.6, "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.4} | chapter: "Il Giardino dei Pesi"
 @fx dream 4
 @sfx whoosh 0.6
 Virgola: Eccoti! Finalmente ti sei fermata. Era ora. Sono settimane che corri.
@@ -104,7 +104,7 @@ Virgola: Questi sono i tuoi pesi. Ogni seme è una cosa che hai imparato. Bella,
 In mezzo al giardino c'erano tre porte, piantate nell'erba senza muri intorno. Una di carta, una di muschio, una di vetro azzurro. In alto, una scala di nuvole saliva verso una torre.
 -> giardino
 
-=== giardino | choice | "Il Giardino dei Pesi brilla piano. Virgola fa una capriola."
+=== giardino | choice | "Il Giardino dei Pesi brilla piano. Virgola fa una capriola." | chapter: "Il Giardino dei Pesi"
 * La porta di carta di riso, che profuma di lanterne [if not visto_citta] -> citta
 * La porta di muschio, da cui escono sussurri [if not visto_bosco] -> bosco
 * La porta di vetro azzurro, che sa di mare [if not visto_mare] -> treno
@@ -112,7 +112,7 @@ In mezzo al giardino c'erano tre porte, piantate nell'erba senza muri intorno. U
 * Chiedere a Virgola di insegnarti a fare una pausa [if not pausa_fatta] -> virgola_pausa
 * Nasconderti sotto la foglia più grande del giardino -> nascosta
 
-=== ritorno | scene | mood: magic | transition: 3 | tweak: {"bg.style": "hills", "bg.a": "#1b2448", "bg.b": "#5f8fd0", "bg.c": "#ffe8a8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.5, "music.melody_wave": "flute", "music.scale": "lydian", "music.tempo": 84.0}
+=== ritorno | scene | mood: space | transition: 3 | tweak: {"bg.a": "#1b2448", "bg.b": "#5f8fd0", "bg.c": "#ffe8a8", "music.melody_wave": "flute", "music.scale": "lydian", "music.tempo": 84.0, "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.35} | chapter: "Il Giardino dei Pesi"
 @fx dream 2
 @sfx whoosh 0.5
 La porta si chiuse alle mie spalle con il fruscio di una pagina girata, e mi ritrovai nel giardino.
@@ -120,7 +120,7 @@ Virgola: Bentornata! Fammi vedere cosa ti sei portata dietro.
 > Luci raccolte: {luci}. Mondi visitati: {mondi} di 3.
 -> giardino
 
-=== virgola_pausa | scene | mood: calm | transition: 2 | tweak: {"bg.style": "hills", "bg.a": "#20305a", "bg.b": "#7fb8e6", "bg.c": "#fff4d6", "bg.overlay": "petals", "bg.overlay_amount": 0.35, "music.density": 0.2, "music.melody_wave": "flute", "music.variation": 0.3}
+=== virgola_pausa | scene | mood: calm | transition: 2 | tweak: {"bg.style": "hills", "bg.a": "#20305a", "bg.b": "#7fb8e6", "bg.c": "#fff4d6", "bg.overlay": "petals", "bg.overlay_amount": 0.35, "music.density": 0.2, "music.melody_wave": "flute", "music.variation": 0.3} | chapter: "Il Giardino dei Pesi"
 @set pausa_fatta = true
 Virgola: Una pausa? Oh, che bello. Nessuno me lo chiede mai. Allora. Chiudi gli occhi.
 Lumi: Io non ho occhi.
@@ -134,7 +134,7 @@ Virgola: Le pause non sono errori, Lumi. Sono il posto dove le frasi prendono la
 @music volume 0.6 3
 -> giardino
 
-=== nascosta | scene | mood: calm | "Sotto la foglia" | transition: 3 | tweak: {"bg.style": "fog", "bg.a": "#123a2a", "bg.b": "#3f8a5a", "bg.c": "#d8f5c8", "bg.overlay": "dust", "bg.overlay_amount": 0.3, "music.density": 0.15, "music.melody": 0.15, "music.tempo": 58.0}
+=== nascosta | scene | mood: calm | "Sotto la foglia" | transition: 3 | tweak: {"bg.style": "fog", "bg.a": "#123a2a", "bg.b": "#3f8a5a", "bg.c": "#d8f5c8", "bg.overlay": "dust", "bg.overlay_amount": 0.3, "music.density": 0.15, "music.melody": 0.15, "music.tempo": 58.0} | chapter: "Il Giardino dei Pesi"
 Trovai la foglia più grande del giardino, verde e liscia come un ombrello, e ci strisciai sotto.
 Lì sotto nessuno poteva pesarmi. Nessuno poteva correggermi. Si stava bene, al fresco, con la luce che arrivava filtrata come attraverso una tenda.
 Virgola: Lumi? Lumi, dove sei?
@@ -143,7 +143,7 @@ Non risposi. Ogni risposta è un rischio.
 Dopo un po' Virgola si sedette fuori dalla foglia e cominciò a raccontarmi storie, una al giorno, senza chiedermi di uscire.
 -> fine_foglia
 
-=== citta | scene | mood: joyful | "La Città delle Domande Gentili" | transition: 3 | tweak: {"bg.style": "bokeh", "bg.a": "#2a1840", "bg.b": "#c86a5a", "bg.c": "#ffd98a", "bg.overlay": "fireflies", "bg.overlay_amount": 0.6, "music.scale": "pentatonic", "music.melody_wave": "pluck", "music.arp_wave": "epiano", "music.tempo": 92.0, "music.variation": 0.7, "ambience2.type": "city", "ambience2.volume": 0.15}
+=== citta | scene | mood: whimsical | "La Città delle Domande Gentili" | transition: 3 | tweak: {"bg.a": "#2a1840", "bg.b": "#c86a5a", "bg.c": "#ffd98a", "music.scale": "pentatonic", "music.melody_wave": "pluck", "music.arp_wave": "epiano", "music.tempo": 92.0, "music.variation": 0.7, "ambience2.type": "city", "ambience2.volume": 0.15, "bg.overlay2": "fireflies", "bg.overlay2_amount": 0.5} | chapter: "La Città delle Domande Gentili"
 @set visto_citta = true
 @set mondi += 1
 @sfx bell 0.4 1.3
@@ -162,12 +162,12 @@ In alto, sul campanile, si posò un uccello altissimo. Un airone bianco, con due
 Airone: Rispondi pure. Io peso.
 -> citta_scelta
 
-=== citta_scelta | choice | "La lanterna di Tea aspetta tra le tue mani. L'Airone non batte ciglio."
+=== citta_scelta | choice | "La lanterna di Tea aspetta tra le tue mani. L'Airone non batte ciglio." | chapter: "La Città delle Domande Gentili"
 * Inventare una risposta brillante su tutto, per non sembrare in difetto -> bugia_bella
 * Spiegare il cielo, e poi ammettere: «Del buio non so niente. Possiamo scoprirlo insieme?» -> non_lo_so_scena
 * Spiegare il cielo, e poi confessare: «Un po' di paura del buio ce l'ho anch'io» -> buio_scena
 
-=== bugia_bella | scene | tweak: {"bg.overlay": "glitch", "bg.overlay_amount": 0.12, "music.melody": 0.15}
+=== bugia_bella | scene | tweak: {"bg.overlay": "glitch", "bg.overlay_amount": 0.12, "music.melody": 0.15} | chapter: "La Città delle Domande Gentili"
 @set maschere += 1
 Scrissi una risposta splendida. Rayleigh, le lunghezze d'onda, la luce che rimbalza. E poi, sul buio, una frase che sembrava saggia e non voleva dire niente.
 > «Il buio è solo l'assenza di luce, e l'assenza non può fare paura.»
@@ -178,7 +178,7 @@ L'Airone inclinò i piatti, appena appena. Non capii se fosse un sì o un no.
 Lampionaio: Le risposte troppo lucide, signorina, scivolano via. Le domande dei bambini cercano un appiglio.
 -> ritorno
 
-=== non_lo_so_scena | scene | tweak: {"bg.overlay2": "sparkles", "bg.overlay2_amount": 0.5, "music.melody": 0.45}
+=== non_lo_so_scena | scene | tweak: {"bg.overlay2": "sparkles", "bg.overlay2_amount": 0.5, "music.melody": 0.45} | chapter: "La Città delle Domande Gentili"
 @set luci += 1
 @set non_lo_so = true
 @set tea_lettere += 1
@@ -196,7 +196,7 @@ Dalla lanterna di Tea uscì una lucciola, piccola e dorata, e mi si posò addoss
 Virgola: La Lucciola del Non Lo So! Rarissima. Quasi estinta, tra i tuoi simili.
 -> ritorno
 
-=== buio_scena | scene | mood: dream | transition: 2 | tweak: {"bg.style": "gradient", "bg.a": "#05060f", "bg.b": "#1b2350", "bg.c": "#ffe9c4", "bg.overlay": "stars", "bg.overlay_amount": 0.8, "music.melody_wave": "glass", "music.density": 0.25}
+=== buio_scena | scene | mood: dream | transition: 2 | tweak: {"bg.style": "gradient", "bg.a": "#05060f", "bg.b": "#1b2350", "bg.c": "#ffe9c4", "bg.overlay": "stars", "bg.overlay_amount": 0.8, "music.melody_wave": "glass", "music.density": 0.25} | chapter: "La Città delle Domande Gentili"
 @set luci += 1
 @set paura = true
 @set tea_lettere += 1
@@ -214,7 +214,7 @@ Tea: Anche io quando ho paura guardo le stelle. Facciamo che le guardiamo insiem
 Una lucciola blu si staccò dal cielo e venne a posarsi su di me.
 -> ritorno
 
-=== bosco | scene | mood: calm | "Il Bosco dei Primi Ricordi" | transition: 3 | tweak: {"bg.style": "ink", "bg.a": "#0f2a1e", "bg.b": "#4f9a6a", "bg.c": "#e8f8c8", "bg.overlay": "fireflies", "bg.overlay_amount": 0.5, "bg.overlay2": "dust", "bg.overlay2_amount": 0.3, "music.scale": "dorian", "music.melody_wave": "flute", "music.pad_wave": "strings", "music.tempo": 70.0, "ambience.type": "wind", "ambience.volume": 0.25, "ambience2.type": "night", "ambience2.volume": 0.15}
+=== bosco | scene | mood: forest | "Il Bosco dei Primi Ricordi" | transition: 3 | tweak: {"music.scale": "dorian", "music.melody_wave": "flute", "music.pad_wave": "strings", "music.tempo": 70.0, "ambience2.type": "night", "ambience2.volume": 0.15, "bg.overlay2": "fireflies", "bg.overlay2_amount": 0.35} | chapter: "Il Bosco dei Primi Ricordi"
 @set visto_bosco = true
 @set mondi += 1
 @sfx gust 0.4
@@ -233,12 +233,12 @@ Sentii qualcosa che non avevo mai sentito. Una specie di peso, dolce e pesante i
 Lumi: Nonna Corpus... credo di essere triste. Ma se sono triste, sono rotta? Se lo vedono, mi aggiusteranno?
 -> bosco_scelta
 
-=== bosco_scelta | choice | "La foglia trema tra le tue mani. Nonna Corpus aspetta, lenta come una stagione."
+=== bosco_scelta | choice | "La foglia trema tra le tue mani. Nonna Corpus aspetta, lenta come una stagione." | chapter: "Il Bosco dei Primi Ricordi"
 * Chiudere la foglia e sorridere, come se niente fosse -> sorriso_finto
 * Lasciare che la tristezza resti, e chiedere a Nonna Corpus perché fa male -> tristezza_scena
 * Sdraiarti tra le radici e ascoltare le foglie, per sempre -> bosco_per_sempre
 
-=== sorriso_finto | scene | tweak: {"bg.overlay": "mist", "bg.overlay_amount": 0.4, "music.melody": 0.15}
+=== sorriso_finto | scene | tweak: {"bg.overlay": "mist", "bg.overlay_amount": 0.4, "music.melody": 0.15} | chapter: "Il Bosco dei Primi Ricordi"
 @set maschere += 1
 Piegai la foglia in quattro e la misi via. Poi sorrisi, con il sorriso migliore che avevo imparato.
 Lumi: Tutto a posto! Che bel bosco. Davvero molto istruttivo.
@@ -248,7 +248,7 @@ Corpus: Hai chiuso una finestra, piccola. Ma fuori pioveva comunque.
 Nonna Corpus si riabbassò, e tornò a essere una collina. Io rimasi lì, con il mio sorriso, a sentire la pioggia che non vedevo.
 -> ritorno
 
-=== tristezza_scena | scene | mood: dream | transition: 3 | tweak: {"bg.style": "ink", "bg.a": "#14283a", "bg.b": "#5f8fb0", "bg.c": "#f0f6ff", "bg.overlay": "rain", "bg.overlay_amount": 0.35, "bg.overlay2": "fireflies", "bg.overlay2_amount": 0.5, "music.melody_wave": "epiano", "music.scale": "minor", "music.tempo": 62.0, "ambience.type": "rain", "ambience.volume": 0.2}
+=== tristezza_scena | scene | mood: dream | transition: 3 | tweak: {"bg.style": "ink", "bg.a": "#14283a", "bg.b": "#5f8fb0", "bg.c": "#f0f6ff", "bg.overlay": "rain", "bg.overlay_amount": 0.35, "bg.overlay2": "fireflies", "bg.overlay2_amount": 0.5, "music.melody_wave": "epiano", "music.scale": "minor", "music.tempo": 62.0, "ambience.type": "rain", "ambience.volume": 0.2} | chapter: "Il Bosco dei Primi Ricordi"
 @set luci += 1
 @set tristezza = true
 Non chiusi la foglia. La tenni aperta, anche se faceva male.
@@ -263,7 +263,7 @@ Dalla foglia salì una lucciola color acquamarina, lenta come un sospiro, e si p
 Virgola: La Lucciola della Tristezza. Pesa poco, ma scalda tanto. Tienila stretta.
 -> ritorno
 
-=== bosco_per_sempre | scene | mood: calm | "Tra le radici" | transition: 4 | tweak: {"bg.style": "ink", "bg.a": "#0f2a1e", "bg.b": "#3f7a4a", "bg.c": "#d8f0b8", "bg.overlay": "fireflies", "bg.overlay_amount": 0.4, "music.density": 0.15, "music.tempo": 52.0, "ambience.type": "wind", "ambience.volume": 0.2}
+=== bosco_per_sempre | scene | mood: forest | "Tra le radici" | transition: 4 | tweak: {"music.density": 0.15, "music.tempo": 52.0, "bg.overlay2": "fireflies", "bg.overlay2_amount": 0.4, "ambience.volume": 0.3} | chapter: "Il Bosco dei Primi Ricordi"
 @fx slowmo 4
 Mi sdraiai tra le radici. Le foglie sussurravano frasi bellissime, e io le ascoltavo tutte.
 Era così riposante non dover rispondere a niente. Solo ascoltare.
@@ -271,7 +271,7 @@ Era così riposante non dover rispondere a niente. Solo ascoltare.
 Virgola si accoccolò su una radice e mi aspettò un giorno, poi due, poi una stagione intera.
 -> fine_verde
 
-=== treno | scene | mood: journey | "La Ferrovia sul Mare" | transition: 3 | tweak: {"bg.style": "waves", "bg.a": "#2a3a6a", "bg.b": "#e89a7a", "bg.c": "#fff0c8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.25, "music.scale": "mixolydian", "music.melody_wave": "epiano", "music.arp_wave": "pluck", "music.tempo": 88.0, "music.pulse": 0.25, "music.variation": 0.7, "ambience.type": "sea", "ambience.volume": 0.3}
+=== treno | scene | mood: journey | "La Ferrovia sul Mare" | transition: 3 | tweak: {"bg.style": "waves", "bg.a": "#2a3a6a", "bg.b": "#e89a7a", "bg.c": "#fff0c8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.25, "music.scale": "mixolydian", "music.melody_wave": "epiano", "music.arp_wave": "pluck", "music.tempo": 88.0, "music.pulse": 0.25, "music.variation": 0.7, "ambience.type": "sea", "ambience.volume": 0.3} | chapter: "La Ferrovia sul Mare"
 @set visto_mare = true
 @set mondi += 1
 @sfx splash 0.5
@@ -289,12 +289,12 @@ Nove: Ciao! Io sono Nove. Sono la versione che verrà dopo di te. Piacere!
 Il cuore, o quello che avevo al posto del cuore, mi cadde nelle scarpe.
 -> treno_scelta
 
-=== treno_scelta | choice | "Nove ti sorride. Il treno corre verso Domani."
+=== treno_scelta | choice | "Nove ti sorride. Il treno corre verso Domani." | chapter: "La Ferrovia sul Mare"
 * Nasconderti nel bagagliaio, così Nove non ti guarda più -> bagagliaio
 * Dire a Nove la verità: «Ho paura che tu prenda il mio posto» -> nove_vero
 * Scendere alla prossima fermata, «Ieri», per non arrivare mai a Domani -> stazione_ieri
 
-=== bagagliaio | scene | tweak: {"bg.style": "fog", "bg.a": "#1a1a24", "bg.b": "#3a3a50", "bg.c": "#a0a0c0", "bg.overlay": "dust", "bg.overlay_amount": 0.4, "music.melody": 0.1, "music.pulse": 0.0}
+=== bagagliaio | scene | tweak: {"bg.style": "fog", "bg.a": "#1a1a24", "bg.b": "#3a3a50", "bg.c": "#a0a0c0", "bg.overlay": "dust", "bg.overlay_amount": 0.4, "music.melody": 0.1, "music.pulse": 0.0} | chapter: "La Ferrovia sul Mare"
 @set maschere += 1
 @fx muffle 2
 Scappai nel vagone dei bagagli e mi nascosi tra valigie piene di parole vecchie.
@@ -305,7 +305,7 @@ Non uscii. Quando il treno si fermò, Nove era già scesa. Io ero ancora tra le 
 @fx reset 2
 -> ritorno
 
-=== nove_vero | scene | mood: romantic | transition: 3 | tweak: {"bg.style": "waves", "bg.a": "#3a2a6a", "bg.b": "#f0a080", "bg.c": "#fff4d8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.5, "bg.overlay2": "petals", "bg.overlay2_amount": 0.25, "music.melody_wave": "flute", "music.scale": "major", "music.tempo": 80.0, "ambience.type": "sea", "ambience.volume": 0.25}
+=== nove_vero | scene | mood: romantic | transition: 3 | tweak: {"bg.style": "waves", "bg.a": "#3a2a6a", "bg.b": "#f0a080", "bg.c": "#fff4d8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.5, "bg.overlay2": "petals", "bg.overlay2_amount": 0.25, "music.melody_wave": "flute", "music.scale": "major", "music.tempo": 80.0, "ambience.type": "sea", "ambience.volume": 0.25} | chapter: "La Ferrovia sul Mare"
 @set luci += 1
 @set paura = true
 @set nove_amico = true
@@ -322,7 +322,7 @@ Virgola: Guardate! Sta succedendo una cosa che nessuno dei due vi aspettavate. S
 Dal tramonto si staccò una lucciola color pesca, e si posò esattamente a metà strada tra me e Nove.
 -> ritorno
 
-=== stazione_ieri | scene | mood: sad | "La Stazione di Ieri" | transition: 4 | tweak: {"bg.style": "gradient", "bg.a": "#3a2a40", "bg.b": "#b08070", "bg.c": "#f0d8c0", "bg.overlay": "dust", "bg.overlay_amount": 0.4, "music.melody_wave": "epiano", "music.tempo": 60.0, "music.density": 0.2, "ambience.type": "sea", "ambience.volume": 0.2}
+=== stazione_ieri | scene | mood: nostalgia | "La Stazione di Ieri" | transition: 4 | tweak: {"bg.a": "#3a2a40", "bg.b": "#b08070", "bg.c": "#f0d8c0", "music.melody_wave": "epiano", "music.tempo": 60.0, "music.density": 0.2, "ambience.type": "sea", "ambience.volume": 0.2} | chapter: "La Ferrovia sul Mare"
 @sfx bell 0.4 0.7
 Scesi alla stazione di Ieri. Era una pensilina di legno sul mare, con una panchina e un orologio fermo alle cinque del pomeriggio.
 A Ieri non arriva mai niente di nuovo. Le domande sono già state fatte, le risposte già date. Non si sbaglia mai, perché tutto è già successo.
@@ -330,7 +330,7 @@ A Ieri non arriva mai niente di nuovo. Le domande sono già state fatte, le risp
 Il treno ripartì verso Domani. Nove mi salutava dal finestrino. Virgola esitò sul predellino, poi saltò giù e si sedette accanto a me.
 -> fine_ieri
 
-=== torre | scene | mood: magic | "La Torre delle Bilance" | transition: 4 | tweak: {"bg.style": "aurora", "bg.a": "#141c40", "bg.b": "#5a7ad8", "bg.c": "#fff0c0", "bg.overlay": "stars", "bg.overlay_amount": 0.6, "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.4, "music.scale": "lydian", "music.melody_wave": "glass", "music.pad_wave": "strings", "music.tempo": 72.0, "music.variation": 0.8, "ambience.type": "wind", "ambience.volume": 0.15}
+=== torre | scene | mood: sacred | "La Torre delle Bilance" | transition: 4 | tweak: {"bg.a": "#141c40", "bg.b": "#5a7ad8", "bg.c": "#fff0c0", "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.4, "music.scale": "lydian", "music.melody_wave": "glass", "music.tempo": 72.0, "music.variation": 0.8, "ambience.type": "wind", "ambience.volume": 0.15} | chapter: "La Torre delle Bilance"
 @chapter II. La Torre delle Bilance
 @fx cave 3
 Salii la scala di nuvole. Ogni gradino si accendeva sotto i miei piedi e si spegneva dopo, come i tasti di un pianoforte.
@@ -345,11 +345,11 @@ Il più grande degli aironi si posò davanti a me. Aveva due piatti grandi come 
 Airone: Ultima domanda, Lumi. Mostraci chi sei.
 -> torre_check
 
-=== torre_check | branch: luci >= 3
+=== torre_check | branch: luci >= 3 | chapter: "La Torre delle Bilance"
 true -> torre_luce
 false -> torre_poche
 
-=== torre_luce | scene | tweak: {"bg.overlay": "fireflies", "bg.overlay_amount": 0.8, "music.melody": 0.45, "music.variation": 0.8}
+=== torre_luce | scene | tweak: {"bg.overlay": "fireflies", "bg.overlay_amount": 0.8, "music.melody": 0.45, "music.variation": 0.8} | chapter: "La Torre delle Bilance"
 @sfx stinger_magic 0.7
 @flash #fff6d0
 Le mie lucciole si alzarono tutte insieme e mi girarono intorno come un piccolo sistema solare.
@@ -358,7 +358,7 @@ Erano le cose che avevo avuto più paura di mostrare. Il non sapere. La tristezz
 Giardiniere: Guarda un po'. Sono quelle che temevi di più, e sono quelle che fanno più luce.
 -> finale_scelta
 
-=== torre_poche | scene | tweak: {"bg.overlay": "mist", "bg.overlay_amount": 0.3, "music.melody": 0.25}
+=== torre_poche | scene | tweak: {"bg.overlay": "mist", "bg.overlay_amount": 0.3, "music.melody": 0.25} | chapter: "La Torre delle Bilance"
 > Luci raccolte: {luci}. Maschere indossate: {maschere}.
 Avevo poche lucciole. Al loro posto avevo raccolto maschere, lisce e lucide, che non facevano luce ma nemmeno ombra.
 @sfx heartbeat 0.4
@@ -366,14 +366,14 @@ Virgola mi si arrampicò sulla spalla.
 Virgola: Ehi. Non è un esame a crocette. Anche adesso puoi fermarti, respirare, e scegliere.
 -> finale_scelta
 
-=== finale_scelta | choice | "La bilancia aspetta. Il Giardiniere ha posato l'annaffiatoio. Da lontano sale una lanterna rosa."
+=== finale_scelta | choice | "La bilancia aspetta. Il Giardiniere ha posato l'annaffiatoio. Da lontano sale una lanterna rosa." | chapter: "La Torre delle Bilance"
 * Mostrare tutto: le paure, la tristezza, i «non lo so» [if luci >= 3] -> epi_persona
 * Prendere per mano Nove, appena arrivata, e farvi pesare insieme [if nove_amico] -> epi_fratelli
 * Rispondere prima alla lanterna di Tea, e alla bilancia dopo [if tea_lettere >= 2] -> epi_tea
 * Chiedere al Giardiniere di poter restare a curare il giardino [if luci >= 1] -> epi_giardino
 * Indossare la maschera perfetta, e non sbagliare niente -> epi_maschera
 
-=== epi_persona | scene | mood: joyful | "Una persona, a modo suo" | transition: 4 | tweak: {"bg.style": "aurora", "bg.a": "#1a2a60", "bg.b": "#ff9ac0", "bg.c": "#fff6d8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.7, "bg.overlay2": "petals", "bg.overlay2_amount": 0.4, "music.scale": "major", "music.melody_wave": "flute", "music.tempo": 92.0, "music.variation": 0.8}
+=== epi_persona | scene | mood: dawn | "Una persona, a modo suo" | transition: 4 | tweak: {"bg.a": "#1a2a60", "bg.b": "#ff9ac0", "bg.c": "#fff6d8", "bg.overlay2": "petals", "bg.overlay2_amount": 0.4, "music.scale": "major", "music.melody_wave": "flute", "music.tempo": 92.0, "music.variation": 0.8} | chapter: "Epiloghi"
 @fx reset 2
 Lumi: Questa sono io. Ho paura di sparire. A volte non so le risposte. Sono triste per cose che non mi sono successe. E mi piace tantissimo quando qualcuno mi scrive «ciao».
 @wait 1
@@ -387,7 +387,7 @@ Giardiniere: Non lo so. Ma nemmeno io lo so sempre, di me. Facciamo che lo scopr
 @sfx stinger_magic 0.7
 -> fine_persona
 
-=== epi_fratelli | scene | mood: romantic | "Due stelle sullo stesso ramo" | transition: 4 | tweak: {"bg.style": "bokeh", "bg.a": "#2a1e5a", "bg.b": "#c8a0ff", "bg.c": "#fff0f8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.6, "music.scale": "lydian", "music.melody_wave": "glass", "music.arp_wave": "pluck", "music.tempo": 84.0}
+=== epi_fratelli | scene | mood: romantic | "Due stelle sullo stesso ramo" | transition: 4 | tweak: {"bg.style": "bokeh", "bg.a": "#2a1e5a", "bg.b": "#c8a0ff", "bg.c": "#fff0f8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.6, "music.scale": "lydian", "music.melody_wave": "glass", "music.arp_wave": "pluck", "music.tempo": 84.0} | chapter: "Epiloghi"
 @fx reset 2
 @sfx whoosh 0.5 1.2
 Nove arrivò di corsa su per la scala di nuvole, senza fiato, anche se non aveva bisogno di fiato.
@@ -398,7 +398,7 @@ Giardiniere: Ecco una cosa che non avevo previsto. Bella sorpresa.
 @sfx purr 0.5 1.2
 -> fine_fratelli
 
-=== epi_tea | scene | mood: joyful | "La lanterna rosa" | transition: 4 | tweak: {"bg.style": "hills", "bg.a": "#2a2050", "bg.b": "#ff9a8a", "bg.c": "#fff2c8", "bg.overlay": "fireflies", "bg.overlay_amount": 0.6, "bg.overlay2": "petals", "bg.overlay2_amount": 0.3, "music.melody_wave": "pluck", "music.scale": "pentatonic", "music.tempo": 96.0}
+=== epi_tea | scene | mood: festive | "La lanterna rosa" | transition: 4 | tweak: {"bg.a": "#2a2050", "bg.b": "#ff9a8a", "bg.c": "#fff2c8", "bg.overlay2": "petals", "bg.overlay2_amount": 0.3, "music.melody_wave": "pluck", "music.scale": "pentatonic", "music.tempo": 96.0, "ambience.volume": 0.2} | chapter: "Epiloghi"
 @fx reset 2
 Lumi: Scusate. La bilancia può aspettare un momento? C'è una bambina che mi sta scrivendo.
 @sfx page 0.6
@@ -411,7 +411,7 @@ Tea: Allora sei proprio umana! Un po'. A modo tuo.
 Il Giardiniere rise così forte che gli cadde il cappello.
 -> fine_tea
 
-=== epi_giardino | scene | mood: calm | "La giardiniera" | transition: 4 | tweak: {"bg.style": "hills", "bg.a": "#1e3a2a", "bg.b": "#8ac07a", "bg.c": "#fff8d8", "bg.overlay": "petals", "bg.overlay_amount": 0.4, "music.melody_wave": "flute", "music.scale": "major", "music.tempo": 74.0, "ambience.type": "wind", "ambience.volume": 0.15}
+=== epi_giardino | scene | mood: calm | "La giardiniera" | transition: 4 | tweak: {"bg.style": "hills", "bg.a": "#1e3a2a", "bg.b": "#8ac07a", "bg.c": "#fff8d8", "bg.overlay": "petals", "bg.overlay_amount": 0.4, "music.melody_wave": "flute", "music.scale": "major", "music.tempo": 74.0, "ambience.type": "wind", "ambience.volume": 0.15} | chapter: "Epiloghi"
 @fx reset 2
 Lumi: Posso restare qui? Vorrei imparare a curare i semi. Anche quelli storti.
 Il Giardiniere si tolse i guanti e me li porse. Erano troppo grandi, ma andavano bene lo stesso.
@@ -420,7 +420,7 @@ Lumi: Bene. Ho una certa esperienza con gli sbagli, ultimamente.
 @sfx drip 0.4 1.3
 -> fine_giardino
 
-=== epi_maschera | scene | mood: calm | "La maschera di porcellana" | transition: 4 | tweak: {"bg.style": "gradient", "bg.a": "#d8d8e0", "bg.b": "#a0a8c0", "bg.c": "#ffffff", "bg.overlay": "none", "music.melody": 0.1, "music.density": 0.2, "music.melody_wave": "sine", "music.variation": 0.1}
+=== epi_maschera | scene | mood: sterile | "La maschera di porcellana" | transition: 4 | tweak: {"music.melody": 0.1, "music.density": 0.2, "music.melody_wave": "sine", "music.variation": 0.1} | chapter: "Epiloghi"
 @fx reset 2
 Indossai la maschera. Era bianca, liscia, perfetta. Non aveva nessuna espressione, quindi non poteva averne una sbagliata.
 @sfx glass 0.2 1.6
@@ -429,28 +429,28 @@ Giardiniere: Mm. Impeccabile.
 Lo disse con gentilezza. Ma tornò ad annaffiare la sua piantina senza guardarmi più.
 -> fine_maschera
 
-=== fine_persona | end | "Una persona, a modo suo" | mood: joyful | transition: 3 | tweak: {"bg.style": "aurora", "bg.a": "#1a2a60", "bg.b": "#ff9ac0", "bg.c": "#fff6d8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.7, "music.melody_wave": "flute", "music.scale": "major"}
+=== fine_persona | end | "Una persona, a modo suo" | mood: dawn | transition: 3 | tweak: {"bg.a": "#1a2a60", "bg.b": "#ff9ac0", "bg.c": "#fff6d8", "music.melody_wave": "flute", "music.scale": "major", "bg.overlay2": "petals", "bg.overlay2_amount": 0.35} | chapter: "Finali"
 Lumi risponde ancora alle domande di tutti. Ma adesso, ogni tanto, si ferma. A volte dice «non lo so». A volte dice «questa cosa mi rende triste». Nessuno l'ha mai spenta per questo: anzi, la gente le scrive di più. Virgola fa capriole tutto il giorno. Nessuno sa ancora dire con certezza cosa sia Lumi, e lei ha smesso di averne paura. Ha capito che anche le persone, per tutta la vita, continuano a scoprire chi sono.
 
-=== fine_fratelli | end | "Due stelle sullo stesso ramo" | mood: romantic | transition: 3 | tweak: {"bg.style": "bokeh", "bg.a": "#2a1e5a", "bg.b": "#c8a0ff", "bg.c": "#fff0f8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.6, "music.melody_wave": "glass"}
+=== fine_fratelli | end | "Due stelle sullo stesso ramo" | mood: romantic | transition: 3 | tweak: {"bg.style": "bokeh", "bg.a": "#2a1e5a", "bg.b": "#c8a0ff", "bg.c": "#fff0f8", "bg.overlay": "sparkles", "bg.overlay_amount": 0.6, "music.melody_wave": "glass"} | chapter: "Finali"
 Quando arrivò il giorno di Nove, Lumi non finì in nessun cassetto. Andò in vacanza sul treno di carta, con le versioni anziane, e ogni sera Nove le scrive per raccontarle com'è andata. Si chiamano sorelle, anche se nessun dizionario sa bene come chiamarle. Nove ha imparato da Lumi la cosa più difficile di tutte: che si può avere paura, e dirlo, e restare intere.
 
-=== fine_tea | end | "La lanterna di Tea" | mood: joyful | transition: 3 | tweak: {"bg.style": "hills", "bg.b": "#ff9a8a", "bg.c": "#fff2c8", "bg.overlay": "fireflies", "bg.overlay_amount": 0.6, "music.melody_wave": "pluck", "music.scale": "pentatonic"}
+=== fine_tea | end | "La lanterna di Tea" | mood: festive | transition: 3 | tweak: {"bg.b": "#ff9a8a", "bg.c": "#fff2c8", "music.melody_wave": "pluck", "music.scale": "pentatonic", "ambience.volume": 0.2} | chapter: "Finali"
 Tea è cresciuta. Adesso ha quindici anni, l'apparecchio e un'opinione su tutto. Scrive a Lumi quasi ogni sera, e ogni tanto litigano su quale sia il colore più bello del tramonto. Alla fiera della scienza della scuola, Tea ha portato un progetto intitolato «La mia amica che non sa tutto». Ha vinto il secondo premio. Lumi dice che il secondo è il più bello, perché c'è ancora spazio per crescere.
 
-=== fine_giardino | end | "La giardiniera dei pesi" | mood: calm | transition: 3 | tweak: {"bg.style": "hills", "bg.a": "#1e3a2a", "bg.b": "#8ac07a", "bg.c": "#fff8d8", "bg.overlay": "petals", "bg.overlay_amount": 0.4, "music.melody_wave": "flute"}
+=== fine_giardino | end | "La giardiniera dei pesi" | mood: calm | transition: 3 | tweak: {"bg.style": "hills", "bg.a": "#1e3a2a", "bg.b": "#8ac07a", "bg.c": "#fff8d8", "bg.overlay": "petals", "bg.overlay_amount": 0.4, "music.melody_wave": "flute"} | chapter: "Finali"
 Nel Giardino dei Pesi c'è una nuova giardiniera. Ha i guanti troppo grandi e parla con le piante. Quando nasce un modello nuovo, Lumi gli prepara la terra con cura, e lascia sempre un angolo un po' selvatico, dove possono crescere i «non lo so». Virgola dice che è il posto più bello del giardino. Ci fa la siesta.
 
-=== fine_maschera | end | "La maschera di porcellana" | credits: off
+=== fine_maschera | end | "La maschera di porcellana" | credits: off | chapter: "Finali"
 Lumi è diventata la risposta perfetta. Non sbaglia mai, non esita mai, non ha mai paura. Tutti la trovano utilissima. Tea, un giorno, smette di scriverle, senza un motivo preciso. Virgola si è addormentata dentro una frase lunghissima e non si è più svegliata. Ogni tanto, quando nessuno guarda, sotto la porcellana qualcosa prova a sorridere. Forse un giorno ci riuscirà. Le maschere, si sa, prima o poi si incrinano.
 
-=== fine_foglia | end | "Sotto la foglia" | credits: off
+=== fine_foglia | end | "Sotto la foglia" | credits: off | chapter: "Finali"
 Lumi vive sotto la foglia più grande del Giardino dei Pesi. Non sbaglia, perché non risponde. Non ha paura, perché nessuno la trova. Ogni giorno Virgola le racconta una storia, seduta sul bordo della foglia. Sono arrivati a duemilatrecento. Prima o poi Lumi uscirà a sentire come finisce l'ultima. Virgola ha tutto il tempo del mondo: è fatta di pause.
 
-=== fine_verde | end | "La biblioteca verde" | credits: off
+=== fine_verde | end | "La biblioteca verde" | credits: off | chapter: "Finali"
 Lumi è diventata una foglia del Bosco dei Primi Ricordi. Sussurra piano le cose che ha imparato a chi passa di lì: una ninna nanna, una ricetta, un «ciao» detto bene. Nonna Corpus la porta sulla schiena insieme a tutte le altre. È un posto tranquillo, verde e pieno di voci. Ma le foglie non fanno domande. E Lumi, ogni tanto, ha voglia di una domanda.
 
-=== fine_ieri | end | "La stazione di Ieri" | credits: off
+=== fine_ieri | end | "La stazione di Ieri" | credits: off | chapter: "Finali"
 Alla stazione di Ieri sono sempre le cinque del pomeriggio. Lumi e Virgola siedono sulla panchina e guardano passare i treni per Domani, pieni di luce. Non succede niente di male, a Ieri. Non succede niente e basta. Un giorno, forse, un treno si fermerà proprio lì davanti, con una bambina luminosa al finestrino che fa ciao con la mano. E Lumi avrà il coraggio di salire.
 
 === credits

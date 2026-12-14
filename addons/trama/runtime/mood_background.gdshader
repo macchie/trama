@@ -1,10 +1,13 @@
 shader_type canvas_item;
 // Trama procedural mood background.
 // style:   0 fog, 1 gradient, 2 geometric, 3 waves, 4 aurora, 5 bokeh, 6 plasma,
-//          7 cells, 8 tunnel, 9 ink, 10 hills, 11 city
+//          7 cells, 8 tunnel, 9 ink, 10 hills, 11 city, 12 sky, 13 nebula,
+//          14 forest
 // overlay (two slots): 0 none, 1 rain, 2 snow, 3 stars, 4 fireflies, 5 dust,
 //          6 embers, 7 bubbles, 8 petals, 9 lightning, 10 mist, 11 scanlines,
-//          12 glitch, 13 sparkles, 14 heartbeat
+//          12 glitch, 13 sparkles, 14 heartbeat, 15 rays, 16 clouds, 17 smoke,
+//          18 confetti, 19 leaves, 20 sand, 21 shooting_stars, 22 data,
+//          23 ripples
 
 uniform int style = 0;
 uniform int overlay = 0;
@@ -222,6 +225,68 @@ vec3 base_city(vec2 uv, vec2 p, float t) {
 	return col;
 }
 
+// open sky: deep colour above, horizon colour below, a sun (or moon) with a
+// halo, soft cloud bands and a faint far horizon
+vec3 base_sky(vec2 uv, vec2 p, float t) {
+	vec3 col = mix(color_a.rgb, color_b.rgb, smoothstep(0.0, 0.85, uv.y));
+	col = mix(col, color_c.rgb, smoothstep(0.55, 1.0, uv.y) * 0.55);
+	vec2 sun = vec2(0.3 * aspect, 0.42);
+	float sd = length(vec2(uv.x * aspect, uv.y) - sun);
+	col += color_c.rgb * (smoothstep(0.075, 0.065, sd) * 0.7 + exp(-sd * 5.0) * 0.35);
+	for (int i = 0; i < 3; i++) {
+		float fi = float(i);
+		float n = fbm(vec2(uv.x * aspect * (0.9 + fi * 0.5) - t * (1.5 + fi), uv.y * (5.0 + fi * 2.0) + fi * 7.0));
+		float band = smoothstep(0.55, 0.8, n) * smoothstep(0.15 + fi * 0.2, 0.35 + fi * 0.2, uv.y)
+				* smoothstep(0.95, 0.6 + fi * 0.1, uv.y);
+		col = mix(col, mix(color_c.rgb, vec3(1.0), 0.4), band * (0.35 - fi * 0.08));
+	}
+	float horizon = 0.9 + (fbm(vec2(uv.x * aspect * 2.0, 3.0)) - 0.5) * 0.05;
+	col = mix(col, color_a.rgb * 0.6, smoothstep(horizon - 0.004, horizon + 0.004, uv.y) * 0.8);
+	return col;
+}
+
+// deep space: warped coloured gas clouds and two layers of fine stars
+vec3 base_nebula(vec2 uv, vec2 p, float t) {
+	vec2 q = p * 0.6;
+	vec2 w = vec2(fbm(q + vec2(t, 0.0)), fbm(q + vec2(5.2, -t)));
+	float n = fbm(q + w * 2.2);
+	float n2 = fbm(q * 1.7 - w + vec2(t * 0.5, 2.0));
+	vec3 col = color_a.rgb * 0.6;
+	col = mix(col, color_b.rgb * 1.3, smoothstep(0.3, 0.7, n) * 0.9);
+	col = mix(col, color_c.rgb, smoothstep(0.5, 0.8, n2) * smoothstep(0.35, 0.7, n) * 0.75);
+	for (int i = 0; i < 2; i++) {
+		float fi = float(i);
+		vec2 cells = vec2((90.0 - fi * 50.0) * aspect, 90.0 - fi * 50.0);
+		vec2 id = floor(uv * cells);
+		vec2 f = fract(uv * cells) - 0.5 - (hash2(id + fi) - 0.5) * 0.6;
+		float s = smoothstep(0.09 + fi * 0.05, 0.0, length(f)) * step(0.93 - fi * 0.03, hash(id + 3.0 + fi));
+		col += vec3(s) * (0.7 + 0.3 * sin(t * 40.0 + hash(id) * 30.0));
+	}
+	return col;
+}
+
+// woods: a light sky and layers of pine silhouettes, the far ones veiled in haze
+vec3 base_forest(vec2 uv, vec2 p, float t) {
+	vec3 col = mix(color_c.rgb, color_b.rgb, smoothstep(0.1, 0.75, uv.y));
+	for (int i = 0; i < 4; i++) {
+		float fi = float(i);
+		float density = 5.0 + fi * 3.0;
+		float x = uv.x * aspect * density + t * (0.5 + fi * 1.2) + fi * 17.0;
+		float id = floor(x);
+		float f = fract(x) - 0.5 - (hash(vec2(id, fi)) - 0.5) * 0.4;
+		float h = 0.3 + hash(vec2(id, fi + 3.0)) * 0.25 + fi * 0.08;
+		float top = 1.0 - h - 0.1 + fi * 0.05;
+		float below = uv.y - top;
+		float tier = fract(below * (9.0 - fi));
+		float width = below * (0.9 + 0.35 * tier) * (1.0 + fi * 0.2);
+		float tree = step(0.0, below) * smoothstep(width + 0.02, width - 0.02, abs(f));
+		float ground = smoothstep(0.86 + fi * 0.03, 0.9 + fi * 0.03, uv.y);
+		vec3 tc = mix(mix(color_b.rgb, color_c.rgb, 0.35), color_a.rgb * 0.55, (fi + 1.0) / 4.0);
+		col = mix(col, tc, max(tree, ground));
+	}
+	return col;
+}
+
 // ---------------------------------------------------------------- overlays
 
 float particles(vec2 uv, vec2 cells, vec2 vel, float size, float t, float seed, float density) {
@@ -295,6 +360,90 @@ float sparkles(vec2 uv, float t) {
 	return (cross + core * 1.2) * tw * step(0.55, hash(id + 5.0));
 }
 
+float box_particles(vec2 uv, vec2 cells, vec2 vel, float t, float seed, out float hue) {
+	vec2 q = uv * cells + vel * t + vec2(sin(t * 0.8 + uv.y * 5.0) * 0.3, 0.0);
+	vec2 id = floor(q);
+	vec2 f = fract(q) - 0.5 - (hash2(id + seed) - 0.5) * 0.5;
+	float a = t * (2.0 + hash(id + seed) * 4.0) + hash(id + seed + 4.0) * 6.28;
+	f = mat2(vec2(cos(a), -sin(a)), vec2(sin(a), cos(a))) * f;
+	vec2 s = vec2(0.06, 0.03 + 0.03 * abs(sin(a)));
+	vec2 dd = abs(f) - s;
+	hue = hash(id + seed + 9.0);
+	return smoothstep(0.015, 0.0, max(dd.x, dd.y)) * step(0.45, hash(id + seed + 6.0));
+}
+
+float leaves(vec2 uv, float t, out float tone) {
+	float s = 0.0;
+	tone = 0.0;
+	for (int i = 0; i < 2; i++) {
+		float fi = float(i);
+		vec2 cells = vec2((4.0 + fi * 3.0) * aspect, 4.0 + fi * 3.0);
+		vec2 q = uv * cells + vec2(t * (1.4 + fi * 0.6) + sin(t * 0.9 + uv.y * 3.0) * 0.6, -t * (0.5 + fi * 0.3));
+		vec2 id = floor(q);
+		vec2 f = fract(q) - 0.5 - (hash2(id + fi + 2.0) - 0.5) * 0.4;
+		float a = t * (1.5 + hash(id) * 3.0) + hash(id + 4.0) * 6.28;
+		f = mat2(vec2(cos(a), -sin(a)), vec2(sin(a), cos(a))) * f;
+		f.y *= 1.0 + 0.6 * abs(sin(a * 1.5));  // tumbling
+		float d = length(f * vec2(1.0, 1.9));
+		float leaf = smoothstep(0.16, 0.12, d) * step(0.5, hash(id + 6.0 + fi));
+		leaf *= 1.0 - smoothstep(0.004, 0.0, abs(f.y)) * 0.4;  // the middle vein
+		s += leaf;
+		tone = max(tone, leaf * hash(id + 11.0 + fi));
+	}
+	return s;
+}
+
+float meteor(vec2 uv, float tt, float seed) {
+	float slot = floor(tt * 0.45 + seed);
+	float ph = fract(tt * 0.45 + seed);
+	float on = step(0.45, hash(vec2(slot, seed * 13.0)));
+	vec2 start = vec2(0.2 + hash(vec2(slot, 1.0 + seed)) * 0.9, 0.05 + hash(vec2(slot, 2.0 + seed)) * 0.35);
+	vec2 dir = normalize(vec2(-0.75, 0.45));
+	float life = smoothstep(0.0, 0.05, ph) * smoothstep(0.45, 0.2, ph);
+	vec2 head = start + dir * ph * 1.4;
+	vec2 q = vec2(uv.x * aspect, uv.y);
+	vec2 h = vec2(head.x * aspect, head.y);
+	vec2 tail = h - vec2(dir.x * aspect, dir.y) * 0.25;
+	vec2 pa = q - tail;
+	vec2 ba = h - tail;
+	float k = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+	float dist = length(pa - ba * k);
+	return smoothstep(0.004, 0.0, dist) * k * k * life * on + exp(-length(q - h) * 120.0) * life * on;
+}
+
+float data_rain(vec2 uv, float tt) {
+	vec2 cells = vec2(46.0 * aspect, 30.0);
+	vec2 q = uv * cells;
+	vec2 id = floor(q);
+	vec2 f = fract(q);
+	float spd = 0.25 + hash(vec2(id.x, 3.0)) * 0.5;
+	float head = fract(tt * spd + hash(vec2(id.x, 7.0)));
+	float y = uv.y;
+	float trail = smoothstep(0.35, 0.0, head - y) * step(y, head);
+	float glyph = step(0.45, hash(floor(f * vec2(3.0, 5.0)) + id * 7.0 + floor(tt * (2.0 + hash(id) * 6.0))));
+	glyph *= step(0.15, f.x) * step(f.x, 0.85) * step(0.1, f.y) * step(f.y, 0.9);
+	float lead = smoothstep(0.03, 0.0, abs(head - y));
+	return glyph * (trail * 0.7 + lead * 1.2) * step(0.35, hash(vec2(id.x, 11.0)));
+}
+
+float ripples(vec2 uv, float tt) {
+	float r = 0.0;
+	for (int i = 0; i < 2; i++) {
+		float fi = float(i);
+		vec2 cells = vec2((3.0 + fi * 2.0) * aspect, 3.0 + fi * 2.0);
+		vec2 q = uv * cells;
+		vec2 id = floor(q);
+		vec2 f = fract(q) - 0.5;
+		float ph = fract(tt * (0.25 + hash(id + fi) * 0.25) + hash(id + 2.0 + fi));
+		vec2 c = (hash2(id + 5.0 + fi) - 0.5) * 0.5;
+		float d = length(f - c);
+		float rad = ph * 0.45;
+		float ring = smoothstep(0.02, 0.0, abs(d - rad)) + smoothstep(0.02, 0.0, abs(d - rad * 0.6)) * 0.5;
+		r += ring * (1.0 - ph) * step(0.3, hash(id + 8.0 + fi));
+	}
+	return r;
+}
+
 vec2 glitch_offset(vec2 uv, float tt, float amt) {
 	float band = floor(uv.y * 28.0);
 	float g = step(1.0 - amt * 0.22, hash(vec2(band, floor(tt * 9.0))));
@@ -363,6 +512,59 @@ vec3 apply_overlay(int which, float amt, vec3 col, vec2 uv, float tt, float d) {
 		float beat = pow(max(0.0, sin(tt * 3.6)), 14.0) + 0.6 * pow(max(0.0, sin(tt * 3.6 - 0.55)), 14.0);
 		col *= 1.0 - amt * beat * clamp(d * 2.2, 0.0, 1.0) * 0.7;
 		col = mix(col, col * vec3(1.25, 0.8, 0.8), amt * beat * 0.4);
+	} else if (which == 15) {
+		// rays: slow diagonal shafts of light from the top
+		float s = uv.x * aspect * 0.8 + uv.y * 0.55;
+		float shafts = pow(noise(vec2(s * 7.0, tt * 0.08)), 2.5) * 1.4 + pow(noise(vec2(s * 17.0 + 3.0, tt * 0.12)), 4.0) * 0.6;
+		float fade = smoothstep(1.0, 0.0, uv.y) * (0.75 + 0.25 * sin(tt * 0.4));
+		col += mix(color_c.rgb, vec3(1.0, 0.95, 0.8), 0.5) * shafts * fade * amt * 0.45;
+	} else if (which == 16) {
+		// clouds: large soft shapes drifting sideways, in the upper part
+		float m = fbm(vec2(uv.x * aspect * 0.9 - tt * 0.025, uv.y * 2.4 + 1.3));
+		m = smoothstep(0.48, 0.75, m) * smoothstep(0.9, 0.25, uv.y);
+		col = mix(col, mix(color_c.rgb, vec3(1.0), 0.55), m * amt * 0.85);
+	} else if (which == 17) {
+		// smoke: dark plumes rising and curling
+		vec2 q = vec2(uv.x * aspect * 1.6 + sin(uv.y * 3.0 + tt * 0.3) * 0.3, uv.y * 1.4 + tt * 0.12);
+		float m = fbm(q + fbm(q * 1.3 - tt * 0.05));
+		m = smoothstep(0.45, 0.8, m) * smoothstep(0.0, 0.8, uv.y);
+		col = mix(col, color_a.rgb * 0.35 + vec3(0.04), m * amt * 0.85);
+	} else if (which == 18) {
+		// confetti: many-coloured paper tumbling down
+		float hue1;
+		float hue2;
+		float c1 = box_particles(uv, vec2(10.0 * aspect, 10.0), vec2(0.0, -1.1), tt, 1.0, hue1);
+		float c2 = box_particles(uv, vec2(6.0 * aspect, 6.0), vec2(0.0, -0.8), tt, 7.0, hue2);
+		vec3 k1 = 0.6 + 0.4 * cos(6.2831 * (hue1 + vec3(0.0, 0.33, 0.67)));
+		vec3 k2 = 0.6 + 0.4 * cos(6.2831 * (hue2 + vec3(0.0, 0.33, 0.67)));
+		col = mix(col, k1, c1 * amt);
+		col = mix(col, k2, c2 * amt);
+	} else if (which == 19) {
+		// leaves: orange, red and brown leaves blown across
+		float tone;
+		float l = clamp(leaves(uv, tt, tone), 0.0, 1.0);
+		vec3 lc = mix(vec3(0.85, 0.42, 0.1), vec3(0.55, 0.2, 0.07), tone);
+		lc = mix(lc, vec3(0.8, 0.65, 0.15), step(0.75, tone));
+		col = mix(col, mix(lc, color_c.rgb, 0.15), l * amt * 0.9);
+	} else if (which == 20) {
+		// sand: fast horizontal streaks in gusts
+		float gust = 0.6 + 0.4 * sin(tt * 0.7) * sin(tt * 0.31);
+		vec2 q = vec2(uv.x * aspect * 3.0 - tt * (2.5 + gust * 2.0), uv.y * 120.0);
+		float row = floor(q.y);
+		float streak = step(0.75, hash(vec2(row, 3.0))) * smoothstep(0.45, 0.9, noise(vec2(q.x * (1.5 + hash(vec2(row, 1.0)) * 2.0), row)));
+		float grains = particles(uv, vec2(70.0 * aspect, 70.0), vec2(-4.0 - gust * 2.0, 0.3), 0.14, tt, 21.0, 0.35);
+		vec3 sc = mix(color_c.rgb, vec3(0.92, 0.76, 0.5), 0.6);
+		col = mix(col, sc, clamp(streak * 0.55 + grains, 0.0, 1.0) * amt * (0.5 + gust * 0.5) * smoothstep(0.05, 0.6, uv.y));
+	} else if (which == 21) {
+		// shooting stars: now and then a meteor with a tail
+		float m = meteor(uv, tt, 0.0) + meteor(uv, tt, 0.37) + meteor(uv, tt, 0.71);
+		col += mix(vec3(1.0), color_c.rgb, 0.25) * clamp(m, 0.0, 1.5) * amt;
+	} else if (which == 22) {
+		// data: falling columns of glyphs
+		col += mix(color_c.rgb, vec3(0.5, 1.0, 0.8), 0.3) * data_rain(uv, tt) * amt * 0.8;
+	} else if (which == 23) {
+		// ripples: rings spreading on a surface
+		col += mix(color_c.rgb, vec3(1.0), 0.4) * clamp(ripples(uv, tt), 0.0, 1.0) * amt * 0.5;
 	}
 	return col;
 }
@@ -386,6 +588,9 @@ void fragment() {
 	else if (style == 9) col = base_ink(uv, p, t);
 	else if (style == 10) col = base_hills(uv, p, t);
 	else if (style == 11) col = base_city(uv, p, t);
+	else if (style == 12) col = base_sky(uv, p, t);
+	else if (style == 13) col = base_nebula(uv, p, t);
+	else if (style == 14) col = base_forest(uv, p, t);
 	else col = base_fog(p, t);
 
 	float d = distance(UV, vec2(0.5));

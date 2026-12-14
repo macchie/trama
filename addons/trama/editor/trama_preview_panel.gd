@@ -19,6 +19,12 @@ var _waiting_line := false
 var _sound: CheckBox
 var _dir: TramaAudioDirector
 var _prev_vars := {}
+var _live: CheckBox
+var _reload_timer: Timer
+## Where the current scene (or choice) began, and the variables at that moment:
+## a live reload replays from here.
+var _entry_node := ""
+var _entry_vars := {}
 
 
 func setup(editor) -> void:
@@ -42,6 +48,19 @@ func setup(editor) -> void:
 		elif not on:
 			_release_audio())
 	bar.add_child(_sound)
+	_live = CheckBox.new()
+	_live.text = "Live"
+	_live.button_pressed = true
+	_live.tooltip_text = "When you edit the story, replay the current scene with the same variables"
+	bar.add_child(_live)
+	_reload_timer = Timer.new()
+	_reload_timer.one_shot = true
+	_reload_timer.wait_time = 0.8
+	_reload_timer.timeout.connect(_live_reload)
+	add_child(_reload_timer)
+	ed.story_changed.connect(func():
+		if runner and not runner.finished and _live.button_pressed:
+			_reload_timer.start())
 
 	var toggle := Button.new()
 	toggle.text = "Start values ▸"
@@ -105,14 +124,25 @@ func _btn(text: String, icon: String, cb: Callable) -> Button:
 	return b
 
 
-func _start(from_id: String) -> void:
+## ▶ on a node.
+func start_from(id: String) -> void:
+	_start(id)
+
+
+func _start(from_id: String, values = null, keep_log := false) -> void:
 	runner = TramaRunner.new(ed.story)
 	runner.translate = false
-	runner.scene_entered.connect(func(_id, title):
+	runner.scene_entered.connect(func(id, title):
+		_entry_node = id
+		_entry_vars = runner.vars.duplicate(true)
 		if title != "":
 			_log.append_text("\n[color=#8899aa]— %s —[/color]\n" % title))
 	runner.line_shown.connect(_on_line)
-	runner.choices_shown.connect(_on_choices)
+	runner.choices_shown.connect(func(p, o):
+		if runner.cur == ed.story or runner.cur.path == ed.story.path:
+			_entry_node = runner.current
+			_entry_vars = runner.vars.duplicate(true)
+		_on_choices(p, o))
 	runner.mood_changed.connect(func(m, ov):
 		if _sound.button_pressed:
 			_ensure_audio()
@@ -128,11 +158,23 @@ func _start(from_id: String) -> void:
 	runner.failed.connect(func(m):
 		_log.append_text("\n[color=#ff7070]Error: %s[/color]\n" % m)
 		_next_btn.disabled = true)
-	_log.clear()
+	if not keep_log:
+		_log.clear()
 	_clear_choices()
 	_prev_vars = {}
-	runner.start(from_id, start_values)
+	_entry_node = from_id
+	_entry_vars = {}
+	runner.start(from_id, start_values if values == null else values)
 	_update()
+
+
+func _live_reload() -> void:
+	if runner == null or runner.finished or _entry_node == "" or not ed.story.nodes.has(_entry_node):
+		return
+	_log.append_text("\n[color=#e0c060]✎ edited: replaying %s[/color]\n" % _entry_node)
+	var node := _entry_node
+	var vals := _entry_vars.duplicate(true) if not _entry_vars.is_empty() else start_values
+	_start(node, vals, true)
 
 
 ## Called when another story is opened: forget the old run silently.

@@ -12,15 +12,32 @@ const MoodControls := preload("res://addons/trama/editor/trama_mood_controls.gd"
 const AtmoPreview := preload("res://addons/trama/editor/trama_atmosphere_preview.gd")
 const CharactersPanel := preload("res://addons/trama/editor/trama_characters_panel.gd")
 const SoundsPanel := preload("res://addons/trama/editor/trama_sounds_panel.gd")
+const Palette := preload("res://addons/trama/editor/trama_node_palette.gd")
+const MoodGallery := preload("res://addons/trama/editor/trama_mood_gallery.gd")
+const ScriptView := preload("res://addons/trama/editor/trama_script_view.gd")
 
 const PLAYER_SCENE := "res://addons/trama/runtime/trama_player.tscn"
 const DEBUG_PATH := "res://.godot/trama_debug.json"
 const ADD_TYPES := ["scene", "choice", "branch", "set", "jump", "call", "return", "end"]
-const MENU_FRAME := 100
-const MENU_DETACH := 101
 
 signal story_changed
 signal selection_changed(id: String)
+## The "Window" button: the plugin moves the editor to its own window
+## (or back into Godot's main screen).
+signal float_toggled
+## The story's path and unsaved state changed (the plugin uses it for the
+## window title).
+signal title_changed(text: String)
+
+## Set by the plugin while the editor lives in its own window.
+var floating := false:
+	set(v):
+		floating = v
+		if _float_btn:
+			_float_btn.text = "Dock" if v else "Window"
+			_float_btn.tooltip_text = ("Put Trama back into Godot's main screen" if v
+				else "Open Trama in its own window, without the rest of Godot (it remembers where you leave it)")
+var _float_btn: Button
 
 var undo_redo: EditorUndoRedoManager
 var story: TramaStory
@@ -36,7 +53,12 @@ var _status: Label
 var _find: LineEdit
 var _find_hits: Array = []
 var _find_i := -1
-var _add_menu: PopupMenu
+var _palette: PopupPanel
+var _gallery: PopupPanel
+var _pending_to := ""
+var script_view
+var _graph_split: HSplitContainer
+var _script_btn: Button
 var _open_dialog: EditorFileDialog
 var _save_dialog: EditorFileDialog
 var _confirm: ConfirmationDialog
@@ -75,7 +97,15 @@ func _ready() -> void:
 	var split := HSplitContainer.new()
 	split.size_flags_vertical = SIZE_EXPAND_FILL
 	add_child(split)
-	_build_graph(split)
+	# the graph, with the script view beside it (hidden until asked for)
+	_graph_split = HSplitContainer.new()
+	_graph_split.size_flags_horizontal = SIZE_EXPAND_FILL
+	_graph_split.size_flags_vertical = SIZE_EXPAND_FILL
+	split.add_child(_graph_split)
+	_build_graph(_graph_split)
+	script_view = ScriptView.new()
+	script_view.visible = false
+	_graph_split.add_child(script_view)
 	side = SidePanel.new()
 	side.setup(self)
 	split.add_child(side)
@@ -95,6 +125,7 @@ func _ready() -> void:
 	sounds.setup(self)
 	side.add_panel(sounds, "Sounds")
 	split.split_offset = -40
+	script_view.setup(self)
 	_status = Label.new()
 	_status.modulate.a = 0.75
 	add_child(_status)
@@ -105,6 +136,17 @@ func _ready() -> void:
 	_validate_timer.timeout.connect(_run_validation)
 	add_child(_validate_timer)
 	_set_story(TramaStory.create_default())
+
+
+## In its own window, key presses nobody used (Ctrl+S, Ctrl+Z, F5...) are
+## passed on to Godot's main window, where the editor shortcuts live.
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not floating or not Engine.is_editor_hint():
+		return
+	var main_vp := EditorInterface.get_base_control().get_viewport()
+	if main_vp != get_viewport():
+		get_viewport().set_input_as_handled()
+		main_vp.push_input(event, true)
 
 
 func _shortcut_input(event: InputEvent) -> void:
@@ -167,8 +209,7 @@ func rebuild_node(id: String) -> void:
 	var old := _graph.get_node_or_null(NodePath(id))
 	var was_selected: bool = old != null and old.selected
 	if old:
-		_graph.remove_child(old)
-		old.queue_free()
+		_free_element(old)
 	var gn := _create_graph_node(story.nodes[id])
 	gn.selected = was_selected
 	for f in story.frames:
@@ -184,6 +225,8 @@ func refresh_preview(id: String) -> void:
 		builder.update_preview(gn.get_node("Preview"), story.nodes[id])
 	if gn and gn.has_node("Atmosphere"):
 		builder.update_atmosphere(gn.get_node("Atmosphere"), story.nodes[id])
+	if gn and gn.has_node("Strip"):
+		builder.update_strip(gn.get_node("Strip"), story.nodes[id])
 
 
 func variables_changed() -> void:
@@ -208,7 +251,7 @@ func focus_node(id: String) -> void:
 func selected_ids() -> Array:
 	var out := []
 	for c in _graph.get_children():
-		if c is GraphNode and c.selected:
+		if c is GraphNode and c.selected and not c.is_queued_for_deletion():
 			out.append(String(c.name))
 	return out
 
@@ -300,13 +343,14 @@ func build_scene_extras(d: Dictionary, box: VBoxContainer) -> void:
 	var ml := Label.new()
 	ml.text = "Mood"
 	grid.add_child(ml)
-	var mood_pick := OptionButton.new()
+	var mood_pick := NodeBuilder.mood_button(self, d.get("mood", ""), ov,
+		{"start": "(default: calm)", "end": "(keep the last scene's)"}.get(kind, "(keep current: add to the previous scene)"),
+		func(m):
+			d["mood"] = m
+			commit("Change mood")
+			rebuild_node(d["id"])
+			side.show_node.call_deferred(d["id"]))
 	mood_pick.size_flags_horizontal = SIZE_EXPAND_FILL
-	mood_pick.add_item({"start": "(default: calm)", "end": "(keep the last scene's)"}.get(kind, "(keep current: add to the previous scene)"))
-	var names := TramaMoods.names()
-	for n in names:
-		mood_pick.add_item(n)
-	mood_pick.select(names.find(d.get("mood", "")) + 1)
 	grid.add_child(mood_pick)
 	var tl := Label.new()
 	tl.text = "Transition"
@@ -379,12 +423,6 @@ func build_scene_extras(d: Dictionary, box: VBoxContainer) -> void:
 				ov.erase(k)
 				commit("Reset " + k)
 				refresh.call())
-	mood_pick.item_selected.connect(func(i):
-		d["mood"] = "" if i == 0 else names[i - 1]
-		commit("Change mood")
-		rebuild_node(d["id"])
-		build_controls.call()
-		refresh.call())
 	trans.value_changed.connect(func(x):
 		d["transition"] = x
 		commit("Scene transition", true))
@@ -406,6 +444,58 @@ func build_scene_extras(d: Dictionary, box: VBoxContainer) -> void:
 			side.show_node.call_deferred(d["id"])))
 	build_controls.call()
 	refresh.call()
+
+
+## Double-click on a node: the script view, at that node.
+func open_script(id: String) -> void:
+	show_script(true)
+	script_view.open_at(id)
+
+
+func show_script(on: bool) -> void:
+	if script_view.visible == on:
+		return
+	script_view.visible = on
+	_script_btn.set_pressed_no_signal(on)
+	if on:
+		script_view.regenerate()
+		_graph_split.split_offset = int(_graph_split.size.x * 0.12)
+		script_view.goto_node(_selected)
+
+
+## The script view parsed its text into a new story: take it as one
+## (merged) undoable step.
+func apply_script_story(s: TramaStory) -> void:
+	s.path = story.path
+	var sel := _selected
+	story = s
+	_rebuild_all()
+	commit("Edit script", true)
+	if sel != "" and story.nodes.has(sel):
+		reveal_node(sel)
+
+
+## Selects a node and scrolls to it without taking the keyboard focus
+## (the script view keeps typing).
+func reveal_node(id: String) -> void:
+	var gn: GraphNode = _graph.get_node_or_null(NodePath(id))
+	if gn == null:
+		return
+	for c in _graph.get_children():
+		if c is GraphElement:
+			c.selected = c == gn
+	var view := Rect2(_graph.scroll_offset / _graph.zoom, _graph.size / _graph.zoom)
+	if not view.encloses(Rect2(gn.position_offset, gn.size)):
+		_graph.scroll_offset = gn.position_offset * _graph.zoom - (_graph.size - gn.size * _graph.zoom) * 0.5
+	_selected = id
+	side.show_node(id)
+	selection_changed.emit(id)
+
+
+## ▶ on a node: play the story from there in the Test area.
+func play_here(id: String) -> void:
+	side.show_test("Preview")
+	preview.start_from(id)
 
 
 ## Called by the preview: dims nodes that haven't been visited yet.
@@ -434,42 +524,129 @@ func refresh_frame(id: String) -> void:
 	if gf and f != {}:
 		gf.title = f.get("title", "")
 		gf.tint_color = Color(f.get("color", "#3a4a5a"))
+		_apply_folds()
+
+
+## Folds a chapter down to its title (its nodes and their links are hidden).
+func set_frame_folded(id: String, on: bool) -> void:
+	var f := find_frame(id)
+	if f == {}:
+		return
+	var gf: GraphFrame = _graph.get_node_or_null(NodePath(id))
+	if on:
+		f["folded"] = true
+		# the folded title sits at the chapter's top-left corner
+		var corner := Vector2.INF
+		for nid in f.get("nodes", []):
+			var gn: GraphElement = _graph.get_node_or_null(NodePath(nid))
+			if gn:
+				corner = corner.min(gn.position_offset)
+		if corner != Vector2.INF:
+			corner -= Vector2(16, 44)
+			f["pos"] = [corner.x, corner.y]
+			f["fold_from"] = [corner.x, corner.y]
+	else:
+		f.erase("folded")
+		# the chapter may have moved while folded: bring its nodes along
+		if gf and f.has("fold_from"):
+			var delta: Vector2 = gf.position_offset - Vector2(f["fold_from"][0], f["fold_from"][1])
+			if delta != Vector2.ZERO:
+				for nid in f.get("nodes", []):
+					var gn: GraphElement = _graph.get_node_or_null(NodePath(nid))
+					if gn and story.nodes.has(nid):
+						gn.position_offset += delta
+						story.nodes[nid]["pos"] = [gn.position_offset.x, gn.position_offset.y]
+		f.erase("fold_from")
+	_apply_folds()
+	_refresh_connections()
+	commit("Fold chapter" if on else "Unfold chapter")
+	if side._shown == "" or side._shown == id:
+		side.show_node(side._shown)
+
+
+func focus_frame(id: String) -> void:
+	var gf: GraphElement = _graph.get_node_or_null(NodePath(id))
+	if gf == null:
+		return
+	for c in _graph.get_children():
+		if c is GraphElement:
+			c.selected = false
+	gf.selected = true
+	_graph.scroll_offset = (gf.position_offset + gf.size * 0.5) * _graph.zoom - _graph.size * 0.5
+	if gf.size.y * _graph.zoom > _graph.size.y:
+		_graph.scroll_offset.y = gf.position_offset.y * _graph.zoom - 40
+	_select(id)
+
+
+func _hidden_nodes() -> Dictionary:
+	var out := {}
+	for f in story.frames:
+		if f.get("folded", false):
+			for n in f.get("nodes", []):
+				out[n] = true
+	return out
+
+
+func _apply_folds() -> void:
+	var hidden := _hidden_nodes()
+	for f in story.frames:
+		var gf: GraphFrame = _graph.get_node_or_null(NodePath(f["id"]))
+		if gf == null:
+			continue
+		var folded: bool = f.get("folded", false)
+		var n: int = f.get("nodes", []).size()
+		gf.title = ("▸ " if folded else "") + str(f.get("title", "")) + ("   (%d nodes, folded: double-click to open)" % n if folded else "")
+		# folded: the hidden nodes are let go so the frame can shrink to its title
+		for nid in f.get("nodes", []):
+			if not story.nodes.has(nid) or not _graph.has_node(NodePath(nid)):
+				continue
+			var attached = _graph.get_element_frame(nid)
+			if folded and attached != null:
+				_graph.detach_graph_element_from_frame(nid)
+			elif not folded and attached == null:
+				_graph.attach_graph_element_to_frame(nid, f["id"])
+		gf.autoshrink_enabled = not folded
+		if folded:
+			gf.position_offset = TramaStory.get_pos(f)
+			gf.size = Vector2(maxf(280.0, gf.title.length() * 7.5), 60)
+	for c in _graph.get_children():
+		if c is GraphNode and not c.is_queued_for_deletion():
+			c.visible = not hidden.has(String(c.name))
 
 
 # --- UI ----------------------------------------------------------------------------
 
 func _build_toolbar() -> void:
-	var bar := HBoxContainer.new()
+	# wraps onto a second row when the editor (or its own window) is narrow
+	var bar := HFlowContainer.new()
 	add_child(bar)
 	bar.add_child(_tool_button("New", "New", _on_new))
 	bar.add_child(_tool_button("Open…", "Load", func(): _open_dialog.popup_centered_ratio(0.6)))
 	bar.add_child(_tool_button("Save", "Save", _save))
-	bar.add_child(_tool_button("Save As…", "Save", func(): _save_dialog.popup_centered_ratio(0.6)))
 	var story_menu := MenuButton.new()
 	story_menu.text = "Story"
 	story_menu.flat = false
 	var sm := story_menu.get_popup()
+	sm.add_item("Save As…", 8)
+	sm.add_separator()
+	sm.add_item("Story Details (title, language, library card)…", 5)
+	sm.add_item("Credits…", 7)
+	sm.add_separator()
 	sm.add_item("Import From Text…", 0)
 	sm.add_item("Export As Text…", 1)
 	sm.add_separator()
 	sm.add_item("Export Translations (CSV)…", 2)
-	sm.add_item("Story Language…", 3)
-	sm.add_item("Library Description…", 5)
-	sm.add_item("Library Cover Image…", 6)
-	sm.add_item("Credits…", 7)
 	sm.add_separator()
 	sm.add_item("Export Web Build", 4)
 	sm.id_pressed.connect(_on_story_menu)
 	bar.add_child(story_menu)
 	bar.add_child(VSeparator.new())
-	var add := MenuButton.new()
-	add.text = "Add Node"
-	add.flat = false
-	_fill_add_menu(add.get_popup())
-	add.get_popup().id_pressed.connect(func(i):
+	var add := _tool_button("Add", "Add", func():
 		_pending_from = []
+		_pending_to = ""
 		_menu_pos = _center_offset()
-		_on_add_menu(i))
+		_palette.open_at(Vector2i(_graph.get_screen_position() + _graph.size * 0.5 - Vector2(190, 160)), ""))
+	add.tooltip_text = "Add a node (Tab or right click on the canvas; or drop a connection on empty space)"
 	bar.add_child(add)
 	bar.add_child(VSeparator.new())
 	_find = LineEdit.new()
@@ -479,24 +656,29 @@ func _build_toolbar() -> void:
 	_find.text_changed.connect(func(_t): _find_hits = [])
 	_find.text_submitted.connect(func(_t): _find_next())
 	bar.add_child(_find)
+	_script_btn = _tool_button("Script", "Script", func(): show_script(_script_btn.button_pressed))
+	_script_btn.toggle_mode = true
+	_script_btn.tooltip_text = "Write the whole story as text beside the graph (double-click a node to jump to it)"
+	bar.add_child(_script_btn)
 	bar.add_child(VSeparator.new())
 	bar.add_child(_tool_button("Check", "StatusSuccess", _on_check))
 	bar.add_child(_tool_button("Play", "Play", _on_play.bind(false)))
-	bar.add_child(_tool_button("Play From Selected", "PlayStart", _on_play.bind(true)))
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = SIZE_EXPAND_FILL
-	bar.add_child(spacer)
+	var pfs := _tool_button("", "PlayStart", _on_play.bind(true))
+	pfs.tooltip_text = "Run the game from the selected node (▶ on a node plays it here, in the Test tab)"
+	bar.add_child(pfs)
+	# the path takes the free space and shortens (…) so the buttons stay visible
 	_path_label = Label.new()
+	_path_label.size_flags_horizontal = SIZE_EXPAND_FILL
+	_path_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_path_label.clip_text = true
+	_path_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_path_label.custom_minimum_size.x = 60
+	_path_label.modulate.a = 0.7
 	bar.add_child(_path_label)
-
-
-func _fill_add_menu(pm: PopupMenu) -> void:
-	pm.clear()
-	for i in ADD_TYPES.size():
-		pm.add_item(NodeBuilder.TYPE_LABELS[ADD_TYPES[i]].capitalize(), i)
-	pm.add_separator()
-	pm.add_item("Comment Frame", MENU_FRAME)
-	pm.add_item("Detach Selected From Frame", MENU_DETACH)
+	bar.add_child(VSeparator.new())
+	_float_btn = _tool_button("Window", "MakeFloating", func(): float_toggled.emit())
+	_float_btn.tooltip_text = "Open Trama in its own window, without the rest of Godot (it remembers where you leave it)"
+	bar.add_child(_float_btn)
 
 
 func _tool_button(text: String, icon: String, cb: Callable) -> Button:
@@ -520,6 +702,8 @@ func _build_graph(parent: Control) -> void:
 	_graph.delete_nodes_request.connect(_on_delete)
 	_graph.popup_request.connect(_on_popup_request)
 	_graph.connection_to_empty.connect(_on_connection_to_empty)
+	_graph.connection_from_empty.connect(_on_connection_from_empty)
+	_graph.gui_input.connect(_on_graph_input)
 	_graph.copy_nodes_request.connect(_on_copy)
 	_graph.cut_nodes_request.connect(_on_cut)
 	_graph.paste_nodes_request.connect(_on_paste)
@@ -530,11 +714,10 @@ func _build_graph(parent: Control) -> void:
 	_graph.graph_elements_linked_to_frame_request.connect(_on_link_to_frame)
 	parent.add_child(_graph)
 
-	_add_menu = PopupMenu.new()
-	_fill_add_menu(_add_menu)
-	_add_menu.id_pressed.connect(_on_add_menu)
-	_add_menu.popup_hide.connect(func(): _clear_pending.call_deferred())
-	add_child(_add_menu)
+	_palette = Palette.new()
+	_palette.picked.connect(_on_palette)
+	_palette.popup_hide.connect(func(): _clear_pending.call_deferred())
+	add_child(_palette)
 
 
 func _build_dialogs() -> void:
@@ -595,14 +778,15 @@ func _set_story(s: TramaStory) -> void:
 	_rebuild_all()
 	_dirty = false
 	_update_path_label()
+	if script_view and script_view.visible:
+		script_view.reset_for_new_story()
 	story_changed.emit()
 
 
 func _rebuild_all() -> void:
 	for c in _graph.get_children():
 		if c is GraphElement:
-			_graph.remove_child(c)
-			c.queue_free()
+			_free_element(c)
 	for f in story.frames:
 		_create_frame(f)
 	for d in story.nodes.values():
@@ -611,11 +795,31 @@ func _rebuild_all() -> void:
 		for nid in f["nodes"]:
 			if story.nodes.has(nid):
 				_graph.attach_graph_element_to_frame(nid, f["id"])
+	_apply_folds()
 	_refresh_connections()
 	if _selected != "" and not story.nodes.has(_selected) and find_frame(_selected) == {}:
 		_selected = ""
 	side.refresh_all()
 	_run_validation()
+
+
+## Takes a node or frame off the canvas, letting go of chapter attachments
+## first (a frame remembers its nodes by name).
+func _free_element(el: GraphElement) -> void:
+	if el.is_queued_for_deletion():
+		return
+	if el is GraphFrame:
+		for n in _graph.get_attached_nodes_of_frame(el.name):
+			if _graph.has_node(NodePath(n)):
+				_graph.detach_graph_element_from_frame(n)
+	elif _graph.get_element_frame(el.name) != null:
+		_graph.detach_graph_element_from_frame(el.name)
+	# stays a hidden, renamed child until the end of the frame: GraphEdit may
+	# still have reordering queued for it
+	el.selected = false
+	el.visible = false
+	el.name = "_gone_%d" % el.get_instance_id()
+	el.queue_free()
 
 
 func _create_graph_node(d: Dictionary) -> GraphNode:
@@ -632,17 +836,25 @@ func _create_frame(f: Dictionary) -> GraphFrame:
 	gf.tint_color_enabled = true
 	gf.tint_color = Color(f.get("color", "#3a4a5a"))
 	gf.autoshrink_enabled = true
-	gf.custom_minimum_size = Vector2(240, 120)
+	gf.custom_minimum_size = Vector2(240, 60)
+	gf.tooltip_text = "Chapter: double-click its title to fold or unfold it"
+	var fid: String = f["id"]
+	gf.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.double_click and e.button_index == MOUSE_BUTTON_LEFT:
+			set_frame_folded.call_deferred(fid, not find_frame(fid).get("folded", false)))
 	_graph.add_child(gf)
 	return gf
 
 
 func _refresh_connections() -> void:
 	_graph.clear_connections()
+	var hidden := _hidden_nodes()
 	for d in story.nodes.values():
+		if hidden.has(d["id"]):
+			continue
 		for p in TramaStory.out_count(d):
 			var target := TramaStory.get_out(d, p)
-			if target != "" and story.nodes.has(target):
+			if target != "" and story.nodes.has(target) and not hidden.has(target):
 				_graph.connect_node(d["id"], p, target, 0)
 
 
@@ -659,7 +871,7 @@ func _add_node(type: String, offset: Vector2) -> Dictionary:
 
 func _select(id: String) -> void:
 	_selected = id
-	side.show_node(id)
+	side.node_selected(id)
 	selection_changed.emit(id)
 
 
@@ -709,6 +921,7 @@ func _apply_badges() -> void:
 			base = ("▶ " if mark == "current" else "✓ ") + base
 		c.title = base
 		c.tooltip_text = "\n".join(PackedStringArray(msgs))
+		builder.set_problems(c, msgs)
 		c.modulate = Color.WHITE
 
 
@@ -745,8 +958,7 @@ func _on_delete(names: Array) -> void:
 			continue
 		var el := _graph.get_node_or_null(NodePath(id))
 		if el:
-			_graph.remove_child(el)
-			el.queue_free()
+			_free_element(el)
 	_refresh_connections()
 	commit("Delete")
 	_check_deselect()
@@ -773,36 +985,69 @@ func _on_end_move() -> void:
 
 func _on_popup_request(at: Vector2) -> void:
 	_pending_from = []
-	_open_add_menu(at)
+	_pending_to = ""
+	_open_palette(at, "")
 
 
 func _on_connection_to_empty(from: StringName, from_port: int, release: Vector2) -> void:
-	_open_add_menu(release)
 	_pending_from = [String(from), from_port]
+	_pending_to = ""
+	_open_palette(release, "Continue from %s with a new…" % from, ["chapter", "detach"])
 
 
-func _open_add_menu(at: Vector2) -> void:
+func _on_connection_from_empty(to: StringName, _to_port: int, release: Vector2) -> void:
+	_pending_from = []
+	_pending_to = String(to)
+	_open_palette(release, "Lead into %s from a new…" % to, ["chapter", "detach", "end", "return", "jump"])
+
+
+## Tab on the canvas opens the palette under the mouse.
+func _on_graph_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_TAB:
+		_pending_from = []
+		_pending_to = ""
+		_open_palette(_graph.get_local_mouse_position(), "")
+		_graph.accept_event()
+
+
+func _open_palette(at: Vector2, hint: String, exclude: Array = []) -> void:
 	_menu_pos = (at + _graph.scroll_offset) / _graph.zoom
-	_add_menu.popup(Rect2i(Vector2i(_graph.get_screen_position() + at), Vector2i.ZERO))
+	if _pending_to != "":
+		_menu_pos -= Vector2(380, 30)
+	_palette.open_at(Vector2i(_graph.get_screen_position() + at), hint, exclude)
 
 
-func _on_add_menu(i: int) -> void:
-	if i == MENU_FRAME:
+func _on_palette(key: String) -> void:
+	if key == "chapter":
 		_add_frame(_menu_pos)
 		return
-	if i == MENU_DETACH:
+	if key == "detach":
 		_detach_selected()
 		return
-	var d := _add_node(ADD_TYPES[i], _menu_pos)
-	if _pending_from.size() == 2 and story.nodes.has(_pending_from[0]):
-		TramaStory.set_out(story.nodes[_pending_from[0]], _pending_from[1], d["id"])
-		_refresh_connections()
+	var from := _pending_from.duplicate()
+	var to := _pending_to
+	var d := _add_node(key, _menu_pos)
+	if from.size() == 2 and story.nodes.has(from[0]):
+		TramaStory.set_out(story.nodes[from[0]], from[1], d["id"])
+	if to != "" and story.nodes.has(to) and TramaStory.out_count(d) > 0:
+		TramaStory.set_out(d, 0, to)
+	_refresh_connections()
 	_pending_from = []
-	commit("Add " + ADD_TYPES[i])
+	_pending_to = ""
+	commit("Add " + key)
+
+
+## The shared mood gallery (see trama_mood_gallery.gd).
+func mood_gallery() -> PopupPanel:
+	if _gallery == null:
+		_gallery = MoodGallery.new()
+		add_child(_gallery)
+	return _gallery
 
 
 func _clear_pending() -> void:
 	_pending_from = []
+	_pending_to = ""
 
 
 func _center_offset() -> Vector2:
@@ -816,7 +1061,7 @@ func _add_frame(at: Vector2) -> void:
 	while find_frame("frame_%d" % i) != {}:
 		i += 1
 	var sel := selected_ids()
-	var f := {"id": "frame_%d" % i, "title": "Chapter", "color": "#3a4a5a", "pos": [at.x, at.y], "nodes": []}
+	var f := {"id": "frame_%d" % i, "title": "Chapter %d" % i, "color": "#3a4a5a", "pos": [at.x, at.y], "nodes": []}
 	story.frames.append(f)
 	_create_frame(f)
 	for id in sel:
@@ -828,6 +1073,8 @@ func _add_frame(at: Vector2) -> void:
 func _attach(node_id: String, frame_id: String) -> void:
 	for f in story.frames:
 		f["nodes"].erase(node_id)
+	if _graph.get_element_frame(node_id) != null:
+		_graph.detach_graph_element_from_frame(node_id)
 	find_frame(frame_id)["nodes"].append(node_id)
 	_graph.attach_graph_element_to_frame(node_id, frame_id)
 
@@ -1033,29 +1280,16 @@ func _on_story_menu(id: int) -> void:
 				_show_info("Save the story first.")
 				return
 			_ask("Export every visible string (this story and the chapters it reaches) to a translation CSV next to the story. Existing translations are kept.\n\nTarget languages (locale codes, comma separated):", "it, fr, de", _export_translations)
-		3:
-			_ask("Language this story is written in (locale code). Players using this language see the original text; others see translations when available.", story.locale, func(t):
-				story.locale = t.strip_edges() if t.strip_edges() != "" else "en"
-				commit("Set story language"))
+		3, 5, 6:
+			side.show_story()
+		8:
+			_save_dialog.popup_centered_ratio(0.6)
 		4:
 			_export_web()
-		5:
-			_ask("A short description shown on this story's card in a story library (TramaLibrary). One or two sentences.", story.description, func(t):
-				story.description = t.strip_edges()
-				commit("Set library description"))
 		7:
 			# the credits are edited on the Start node, with the title screen's mood
 			var sid := story.get_start_id()
-			_select(sid)
-			side.current_tab = 0
-		6:
-			_ask("Cover image for this story's card in a story library (a res:// path to a PNG, JPG or WebP; about 3:2). Leave empty for a generated cover.", story.cover, func(t):
-				var p: String = str(t).strip_edges()
-				if p != "" and not ResourceLoader.exists(p):
-					_show_info("No image at %s." % p)
-					return
-				story.cover = p
-				commit("Set library cover"))
+			focus_node(sid)
 
 
 func _import_text(path: String) -> void:
@@ -1191,6 +1425,7 @@ func _mark_dirty() -> void:
 func _update_path_label() -> void:
 	var p := story.path if story.path != "" else "(unsaved story)"
 	_path_label.text = p + (" *" if _dirty else "")
+	title_changed.emit(("%s%s — Trama" % [p.get_file() if story.path != "" else p, " *" if _dirty else ""]))
 
 
 func _set_status(t: String) -> void:

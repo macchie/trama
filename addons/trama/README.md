@@ -54,40 +54,70 @@ Conditions use Godot's `Expression`: `gold >= 10 and not met_anna`, `name == "Ad
 Variables are declared (typed, with defaults) in the **Variables** tab; typos are flagged.
 
 ## The editor
-- **Canvas:** right-click or drag a link into empty space to add nodes. Ctrl+C/X/V/D, Delete,
-  Ctrl+Z/Y (undo/redo). Comment frames group nodes. Ctrl+F finds nodes and text.
-  Nodes with problems get a red border and ⚠.
-- **Side panel tabs:**
-  - **Node:** the selected scene's text, with colouring and autocomplete, word count, and the
-    scene's **Atmosphere**: start from a mood (or keep the previous scene's), override any
-    setting (marked • with a ↺ reset), set the transition time, preview it with sound, and
-    save it as a new mood.
-  - **Variables:** typed declarations with default values.
-  - **Problems:** live validation; click to jump to the node.
-  - **Preview:** play the story inside the editor, with a variable watch and start values;
-    unvisited nodes are dimmed.
-  - **Routes:** tries every path and reports endings with their shortest route, unreachable
-    endings, softlocks, options that never appear and unvisited nodes.
-  - **Moods:** edit moods (every setting, in sections) with a live preview and sound;
-    built-in moods can be changed and reset, new moods start from any existing one.
-  - **Characters:** display name, colour and typing-sound pitch for each speaker.
-  - **Sounds:** preview the 25 built-in sound effects and give your own audio files short
-    names for `@sfx` and `@track`.
+- **Own window:** the **Window** button (right end of Trama's toolbar) moves the whole
+  editor (graph, side panel, toolbar) into a separate window with nothing else of Godot:
+  put it on a second monitor or full screen. Godot's shortcuts (Ctrl+S, Ctrl+Z, F5…) keep
+  working from it. **Dock** or closing the window brings it back to the Trama tab. The
+  window remembers its size and position, and reopens by itself next time.
+- **Adding nodes:** press **Tab** or right-click on the canvas (or **Add** in the toolbar)
+  for a palette of node kinds, each with a line on what it does; type to filter, Enter to
+  add. Drop a connection on empty space and the new node comes already connected (from an
+  output, or into an input). Ctrl+C/X/V/D, Delete, Ctrl+Z/Y (undo/redo), Ctrl+F search.
+- **Nodes at a glance:** each scene shows a strip in its mood's colours, the first lines as
+  the player reads them (speakers in their colour, no commands) and its size (lines, words,
+  cues). Choice options carry their condition as a small purple field (**if…** adds one).
+  Problems are written inside the node, in red. **▶** in a node's title bar plays the
+  story from there.
+- **Script view:** the **Script** button (or double-clicking a node) opens the whole story
+  as text beside the graph, in the [text format](docs/TEXT_FORMAT.md), with colouring and
+  autocomplete (commands, moods, variables, characters, node types). Writing updates the
+  graph after a short pause, as one undoable step; changes made on the graph rewrite the
+  text; moving the caret into a node selects it on the canvas. Line ids (translations)
+  are kept for you.
+- **Mood gallery:** every mood button opens a gallery of animated thumbnails, grouped
+  (Feelings, Mind, Wonder, Action & fun, Places, then your own), with a search ("sea",
+  "memories", "fight"…). With **Listen** on, resting the mouse on a mood plays it.
+- **Chapters:** select nodes, then Add ▸ **Chapter**: a named, coloured frame around them.
+  Double-click its title (or tick *Folded*) to fold it down to a single bar; its nodes and
+  links are hidden until you open it again. Chapters are listed in the Node tab when nothing
+  is selected (click one to go there), show in the minimap, and are written in the text
+  format as `chapter: "Name"`.
+- **Side panel, four areas:**
+  - **Node:** the selected node. For a scene: its text, with colouring and autocomplete,
+    word count, and its **Atmosphere**: start from a mood (or keep the previous scene's),
+    override any setting (marked • with a ↺ reset), set the transition time, preview it
+    with sound, and save it as a new mood. With nothing selected: an overview of the story,
+    its chapters and the shortcuts.
+  - **Story:** details (title, language, library cover and description, a shortcut to the
+    credits), **Variables** (typed, with default values and how often each is used) and
+    **Characters** (display name, colour and typing-sound pitch for each speaker).
+  - **Atmosphere:** **Moods** (edit every setting of a mood, in sections, with a live
+    preview and sound; built-in moods can be changed and reset, new ones start from any
+    existing one) and **Sounds** (preview the 25 built-in sound effects and name your own
+    audio files for `@sfx` and `@track`).
+  - **Test:** **Preview** plays the story inside the editor (unsaved changes included),
+    with a variable watch and start values; with **Live** on, editing the story replays the
+    current scene with the same variables. **Problems** is the live validation (click to
+    jump; the count shows on the tab). **Routes** tries every path and reports endings with
+    their shortest route, unreachable endings, softlocks, options that never appear and
+    unvisited nodes. Selecting a node brings the Node area forward, except while testing.
 - **Story menu:**
+  - **Save As…**, **Story Details** (opens the Story area), **Credits…** (the Start node).
   - **Import From Text / Export As Text:** the screenplay format.
   - **Export Translations (CSV):** see Localization below.
-  - **Story Language:** the language the story is written in.
   - **Export Web Build.**
 
 ## Atmosphere: moods, music, tracks, ambience, effects and sounds
 Each scene has an atmosphere that changes smoothly from scene to scene. Full guide:
 **[docs/ATMOSPHERE.md](docs/ATMOSPHERE.md)**.
 
-- **Background (12 styles):** fog, gradient, geometric, waves, aurora, bokeh, plasma, cells
+- **Background (15 styles):** fog, gradient, geometric, waves, aurora, bokeh, plasma, cells
   (stained glass), tunnel, ink (watercolour), hills (landscape with sun), city (skyline with
-  lit windows). **Overlays (14), two slots that stack** (e.g. rain + lightning): rain, snow,
-  stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch,
-  sparkles, heartbeat.
+  lit windows), sky (sunrise with clouds), nebula (space), forest (layered trees).
+  **Overlays (23), two slots that stack** (e.g. rain + lightning): rain, snow, stars,
+  fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles,
+  heartbeat, rays (light shafts), clouds, smoke, confetti, leaves, sand, shooting_stars,
+  data (falling code), ripples.
 - **Procedural music:** a small generated song, not a loop: sections with their own chords,
   bass and drum patterns, fills, breakdowns and a melody that develops a motif. Key, scale,
   octave, tempo, chord progression, density, brightness, variation, pad / arpeggio / bass /
@@ -97,15 +127,18 @@ Each scene has an atmosphere that changes smoothly from scene to scene. Full gui
 - **Background track:** your own ogg/mp3/wav, with volume, loop, fade in/out and start
   position. The same track continues across scenes; a new one crossfades.
 - **Ambience, two layers:** rain, wind, sea, fire, room, night, storm (with thunder), city,
-  underwater.
+  underwater, forest (leaves and birds), hum (machines, spaceships), crowd (people talking).
 - **Audio effects**, like the video ones: low-pass, high-pass, reverb, echo, distortion,
   chorus, phaser, pitch, volume, with 11 presets (muffle, underwater, radio, telephone,
   dream, echo, cave, distant, slowmo, chipmunk, nightmare). Changes glide smoothly.
 - **Sound effects:** 25 built-in generated sounds (thunder, door, phone, meow, purr, glass,
   heartbeat, stingers, …) or your own files, with `@sfx`.
 
-**Built-in moods (17):** calm, mystery, tense, joyful, sad, dark, dream, romantic, horror,
-underwater, noir, magic, storm, retro, journey, cyber, campfire.
+**Built-in moods (31):** calm, joyful, sad, romantic, tense, dark, horror, dream, delirium,
+nostalgia, mystery, eerie, magic, sacred, space, heroic, battle, whimsical, festive,
+underwater, storm, winter, desert, forest, campfire, journey, dawn, noir, cyber, retro,
+sterile. Each covers a different kind of scene; the table in the atmosphere guide says
+which one is for what.
 Project changes, new moods and sound names are saved in `res://trama_moods.json`.
 No audio or image files are needed: everything except your own tracks is generated in real
 time.

@@ -13,7 +13,12 @@ const TYPE_COLORS := {
 	"set": Color(0.42, 0.45, 0.50), "jump": Color(0.20, 0.55, 0.60),
 	"call": Color(0.20, 0.55, 0.60), "return": Color(0.20, 0.55, 0.60),
 	"end": Color(0.72, 0.27, 0.30)}
-const PREVIEW_LINES := 6
+const PREVIEW_LINES := 3
+const TYPE_ICONS := {"start": "Play", "scene": "Script", "choice": "Tools", "branch": "AnimationTree",
+	"set": "Edit", "jump": "ArrowRight", "call": "AnimationTrackList", "return": "Back", "end": "Favorites"}
+const PLAYABLE := ["start", "scene", "choice", "end"]
+const Gallery := preload("res://addons/trama/editor/trama_mood_gallery.gd")
+static var _speaker_re := RegEx.create_from_string("^\\s*([^:\\[\\]{}>@#]{1,40}):\\s+(.*)$")
 
 var ed  # trama_editor.gd
 
@@ -31,6 +36,19 @@ func build(d: Dictionary) -> GraphNode:
 	gn.position_offset = TramaStory.get_pos(d)
 	gn.set_meta("type", type)
 	style(gn, TYPE_COLORS.get(type, Color.GRAY), false)
+	_titlebar(gn, d)
+	gn.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.double_click and e.button_index == MOUSE_BUTTON_LEFT and ed.has_method("open_script"):
+			ed.open_script.call_deferred(id))
+	if type in ["start", "scene", "end"]:
+		var strip := TextureRect.new()
+		strip.name = "Strip"
+		strip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		strip.stretch_mode = TextureRect.STRETCH_SCALE
+		strip.custom_minimum_size.y = 6
+		strip.mouse_filter = Control.MOUSE_FILTER_PASS
+		gn.add_child(strip)
+		update_strip(strip, d)
 	var col_in := Color(0.9, 0.9, 0.9)
 	var col_out: Color = TYPE_COLORS.get(type, Color.WHITE).lightened(0.3)
 
@@ -39,8 +57,8 @@ func build(d: Dictionary) -> GraphNode:
 			gn.add_child(row("Title", line_edit(d, "title", "Story title")))
 			gn.add_child(row("Menu mood", mood_picker(d, "(calm)")))
 			var n: int = ed.story.variables.size()
-			gn.add_child(hint("%d variable%s  ·  edit in the Variables tab" % [n, "" if n == 1 else "s"]))
-			gn.set_slot(0, false, 0, col_in, true, 0, col_out)
+			gn.add_child(hint("%d variable%s  ·  edit them in the Story tab" % [n, "" if n == 1 else "s"]))
+			gn.set_slot(1, false, 0, col_in, true, 0, col_out)
 		"scene":
 			gn.add_child(line_edit(d, "title", "Scene title (optional, shown on screen)"))
 			gn.add_child(row("Mood", mood_picker(d)))
@@ -50,20 +68,22 @@ func build(d: Dictionary) -> GraphNode:
 			update_atmosphere(atmo, d)
 			gn.add_child(atmo)
 			gn.add_child(preview(d))
-			gn.set_slot(0, true, 0, col_in, true, 0, col_out)
+			gn.set_slot(1, true, 0, col_in, true, 0, col_out)
 		"choice":
 			gn.add_child(line_edit(d, "prompt", "Question shown to the player (optional)"))
 			gn.set_slot(0, true, 0, col_in, false, 0, col_out)
 			var opts: Array = d["options"]
 			for i in opts.size():
 				var r := HBoxContainer.new()
+				var num := Label.new()
+				num.text = "%d" % (i + 1)
+				num.modulate.a = 0.5
+				r.add_child(num)
 				var txt := line_edit(opts[i], "text", "Option %d text" % (i + 1), id + ".opt%d.text" % i)
-				txt.custom_minimum_size.x = 200
+				txt.custom_minimum_size.x = 230
+				txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				r.add_child(txt)
-				var cond := line_edit(opts[i], "cond", "only if… (condition)", id + ".opt%d.cond" % i)
-				cond.custom_minimum_size.x = 140
-				cond.tooltip_text = "Optional condition, e.g.  gold >= 5 and not met_anna"
-				r.add_child(cond)
+				r.add_child(cond_chip(opts[i], id + ".opt%d.cond" % i))
 				var del := Button.new()
 				del.text = "✕"
 				del.flat = true
@@ -121,41 +141,151 @@ func build(d: Dictionary) -> GraphNode:
 			if not bool(d.get("credits", true)):
 				gn.add_child(hint("no credits for this ending"))
 			gn.add_child(preview(d))
-			gn.set_slot(0, true, 0, col_in, false, 0, col_out)
+			gn.set_slot(1, true, 0, col_in, false, 0, col_out)
+	var prob := Label.new()
+	prob.name = "Problem"
+	prob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prob.custom_minimum_size.x = 240
+	prob.add_theme_color_override("font_color", Color(1, 0.45, 0.45))
+	prob.add_theme_font_size_override("font_size", 12)
+	prob.visible = false
+	gn.add_child(prob)
 	return gn
 
 
-## Read-only text preview, refreshed when the side panel edits the text.
-func preview(d: Dictionary) -> Label:
-	var l := Label.new()
+## Shows the node's first problem inside it (or hides the line).
+func set_problems(gn: GraphNode, msgs: Array) -> void:
+	var l: Label = gn.get_node_or_null("Problem")
+	if l == null:
+		return
+	l.visible = not msgs.is_empty()
+	if not msgs.is_empty():
+		l.text = "⚠ " + str(msgs[0]) + ("  (+%d more)" % (msgs.size() - 1) if msgs.size() > 1 else "")
+
+
+## Type icon on the left of the title bar, ▶ "play from here" on the right.
+func _titlebar(gn: GraphNode, d: Dictionary) -> void:
+	var hb := gn.get_titlebar_hbox()
+	var ic: String = TYPE_ICONS.get(d["type"], "")
+	if ed.has_theme_icon(ic, "EditorIcons"):
+		var tr := TextureRect.new()
+		tr.texture = ed.get_theme_icon(ic, "EditorIcons")
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(tr, false, Node.INTERNAL_MODE_FRONT)
+	if d["type"] in PLAYABLE and ed.has_method("play_here"):
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		if ed.has_theme_icon("PlayStart", "EditorIcons"):
+			b.icon = ed.get_theme_icon("PlayStart", "EditorIcons")
+		else:
+			b.text = "▶"
+		b.tooltip_text = "Play from here, in the Test tab (unsaved changes included)"
+		var id: String = d["id"]
+		b.pressed.connect(func(): ed.play_here(id))
+		hb.add_child(b)
+
+
+## Optional condition of a choice option: a small "if" button until there
+## is one, then a tinted field.
+func cond_chip(o: Dictionary, action: String) -> Control:
+	var box := HBoxContainer.new()
+	var le := line_edit(o, "cond", "condition", action)
+	le.custom_minimum_size.x = 130
+	le.tooltip_text = "Show this option only if… e.g.  gold >= 5 and not met_anna"
+	le.add_theme_color_override("font_color", Color(0.75, 0.6, 1.0))
+	var b := Button.new()
+	b.text = "if…"
+	b.flat = true
+	b.tooltip_text = "Add a condition: the option is hidden when it's false"
+	var has := str(o.get("cond", "")).strip_edges() != ""
+	le.visible = has
+	b.visible = not has
+	b.pressed.connect(func():
+		b.visible = false
+		le.visible = true
+		le.grab_focus())
+	le.focus_exited.connect(func():
+		if le.text.strip_edges() == "":
+			le.visible = false
+			b.visible = true)
+	box.add_child(b)
+	box.add_child(le)
+	return box
+
+
+## Colours of the node's atmosphere (mood + scene overrides) as a thin bar.
+func update_strip(strip: TextureRect, d: Dictionary) -> void:
+	var m: String = d.get("mood", "")
+	var ov: Dictionary = d.get("mood_override", {})
+	if m == "" and d["type"] == "start":
+		m = "calm"
+	strip.visible = m != "" or not ov.is_empty()
+	if strip.visible:
+		strip.texture = Gallery.swatch(TramaMoods.get_preset(m if m != "" else "calm", ov), 64, 4)
+		strip.tooltip_text = ("Mood: " + m if m != "" else "Keeps the previous atmosphere") + (" (+%d changes)" % ov.size() if not ov.is_empty() else "")
+
+
+## Read-only text preview, refreshed when the text is edited elsewhere.
+## Shows what the player reads: dialogue and narration, no commands.
+func preview(d: Dictionary) -> RichTextLabel:
+	var l := RichTextLabel.new()
 	l.name = "Preview"
+	l.bbcode_enabled = true
+	l.fit_content = true
+	l.scroll_active = false
 	l.custom_minimum_size = Vector2(340, 0)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.modulate = Color(1, 1, 1, 0.8)
 	l.mouse_filter = Control.MOUSE_FILTER_PASS
-	l.tooltip_text = "Select the node to edit its text in the side panel"
+	l.tooltip_text = "Select the node to edit its text in the Node tab, or double-click it to open the script"
 	update_preview(l, d)
 	return l
 
 
-static func preview_text(d: Dictionary) -> String:
+static func preview_text(d: Dictionary, colors: Dictionary = {}) -> String:
 	if d["type"] == "end":
 		var t: String = d.get("text", "")
-		return t if t != "" else "(no epilogue text)"
+		return _esc(t.left(220) + ("…" if t.length() > 220 else "")) if t != "" else "[i][color=#888]no epilogue text[/color][/i]"
 	var shown := PackedStringArray()
 	var total := 0
+	var words := 0
+	var cues := 0
 	for l in d.get("lines", []):
-		var tx: String = l["text"].strip_edges()
-		if tx == "":
+		var tx: String = str(l["text"]).strip_edges()
+		if tx.begins_with("@"):
+			cues += 1
+			continue
+		if not TramaStory.is_text_line(tx):
 			continue
 		total += 1
-		if shown.size() < PREVIEW_LINES:
-			shown.append(tx.left(70) + ("…" if tx.length() > 70 else ""))
+		words += tx.split(" ", false).size()
+		if shown.size() >= PREVIEW_LINES:
+			continue
+		var m := _speaker_re.search(tx) if not tx.begins_with(">") else null
+		if m and m.get_string(1).strip_edges().split(" ", false).size() <= 3:
+			var who := m.get_string(1).strip_edges()
+			var col: Color = colors.get(who, Color(0.48, 0.78, 1.0))
+			shown.append("[color=#%s][b]%s[/b][/color]  %s" % [col.to_html(false), _esc(who), _esc(_cut(m.get_string(2)))])
+		else:
+			shown.append("[color=#d8d8d8]%s[/color]" % _esc(_cut(tx.trim_prefix(">").strip_edges())))
 	if total == 0:
-		return "(empty: select to write)"
+		return "[i][color=#888]empty: select the node and write[/color][/i]" + ("\n[color=#888]%d cue%s[/color]" % [cues, "" if cues == 1 else "s"] if cues > 0 else "")
+	var foot := PackedStringArray()
 	if total > PREVIEW_LINES:
-		shown.append("… +%d more" % (total - PREVIEW_LINES))
-	return "\n".join(shown)
+		foot.append("+%d more" % (total - PREVIEW_LINES))
+	foot.append("%d line%s · %d words" % [total, "" if total == 1 else "s", words])
+	if cues > 0:
+		foot.append("%d cue%s" % [cues, "" if cues == 1 else "s"])
+	return "\n".join(shown) + "\n[color=#808080][font_size=12]%s[/font_size][/color]" % "  ·  ".join(foot)
+
+
+static func _cut(t: String) -> String:
+	return t.left(52) + ("…" if t.length() > 52 else "")
+
+
+static func _esc(t: String) -> String:
+	return t.replace("[", "[lb]")
 
 
 ## One-line summary of a scene's atmosphere overrides and audio commands.
@@ -170,21 +300,18 @@ func update_atmosphere(l: Label, d: Dictionary) -> void:
 	var other := ov.size() - fx.size() - (1 if ov.has("track.file") else 0)
 	if other > 0:
 		parts.append("+%d tweak%s" % [other, "" if other == 1 else "s"])
-	var cmds := 0
-	for line in d.get("lines", []):
-		var t: String = str(line["text"]).strip_edges()
-		for c in ["@sfx", "@track", "@music", "@fx", "@ambience", "@tweak"]:
-			if t.begins_with(c + " "):
-				cmds += 1
-				break
-	if cmds > 0:
-		parts.append("%d audio cue%s" % [cmds, "" if cmds == 1 else "s"])
-	l.text = ("Atmosphere: " + "  ·  ".join(parts)) if not parts.is_empty() else ""
+	l.text = "  ·  ".join(parts)
 	l.visible = not parts.is_empty()
 
 
-func update_preview(l: Label, d: Dictionary) -> void:
-	l.text = preview_text(d)
+func update_preview(l: RichTextLabel, d: Dictionary) -> void:
+	var colors := {}
+	for ch in ed.story.characters:
+		if str(ch.get("color", "")) != "":
+			colors[str(ch.get("id", ""))] = Color(str(ch["color"]))
+			if str(ch.get("name", "")) != "":
+				colors[str(ch["name"])] = Color(str(ch["color"]))
+	l.text = preview_text(d, colors)
 
 
 ## mark: "" normal, "visited" (green border), "current" (yellow border),
@@ -240,20 +367,28 @@ func line_edit(data: Dictionary, key: String, placeholder: String, action := "")
 	return le
 
 
-func mood_picker(d: Dictionary, empty_label := "(keep current)") -> OptionButton:
-	var ob := OptionButton.new()
-	var names := TramaMoods.names()
-	ob.add_item(empty_label)
-	for n in names:
-		ob.add_item(n)
-	var idx := names.find(d.get("mood", ""))
-	ob.select(idx + 1 if idx >= 0 else 0)
-	ob.item_selected.connect(func(i):
-		d["mood"] = "" if i == 0 else names[i - 1]
+func mood_picker(d: Dictionary, empty_label := "(keep current)") -> Button:
+	return mood_button(ed, d.get("mood", ""), d.get("mood_override", {}), empty_label, func(m):
+		d["mood"] = m
 		ed.commit("Change mood")
+		ed.rebuild_node.call_deferred(d["id"])
 		if ed.side and ed.side.has_method("show_node") and ed.side._shown == d.get("id", ""):
 			ed.side.show_node.call_deferred(d["id"]))
-	return ob
+
+
+## A button showing a mood (colour swatch + name) that opens the mood gallery.
+static func mood_button(editor, mood: String, overrides: Dictionary, empty_label: String, on_pick: Callable) -> Button:
+	var b := Button.new()
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.text = (mood if mood != "" else empty_label) + "  ▾"
+	b.tooltip_text = (mood + ": " + TramaMoods.describe(mood) if mood != "" else empty_label) + "\nClick to pick a mood from the gallery"
+	b.icon = Gallery.swatch(TramaMoods.get_preset(mood if mood != "" else "calm", overrides))
+	if mood == "":
+		b.modulate.a = 0.75
+	b.pressed.connect(func():
+		var r := Rect2(b.get_screen_position(), b.size * b.get_global_transform_with_canvas().get_scale())
+		editor.mood_gallery().open_for(r, mood, empty_label, on_pick))
+	return b
 
 
 func story_picker(d: Dictionary) -> OptionButton:

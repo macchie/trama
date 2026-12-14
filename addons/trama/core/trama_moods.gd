@@ -22,12 +22,15 @@ extends RefCounted
 const PROJECT_FILE := "res://trama_moods.json"
 
 ## Order matters: the shader uses these indexes. Append new entries at the end.
+# The order matches the shader's numbers: add new ones at the end.
 const BG_STYLES := ["fog", "gradient", "geometric", "waves", "aurora", "bokeh", "plasma",
-	"cells", "tunnel", "ink", "hills", "city"]
+	"cells", "tunnel", "ink", "hills", "city", "sky", "nebula", "forest"]
 const OVERLAYS := ["none", "rain", "snow", "stars", "fireflies", "dust", "embers", "bubbles",
-	"petals", "lightning", "mist", "scanlines", "glitch", "sparkles", "heartbeat"]
+	"petals", "lightning", "mist", "scanlines", "glitch", "sparkles", "heartbeat",
+	"rays", "clouds", "smoke", "confetti", "leaves", "sand", "shooting_stars", "data", "ripples"]
 const SCALES := ["major", "minor", "dorian", "phrygian", "lydian", "mixolydian", "pentatonic", "harmonic_minor"]
-const AMBIENCES := ["none", "rain", "wind", "sea", "fire", "room", "night", "storm", "city", "underwater"]
+const AMBIENCES := ["none", "rain", "wind", "sea", "fire", "room", "night", "storm", "city", "underwater",
+	"forest", "hum", "crowd"]
 const WAVES := ["pad", "sine", "square", "saw", "bell", "bass", "organ", "strings", "epiano", "pluck", "glass", "flute"]
 const MELODY_WAVES := ["auto", "pad", "sine", "square", "saw", "bell", "bass", "organ", "strings", "epiano", "pluck", "glass", "flute"]
 const ARP_PATTERNS := ["random", "up", "down", "updown", "chord"]
@@ -157,15 +160,16 @@ static var BUILTIN := {
 	"calm": {"bg": {"a": Color("12293b"), "b": Color("2f6f7c"), "c": Color("9fd3c7")},
 		"music": {"melody": 0.3, "melody_wave": "flute", "variation": 0.4, "root": 50, "scale": "lydian", "tempo": 66, "density": 0.35, "seed": 3},
 		"ambience": {"type": "sea", "volume": 0.35}},
-	"mystery": {"bg": {"a": Color("0a0d1c"), "b": Color("25285a"), "c": Color("6f5fa8"), "speed": 0.04,
+	# curiosity, investigation, night (violet, floating dust)
+	"mystery": {"bg": {"style": "bokeh", "a": Color("0a0d1c"), "b": Color("25285a"), "c": Color("6f5fa8"), "speed": 0.03,
 			"scale": 3.0, "grain": 0.05, "overlay": "dust", "overlay_amount": 0.5},
 		"music": {"melody": 0.25, "melody_wave": "glass", "variation": 0.5, "root": 45, "scale": "dorian", "tempo": 60, "density": 0.3, "brightness": 0.35, "arp": 0.5, "seed": 7},
 		"ambience": {"type": "wind", "volume": 0.35}},
-	"tense": {"bg": {"a": Color("170808"), "b": Color("5e1616"), "c": Color("d9572b"), "speed": 0.12,
-			"scale": 4.0, "grain": 0.07, "overlay": "rain", "overlay_amount": 0.6},
+	"tense": {"bg": {"style": "geometric", "a": Color("170808"), "b": Color("4a1010"), "c": Color("d9572b"), "speed": 0.05,
+			"scale": 3.0, "grain": 0.07, "vignette": 1.2, "overlay": "heartbeat", "overlay_amount": 0.35},
 		"music": {"melody": 0.15, "melody_wave": "pluck", "pad_wave": "strings", "variation": 0.7, "root": 40, "scale": "phrygian", "tempo": 112, "density": 0.7, "brightness": 0.6,
 			"pad": 0.5, "arp": 0.7, "bass": 0.7, "pulse": 0.6, "space": 0.3, "seed": 11},
-		"ambience": {"type": "rain", "volume": 0.5}},
+		"ambience": {"type": "room", "volume": 0.4}},
 	"joyful": {"bg": {"style": "waves", "a": Color("33244f"), "b": Color("b8614f"), "c": Color("f2c46b"),
 			"speed": 0.06, "scale": 2.0, "grain": 0.02, "overlay": "fireflies", "overlay_amount": 0.4},
 		"music": {"melody": 0.4, "melody_wave": "pluck", "arp_wave": "epiano", "variation": 0.7, "root": 52, "scale": "major", "tempo": 96, "density": 0.6, "brightness": 0.75,
@@ -176,17 +180,19 @@ static var BUILTIN := {
 		"music": {"melody": 0.35, "melody_wave": "epiano", "pad_wave": "strings", "variation": 0.4, "root": 45, "scale": "minor", "tempo": 56, "density": 0.25, "brightness": 0.3,
 			"pad": 0.7, "arp": 0.3, "bass": 0.3, "space": 0.8, "seed": 2},
 		"ambience": {"type": "rain", "volume": 0.4}},
-	"dark": {"bg": {"a": Color("040404"), "b": Color("121212"), "c": Color("3a3a3a"), "speed": 0.02,
-			"scale": 3.5, "grain": 0.08, "overlay": "dust", "overlay_amount": 0.3},
+	# grim and heavy, not frightening (that's "horror")
+	"dark": {"bg": {"style": "gradient", "a": Color("040404"), "b": Color("121212"), "c": Color("3a3a3a"), "speed": 0.02,
+			"scale": 3.5, "grain": 0.08, "vignette": 1.3, "overlay": "dust", "overlay_amount": 0.3},
 		"music": {"melody": 0.15, "melody_wave": "glass", "variation": 0.3, "root": 38, "scale": "harmonic_minor", "tempo": 50, "density": 0.2, "brightness": 0.2,
 			"pad": 0.7, "arp": 0.15, "bass": 0.6, "space": 0.7, "seed": 13},
-		"ambience": {"type": "room", "volume": 0.5}},
+		"ambience": {"type": "wind", "volume": 0.3}},
+	# soft, blurred, floating (wonder and sparkles are "magic")
 	"dream": {"bg": {"style": "geometric", "a": Color("231238"), "b": Color("54357f"), "c": Color("e0a3d8"),
-			"speed": 0.05, "scale": 1.6, "grain": 0.02, "overlay": "stars", "overlay_amount": 0.6},
-		"music": {"melody": 0.3, "melody_wave": "glass", "variation": 0.5, "root": 55, "scale": "pentatonic", "tempo": 70, "density": 0.45, "brightness": 0.8,
+			"speed": 0.05, "scale": 1.6, "grain": 0.02, "overlay": "clouds", "overlay_amount": 0.5},
+		"music": {"melody": 0.3, "melody_wave": "sine", "variation": 0.5, "root": 55, "scale": "pentatonic", "tempo": 70, "density": 0.45, "brightness": 0.8,
 			"pad": 0.6, "arp": 0.55, "bass": 0.2, "space": 0.9, "seed": 9},
 		"ambience": {"type": "night", "volume": 0.3},
-		"fx": {"reverb": 0.35, "room": 0.9, "chorus": 0.25}},
+		"fx": {"reverb": 0.35, "room": 0.9, "chorus": 0.4}},
 	"romantic": {"bg": {"style": "bokeh", "a": Color("2a1028"), "b": Color("8a3a5c"), "c": Color("ffc2d4"),
 			"speed": 0.04, "grain": 0.02, "overlay": "petals", "overlay_amount": 0.5},
 		"music": {"melody": 0.4, "melody_wave": "epiano", "pad_wave": "strings", "variation": 0.6, "root": 53, "scale": "major", "tempo": 68, "density": 0.35, "brightness": 0.6,
@@ -232,19 +238,151 @@ static var BUILTIN := {
 		"music": {"melody": 0.4, "melody_wave": "flute", "variation": 0.7, "root": 50, "scale": "mixolydian", "tempo": 84, "density": 0.5, "brightness": 0.65,
 			"pad": 0.55, "arp": 0.55, "bass": 0.45, "pulse": 0.15, "space": 0.6, "seed": 12},
 		"ambience": {"type": "wind", "volume": 0.3}},
+	# hacking, neon tech: falling code (screens and synthwave are "retro")
 	"cyber": {"bg": {"style": "tunnel", "a": Color("02040a"), "b": Color("0f3b5a"), "c": Color("00ffd0"),
-			"speed": 0.06, "scale": 2.5, "grain": 0.04, "overlay": "glitch", "overlay_amount": 0.4,
-			"overlay2": "scanlines", "overlay2_amount": 0.4},
+			"speed": 0.06, "scale": 2.5, "grain": 0.04, "overlay": "data", "overlay_amount": 0.6},
 		"music": {"melody": 0.3, "melody_wave": "saw", "variation": 0.8, "root": 45, "scale": "phrygian", "tempo": 124, "density": 0.75, "brightness": 0.8,
 			"pad": 0.35, "arp": 0.8, "bass": 0.75, "pulse": 0.75, "space": 0.35, "seed": 99},
-		"ambience": {"type": "room", "volume": 0.3}},
+		"ambience": {"type": "hum", "volume": 0.35}},
 	"campfire": {"bg": {"style": "fog", "a": Color("080404"), "b": Color("3a160a"), "c": Color("c8602a"),
 			"speed": 0.05, "scale": 2.0, "grain": 0.04, "overlay": "embers", "overlay_amount": 0.7,
 			"overlay2": "stars", "overlay2_amount": 0.25},
 		"music": {"melody": 0.4, "melody_wave": "pluck", "arp_wave": "pluck", "variation": 0.5, "root": 47, "scale": "pentatonic", "tempo": 70, "density": 0.4, "brightness": 0.5,
 			"pad": 0.45, "arp": 0.5, "bass": 0.35, "space": 0.5, "seed": 17},
 		"ambience": {"type": "fire", "volume": 0.6}},
+	# --- triumph, action, comedy, celebration ---
+	# victory, a rescue, a big decision: bright, marching, light shafts
+	"heroic": {"bg": {"style": "waves", "a": Color("1a2850"), "b": Color("c8963c"), "c": Color("ffe7a0"), "speed": 0.05,
+			"scale": 2.0, "grain": 0.02, "overlay": "rays", "overlay_amount": 0.6},
+		"music": {"melody": 0.45, "melody_wave": "strings", "pad_wave": "strings", "arp_wave": "pluck", "variation": 0.7, "root": 50,
+			"scale": "mixolydian", "tempo": 108, "density": 0.6, "brightness": 0.75, "pad": 0.6, "arp": 0.5, "bass": 0.6,
+			"pulse": 0.6, "space": 0.6, "seed": 101},
+		"ambience": {"type": "wind", "volume": 0.25}},
+	# fights, chases, sieges: smoke and sparks, heavy drums
+	"battle": {"bg": {"style": "ink", "a": Color("0d0a0a"), "b": Color("4a1e10"), "c": Color("ff6a2a"), "speed": 0.12,
+			"scale": 2.4, "grain": 0.08, "vignette": 1.2, "overlay": "smoke", "overlay_amount": 0.7, "overlay2": "embers", "overlay2_amount": 0.5},
+		"music": {"melody": 0.3, "melody_wave": "saw", "pad_wave": "strings", "arp_wave": "saw", "variation": 0.9, "root": 40,
+			"scale": "harmonic_minor", "tempo": 132, "density": 0.75, "brightness": 0.6, "pad": 0.45, "arp": 0.7, "bass": 0.8,
+			"pulse": 0.85, "space": 0.35, "seed": 102},
+		"ambience": {"type": "crowd", "volume": 0.3}},
+	# comedy, mischief, cartoons, children's stories
+	"whimsical": {"bg": {"style": "geometric", "a": Color("2a2350"), "b": Color("ff9ec4"), "c": Color("ffe58a"), "speed": 0.07,
+			"scale": 1.8, "grain": 0.01, "overlay": "bubbles", "overlay_amount": 0.4},
+		"music": {"melody": 0.45, "melody_wave": "pluck", "arp_wave": "square", "arp_pattern": "updown", "variation": 0.7, "root": 55,
+			"scale": "major", "tempo": 104, "density": 0.55, "brightness": 0.8, "pad": 0.35, "arp": 0.6, "bass": 0.5,
+			"pulse": 0.35, "swing": 0.3, "space": 0.4, "seed": 103},
+		"ambience": {"type": "none"}},
+	# parties, holidays, weddings
+	"festive": {"bg": {"style": "bokeh", "a": Color("1a0f2e"), "b": Color("d43f6f"), "c": Color("ffd24a"), "speed": 0.06,
+			"grain": 0.02, "overlay": "confetti", "overlay_amount": 0.7, "overlay2": "sparkles", "overlay2_amount": 0.3},
+		"music": {"melody": 0.45, "melody_wave": "epiano", "arp_wave": "epiano", "variation": 0.8, "root": 52, "scale": "major",
+			"tempo": 120, "density": 0.7, "brightness": 0.85, "pad": 0.4, "arp": 0.6, "bass": 0.7, "pulse": 0.8, "space": 0.4, "seed": 104},
+		"ambience": {"type": "crowd", "volume": 0.35}},
+	# --- memory, the sacred, the uncanny ---
+	# memories, flashbacks, old letters: warm sepia, like an old recording
+	"nostalgia": {"bg": {"style": "ink", "a": Color("2a1d12"), "b": Color("8a6a45"), "c": Color("f0d8a8"), "speed": 0.02,
+			"grain": 0.06, "vignette": 1.3, "overlay": "dust", "overlay_amount": 0.4},
+		"music": {"melody": 0.4, "melody_wave": "epiano", "arp_wave": "pluck", "variation": 0.5, "root": 48, "scale": "mixolydian",
+			"tempo": 72, "density": 0.35, "brightness": 0.45, "pad": 0.6, "arp": 0.35, "bass": 0.35, "space": 0.6, "seed": 105},
+		"ambience": {"type": "room", "volume": 0.25},
+		"fx": {"lowpass": 4500.0}},
+	# temples, rituals, funerals, revelations: solemn, stone, light from above
+	"sacred": {"bg": {"style": "gradient", "a": Color("1c1a24"), "b": Color("6a5a45"), "c": Color("fff0c8"), "speed": 0.01,
+			"grain": 0.03, "overlay": "rays", "overlay_amount": 0.7, "overlay2": "dust", "overlay2_amount": 0.25},
+		"music": {"melody": 0.3, "melody_wave": "organ", "pad_wave": "organ", "variation": 0.3, "root": 45, "scale": "dorian",
+			"tempo": 52, "density": 0.25, "brightness": 0.5, "pad": 0.8, "arp": 0.2, "bass": 0.4, "space": 1.0, "seed": 106},
+		"ambience": {"type": "room", "volume": 0.3},
+		"fx": {"reverb": 0.45, "room": 0.95}},
+	# liminal places, "something is wrong": quiet, pale, slightly out of tune
+	"eerie": {"bg": {"style": "fog", "a": Color("0c120e"), "b": Color("2e3f33"), "c": Color("a8c8a0"), "speed": 0.015,
+			"grain": 0.07, "vignette": 1.3, "overlay": "mist", "overlay_amount": 0.6},
+		"music": {"melody": 0.15, "melody_wave": "glass", "arp_wave": "glass", "variation": 0.3, "root": 44, "scale": "lydian",
+			"tempo": 50, "density": 0.15, "brightness": 0.3, "pad": 0.55, "arp": 0.2, "bass": 0.25, "space": 0.9, "seed": 107},
+		"ambience": {"type": "hum", "volume": 0.3},
+		"fx": {"chorus": 0.2, "pitch": 0.97}},
+	# --- places ---
+	# snow and cold: lonely or cosy
+	"winter": {"bg": {"style": "hills", "a": Color("1a2a40"), "b": Color("8fb0cf"), "c": Color("f4fbff"), "speed": 0.01,
+			"grain": 0.02, "overlay": "snow", "overlay_amount": 0.7},
+		"music": {"melody": 0.35, "melody_wave": "bell", "pad_wave": "strings", "arp_wave": "bell", "variation": 0.5, "root": 50,
+			"scale": "dorian", "tempo": 64, "density": 0.35, "brightness": 0.6, "pad": 0.6, "arp": 0.45, "bass": 0.3, "space": 0.8, "seed": 108},
+		"ambience": {"type": "wind", "volume": 0.4}},
+	# heat, sand, ruins, pilgrimages
+	"desert": {"bg": {"style": "hills", "a": Color("3a1f10"), "b": Color("d08a4a"), "c": Color("ffe0a0"), "speed": 0.02,
+			"grain": 0.03, "overlay": "sand", "overlay_amount": 0.6},
+		"music": {"melody": 0.4, "melody_wave": "pluck", "arp_wave": "pluck", "variation": 0.6, "root": 47, "scale": "harmonic_minor",
+			"tempo": 80, "density": 0.45, "brightness": 0.6, "pad": 0.45, "arp": 0.5, "bass": 0.45, "pulse": 0.3, "space": 0.6, "seed": 109},
+		"ambience": {"type": "wind", "volume": 0.45}},
+	# sci-fi exploration, the cosmos, vastness
+	"space": {"bg": {"style": "nebula", "a": Color("04040e"), "b": Color("3a2a7a"), "c": Color("4ac8e8"), "speed": 0.01,
+			"scale": 2.0, "grain": 0.02, "vignette": 1.1, "overlay": "shooting_stars", "overlay_amount": 0.8},
+		"music": {"melody": 0.25, "melody_wave": "sine", "pad_wave": "strings", "arp_wave": "glass", "variation": 0.5, "root": 46,
+			"scale": "lydian", "tempo": 60, "density": 0.3, "brightness": 0.55, "pad": 0.7, "arp": 0.4, "bass": 0.3, "space": 1.0, "seed": 110},
+		"ambience": {"type": "hum", "volume": 0.25}},
+	# woods, nature spirits, hunts: alive, green, birds
+	"forest": {"bg": {"style": "forest", "a": Color("0a1a10"), "b": Color("2f6a3a"), "c": Color("c8e8a0"), "speed": 0.01,
+			"grain": 0.03, "overlay": "leaves", "overlay_amount": 0.5, "overlay2": "rays", "overlay2_amount": 0.45},
+		"music": {"melody": 0.4, "melody_wave": "flute", "arp_wave": "pluck", "variation": 0.6, "root": 50, "scale": "dorian",
+			"tempo": 78, "density": 0.45, "brightness": 0.6, "pad": 0.5, "arp": 0.45, "bass": 0.35, "pulse": 0.15, "space": 0.7, "seed": 111},
+		"ambience": {"type": "forest", "volume": 0.45}},
+	# --- beginnings, institutions, altered states ---
+	# new beginnings, hope after loss, epilogues
+	"dawn": {"bg": {"style": "sky", "a": Color("2a2a5a"), "b": Color("f0a080"), "c": Color("ffe8b0"), "speed": 0.01,
+			"grain": 0.02, "overlay": "clouds", "overlay_amount": 0.45},
+		"music": {"melody": 0.35, "melody_wave": "bell", "arp_wave": "bell", "variation": 0.5, "root": 52, "scale": "major",
+			"tempo": 70, "density": 0.35, "brightness": 0.65, "pad": 0.6, "arp": 0.4, "bass": 0.3, "space": 0.75, "seed": 112},
+		"ambience": {"type": "forest", "volume": 0.3}},
+	# hospitals, labs, offices, interrogations: cold, white, sparse
+	"sterile": {"bg": {"style": "gradient", "a": Color("e8eef2"), "b": Color("c0ccd4"), "c": Color("ffffff"), "speed": 0.005,
+			"grain": 0.015, "vignette": 0.4},
+		"music": {"melody": 0.15, "melody_wave": "sine", "pad_wave": "sine", "arp_wave": "sine", "variation": 0.3, "root": 57,
+			"scale": "major", "tempo": 90, "density": 0.2, "brightness": 0.7, "pad": 0.3, "arp": 0.35, "bass": 0.15, "pulse": 0.1,
+			"space": 0.3, "seed": 113},
+		"ambience": {"type": "hum", "volume": 0.25}},
+	# fever, intoxication, madness: warped and unstable
+	"delirium": {"bg": {"style": "plasma", "a": Color("1a0a2a"), "b": Color("8a2a6a"), "c": Color("e8c84a"), "speed": 0.09,
+			"scale": 2.6, "grain": 0.05, "overlay": "ripples", "overlay_amount": 0.6, "overlay2": "glitch", "overlay2_amount": 0.1},
+		"music": {"melody": 0.3, "melody_wave": "epiano", "arp_wave": "glass", "variation": 0.9, "root": 41, "scale": "harmonic_minor",
+			"tempo": 88, "density": 0.5, "brightness": 0.6, "pad": 0.55, "arp": 0.6, "bass": 0.5, "pulse": 0.3, "swing": 0.15,
+			"space": 0.8, "seed": 114},
+		"ambience": {"type": "none"},
+		"fx": {"chorus": 0.6, "phaser": 0.5, "pitch": 0.96}},
 }
+
+
+## How the built-in moods are grouped in the editor's mood gallery, with a
+## few words on when to use each (shown under the thumbnail).
+const GROUPS := [
+	["Feelings", ["calm", "joyful", "sad", "romantic", "tense", "dark", "horror"]],
+	["Mind", ["dream", "delirium", "nostalgia", "mystery", "eerie"]],
+	["Wonder", ["magic", "sacred", "space"]],
+	["Action & fun", ["heroic", "battle", "whimsical", "festive"]],
+	["Places", ["underwater", "storm", "winter", "desert", "forest", "campfire", "journey", "dawn",
+		"noir", "cyber", "retro", "sterile"]],
+]
+const DESCRIPTIONS := {
+	"calm": "quiet moments, everyday life", "joyful": "good news, light comedy",
+	"sad": "loss, rain at the window", "romantic": "love, tenderness",
+	"tense": "suspense, a countdown", "dark": "grim and heavy", "horror": "fear, monsters",
+	"dream": "dreams, floating", "delirium": "fever, madness", "nostalgia": "memories, flashbacks",
+	"mystery": "curiosity, investigation", "eerie": "liminal, something is wrong",
+	"magic": "wonder, spells", "sacred": "temples, revelations", "space": "the cosmos, sci-fi",
+	"heroic": "victory, big decisions", "battle": "fights, chases", "whimsical": "comedy, mischief",
+	"festive": "parties, holidays", "underwater": "under the sea", "storm": "bad weather",
+	"winter": "snow and cold", "desert": "heat, sand, ruins", "forest": "woods, nature",
+	"campfire": "warmth, stories by the fire", "journey": "travel, open roads",
+	"dawn": "new beginnings, epilogues", "noir": "detective, city at night",
+	"cyber": "hacking, neon tech", "retro": "synthwave, old screens", "sterile": "hospitals, labs, offices",
+}
+
+
+## Short description of a mood for the editor ("extends storm" for project moods).
+static func describe(mood: String) -> String:
+	if DESCRIPTIONS.has(mood):
+		return DESCRIPTIONS[mood]
+	_load_project()
+	var parent: String = _project.get(mood, {}).get("extends", "")
+	return "project mood" + (", from " + parent if parent != "" else "")
 
 
 static func names() -> Array:

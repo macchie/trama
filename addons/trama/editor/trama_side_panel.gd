@@ -1,17 +1,30 @@
 @tool
 extends TabContainer
-## Right-hand panel of the Trama editor: "Node" (edit the selected node's
-## long text / story overview), "Variables" (typed declarations) and
-## "Problems" (live validation, click to jump). Later tabs are added by
-## the editor with add_panel().
+## Right-hand panel of the Trama editor, in four areas:
+##   Node        the selected node (or chapter, or an overview of the story)
+##   Story       details (title, language, library card), variables, characters
+##   Atmosphere  the project's moods and sounds
+##   Test        in-editor preview, problems (live validation) and routes
+## Selecting a node on the canvas brings the Node area forward (unless a
+## test is running). The editor adds its panels with add_panel().
 
 const Highlighter := preload("res://addons/trama/editor/trama_highlighter.gd")
 const COMMANDS := TramaStory.COMMANDS
 const WPM := 200.0
 
 var ed  # trama_editor.gd
+const AREA_NODE := 0
+const AREA_STORY := 1
+const AREA_ATMO := 2
+const AREA_TEST := 3
+
 var _node_box: VBoxContainer
+var _story_box: VBoxContainer
+var _details_box: VBoxContainer
 var _vars_box: VBoxContainer
+var _chars_fold: FoldableContainer
+var _atmo_tabs: TabContainer
+var _test_tabs: TabContainer
 var _problems_list: ItemList
 var _problem_nodes: Array = []
 var _shown := ""
@@ -21,18 +34,83 @@ func setup(editor) -> void:
 	ed = editor
 	custom_minimum_size.x = 380
 	_node_box = _scroll_tab("Node")
-	_vars_box = _scroll_tab("Variables")
+	_story_box = _scroll_tab("Story")
+	_details_box = _fold(_story_box, "Details", false)
+	_vars_box = _fold(_story_box, "Variables", false)
+	_chars_fold = FoldableContainer.new()
+	_chars_fold.title = "Characters"
+	_story_box.add_child(_chars_fold)
+	_atmo_tabs = TabContainer.new()
+	_atmo_tabs.name = "Atmosphere"
+	add_child(_atmo_tabs)
+	_test_tabs = TabContainer.new()
+	_test_tabs.name = "Test"
+	add_child(_test_tabs)
 	_problems_list = ItemList.new()
 	_problems_list.name = "Problems"
 	_problems_list.size_flags_vertical = SIZE_EXPAND_FILL
 	_problems_list.item_activated.connect(_on_problem)
 	_problems_list.item_selected.connect(_on_problem)
-	add_child(_problems_list)
+	_test_tabs.add_child(_problems_list)
+	for i in get_tab_count():
+		set_tab_tooltip(i, ["The selected node, chapter, or an overview of the story",
+			"Title, language, library card, variables and characters",
+			"The project's moods and sounds",
+			"Play the story here, see problems and explore every route"][i])
 
 
+## The editor's panels go to their area: Preview/Routes to Test,
+## Moods/Sounds to Atmosphere, Characters to Story.
 func add_panel(c: Control, title: String) -> void:
 	c.name = title
-	add_child(c)
+	match title:
+		"Preview":
+			_test_tabs.add_child(c)
+			_test_tabs.move_child(c, 0)
+			_test_tabs.current_tab = 0
+		"Routes":
+			_test_tabs.add_child(c)
+		"Moods", "Sounds":
+			_atmo_tabs.add_child(c)
+		"Characters":
+			c.size_flags_vertical = SIZE_FILL
+			for sc in c.get_children():
+				if sc is ScrollContainer:
+					sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+					sc.size_flags_vertical = SIZE_FILL
+			_chars_fold.add_child(c)
+		_:
+			add_child(c)
+
+
+## A node was clicked on the canvas: show the Node area (a running test stays).
+func node_selected(id: String) -> void:
+	show_node(id)
+	if id != "" and current_tab != AREA_TEST:
+		current_tab = AREA_NODE
+
+
+func show_story() -> void:
+	refresh_details()
+	current_tab = AREA_STORY
+
+
+func show_test(panel := "Preview") -> void:
+	current_tab = AREA_TEST
+	for i in _test_tabs.get_tab_count():
+		if _test_tabs.get_tab_control(i).name == panel:
+			_test_tabs.current_tab = i
+
+
+func _fold(parent: Control, title: String, folded: bool) -> VBoxContainer:
+	var f := FoldableContainer.new()
+	f.title = title
+	f.folded = folded
+	parent.add_child(f)
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = SIZE_EXPAND_FILL
+	f.add_child(vb)
+	return vb
 
 
 func _scroll_tab(title: String) -> VBoxContainer:
@@ -50,6 +128,7 @@ func _scroll_tab(title: String) -> VBoxContainer:
 func refresh_all() -> void:
 	show_node(_shown)
 	refresh_variables()
+	refresh_details()
 
 
 # --- Node tab ---------------------------------------------------------------------
@@ -78,11 +157,26 @@ func _show_overview() -> void:
 	var info := PackedStringArray([
 		"%d nodes  ·  %d scenes  ·  %d choices  ·  %d endings" % [s.nodes.size(), counts.get("scene", 0), counts.get("choice", 0), counts.get("end", 0)],
 		"%d words  ·  about %s to read everything" % [words, _duration(words)],
-		"", "Select a node to edit its text here.",
-		"Ctrl+C / Ctrl+V / Ctrl+D copy, paste, duplicate nodes.",
-		"Ctrl+Z / Ctrl+Y undo and redo (click the canvas first).",
-		"Ctrl+F jumps to the search box."])
+		])
 	_node_box.add_child(_wrap_label("\n".join(info)))
+	if not s.frames.is_empty():
+		_node_box.add_child(_header("", "CHAPTERS"))
+		for f in s.frames:
+			var b := Button.new()
+			b.text = "%s   (%d nodes)%s" % [f.get("title", ""), f.get("nodes", []).size(), "  · folded" if f.get("folded", false) else ""]
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.flat = true
+			b.icon = _swatch_icon(Color(f.get("color", "#3a4a5a")))
+			var fid: String = f["id"]
+			b.pressed.connect(func(): ed.focus_frame(fid))
+			_node_box.add_child(b)
+	_node_box.add_child(_header("", "HOW TO"))
+	_node_box.add_child(_wrap_label("\n".join(PackedStringArray([
+		"Tab or right click on the canvas: add a node. Drop a connection on empty space: the new node comes connected.",
+		"Click a node to edit it here. Double-click it to write in the Script view, beside the graph.",
+		"▶ on a node plays the story from there, in the Test tab.",
+		"Select nodes, then Add ▸ Chapter to group them; chapters fold and appear in the Chapters list.",
+		"Ctrl+C / Ctrl+V / Ctrl+D copy, paste, duplicate · Ctrl+Z / Ctrl+Y undo, redo · Ctrl+F search."])), 0.7))
 
 
 func _show_story_node(d: Dictionary) -> void:
@@ -146,7 +240,7 @@ func _show_story_node(d: Dictionary) -> void:
 
 
 func _show_frame(f: Dictionary) -> void:
-	_node_box.add_child(_header(f.get("title", ""), "FRAME"))
+	_node_box.add_child(_header(f.get("title", ""), "CHAPTER"))
 	var le := LineEdit.new()
 	le.text = f.get("title", "")
 	le.placeholder_text = "Frame title"
@@ -163,7 +257,12 @@ func _show_frame(f: Dictionary) -> void:
 		ed.refresh_frame(f["id"])
 		ed.commit("Edit frame color", true))
 	_node_box.add_child(cp)
-	_node_box.add_child(_wrap_label("Drag nodes onto the frame to group them. Select nodes and use Add Node ▸ Detach From Frame to take them out. %d node(s) inside." % f.get("nodes", []).size(), 0.7))
+	var fold := CheckBox.new()
+	fold.text = "Folded (show only the chapter's title)"
+	fold.button_pressed = f.get("folded", false)
+	fold.toggled.connect(func(on): ed.set_frame_folded(f["id"], on))
+	_node_box.add_child(fold)
+	_node_box.add_child(_wrap_label("Drag nodes onto the chapter to add them. Select nodes and use Add ▸ Take out of chapter to remove them. %d node(s) inside." % f.get("nodes", []).size(), 0.7))
 
 
 func _code_edit(text: String, highlight: bool) -> CodeEdit:
@@ -288,7 +387,7 @@ static func _duration(words: int) -> String:
 func refresh_variables() -> void:
 	for c in _vars_box.get_children():
 		c.queue_free()
-	_vars_box.add_child(_wrap_label("Variables are shared by every scene (and by story files reached with Jump/Call). Use them in conditions, @set and {interpolation}.", 0.7))
+	_vars_box.add_child(_wrap_label("Shared by every scene (and by story files reached with Jump/Call). Use them in conditions, @set and {interpolation}.", 0.7))
 	var usage := _usage_counts()
 	for v in ed.story.variables:
 		_vars_box.add_child(_var_row(v, usage.get(v["name"], 0)))
@@ -317,6 +416,7 @@ func _var_row(v: Dictionary, uses: int) -> HBoxContainer:
 		ed.variables_changed())
 	h.add_child(name)
 	var type := OptionButton.new()
+	type.custom_minimum_size.x = 80
 	for t in TramaStory.VAR_TYPES:
 		type.add_item(t)
 	type.select(TramaStory.VAR_TYPES.find(v.get("type", "int")))
@@ -326,7 +426,11 @@ func _var_row(v: Dictionary, uses: int) -> HBoxContainer:
 		ed.commit("Change variable type")
 		refresh_variables.call_deferred())
 	h.add_child(type)
-	h.add_child(_default_editor(v))
+	var def := _default_editor(v)
+	var cell := HBoxContainer.new()
+	cell.custom_minimum_size.x = 96
+	cell.add_child(def)
+	h.add_child(cell)
 	var used := Label.new()
 	used.text = "%d×" % uses
 	used.modulate.a = 0.6 if uses > 0 else 0.35
@@ -403,12 +507,13 @@ func set_problems(problems: Array) -> void:
 	if problems.is_empty():
 		_problems_list.add_item("No problems. Every path leads somewhere.")
 		_problem_nodes.append("")
-	var idx := get_tab_idx_from_control(_problems_list)
-	set_tab_title(idx, "Problems (%d)" % problems.size() if problems.size() > 0 else "Problems")
+	var idx := _test_tabs.get_tab_idx_from_control(_problems_list)
+	_test_tabs.set_tab_title(idx, "Problems (%d)" % problems.size() if problems.size() > 0 else "Problems")
+	set_tab_title(AREA_TEST, "Test  ⚠ %d" % problems.size() if problems.size() > 0 else "Test")
 
 
 func focus_problems() -> void:
-	current_tab = get_tab_idx_from_control(_problems_list)
+	show_test("Problems")
 
 
 func _on_problem(i: int) -> void:
@@ -416,7 +521,79 @@ func _on_problem(i: int) -> void:
 		ed.focus_node(_problem_nodes[i])
 
 
+# --- Story area: details ------------------------------------------------------------
+
+func refresh_details() -> void:
+	for c in _details_box.get_children():
+		c.queue_free()
+	var s: TramaStory = ed.story
+	var g := GridContainer.new()
+	g.columns = 2
+	_details_box.add_child(g)
+	var title := _field(g, "Title", s.get_title(), "Shown on the title screen and in the library")
+	title.text_changed.connect(func(t):
+		var sid := s.get_start_id()
+		if sid != "":
+			s.nodes[sid]["title"] = t
+			ed.commit("Edit title", true)
+			ed.rebuild_node(sid))
+	var loc := _field(g, "Language", s.locale, "Locale code of the text as written (en, it…). Players in other languages see translations when available.")
+	loc.text_changed.connect(func(t):
+		s.locale = t.strip_edges() if t.strip_edges() != "" else "en"
+		ed.commit("Set story language", true))
+	var cover := _field(g, "Cover", s.cover, "Library card image: a res:// path to a PNG, JPG or WebP (about 3:2). Empty = a generated cover.")
+	cover.placeholder_text = "(generated)"
+	cover.text_changed.connect(func(t):
+		var p: String = t.strip_edges()
+		cover.modulate = Color.WHITE if p == "" or ResourceLoader.exists(p) else Color(1, 0.6, 0.6)
+		if p == "" or ResourceLoader.exists(p):
+			s.cover = p
+			ed.commit("Set library cover", true))
+	var dl := Label.new()
+	dl.text = "Library description"
+	dl.modulate.a = 0.7
+	_details_box.add_child(dl)
+	var desc := TextEdit.new()
+	desc.text = s.description
+	desc.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	desc.custom_minimum_size.y = 64
+	desc.placeholder_text = "One or two sentences for the story's card in the library."
+	desc.text_changed.connect(func():
+		s.description = desc.text.strip_edges()
+		ed.commit("Set library description", true))
+	_details_box.add_child(desc)
+	var cr := Button.new()
+	cr.text = "Edit the credits…"
+	cr.tooltip_text = "The credits are written once, on the Start node, with the title screen's atmosphere"
+	cr.pressed.connect(func():
+		var sid := s.get_start_id()
+		if sid != "":
+			ed.focus_node(sid)
+			current_tab = AREA_NODE)
+	_details_box.add_child(cr)
+
+
+func _field(g: GridContainer, label: String, value: String, tip: String) -> LineEdit:
+	var l := Label.new()
+	l.text = label
+	l.tooltip_text = tip
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
+	g.add_child(l)
+	var le := LineEdit.new()
+	le.text = value
+	le.tooltip_text = tip
+	le.size_flags_horizontal = SIZE_EXPAND_FILL
+	g.add_child(le)
+	return le
+
+
 # --- helpers ----------------------------------------------------------------------
+
+func _swatch_icon(c: Color) -> ImageTexture:
+	var img := Image.create(14, 14, false, Image.FORMAT_RGBA8)
+	img.fill(c.lightened(0.2))
+	return ImageTexture.create_from_image(img)
+
 
 func _header(title: String, kicker: String) -> VBoxContainer:
 	var v := VBoxContainer.new()
@@ -424,10 +601,11 @@ func _header(title: String, kicker: String) -> VBoxContainer:
 	k.text = kicker
 	k.modulate.a = 0.6
 	v.add_child(k)
-	var t := Label.new()
-	t.text = title
-	t.add_theme_font_size_override("font_size", 18)
-	v.add_child(t)
+	if title != "":
+		var t := Label.new()
+		t.text = title
+		t.add_theme_font_size_override("font_size", 18)
+		v.add_child(t)
 	return v
 
 

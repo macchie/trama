@@ -1,11 +1,13 @@
 @tool
 class_name TramaAmbience
 extends AudioStreamPlayer
-## Real-time procedural ambience beds: rain, wind, sea, fire, room, night.
+## Real-time procedural ambience beds: rain, wind, sea, fire, room, night,
+## storm, city, underwater, forest, hum, crowd.
 ## Changing type cross-fades between the old and new bed.
 
 const RATE := TramaAudio.RATE
-const TYPES := ["none", "rain", "wind", "sea", "fire", "room", "night", "storm", "city", "underwater"]
+const TYPES := ["none", "rain", "wind", "sea", "fire", "room", "night", "storm", "city", "underwater",
+	"forest", "hum", "crowd"]
 
 var editor_preview := false
 
@@ -26,6 +28,10 @@ var _ping_f := [3000.0, 3000.0]
 var _gust := [0.0, 0.0]
 var _rumble := [0.0, 0.0]
 var _rumble_lp := [0.0, 0.0]
+var _lp2 := [0.0, 0.0]
+var _chirps := [0, 0]      # notes left in the current bird call
+var _chirp_wait := [0, 0]  # samples to the next note
+var _chirp_len := [0, 0]
 # stereo: the right channel is a decorrelated mix of the signal and a short
 # delay of it (about 11 ms), so beds feel wide instead of coming from the centre
 var _wide := PackedFloat32Array()
@@ -184,6 +190,54 @@ func _gen(type: String, L: int) -> float:
 				_ping_ph[L] += _ping_f[L] / RATE
 				s += sin(_ping_ph[L] * TAU) * _ping[L]
 				_ping[L] *= 0.9985
+			return s
+		"forest":
+			# leaves in a light breeze, and birds: short calls of 2-5 rising
+			# or falling notes, now and then
+			_gust[L] += ((0.5 + 0.5 * sin(_t * 0.27) * sin(_t * 0.09)) - _gust[L]) * 0.0005
+			_lp[L] += (w - _lp[L]) * 0.25
+			_lp2[L] += (_lp[L] - _lp2[L]) * 0.05
+			var s: float = (_lp[L] - _lp2[L]) * (0.14 + _gust[L] * 0.26) + b * 0.12
+			if _chirps[L] == 0 and randf() < 0.00012:
+				_chirps[L] = 2 + randi() % 4
+				_ping_f[L] = 2400.0 + randf() * 1800.0
+				_chirp_wait[L] = 0
+			if _chirps[L] > 0:
+				if _chirp_wait[L] <= 0:
+					_ping[L] = 0.08 + randf() * 0.06
+					_chirp_len[L] = int(RATE * (0.04 + randf() * 0.05))
+					_chirp_wait[L] = int(RATE * (0.09 + randf() * 0.08))
+					_chirps[L] -= 1
+				_chirp_wait[L] -= 1
+			if _ping[L] > 0.0005:
+				_ping_f[L] *= 1.00008 if _chirp_len[L] % 2 == 0 else 0.99993
+				_ping_ph[L] += _ping_f[L] / RATE
+				s += sin(_ping_ph[L] * TAU) * _ping[L]
+				_chirp_len[L] -= 1
+				_ping[L] *= 0.9993 if _chirp_len[L] > 0 else 0.99
+			return s
+		"hum":
+			# machines, a spaceship, a server room: a low drone with slow
+			# beating and a faint filtered hiss
+			var beat := 0.75 + 0.25 * sin(_t * 0.6)
+			var s: float = (sin(_t * TAU * 55.0) * 0.1 + sin(_t * TAU * 110.3) * 0.055 + sin(_t * TAU * 165.0) * 0.02) * beat
+			_lp[L] += (w - _lp[L]) * 0.06
+			return s + _lp[L] * 0.08 + b * 0.07
+		"crowd":
+			# many people talking: noise in the voice range, shaped into
+			# irregular syllables, and a glass clinking now and then
+			_lp[L] += (w - _lp[L]) * 0.18
+			_lp2[L] += (_lp[L] - _lp2[L]) * 0.025
+			var voice: float = _lp[L] - _lp2[L]
+			var syl := 0.55 + 0.25 * sin(_t * 7.3 + L) * sin(_t * 3.1) + 0.2 * sin(_t * 11.7 + L * 2.0)
+			var s: float = voice * syl * 1.1 + b * 0.14
+			if randf() < 0.00004:
+				_ping[L] = 0.05
+				_ping_f[L] = 2600.0 + randf() * 1400.0
+			if _ping[L] > 0.0005:
+				_ping_ph[L] += _ping_f[L] / RATE
+				s += sin(_ping_ph[L] * TAU) * _ping[L]
+				_ping[L] *= 0.9992
 			return s
 		"night":
 			_lp[L] += (b - _lp[L]) * 0.03
