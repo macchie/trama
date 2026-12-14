@@ -96,6 +96,7 @@ All header lines are optional. Blank lines and lines starting with `//` are igno
 | `var name: type = value` | Declares a variable with its type and starting value | `var gold: int = 10` |
 | `var name = value` | Same, with the type worked out from the value | `var met_anna = false` |
 | `char id = "Name" #rrggbb blip N` | Declares a character | `char K = "Old Keeper" #ffcc66 blip 60` |
+| `portrait id [expression] = path` | A picture of a character, for `@show` (after its `char` line; no expression = `default`) | `portrait K tired = res://art/keeper_tired.png` |
 
 **Variable types:** `bool` (`true`/`false`), `int` (`3`), `float` (`2.5`), `string`
 (`"Ada"`, with quotes).
@@ -184,7 +185,11 @@ The body is written exactly like the scene text in the editor's side panel:
 | `# …` | Comment, ignored |
 | `@set …`, `@wait 1.5`, `@shake 12`, `@flash #fff`, `@fade out 1`, `@fade in 1`, `@chapter Title`, `@clear` | Commands |
 | `@mood name`, `@tweak key value`, `@sfx name`, `@track file`, `@music …`, `@ambience …`, `@ambience2 …`, `@fx …` | Atmosphere and sound commands, see [ATMOSPHERE.md](ATMOSPHERE.md#4-commands) |
-| `{expression}` | Replaced by its value: `{gold}`, `{gold * 2}`, `{name}` |
+| `@bg res://pic.png [s]` / `@bg none` | A picture over the background (the `bg.image` setting) |
+| `@show who [expression] [left\|center\|right]` / `@hide who` / `@hide` | Characters' portraits on screen (a new expression keeps the place) |
+| `{expression}` | Replaced by its value: `{gold}`, `{gold * 2}`, `{name}`, `{pick(gold == 1, "coin", "coins")}` |
+| `[if cond] line` | The line (text or `@command`) only when `cond` holds |
+| `[elif cond] line` / `[else] line` | The rest of the chain started by the last `[if]` in the scene: the first line whose condition holds is shown, the others are skipped |
 | `[b]…[/b]`, `[i]…[/i]`, `[color=#f88]…[/color]` | BBCode formatting |
 
 Leading spaces are removed, so you can indent freely. Blank lines inside a scene are kept,
@@ -203,6 +208,8 @@ Header fields: a title in quotes (shown briefly on screen when the scene starts)
 ```
 - One option per line, starting with `*`.
 - `[if condition]` (optional) hides the option unless the condition is true.
+- `[once]` (optional, before the arrow) hides the option after the player has picked it, e.g.
+  `* Visit the bar [once] -> bar` in a hub. Saves remember it.
 - `-> target` is where the option leads. It must be the last thing on the line, apart from
   an optional `#id:` tag (an empty target is allowed but flagged by Check).
 - Option text may contain `->`; only the **last** arrow counts as the link.
@@ -210,6 +217,14 @@ Header fields: a title in quotes (shown briefly on screen when the scene starts)
 - `timeout: 8 -> 2` gives the player 8 seconds; when time runs out, option **2** (counting
   from 1) is picked. If that option is hidden by its condition, the first visible one is
   used.
+
+A hub without bookkeeping variables:
+```
+=== hub | choice | "Saturday night"
+* The bar [once] -> bar
+* Grandpa [if not seen("grandpa")] -> grandpa
+* Go home [if visits("hub") >= 3] -> home
+```
 
 Choices don't use a final `-> next` line; each option has its own link. Comments aren't
 allowed in a choice body, and any line that isn't an option is reported as a warning.
@@ -434,7 +449,13 @@ finds endings that can never be reached and dead ends.
   `-> my node` doesn't work. Use `my_node`.
 - **Titles need quotes**, and one title per node (if there are two, the last one wins).
 - **Conditions and expressions** use Godot's Expression syntax: `and`, `or`, `not`, `==`, `!=`,
-  `>=`, strings in double quotes.
+  `>=`, strings in double quotes. Godot's inline `a if cond else b` is broken (it always
+  returns `a`): Trama refuses it, use `pick(cond, a, b)`.
+- **`seen("id")` / `visits("id")`** count the visits to a node of the same file (the node being
+  played included); for another file write `"res://path.json:id"`. Check flags ids that don't
+  exist.
+- **Line conditions** go at the very start of the line, before the speaker:
+  `[if met] Anna: Hi again.`, not `Anna: [if met] Hi again.`
 - **Encoding:** save files as UTF-8. Accents and emoji are fine.
 - **`.txt` files aren't used by the game.** Only the `.json` is loaded; always **Save** after
   importing.

@@ -13,11 +13,7 @@ extends Control
 ## Line commands handled here: @wait 1.5 · @shake [strength] ·
 ## @flash [#color] · @fade out|in [seconds] · @chapter Title · @clear
 
-const SAVE_PATH := "user://trama_save.json"
-const SLOTS_PATH := "user://trama_slots.json"
-const ENDINGS_PATH := "user://trama_endings.json"
-const READ_PATH := "user://trama_read.json"
-const SETTINGS_PATH := "user://trama_settings.json"
+# Saves, slots, endings, read lines and settings live in TramaSaves.
 const DEBUG_PATH := "res://.godot/trama_debug.json"
 const SLOT_COUNT := 6
 const MAX_REWIND := 200
@@ -73,6 +69,10 @@ signal exit_requested
 ## Optional Theme for every control (fonts, buttons, panels).
 @export var custom_theme: Theme
 @export var box_color := Color(0, 0, 0, 0.55)
+## Procedural background quality. Auto: Full on desktop, Balanced on phones
+## and in browsers. Balanced draws it at 75% resolution, 30 fps (about 40%
+## cheaper); Low at 50%, 24 fps (about 70% cheaper, thin rain looks dotted).
+@export_enum("Auto", "Full", "Balanced", "Low") var background_quality := 0
 @export_group("Audio")
 @export var music_enabled := true
 @export var ambience_enabled := true
@@ -120,6 +120,9 @@ var _overlay_box: VBoxContainer
 
 var _bg: TramaBackground
 var _title_layer: Control
+var _stage_layer: Control  # portraits (@show / @hide)
+var _portraits: Dictionary = {}  # character id -> TextureRect
+var _stage: Dictionary = {}  # what the runner says is on stage
 var _game_layer: Control
 var _end_layer: Control
 var _overlay: Control
@@ -154,7 +157,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_load_settings()
-	_read = _load_json(READ_PATH, {})
+	_read = TramaSaves.read_lines()
 
 	var debug_start := ""
 	var debug_vars := {}
@@ -185,6 +188,7 @@ func _ready() -> void:
 	runner.line_shown.connect(func(s, t, id): _enqueue("line", [s, t, id]))
 	runner.choices_shown.connect(func(p, o): _enqueue("choices", [p, o]))
 	runner.mood_changed.connect(func(m, ov): _enqueue("mood", [m, ov, runner.fade]))
+	runner.stage_changed.connect(func(st): _enqueue("stage", [st]))
 	runner.command.connect(func(n, a): _enqueue("cmd", [n, a]))
 	runner.ended.connect(func(id, t, x): _enqueue("end", [id, t, x]))
 	runner.failed.connect(func(m): _enqueue("error", [m]))
@@ -324,6 +328,7 @@ func _pump() -> void:
 			"line": _on_line(d[0], d[1], d[2])
 			"choices": _on_choices(d[0], d[1])
 			"mood": _apply_mood(d[0], false, d[1], d[2])
+			"stage": _apply_stage(d[0])
 			"cmd": _on_command(d[0], d[1])
 			"end": _on_end(d[0], d[1], d[2])
 			"error": _show_error(d[0])
@@ -392,6 +397,7 @@ func _exit() -> void:
 
 func _show_title() -> void:
 	_state = "title"
+	_stage_layer.hide()
 	_close_overlay()
 	_credits_layer.hide()
 	_title_layer.show()
@@ -419,6 +425,7 @@ func _begin(from_id := "", overrides := {}) -> void:
 
 func _enter_game() -> void:
 	_state = "starting"
+	_stage_layer.show()
 	_title_layer.hide()
 	_end_layer.hide()
 	_game_layer.show()
@@ -434,7 +441,7 @@ func _enter_game() -> void:
 
 
 func _continue() -> void:
-	var state = _saves().get(story_path)
+	var state = TramaSaves.autosave(story_path)
 	_enter_game()
 	if state is Dictionary:
 		runner.load_state(state)
@@ -443,66 +450,30 @@ func _continue() -> void:
 
 
 func _autosave() -> void:
-	var all := _saves()
-	all[story_path] = runner.get_state()
-	var times := _save_times()
-	times[story_path] = int(Time.get_unix_time_from_system())
-	_write_json(SAVE_PATH, {"saves": all, "times": times})
+	TramaSaves.set_autosave(story_path, runner.get_state())
 
 
 func _has_save() -> bool:
-	return has_save(story_path)
+	return TramaSaves.has_save(story_path)
 
 
 func _clear_autosave() -> void:
-	var all := _saves()
-	all.erase(story_path)
-	var times := _save_times()
-	times.erase(story_path)
-	_write_json(SAVE_PATH, {"saves": all, "times": times})
-
-
-static func _save_times() -> Dictionary:
-	var data = _load_json(SAVE_PATH, {})
-	return data.get("times", {}) if data is Dictionary and data.get("times") is Dictionary else {}
+	TramaSaves.clear_autosave(story_path)
 
 
 ## The story with the most recent game in progress ("" if none).
 static func last_played() -> String:
-	var saves := _saves()
-	var times := _save_times()
-	var best := ""
-	var best_t := -1
-	for p in saves:
-		var t := int(times.get(p, 0))
-		if t > best_t:
-			best_t = t
-			best = p
-	return best
-
-
-## Autosaves of every story, by story path. Older save files held a single
-## story ({"story", "state"}) and are read too.
-static func _saves() -> Dictionary:
-	var data = _load_json(SAVE_PATH, {})
-	if not (data is Dictionary):
-		return {}
-	if data.has("saves") and data["saves"] is Dictionary:
-		return data["saves"]
-	if data.has("story") and data.get("state") is Dictionary:
-		return {data["story"]: data["state"]}
-	return {}
+	return TramaSaves.last_played()
 
 
 ## True if the story at this path has a game in progress (for menus).
 static func has_save(path: String) -> bool:
-	return _saves().get(path) is Dictionary
+	return TramaSaves.has_save(path)
 
 
 ## Ids of the endings the player has reached in the story at this path.
 static func endings_found(path: String) -> Array:
-	var data = _load_json(ENDINGS_PATH, {})
-	return data.get(path, []) if data is Dictionary else []
+	return TramaSaves.endings_found(path)
 
 
 # --- runner events ------------------------------------------------------------------
@@ -524,6 +495,7 @@ func _on_line(speaker: String, text: String, line_id: String) -> void:
 	_clear_choices()
 	_box.show()
 	var ch := _character(speaker)
+	_highlight_speaker(str(ch.get("id", "")) if not ch.is_empty() else "")
 	var shown_name: String = ch.get("name", speaker) if not ch.is_empty() else speaker
 	_speaker.visible = shown_name != ""
 	_speaker.text = shown_name
@@ -608,10 +580,11 @@ func _pick(index: int) -> void:
 func _on_end(id: String, title: String, text: String) -> void:
 	_state = "end"
 	_auto = false
+	_stage_layer.hide()
 	_clear_choices()
 	_sfx("ending")
 	_record_ending(runner.cur.path + ":" + id if id != "" else "")
-	_write_json(READ_PATH, _read)
+	TramaSaves.save_read_lines(_read)
 	_clear_autosave()
 	_game_layer.hide()
 	_end_layer.show()
@@ -878,20 +851,15 @@ func _show_slots(saving: bool) -> void:
 
 
 func _slots() -> Dictionary:
-	var all: Dictionary = _load_json(SLOTS_PATH, {})
-	return all.get(story_path, {})
+	return TramaSaves.slots(story_path)
 
 
 func _save_slot(i: int) -> void:
 	if runner == null or _state not in ["line", "choice"]:
 		return
-	var all: Dictionary = _load_json(SLOTS_PATH, {})
-	var mine: Dictionary = all.get(story_path, {})
 	var label := _speaker.text + ": " if _speaker.visible and _speaker.text != "" else ""
 	label += _strip_bbcode(_body.text).left(40)
-	mine[str(i)] = {"state": runner.get_state(), "date": Time.get_datetime_string_from_system(false, true).left(16), "label": label}
-	all[story_path] = mine
-	_write_json(SLOTS_PATH, all)
+	TramaSaves.save_slot(story_path, i, runner.get_state(), label)
 
 
 func _load_slot(i: int) -> void:
@@ -967,14 +935,13 @@ func _setting_check(grid: GridContainer, label: String, key: String) -> void:
 # --- settings -----------------------------------------------------------------------------
 
 func _load_settings() -> void:
-	settings = {"text_speed": 1.0, "text_scale": 1.0, "auto_speed": 1.0, "music": music_volume,
+	settings = TramaSaves.load_settings({"text_speed": 1.0, "text_scale": 1.0, "auto_speed": 1.0, "music": music_volume,
 		"ambience": ambience_volume, "sfx": sfx_volume, "blips": typing_blips, "skip_unread": false,
-		"solid_box": false, "tts": false, "fullscreen": false, "locale": "(default)"}
-	settings.merge(_load_json(SETTINGS_PATH, {}), true)
+		"solid_box": false, "tts": false, "fullscreen": false, "locale": "(default)"})
 
 
 func _save_settings() -> void:
-	_write_json(SETTINGS_PATH, settings)
+	TramaSaves.save_settings(settings)
 
 
 func _apply_settings() -> void:
@@ -1102,12 +1069,7 @@ func _all_endings() -> Array:
 
 
 func _record_ending(id: String) -> void:
-	var data: Dictionary = _load_json(ENDINGS_PATH, {})
-	var list: Array = data.get(story_path, [])
-	if id != "" and not list.has(id):
-		list.append(id)
-	data[story_path] = list
-	_write_json(ENDINGS_PATH, data)
+	TramaSaves.record_ending(story_path, id)
 
 
 # --- responsive layout ------------------------------------------------------------------
@@ -1160,81 +1122,144 @@ func _safe_insets() -> Vector4:
 
 
 ## Re-lays out every screen for the current size. Runs on every resize.
+## The numbers come from TramaLayout (shared with the editor's previews).
 func _apply_layout() -> void:
 	if _box == null or size.x < 2.0 or size.y < 2.0:
 		return
-	var w := size.x
-	var h := size.y
-	var compact := w < 820.0
-	var portrait := h > w
-	var ins := _safe_insets()
-	var m := clampf(w * 0.04, 12.0, 64.0)
-	var inner_w := w - 2.0 * m - ins.x - ins.z
-	_ui = {"w": w, "h": h, "compact": compact, "portrait": portrait, "margin": m, "ins": ins,
-		"button_w": minf(300.0, inner_w), "choice_w": minf(560.0, inner_w)}
+	var L := TramaLayout.compute(size.x, size.y, _safe_insets(), _choices.get_child_count())
+	var compact: bool = L["compact"]
+	_ui = {"w": L["w"], "h": L["h"], "compact": compact, "portrait": L["portrait"], "margin": L["margin"],
+		"ins": L["ins"], "button_w": L["button_w"], "choice_w": L["choice_w"]}
 
 	# text box + quick menu
-	var box_h := clampf(h * (0.3 if portrait else 0.22), 130.0, 260.0)
-	# on very wide screens keep lines readable: the box is at most 1180 wide, centred
-	var side := maxf(m, (w - 1180.0) * 0.5)
-	_box.offset_left = side + ins.x
-	_box.offset_right = -(side + ins.z)
-	var pad := 14.0 if compact else 24.0
-	_box_style.set_content_margin_all(pad)
-	_box_style.content_margin_left = pad + (0.0 if compact else 8.0)
-	_box_style.content_margin_right = _box_style.content_margin_left
-	if compact:
+	_box.offset_left = L["box_left"]
+	_box.offset_right = -L["box_right"]
+	_box_style.set_content_margin_all(L["box_pad"])
+	_box_style.content_margin_left = L["box_pad_x"]
+	_box_style.content_margin_right = L["box_pad_x"]
+	_quick_menu.offset_bottom = -L["quick_bottom"]
+	_quick_menu.offset_top = -(L["quick_bottom"] + L["quick_h"])
+	_quick_menu.offset_right = -L["quick_right"]
+	if L["quick_full"]:
 		_quick_menu.anchor_left = 0.0
-		_quick_menu.offset_left = m + ins.x
-		_quick_menu.offset_right = -(m + ins.z)
-		_quick_menu.offset_bottom = -(6.0 + ins.w)
-		_quick_menu.offset_top = _quick_menu.offset_bottom - 40.0
+		_quick_menu.offset_left = L["quick_left"]
 		_quick_menu.alignment = BoxContainer.ALIGNMENT_CENTER
-		_box.offset_bottom = _quick_menu.offset_top - 4.0
 	else:
 		_quick_menu.anchor_left = 1.0
-		_quick_menu.offset_right = -(side + ins.z)
-		_quick_menu.offset_left = _quick_menu.offset_right - 420.0
-		_quick_menu.offset_bottom = -(8.0 + ins.w)
-		_quick_menu.offset_top = _quick_menu.offset_bottom - 32.0
+		_quick_menu.offset_left = -(L["quick_right"] + L["quick_width"])
 		_quick_menu.alignment = BoxContainer.ALIGNMENT_END
-		_box.offset_bottom = -(44.0 + ins.w)
+	_box.offset_bottom = -L["box_bottom"]
 	for b in _quick_menu.get_children():
 		b.size_flags_horizontal = SIZE_EXPAND_FILL if compact else SIZE_FILL
-		b.add_theme_font_size_override("font_size", 16 if compact else 15)
-	_box.offset_top = _box.offset_bottom - box_h
+		b.add_theme_font_size_override("font_size", L["quick_font"])
+	_box.offset_top = -L["box_top"]
 
 	# choices: centred in the space above the box, scrolling if they don't fit
-	_choices_center.offset_top = ins.y + m
-	_choices_center.offset_bottom = _box.offset_top - 12.0
-	_choices_center.offset_left = m + ins.x
-	_choices_center.offset_right = -(m + ins.z)
-	var many := _choices.get_child_count() > 4
-	_choices.add_theme_constant_override("separation", 8 if compact or many else 12)
+	_choices_center.offset_top = L["choices_top"]
+	_choices_center.offset_bottom = -L["choices_bottom"]
+	_choices_center.offset_left = L["choices_left"]
+	_choices_center.offset_right = -L["choices_right"]
+	_choices.add_theme_constant_override("separation", int(L["choice_gap"]))
 	for b in _choices.get_children():
-		b.custom_minimum_size = Vector2(_ui["choice_w"], 42 if compact or many else 52)
-	_timer_bar.custom_minimum_size.x = _ui["choice_w"]
+		b.custom_minimum_size = Vector2(L["choice_w"], L["choice_h"])
+	_timer_bar.custom_minimum_size.x = L["choice_w"]
 	_fit_choices()
 
-	_scene_label.position = Vector2(m + ins.x, ins.y + m * 0.6)
-	_scene_label.add_theme_font_size_override("font_size", 16 if compact else 20)
+	_scene_label.position = L["scene_label_pos"]
+	_scene_label.add_theme_font_size_override("font_size", L["scene_label_font"])
 
 	# title, chapter card and ending screens
-	_title_label.add_theme_font_size_override("font_size", int(clampf(w / 13.0, 34.0, 64.0)))
-	_title_label.custom_minimum_size.x = inner_w
-	_chapter.add_theme_font_size_override("font_size", int(clampf(w / 16.0, 28.0, 52.0)))
-	_chapter.offset_left = m + ins.x
-	_chapter.offset_right = -(m + ins.z)
-	_end_title.add_theme_font_size_override("font_size", int(clampf(w / 15.0, 30.0, 56.0)))
-	_end_title.custom_minimum_size.x = minf(760.0, inner_w)
-	_end_text.custom_minimum_size.x = minf(720.0, inner_w)
-	_end_text.add_theme_font_size_override("font_size", 19 if compact else 22)
+	_title_label.add_theme_font_size_override("font_size", L["title_font"])
+	_title_label.custom_minimum_size.x = L["title_w"]
+	_chapter.add_theme_font_size_override("font_size", L["chapter_font"])
+	_chapter.offset_left = L["choices_left"]
+	_chapter.offset_right = -L["choices_right"]
+	_end_title.add_theme_font_size_override("font_size", L["end_title_font"])
+	_end_title.custom_minimum_size.x = L["end_title_w"]
+	_end_text.custom_minimum_size.x = L["end_text_w"]
+	_end_text.add_theme_font_size_override("font_size", L["end_text_font"])
 	for layer in [_title_layer, _end_layer]:
 		for b in layer.find_children("*", "Button", true, false):
-			b.custom_minimum_size = Vector2(_ui["button_w"], 46 if compact else 50)
+			b.custom_minimum_size = Vector2(L["button_w"], L["button_h"])
 			b.size_flags_horizontal = SIZE_SHRINK_CENTER
 	if _overlay.visible:
 		_fit_overlay()
+	_layout_stage(false)
+
+
+# --- portraits -------------------------------------------------------------------------
+
+const STAGE_X := {"left": 0.22, "center": 0.5, "right": 0.78}
+## Portrait height, as a share of the screen height.
+const PORTRAIT_H := 0.8
+const DIM := Color(0.62, 0.62, 0.68)
+
+
+## Shows the runner's stage: new portraits fade in, gone ones fade out,
+## moved ones glide, a new expression swaps the picture.
+func _apply_stage(stage: Dictionary) -> void:
+	_stage = stage
+	for id in _portraits.keys():
+		if not stage.has(id):
+			var gone: TextureRect = _portraits[id]
+			_portraits.erase(id)
+			var tw := create_tween()
+			tw.tween_property(gone, "modulate:a", 0.0, 0.35)
+			tw.tween_callback(gone.queue_free)
+	for id in stage:
+		var ch := story.get_character(id) if story else {}
+		var path := str(ch.get("portraits", {}).get(stage[id].get("expr", "default"), ""))
+		var tex := TramaMoods.load_image(path)
+		var t: TextureRect = _portraits.get(id)
+		if t == null:
+			t = TextureRect.new()
+			t.mouse_filter = MOUSE_FILTER_IGNORE
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			t.modulate.a = 0.0
+			_stage_layer.add_child(t)
+			_portraits[id] = t
+			t.texture = tex
+			_place_portrait(t, stage[id], false)
+			create_tween().tween_property(t, "modulate:a", 1.0, 0.35)
+		else:
+			t.texture = tex
+	_layout_stage(true)
+
+
+func _layout_stage(animate: bool) -> void:
+	if _stage_layer == null:
+		return
+	for id in _portraits:
+		if _stage.has(id):
+			_place_portrait(_portraits[id], _stage[id], animate)
+
+
+func _place_portrait(t: TextureRect, spot: Dictionary, animate: bool) -> void:
+	var w: float = _ui["w"]
+	var h: float = _ui["h"]
+	var ph := h * PORTRAIT_H
+	var aspect := 0.6
+	if t.texture and t.texture.get_height() > 0:
+		aspect = float(t.texture.get_width()) / t.texture.get_height()
+	var pw := minf(ph * aspect, w * 0.45)
+	var x: float = w * float(STAGE_X.get(spot.get("at", "center"), 0.5)) - pw * 0.5
+	var rect := Rect2(Vector2(x, h - ph), Vector2(pw, ph))
+	if animate and t.size.x > 0.0:
+		var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+		tw.tween_property(t, "position", rect.position, 0.4)
+		tw.tween_property(t, "size", rect.size, 0.4)
+	else:
+		t.position = rect.position
+		t.size = rect.size
+
+
+## The character speaking stays bright, the others step back a little.
+func _highlight_speaker(id: String) -> void:
+	for pid in _portraits:
+		var t: TextureRect = _portraits[pid]
+		var target := Color(1, 1, 1, t.modulate.a) if id == "" or pid == id else Color(DIM.r, DIM.g, DIM.b, t.modulate.a)
+		t.self_modulate = Color(target.r, target.g, target.b, 1.0)
 
 
 func _overlay_width() -> float:
@@ -1310,23 +1335,10 @@ static func _strip_bbcode(t: String) -> String:
 	return re.sub(t, "", true)
 
 
-static func _load_json(path: String, fallback):
-	if not FileAccess.file_exists(path):
-		return fallback
-	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	return d if d != null else fallback
-
-
-static func _write_json(path: String, data) -> void:
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data))
-
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
 		if not _read.is_empty():
-			_write_json(READ_PATH, _read)
+			TramaSaves.save_read_lines(_read)
 		TramaSoundLibrary.finish()
 
 
@@ -1338,6 +1350,7 @@ func _build_ui() -> void:
 	_bg = TramaBackground.new()
 	_full(_bg)
 	add_child(_bg)
+	_apply_background_quality()
 
 	# Title screen
 	_title_layer = _center_layer()
@@ -1365,6 +1378,12 @@ func _build_ui() -> void:
 		tv.add_child(_menu_button("Library", _exit))
 	elif not OS.has_feature("web"):  # browsers can't be closed by the game
 		tv.add_child(_menu_button("Quit", get_tree().quit))
+
+	# Portraits, behind the text box
+	_stage_layer = Control.new()
+	_full(_stage_layer)
+	_stage_layer.hide()
+	add_child(_stage_layer)
 
 	# Game layer
 	_game_layer = Control.new()
@@ -1549,6 +1568,16 @@ func _make_theme() -> Theme:
 			sb.draw_center = false
 		t.set_stylebox(s, "Button", sb)
 	return t
+
+
+func _apply_background_quality() -> void:
+	var q := background_quality
+	if q == 0:
+		q = 2 if OS.has_feature("web") or OS.has_feature("mobile") else 1
+	match q:
+		1: _bg.set_quality(1.0, 0.0)
+		2: _bg.set_quality(0.75, 30.0)
+		3: _bg.set_quality(0.5, 24.0)
 
 
 func _full(c: Control) -> void:

@@ -61,6 +61,7 @@ const ID_TAG := "  #id:"
 ## Colours given to chapters that are new in the text.
 const CHAPTER_COLORS := ["#3a4a5a", "#4a3a5a", "#3a5a4a", "#5a4a3a", "#3a5a5a", "#5a3a4a"]
 static var _id_re := RegEx.create_from_string("\\s+#id:([a-z0-9]+)\\s*$")
+static var _once_re := RegEx.create_from_string("\\s*\\[once\\]")
 static var _opt_re := RegEx.create_from_string("^\\*\\s*(.*?)\\s*(?:\\[if\\s+(.*)\\])?\\s*->\\s*(\\S*)\\s*$")
 
 
@@ -76,6 +77,12 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 		out.append("var %s: %s = %s" % [v["name"], v["type"], TramaScript.literal(v["default"])])
 	for ch in s.characters:
 		out.append("char %s = %s %s blip %d" % [ch.get("id", ""), JSON.stringify(ch.get("name", "")), ch.get("color", "#ffffff"), int(ch.get("blip", 64))])
+	for ch in s.characters:
+		var portraits: Dictionary = ch.get("portraits", {})
+		var exprs := portraits.keys()
+		exprs.sort_custom(func(x, y): return x == "default" or (y != "default" and x < y))
+		for expr in exprs:
+			out.append("portrait %s%s = %s" % [ch.get("id", ""), "" if expr == "default" else " " + expr, portraits[expr]])
 	var chapter_of := {}
 	for f in s.frames:
 		for n in f.get("nodes", []):
@@ -126,6 +133,8 @@ static func export_text(s: TramaStory, include_ids := true, include_pos := true)
 					var line := "* " + str(o.get("text", ""))
 					if str(o.get("cond", "")) != "":
 						line += " [if " + o["cond"] + "]"
+					if o.get("once", false):
+						line += " [once]"
 					line += " -> " + str(o.get("next", ""))
 					if include_ids:
 						line += ID_TAG + str(o.get("id", ""))
@@ -231,6 +240,20 @@ static func import_text(text: String, base: TramaStory = null) -> Dictionary:
 				TramaScript.run("x = " + m.get_string(3), tmp)
 				var type := m.get_string(2) if m.get_string(2) != "" else TramaStory.infer_type(tmp.get("x"))
 				s.variables.append({"name": m.get_string(1), "type": type, "default": TramaStory.coerce(tmp.get("x"), type)})
+			elif line.begins_with("portrait "):
+				var m := RegEx.create_from_string("^portrait\\s+(\\S+)(?:\\s+(\\S+))?\\s*=\\s*(\\S+)\\s*$").search(line)
+				var ch := {}
+				if m:
+					for c in s.characters:
+						if c.get("id", "") == m.get_string(1):
+							ch = c
+				if m == null or ch.is_empty():
+					errors.append("Line %d: can't read portrait '%s' (portrait <character id> [expression] = res://path.png, after the char line)." % [n + 1, line])
+					continue
+				if not ch.has("portraits"):
+					ch["portraits"] = {}
+				var expr := m.get_string(2) if m.get_string(2) != "" else "default"
+				ch["portraits"][expr] = m.get_string(3)
 			elif line.begins_with("char "):
 				var m := RegEx.create_from_string("^char\\s+(.+?)\\s*=\\s*(\"(?:[^\"\\\\]|\\\\.)*\")\\s*(#[0-9a-fA-F]{6})?\\s*(?:blip\\s+(\\d+))?\\s*$").search(line)
 				if m == null:
@@ -432,6 +455,9 @@ static func _finish_node(s: TramaStory, d: Dictionary, body: PackedStringArray, 
 				if m:
 					oid = m.get_string(1)
 					t = t.substr(0, m.get_start()).strip_edges()
+				var once := _once_re.search(t) != null
+				if once:
+					t = _once_re.sub(t, "", true)
 				var om := _opt_re.search(t)
 				if om == null:
 					errors.append("%s: can't read option '%s' (expected: * text [if cond] -> target)." % [d["id"], t])
@@ -439,8 +465,11 @@ static func _finish_node(s: TramaStory, d: Dictionary, body: PackedStringArray, 
 				if oid == "" or used_opts.has(oid):
 					oid = s._unique_sub_id()
 				used_opts[oid] = true
-				d["options"].append({"id": oid, "text": om.get_string(1),
-					"cond": om.get_string(2).strip_edges(), "next": om.get_string(3)})
+				var opt := {"id": oid, "text": om.get_string(1),
+					"cond": om.get_string(2).strip_edges(), "next": om.get_string(3)}
+				if once:
+					opt["once"] = true
+				d["options"].append(opt)
 		"branch":
 			for l in lines:
 				var t := str(l).strip_edges()

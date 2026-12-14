@@ -162,6 +162,7 @@ use `{expressions}`. The optional last number is a fade time in seconds.
 | `@fx effect value [s]` | `@fx lowpass 800 2` | One effect (`lowpass`, `reverb`, `pitch`, …) |
 | `@fx reset [s]` | `@fx reset 1` | Back to the mood's own effects |
 | `@sfx name [volume] [pitch]` | `@sfx thunder 0.8 0.9` | Play a sound effect once |
+| `@bg file [s]` / `@bg none [s]` | `@bg res://art/station.png 2` | A picture over the background, cross-fading |
 
 Mistakes (unknown names, values out of range, missing files) appear in the **Problems** tab
 with a clear message, before you ever run the game. Type `@` in the scene editor for
@@ -276,6 +277,9 @@ melody feed a tempo-synced ping-pong echo (*Reverb* sets its amount).
 | `bg.overlay_amount` | Overlay amount | 0.0 – 1.0 | `0.0` | Strength of the overlay (0 = invisible). |
 | `bg.overlay2` | Second overlay | none, rain, snow, stars, fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles, heartbeat, rays, clouds, smoke, confetti, leaves, sand, shooting_stars, data, ripples | `"none"` | A second overlay, e.g. rain + lightning. |
 | `bg.overlay2_amount` | Second amount | 0.0 – 1.0 | `0.0` | Strength of the second overlay. |
+| `bg.image` | Image | image file | (none) | A picture (png, jpg, webp, svg) over the procedural background. `@bg res://… [s]` / `@bg none` in a scene. |
+| `bg.image_opacity` | Image opacity | 0.0 – 1.0 | `1.0` | Lower it to let the procedural background and its overlays show through. |
+| `bg.image_fit` | Image fit | cover, contain, stretch | `"cover"` | cover fills the screen (cropping), contain shows all of it, stretch distorts it. |
 
 ### Procedural music
 

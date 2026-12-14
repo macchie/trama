@@ -112,6 +112,10 @@ jobs:
       - name: Import the project
         run: ~/godot/godot --headless --path . --import
 
+      # Don't publish a build that breaks the stories (see tests.yml).
+      - name: Run the tests
+        run: ~/godot/godot --headless --path . -s res://tests/run_tests.gd
+
       - name: Export the web build
         run: |
           set -euo pipefail

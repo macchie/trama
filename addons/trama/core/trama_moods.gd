@@ -41,6 +41,8 @@ const SECTIONS := ["bg", "music", "track", "ambience", "ambience2", "fx"]
 const SECTION_LABELS := {"bg": "Background", "music": "Procedural music", "track": "Background track",
 	"ambience": "Ambience", "ambience2": "Ambience (second layer)", "fx": "Audio effects"}
 const AUDIO_EXTENSIONS := ["ogg", "mp3", "wav"]
+const IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "webp", "svg"]
+const IMAGE_FITS := ["cover", "contain", "stretch"]
 
 ## Ready-made audio effect settings for @fx <name>. Keys not listed are neutral.
 const FX_PRESETS := {
@@ -94,6 +96,9 @@ static func _make_schema() -> Dictionary:
 	f.call("bg.overlay_amount", 0.0, 0.0, 1.0, 0.01, "Overlay amount", "Strength of the overlay (0 = invisible).")
 	e.call("bg.overlay2", "none", OVERLAYS, "Second overlay", "A second overlay, e.g. rain + lightning.")
 	f.call("bg.overlay2_amount", 0.0, 0.0, 1.0, 0.01, "Second amount", "Strength of the second overlay.")
+	s["bg.image"] = {"type": "image", "default": "", "label": "Image", "help": "A picture (png, jpg, webp, svg) shown over the procedural background. Empty = none. @bg res://path.png in a scene."}
+	f.call("bg.image_opacity", 1.0, 0.0, 1.0, 0.01, "Image opacity", "Lower it to let the procedural background and its overlays show through the picture.")
+	e.call("bg.image_fit", "cover", IMAGE_FITS, "Image fit", "cover fills the screen (cropping), contain shows all of it, stretch distorts it to fit.")
 	# procedural music
 	b.call("music.enabled", true, "Enabled", "Turn the procedural music on or off.")
 	f.call("music.volume", 0.6, 0.0, 1.0, 0.01, "Volume", "Volume of the procedural music.")
@@ -472,7 +477,7 @@ static func coerce(key: String, value):
 			return Color(str(value)) if str(value).begins_with("#") or Color.html_is_valid(str(value)) else sch["default"]
 		"enum":
 			return str(value)
-		"file":
+		"file", "image":
 			return str(value) if value != null else ""
 	return value
 
@@ -510,7 +515,35 @@ static func check_value(key: String, value) -> String:
 		"file":
 			if text != "" and not audio_exists(text):
 				return "Audio file '%s' not found." % text
+		"image":
+			if text != "" and not image_exists(text):
+				return "Image '%s' not found." % text
 	return ""
+
+
+static func image_exists(path: String) -> bool:
+	return path != "" and (ResourceLoader.exists(path) or FileAccess.file_exists(path))
+
+
+static var _textures := {}
+
+## Loads an image as a texture: imported resources, or plain files (user://,
+## files added while the game runs). Cached; null when it can't be read.
+static func load_image(path: String) -> Texture2D:
+	if path == "":
+		return null
+	if _textures.has(path):
+		return _textures[path]
+	var tex: Texture2D = null
+	if ResourceLoader.exists(path):
+		tex = ResourceLoader.load(path) as Texture2D
+	elif FileAccess.file_exists(path):
+		var img := Image.load_from_file(path)
+		if img:
+			tex = ImageTexture.create_from_image(img)
+	if tex:
+		_textures[path] = tex
+	return tex
 
 
 static func is_neutral_fx(key: String, value) -> bool:

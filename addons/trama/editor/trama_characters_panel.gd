@@ -4,6 +4,8 @@ extends VBoxContainer
 ## full name); the player shows the display name in the character's colour
 ## and plays typing blips at the chosen pitch (0 = silent).
 
+const MoodControls := preload("res://addons/trama/editor/trama_mood_controls.gd")
+
 var ed
 var _list: VBoxContainer
 
@@ -88,6 +90,12 @@ func _row(ch: Dictionary) -> HBoxContainer:
 	bl.tooltip_text = "Typing sound pitch as a MIDI note (60 = middle C, 0 = silent)"
 	bl.value_changed.connect(func(x): _set_field(ch, "blip", int(x)))
 	h.add_child(bl)
+	var pics := Button.new()
+	var n: int = ch.get("portraits", {}).size()
+	pics.text = "Portraits (%d)" % n if n > 0 else "Portraits…"
+	pics.tooltip_text = "Pictures of this character for @show (one per expression: default, happy, sad…)"
+	pics.pressed.connect(_edit_portraits.bind(ch, pics))
+	h.add_child(pics)
 	var del := Button.new()
 	del.text = "✕"
 	del.flat = true
@@ -97,6 +105,80 @@ func _row(ch: Dictionary) -> HBoxContainer:
 		refresh())
 	h.add_child(del)
 	return h
+
+
+## A small window listing the character's portraits: expression, picture.
+func _edit_portraits(ch: Dictionary, button: Button) -> void:
+	var win := AcceptDialog.new()
+	win.title = "Portraits of %s" % ch.get("id", "")
+	win.ok_button_text = "Done"
+	var v := VBoxContainer.new()
+	v.custom_minimum_size = Vector2(560, 0)
+	win.add_child(v)
+	var info := Label.new()
+	info.text = "In a scene:  @show %s [expression] [left|center|right]  ·  @hide %s\nThe \"default\" expression is the one @show uses when none is named." % [ch.get("id", ""), ch.get("id", "")]
+	info.modulate.a = 0.7
+	v.add_child(info)
+	var rows := VBoxContainer.new()
+	v.add_child(rows)
+	var build := func(rebuild: Callable):
+		for c in rows.get_children():
+			c.queue_free()
+		var portraits: Dictionary = ch.get("portraits", {})
+		for expr in portraits.keys():
+			var r := HBoxContainer.new()
+			var name := LineEdit.new()
+			name.text = expr
+			name.custom_minimum_size.x = 120
+			name.text_submitted.connect(func(t): _rename_portrait(ch, expr, t.strip_edges(), rebuild))
+			name.focus_exited.connect(func(): _rename_portrait(ch, expr, name.text.strip_edges(), rebuild))
+			r.add_child(name)
+			var file := MoodControls._file_control(str(portraits[expr]), func(p):
+				ch["portraits"][expr] = p
+				_commit_portraits(button, ch), TramaMoods.IMAGE_EXTENSIONS, "res://art/name.png", "Choose a picture", "Remove the picture")
+			file.size_flags_horizontal = SIZE_EXPAND_FILL
+			r.add_child(file)
+			var del := Button.new()
+			del.text = "Delete"
+			del.flat = true
+			del.pressed.connect(func():
+				ch["portraits"].erase(expr)
+				if ch["portraits"].is_empty():
+					ch.erase("portraits")
+				_commit_portraits(button, ch)
+				rebuild.call(rebuild))
+			r.add_child(del)
+			rows.add_child(r)
+	var add := Button.new()
+	add.text = "+ Expression"
+	add.pressed.connect(func():
+		if not ch.has("portraits"):
+			ch["portraits"] = {}
+		var nm := "default" if not ch["portraits"].has("default") else "expression_%d" % ch["portraits"].size()
+		ch["portraits"][nm] = ""
+		_commit_portraits(button, ch)
+		build.call(build))
+	v.add_child(add)
+	build.call(build)
+	win.confirmed.connect(win.queue_free)
+	win.canceled.connect(win.queue_free)
+	add_child(win)
+	win.popup_centered()
+
+
+func _rename_portrait(ch: Dictionary, old: String, new_name: String, rebuild: Callable) -> void:
+	if new_name == "" or new_name == old or not ch.get("portraits", {}).has(old) or ch["portraits"].has(new_name):
+		return
+	ch["portraits"][new_name] = ch["portraits"][old]
+	ch["portraits"].erase(old)
+	ed.commit("Rename portrait")
+	rebuild.call(rebuild)
+
+
+func _commit_portraits(button: Button, ch: Dictionary) -> void:
+	var n: int = ch.get("portraits", {}).size()
+	button.text = "Portraits (%d)" % n if n > 0 else "Portraits…"
+	ed.commit("Edit portraits")
 
 
 func _set_field(ch: Dictionary, key: String, value) -> void:

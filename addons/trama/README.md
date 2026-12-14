@@ -38,12 +38,26 @@ Narration is any other line.
 > Forced narration: use ">" when a line contains a colon
 # comment
 You have {gold} coins and {gold * 2} dreams.     ← any expression in {}
+[if gold > 5] K: Rich, are we?                   ← a line only when its condition holds
+[elif gold > 0] K: Not much, but something.      ← the rest of the chain
+[else] K: Nothing at all.
+[if seen("cellar")] @sfx door                     ← commands can have conditions too
+You came back {visits("hub")} times, {pick(gold == 1, "one coin", "some coins")}.
 ```
+Problems flags narration that would be read as a speaker ("Lo cancellai. Scrissi: …").
 BBCode works: `[b]bold[/b]`, `[i]italic[/i]`, `[color=#f88]red[/color]`, `[wave]…[/wave]`.
 
 Commands (one per line):
 `@set gold += 1` · `@wait 1.5` · `@shake 12` · `@flash #ff0000` ·
 `@fade out 1` / `@fade in 1` · `@chapter Chapter Two` · `@clear`
+
+Pictures (optional: everything works without them):
+`@bg res://art/street.png 2` puts a picture over the procedural background (`@bg none` takes
+it away; it's the `bg.image` atmosphere setting, so moods and scene overrides can set it too).
+`@show Anna happy left` / `@show Anna right` / `@hide Anna` / `@hide` show characters'
+portraits (declared per character in the **Characters** tab, one picture per expression;
+`portrait Anna happy = res://art/anna_happy.png` in text). The one speaking stays bright,
+the others step back. Saves keep the stage; the editor's previews draw it.
 
 Atmosphere and sound commands (see [docs/ATMOSPHERE.md](docs/ATMOSPHERE.md)):
 `@mood storm 3` · `@sfx thunder 0.8` · `@track res://music/theme.ogg 2` · `@track stop 3` ·
@@ -52,6 +66,11 @@ Atmosphere and sound commands (see [docs/ATMOSPHERE.md](docs/ATMOSPHERE.md)):
 
 Conditions use Godot's `Expression`: `gold >= 10 and not met_anna`, `name == "Ada"`.
 Variables are declared (typed, with defaults) in the **Variables** tab; typos are flagged.
+Functions: `seen("node")` (the player has reached that node), `visits("node")` (how many
+times, the node being played included; another file's node is `"res://x.json:node"`) and
+`pick(cond, a, b)`, the inline if/else (Godot's own `a if cond else b` always returns `a`,
+so Trama refuses it). Choice options marked **1×** (`[once]` in text) disappear after the
+player picks them: hubs need no "visited" variables.
 
 ## The editor
 - **Own window:** the **Window** button (right end of Trama's toolbar) moves the whole
@@ -140,8 +159,11 @@ underwater, storm, winter, desert, forest, campfire, journey, dawn, noir, cyber,
 sterile. Each covers a different kind of scene; the table in the atmosphere guide says
 which one is for what.
 Project changes, new moods and sound names are saved in `res://trama_moods.json`.
-No audio or image files are needed: everything except your own tracks is generated in real
-time.
+No audio or image files are needed: everything except your own tracks and pictures is
+generated in real time. On phones and in browsers the background is drawn at 75% resolution
+and 30 fps (`background_quality` on the TramaPlayer node: Auto, Full, Balanced, Low); the
+generated music and ambience render in chunks with a longer buffer there, so a slow frame
+doesn't make them crackle.
 
 ## Title screen and credits
 - **Title screen atmosphere:** select the **Start** node and pick a mood (plus any setting)
@@ -243,6 +265,14 @@ and phone notches are avoided. Set **Responsive** off on the TramaPlayer node if
 manages the window itself; **Device Class** forces the phone layout for previewing on desktop.
 The interface follows the story's language (English and Italian built in; add more in the
 `UI` table of `trama_player.gd` or override single strings with `ui_strings`).
+
+## Tests
+`res://tests` holds headless tests: the scripting, the text format (round trips of every
+story in `res://stories`), the runner, the route explorer (every ending reachable, no
+softlocks) and the editor previews. Run them with
+`godot --headless --path . -s res://tests/run_tests.gd` (after one `--import` on a fresh
+checkout). `.github/workflows/tests.yml` runs them on every push and pull request, and the
+web deploy runs them before publishing.
 
 ## Publishing on the web
 `.github/workflows/deploy-web.yml` builds the game with Godot and publishes it on

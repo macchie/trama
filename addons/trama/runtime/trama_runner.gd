@@ -11,8 +11,11 @@ extends RefCounted
 ##   # comment             ignored
 ##   @mood tense           change mood mid-scene
 ##   @set gold += 1        change variables mid-scene
+##   @show Anna happy left / @hide Anna / @hide   portraits (stage_changed)
 ##   @<anything else>      forwarded to the front-end via command()
 ##   {expr}                interpolated, e.g. "You have {gold} coins"
+##   [if cond] line        shown (or run, for a command) only when cond holds;
+##   [elif cond] / [else]  continue the chain started by the last [if]
 ##
 ## Stories can span several files: Jump continues in another file/node,
 ## Call runs one until a Return node and then comes back.
@@ -21,11 +24,15 @@ signal scene_entered(id: String, title: String)
 signal line_shown(speaker: String, text: String, line_id: String)
 signal choices_shown(prompt: String, options: Array) ## [{text, index, id}]
 signal mood_changed(mood: String, overrides: Dictionary)
+## The portraits on screen changed: {character id: {expr, at}}.
+signal stage_changed(stage: Dictionary)
 signal command(name: String, args: String)
 signal ended(id: String, title: String, text: String)
 signal failed(message: String)
 
 const MAX_SILENT_STEPS := 1000
+## Version of get_state()'s data; load_state() reads older ones too.
+const STATE_VERSION := 2
 
 static var _speaker_re := RegEx.create_from_string("^([^:\\[\\]{}]{1,40}):\\s+(.+)$")
 
@@ -39,6 +46,10 @@ var current: String = ""
 var mood: String = "calm"
 var mood_override: Dictionary = {}
 var stack: Array = []  # [{story, node}] return addresses
+## Options marked "once" that were already picked ("path:node:option id").
+var chosen: Dictionary = {}
+## Portraits on screen: {character id: {"expr": "default", "at": "center"}}.
+var stage: Dictionary = {}
 var finished := false
 ## When true, a missing translation falls back to the source text; set
 ## translate = false to skip TranslationServer lookups entirely.
@@ -48,22 +59,38 @@ var _stories: Dictionary = {}
 var _lines: Array = []
 var _line_i := 0
 var _shown_i := 0
+## In the scene playing: whether a line of the current [if]/[elif]/[else]
+## chain has been taken (so the rest of the chain is skipped).
+var _chain_taken := false
+var _chain_at_shown := false  # the chain state before the line on screen (saved)
+var _functions: TramaScript.Functions
 
 
 func _init(s: TramaStory = null) -> void:
 	story = s
 	cur = s
+	_functions = TramaScript.Functions.new(self)
 	if s:
 		_stories[s.path] = s
 
 
+## Makes seen() / visits() in expressions read this runner.
+func _bind() -> void:
+	TramaScript.context = _functions
+
+
 func start(from_id: String = "", overrides: Dictionary = {}) -> void:
+	_bind()
 	cur = story
 	vars = story.get_default_vars()
 	_seen_files = {story.path: true}
 	for k in overrides:
 		vars[k] = overrides[k]
 	visited = {}
+	chosen = {}
+	if not stage.is_empty():
+		stage = {}
+		stage_changed.emit({})
 	stack = []
 	mood_override = {}
 	finished = false
@@ -72,6 +99,7 @@ func start(from_id: String = "", overrides: Dictionary = {}) -> void:
 
 ## Shows the next line of the current scene, or moves on when it's over.
 func advance() -> void:
+	_bind()
 	if finished or not cur.nodes.has(current):
 		return
 	var d: Dictionary = cur.nodes[current]
@@ -83,20 +111,60 @@ func advance() -> void:
 		_line_i += 1
 		if raw == "" or raw.begins_with("#"):
 			continue
+		var chain_before := _chain_taken
+		if raw.begins_with("["):
+			var c := TramaScript.split_cond(raw)
+			if not _line_passes(c[0], c[1]):
+				continue
+			raw = str(c[2]).strip_edges()
+			if raw == "":
+				continue
 		if raw.begins_with("@"):
 			_command(raw.substr(1))
 			continue
 		_shown_i = _line_i - 1
+		_chain_at_shown = chain_before
 		_emit_line(raw, l["id"])
 		return
 	_goto(d.get("next", ""))
 
 
 func choose(index: int) -> void:
+	_bind()
 	var d: Dictionary = cur.nodes.get(current, {})
 	if d.get("type") != "choice" or index < 0 or index >= d["options"].size():
 		return
-	_goto(d["options"][index].get("next", ""))
+	var o: Dictionary = d["options"][index]
+	if o.get("once", false):
+		chosen[_option_key(o)] = true
+	_goto(o.get("next", ""))
+
+
+## Whether a line with a condition ([if], [elif], [else]) is shown.
+func _line_passes(kind: String, cond: String) -> bool:
+	match kind:
+		"if":
+			_chain_taken = TramaScript.check(cond, vars)
+			return _chain_taken
+		"elif":
+			if _chain_taken:
+				return false
+			_chain_taken = TramaScript.check(cond, vars)
+			return _chain_taken
+		"else":
+			var show := not _chain_taken
+			_chain_taken = true
+			return show
+	return true
+
+
+func _option_key(o: Dictionary) -> String:
+	return "%s:%s:%s" % [cur.path, current, o.get("id", "")]
+
+
+## Whether a "once" option has already been picked.
+func option_used(o: Dictionary) -> bool:
+	return o.get("once", false) and chosen.has(_option_key(o))
 
 
 func times_visited(id: String) -> int:
@@ -115,14 +183,25 @@ func line_key(line_id: String) -> String:
 # --- save / load --------------------------------------------------------------
 
 func get_state() -> Dictionary:
-	return {"story": cur.path, "current": current, "line": _shown_i, "vars": vars.duplicate(true),
+	return {"v": STATE_VERSION, "story": cur.path, "current": current, "line": _shown_i, "vars": vars.duplicate(true),
 		"visited": visited.duplicate(), "mood": mood, "mood_override": mood_override.duplicate(),
-		"stack": stack.duplicate(true)}
+		"stack": stack.duplicate(true), "chosen": chosen.duplicate(), "chain": _chain_at_shown, "stage": stage.duplicate(true)}
 
 
 func load_state(s: Dictionary) -> void:
+	_bind()
 	s = s.duplicate(true)  # never mutate the caller's save data
+	# version 1 (no "v"): no once-options and no line conditions yet
+	chosen = s.get("chosen", {})
+	_chain_taken = bool(s.get("chain", false))
+	stage = s.get("stage", {})
+	stage_changed.emit(stage.duplicate(true))
 	vars = TramaScript.normalize(s.get("vars", {}))
+	# variables added to the story since the save get their defaults
+	var defaults := story.get_default_vars()
+	for k in defaults:
+		if not vars.has(k):
+			vars[k] = defaults[k]
 	visited = TramaScript.normalize(s.get("visited", {}))
 	mood = s.get("mood", "calm")
 	mood_override = s.get("mood_override", {})
@@ -138,8 +217,8 @@ func load_state(s: Dictionary) -> void:
 	match d.get("type", ""):
 		"scene":
 			_lines = d["lines"]
-			_line_i = int(s.get("line", 0))
-			scene_entered.emit(current, _tr("title", d.get("title", ""), d))
+			_line_i = clampi(int(s.get("line", 0)), 0, _lines.size())
+			scene_entered.emit(current, TramaScript.interpolate(_tr("title", d.get("title", ""), d), vars))
 			advance()
 		"choice":
 			_show_choice(d)
@@ -225,7 +304,8 @@ func _goto(id: String) -> void:
 				return
 			"end":
 				_node_atmosphere(d)
-				_finish(id, _tr("title", d.get("title", ""), d), _tr("text", d.get("text", ""), d))
+				_finish(id, TramaScript.interpolate(_tr("title", d.get("title", ""), d), vars),
+					TramaScript.interpolate(_tr("text", d.get("text", ""), d), vars))
 				return
 			_:
 				failed.emit("Unknown node type '%s'." % d["type"])
@@ -242,7 +322,9 @@ func _enter_scene(d: Dictionary) -> void:
 	_lines = d.get("lines", [])
 	_line_i = 0
 	_shown_i = 0
-	scene_entered.emit(current, _tr("title", d.get("title", ""), d))
+	_chain_taken = false
+	_chain_at_shown = false
+	scene_entered.emit(current, TramaScript.interpolate(_tr("title", d.get("title", ""), d), vars))
 	advance()
 
 
@@ -270,17 +352,19 @@ func _show_choice(d: Dictionary) -> void:
 	var options := []
 	for i in d["options"].size():
 		var o: Dictionary = d["options"][i]
-		if TramaScript.check(o.get("cond", ""), vars):
+		if TramaScript.check(o.get("cond", ""), vars) and not option_used(o):
 			var text := _translate(cur.key_for(o.get("id", "")), o.get("text", ""))
 			options.append({"text": TramaScript.interpolate(text, vars), "index": i, "id": o.get("id", "")})
 	if options.is_empty():
 		failed.emit("Choice '%s' has no available options." % current)
 		return
-	choices_shown.emit(_tr("prompt", d.get("prompt", ""), d), options)
+	choices_shown.emit(TramaScript.interpolate(_tr("prompt", d.get("prompt", ""), d), vars), options)
 
 
 func _emit_line(raw: String, line_id: String) -> void:
 	raw = _translate(cur.key_for(line_id), raw)
+	if raw.begins_with("["):  # a translation keeps the source's [if …]
+		raw = str(TramaScript.split_cond(raw)[2]).strip_edges()
 	var speaker := ""
 	var text := raw
 	if raw.begins_with(">"):
@@ -312,12 +396,34 @@ func _command(c: String) -> void:
 	match parts[0]:
 		"set":
 			TramaScript.run(arg, vars)
-		"mood", "tweak", "music", "track", "ambience", "ambience2", "fx":
+		"mood", "tweak", "music", "track", "ambience", "ambience2", "fx", "bg":
 			var err := apply_atmosphere_command(parts[0], arg)
+			if err != "":
+				push_warning("Trama: @%s %s: %s" % [parts[0], arg, err])
+		"show", "hide":
+			var err := apply_stage_command(parts[0], arg)
 			if err != "":
 				push_warning("Trama: @%s %s: %s" % [parts[0], arg, err])
 		_:
 			command.emit(parts[0], arg)
+
+
+## @show / @hide. Returns "" or an error (the stage is left as it was).
+func apply_stage_command(cmd: String, arg: String) -> String:
+	var res := cur.parse_stage(cmd, arg)
+	if res.has("error"):
+		return res["error"]
+	if res.get("all", false):
+		stage = {}
+	elif cmd == "hide":
+		stage.erase(res["id"])
+	else:
+		var at: String = res["at"]
+		if at == "":
+			at = stage.get(res["id"], {}).get("at", "center")
+		stage[res["id"]] = {"expr": res["expr"], "at": at}
+	stage_changed.emit(stage.duplicate(true))
+	return ""
 
 
 ## Seconds for the atmosphere change being emitted (< 0 = default). Read it
@@ -424,6 +530,16 @@ func apply_atmosphere_command(cmd: String, arg: String) -> String:
 					if a.size() > 1:
 						_set_override(cmd + ".volume", a[1])
 			_emit_mood()
+		"bg":
+			if a.is_empty():
+				return "Use: @bg res://path/picture.png [seconds] · @bg none [seconds]"
+			var pic: String = "" if a[0] in ["none", "off", "stop"] else a[0]
+			if pic != "":
+				var err := TramaMoods.check_value("bg.image", pic)
+				if err != "":
+					return err
+			_set_override("bg.image", pic)
+			_emit_mood(num.call(1, -1.0))
 		"fx":
 			if a.is_empty():
 				return "Use: @fx <preset> [seconds] · @fx reset [seconds] · @fx <effect> <value> [seconds]"

@@ -1,7 +1,8 @@
 @tool
 extends SyntaxHighlighter
 ## Colours Trama scene text: speaker names, @commands, # comments,
-## {expressions}, [bbcode] tags and the ">" narration marker.
+## {expressions}, [bbcode] tags, the ">" narration marker and line
+## conditions ([if …], [elif …], [else]).
 
 const C_TEXT := Color(0.86, 0.86, 0.86)
 const C_SPEAKER := Color(0.45, 0.80, 1.0)
@@ -13,12 +14,32 @@ const C_TAG := Color(0.78, 0.6, 1.0)
 const C_MARK := Color(0.6, 0.6, 0.6)
 const C_HEADER := Color(1.0, 0.82, 0.4)
 const C_HEADER_ID := Color(1.0, 0.95, 0.75)
+const C_COND := Color(0.95, 0.55, 0.95)
 
 static var _speaker_re := RegEx.create_from_string("^(\\s*)([^:\\[\\]{}>@#]{1,40}):\\s")
 
 
 func _get_line_syntax_highlighting(line: int) -> Dictionary:
 	var text := get_text_edit().get_line(line)
+	var stripped := text.strip_edges(true, false)
+	var indent := text.length() - stripped.length()
+	# a line condition colours its tag, then the rest like any line
+	if stripped.begins_with("["):
+		var c := TramaScript.split_cond(stripped)
+		if c[0] != "":
+			var rest: String = c[2]
+			var tag_end := indent + stripped.length() - rest.length()
+			var out := {indent: {"color": C_COND}}
+			var inner := _highlight(text.substr(tag_end))
+			for k in inner:
+				out[k + tag_end] = inner[k]
+			if not inner.has(0):
+				out[tag_end] = {"color": C_TEXT}
+			return out
+	return _highlight(text)
+
+
+func _highlight(text: String) -> Dictionary:
 	var out := {}
 	var stripped := text.strip_edges(true, false)
 	var indent := text.length() - stripped.length()

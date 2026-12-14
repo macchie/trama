@@ -288,8 +288,21 @@ func _on_completion(code: CodeEdit) -> void:
 		for it in items:
 			code.add_code_completion_option(kind, str(it), str(it) + suffix)
 	var open := line.rfind("{")
-	if open != -1 and line.rfind("}") < open:
+	var fn := line.rfind("(\"")
+	var cond_open := t.begins_with("[if ") or t.begins_with("[elif ")
+	if fn != -1 and line.rfind("\")") < fn and (line.substr(0, fn).ends_with("seen") or line.substr(0, fn).ends_with("visits")):
+		# seen("…") / visits("…"): the story's nodes
+		var ids: Array = ed.story.nodes.keys()
+		ids.sort()
+		add.call(CodeEdit.KIND_CONSTANT, ids, "\")")
+	elif open != -1 and line.rfind("}") < open:
 		add.call(CodeEdit.KIND_VARIABLE, ed.story.var_names(), "}")
+		add.call(CodeEdit.KIND_FUNCTION, ["seen(\"", "visits(\"", "pick("], "")
+	elif cond_open and line.rfind("]") < line.find("["):
+		add.call(CodeEdit.KIND_VARIABLE, ed.story.var_names())
+		add.call(CodeEdit.KIND_FUNCTION, ["seen(\"", "visits(\"", "not ", "and ", "or "], "")
+	elif t == "[" or (t.begins_with("[") and t.find(" ") == -1 and t.find("]") == -1):
+		add.call(CodeEdit.KIND_FUNCTION, ["[if ", "[elif ", "[else] "], "")
 	elif t.begins_with("@") and t.find(" ") == -1:
 		add.call(CodeEdit.KIND_FUNCTION, COMMANDS.map(func(c): return "@" + c))
 	elif t.begins_with("@") and (words.size() == 1 or (words.size() == 2 and not t.ends_with(" "))):
@@ -313,6 +326,14 @@ func _on_completion(code: CodeEdit) -> void:
 				add.call(CodeEdit.KIND_MEMBER, TramaMoods.SCHEMA.keys())
 			"@fade":
 				add.call(CodeEdit.KIND_CONSTANT, ["out", "in"])
+			"@bg":
+				add.call(CodeEdit.KIND_CONSTANT, ["none"] + _image_files())
+			"@show", "@hide":
+				var ids: Array = ed.story.characters.map(func(c): return c.get("id", ""))
+				add.call(CodeEdit.KIND_CLASS, (["all"] if words[0] == "@hide" else []) + ids)
+	elif t.begins_with("@show ") and words.size() >= 2 and ed.story.character_id(words[1]) != "":
+		var ch: Dictionary = ed.story.get_character(ed.story.character_id(words[1]))
+		add.call(CodeEdit.KIND_CONSTANT, ch.get("portraits", {}).keys() + TramaStory.STAGE_SPOTS)
 	elif t.begins_with("@tweak ") and words.size() >= 2 and TramaMoods.SCHEMA.has(words[1]) and TramaMoods.SCHEMA[words[1]].get("type") == "enum":
 		add.call(CodeEdit.KIND_CONSTANT, TramaMoods.SCHEMA[words[1]]["options"])
 	elif line.find(":") == -1 and line.find(" ") == -1:
@@ -332,6 +353,30 @@ static var _audio_cache_time := 0
 
 
 ## Audio files in the project (cached for a few seconds).
+static var _image_cache: Array = []
+static var _image_cache_time := -100000
+
+
+static func _image_files() -> Array:
+	if Time.get_ticks_msec() - _image_cache_time > 5000:
+		_image_cache = []
+		_scan_files("res://", TramaMoods.IMAGE_EXTENSIONS, _image_cache)
+		_image_cache_time = Time.get_ticks_msec()
+	return _image_cache
+
+
+static func _scan_files(dir: String, exts: Array, out: Array) -> void:
+	var da := DirAccess.open(dir)
+	if da == null:
+		return
+	for f in da.get_files():
+		if f.get_extension().to_lower() in exts:
+			out.append(dir.path_join(f))
+	for sub in da.get_directories():
+		if not sub.begins_with(".") and sub != "addons":
+			_scan_files(dir.path_join(sub), exts, out)
+
+
 static func _audio_files() -> Array:
 	if Time.get_ticks_msec() - _audio_cache_time > 5000:
 		_audio_cache = []

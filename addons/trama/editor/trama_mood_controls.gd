@@ -101,6 +101,8 @@ static func _control(key: String, value, setter: Callable) -> Control:
 			return cb
 		"file":
 			return _file_control(str(value), setter)
+		"image":
+			return _file_control(str(value), setter, TramaMoods.IMAGE_EXTENSIONS, "res://art/street.png", "Choose a picture (png, jpg, webp, svg)", "No picture")
 	# numbers: slider + exact field
 	var h := HBoxContainer.new()
 	h.set_meta("kind", "number")
@@ -139,24 +141,26 @@ static func _control(key: String, value, setter: Callable) -> Control:
 	return h
 
 
-static func _file_control(value: String, setter: Callable) -> HBoxContainer:
+static func _file_control(value: String, setter: Callable, exts: Array = TramaMoods.AUDIO_EXTENSIONS,
+		placeholder := "res://music/theme.ogg or a sound name", tip := "Choose an audio file (ogg, mp3, wav)",
+		clear_tip := "No track") -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.set_meta("kind", "file")
 	var le := LineEdit.new()
 	le.text = value
-	le.placeholder_text = "res://music/theme.ogg or a sound name"
+	le.placeholder_text = placeholder
 	le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	le.text_submitted.connect(func(t): setter.call(t.strip_edges()))
 	le.focus_exited.connect(func(): setter.call(le.text.strip_edges()))
 	h.add_child(le)
 	var pick := Button.new()
 	pick.text = "…"
-	pick.tooltip_text = "Choose an audio file (ogg, mp3, wav)"
+	pick.tooltip_text = tip
 	pick.pressed.connect(func():
 		var dlg := EditorFileDialog.new()
 		dlg.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
 		dlg.access = EditorFileDialog.ACCESS_RESOURCES
-		for ext in TramaMoods.AUDIO_EXTENSIONS:
+		for ext in exts:
 			dlg.add_filter("*." + ext)
 		dlg.file_selected.connect(func(p):
 			le.text = p
@@ -169,7 +173,7 @@ static func _file_control(value: String, setter: Callable) -> HBoxContainer:
 	var clear := Button.new()
 	clear.text = "✕"
 	clear.flat = true
-	clear.tooltip_text = "No track"
+	clear.tooltip_text = clear_tip
 	clear.pressed.connect(func():
 		le.text = ""
 		setter.call(""))

@@ -5,6 +5,22 @@ extends RefCounted
 ## scales and a WAV renderer for one-shot sounds.
 
 const RATE := 22050.0
+## Most frames a generator renders in one _process: after a slow frame the
+## work is spread over the next frames instead of all landing on one.
+const MAX_CHUNK := 4096
+## Fewest frames worth a render call (each call has a fixed GDScript cost).
+const MIN_CHUNK := 256
+
+
+## Seconds of audio the generators keep ready. Longer on the web and on
+## phones, where frames are less regular, so a hitch doesn't run them dry.
+static func buffer_seconds() -> float:
+	return 0.7 if OS.has_feature("web") or OS.has_feature("mobile") else 0.35
+
+
+## How many frames a generator should render now (0 = wait for more room).
+static func frames_to_render(available: int) -> int:
+	return 0 if available < MIN_CHUNK else mini(available, MAX_CHUNK)
 const TABLE_SIZE := 2048
 const BUS_FX := "Trama FX"
 const BUS_MUSIC := "Trama Music"

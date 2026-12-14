@@ -92,6 +92,7 @@ func build(d: Dictionary) -> GraphNode:
 				txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				r.add_child(txt)
 				r.add_child(cond_chip(opts[i], id + ".opt%d.cond" % i))
+				r.add_child(once_toggle(opts[i], id))
 				var del := Button.new()
 				del.text = "✕"
 				del.flat = true
@@ -222,6 +223,26 @@ func cond_chip(o: Dictionary, action: String) -> Control:
 	box.add_child(b)
 	box.add_child(le)
 	return box
+
+
+## "1×": the option disappears once the player has picked it (hubs).
+func once_toggle(o: Dictionary, id: String) -> Button:
+	var b := Button.new()
+	b.text = "1×"
+	b.flat = true
+	b.toggle_mode = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.button_pressed = o.get("once", false)
+	b.modulate.a = 1.0 if b.button_pressed else 0.45
+	b.tooltip_text = "Once: the option is hidden after the player has picked it\n(handy in hubs: \"visit the bar\" only the first time). [once] in the text format."
+	b.toggled.connect(func(on):
+		if on:
+			o["once"] = true
+		else:
+			o.erase("once")
+		b.modulate.a = 1.0 if on else 0.45
+		ed.commit("Toggle once on " + id))
+	return b
 
 
 ## Colours of the node's atmosphere (mood + scene overrides) as a thin bar.

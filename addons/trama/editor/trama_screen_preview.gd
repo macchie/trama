@@ -7,12 +7,14 @@ extends VBoxContainer
 ## out with the player's proportions and scaled down.
 ##
 ## Scenes are paged line by line (‹ ›): atmosphere commands (@mood, @tweak),
-## @set and @chapter cards are applied as the player would apply them. The
+## @set and @chapter cards are applied as the player would apply them, and
+## line conditions ([if …]) are worked out on that route (lines hidden on it
+## are still shown, dimmed, so every line can be read). The
 ## background animates while the mouse is over the node or the node is
 ## selected, and stays still otherwise (cheap with many nodes on screen).
 
-## The screen the layout is copied from (the player's 16:9 layout, slightly
-## zoomed so the text stays readable at the node's size).
+## The screen drawn (the player's 16:9 layout from TramaLayout, at a size
+## where the text stays readable once scaled to the node).
 const REF := Vector2(960.0, 540.0)
 const WIDTH := 400.0
 const TEXT_SIZE := 24.0
@@ -24,9 +26,32 @@ static var _speaker_re := RegEx.create_from_string("^([^:\\[\\]{}]{1,40}):\\s+(.
 static var _page_of := {}
 static var _theme: Theme
 
+
+## Stands in for a runner so seen()/visits() work in the previews.
+class Probe extends RefCounted:
+	var visited := {}
+	var cur: TramaStory
+
+
+## Makes seen()/visits() read `st`'s visits until _pop_visits(). Keep the
+## returned value until then (it holds the probe alive).
+static func _push_visits(story: TramaStory, st: Dictionary) -> Array:
+	var probe := Probe.new()
+	probe.visited = st.get("visited", {})
+	probe.cur = story
+	var before := TramaScript.context
+	TramaScript.context = TramaScript.Functions.new(probe)
+	return [before, probe]
+
+
+static func _pop_visits(saved: Array) -> void:
+	TramaScript.context = saved[0]
+
 var ed  # trama_editor.gd
 var d: Dictionary
 var k := WIDTH / REF.x
+## The player's layout at REF (TramaLayout), in REF pixels: scaled by k.
+var L := TramaLayout.compute(REF.x, REF.y)
 var view: Control
 var bg: TramaBackground
 var _ui: Control
@@ -36,6 +61,8 @@ var _page_label: Label
 var _stats: Label
 var _pages: Array = []
 var _live := false
+## Out of date, refreshed once it's on screen (big stories stay fast).
+var dirty := false
 
 
 func _init(editor = null, data: Dictionary = {}) -> void:
@@ -82,8 +109,27 @@ func _ready() -> void:
 	refresh()
 
 
+## True when some of the picture is inside the graph's visible area.
+func on_screen() -> bool:
+	if not is_visible_in_tree():
+		return false
+	var gn := get_parent()
+	var area := gn.get_parent() as Control if gn else null
+	var r := view.get_global_rect()
+	return r.intersects(area.get_global_rect()) if area else true
+
+
+## Refreshes now if visible, otherwise when it scrolls into view.
+func refresh_when_visible() -> void:
+	if on_screen():
+		refresh()
+	else:
+		dirty = true
+
+
 ## Rebuilds the pages from the node and the atmosphere it is reached with.
 func refresh() -> void:
+	dirty = false
 	if ed == null or not is_instance_valid(ed) or d.is_empty():
 		return
 	var map: Dictionary = ed.screen_map()
@@ -97,6 +143,8 @@ func refresh() -> void:
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree():
 		return
+	if dirty and on_screen():
+		refresh()
 	var gn := get_parent() as GraphNode
 	var live := view.get_global_rect().has_point(view.get_global_mouse_position()) or (gn != null and gn.selected)
 	if live != _live:
@@ -111,36 +159,55 @@ static func initial_state(story: TramaStory) -> Dictionary:
 	var vars := {}
 	for v in story.variables:
 		vars[v["name"]] = v.get("default")
-	return {"mood": "calm", "ov": {}, "vars": vars, "last": ""}
+	return {"mood": "calm", "ov": {}, "vars": vars, "last": "", "visited": {}, "stage": {}}
 
 
 ## For every node reachable from the start, the state it is first reached
-## with (breadth first, like a first play-through): mood, overrides,
-## variables and the last line shown (a choice without a prompt keeps it on
-## screen). "_endings" lists the endings in reading order.
+## with, like a first play-through: breadth first, following only options
+## and branch sides whose condition holds, and playing a node again (up to
+## REVISITS times) when it is reached with a new state, so hubs open up.
+## Nodes no route opens get the state of the node before them. The state is
+## the mood, overrides, variables, visits and the last line shown (a choice
+## without a prompt keeps it on screen). "_endings" lists the endings.
 static func resolve(story: TramaStory) -> Dictionary:
 	var out := {}
 	var start := story.get_start_id()
 	if start == "":
 		return out
 	out[start] = initial_state(story)
-	var queue := [start]
+	var queue := [[start, out[start]]]
+	var processed := {}
+	var blocked := []  # [target, state]: edges whose condition never held
 	var endings := []
-	while not queue.is_empty():
-		var id: String = queue.pop_front()
-		var nd: Dictionary = story.nodes[id]
-		if nd["type"] == "end":
-			endings.append(id)
-		var leave := exit_state(nd, out[id])
-		var targets := []
-		for p in TramaStory.out_count(nd):
-			targets.append(TramaStory.get_out(nd, p))
-		if nd["type"] in ["jump", "call"] and str(nd.get("story", "")) == "":
-			targets.append(str(nd.get("target", "")))
-		for t in targets:
-			if t != "" and story.nodes.has(t) and not out.has(t):
-				out[t] = leave
-				queue.append(t)
+	while true:
+		while not queue.is_empty():
+			var item: Array = queue.pop_front()
+			var id: String = item[0]
+			if int(processed.get(id, 0)) >= REVISITS:
+				continue
+			processed[id] = int(processed.get(id, 0)) + 1
+			var nd: Dictionary = story.nodes[id]
+			if nd["type"] == "end" and not endings.has(id):
+				endings.append(id)
+			var leave := exit_state(nd, item[1], story)
+			var edges := _edges(nd, item[1], leave, story)
+			for t in edges[0]:
+				if not out.has(t):
+					out[t] = leave
+				# reaching a node again with a new state can open its options
+				queue.append([t, leave])
+			for t in edges[1]:
+				blocked.append([t, leave])
+		# what no route opened gets the state of the node before it
+		var opened := false
+		for b in blocked:
+			if not out.has(b[0]):
+				out[b[0]] = b[1]
+				queue.append(b)
+				opened = true
+		blocked = []
+		if not opened:
+			break
 	for id in story.nodes:
 		if story.nodes[id]["type"] == "end" and not endings.has(id):
 			endings.append(id)
@@ -148,21 +215,100 @@ static func resolve(story: TramaStory) -> Dictionary:
 	return out
 
 
+## How many times resolve() plays the same node (hubs open up on later visits).
+const REVISITS := 3
+
+
+## [open targets, blocked targets] after a node: options whose condition is
+## false and the branch side not taken are blocked.
+static func _edges(nd: Dictionary, entry: Dictionary, leave: Dictionary, story: TramaStory) -> Array:
+	var open := []
+	var shut := []
+	match nd["type"]:
+		"choice":
+			var st := enter(nd, entry, story)
+			var saved := _push_visits(story, st)
+			for o in nd.get("options", []):
+				var t := str(o.get("next", ""))
+				if t == "" or not story.nodes.has(t):
+					continue
+				if TramaScript.check(str(o.get("cond", "")), st["vars"]):
+					open.append(t)
+				else:
+					shut.append(t)
+			_pop_visits(saved)
+		"branch":
+			var st := enter(nd, entry, story)
+			var saved := _push_visits(story, st)
+			var yes := TramaScript.check(str(nd.get("cond", "")), st["vars"])
+			_pop_visits(saved)
+			for side in [["next_true", yes], ["next_false", not yes]]:
+				var t := str(nd.get(side[0], ""))
+				if t != "" and story.nodes.has(t):
+					(open if side[1] else shut).append(t)
+		_:
+			var targets := []
+			for p in TramaStory.out_count(nd):
+				targets.append(TramaStory.get_out(nd, p))
+			if nd["type"] in ["jump", "call"] and str(nd.get("story", "")) == "":
+				targets.append(str(nd.get("target", "")))
+			for t in targets:
+				if t != "" and story.nodes.has(t):
+					open.append(t)
+	return [open, shut]
+
+
 ## The state after the player leaves a node.
-static func exit_state(nd: Dictionary, entry: Dictionary) -> Dictionary:
-	var st := {"mood": entry["mood"], "ov": entry["ov"].duplicate(), "vars": entry["vars"].duplicate(true), "last": entry.get("last", "")}
+static func exit_state(nd: Dictionary, entry: Dictionary, story: TramaStory = null) -> Dictionary:
+	var st := enter(nd, entry, story)
+	var saved := _push_visits(story, st)
 	match nd["type"]:
 		"scene":
 			node_atmosphere(nd, st)
 			for l in nd.get("lines", []):
 				var tx := str(l["text"]).strip_edges()
+				var c := TramaScript.split_cond(tx)
+				if c[0] != "" and not line_passes(c, st):
+					continue
+				tx = str(c[2]).strip_edges()
 				if tx.begins_with("@"):
-					command(tx, st)
+					command(tx, st, story)
 				elif TramaStory.is_text_line(tx):
 					st["last"] = tx
 		"set":
 			TramaScript.run(str(nd.get("code", "")), st["vars"])
+	_pop_visits(saved)
 	return st
+
+
+## The state a node is played with: the entry state, with the node counted
+## as visited (as the runner does before playing it).
+static func enter(nd: Dictionary, entry: Dictionary, story: TramaStory) -> Dictionary:
+	var st := {"mood": entry["mood"], "ov": entry["ov"].duplicate(), "vars": entry["vars"].duplicate(true),
+		"last": entry.get("last", ""), "visited": entry.get("visited", {}).duplicate(), "chain": false,
+		"stage": entry.get("stage", {}).duplicate(true)}
+	if story:
+		var k := story.path + ":" + str(nd.get("id", ""))
+		st["visited"][k] = int(st["visited"].get(k, 0)) + 1
+	return st
+
+
+## [if] / [elif] / [else], as TramaRunner._line_passes (chain kept in st).
+static func line_passes(c: Array, st: Dictionary) -> bool:
+	match c[0]:
+		"if":
+			st["chain"] = TramaScript.check(c[1], st["vars"])
+			return st["chain"]
+		"elif":
+			if st["chain"]:
+				return false
+			st["chain"] = TramaScript.check(c[1], st["vars"])
+			return st["chain"]
+		"else":
+			var show: bool = not st["chain"]
+			st["chain"] = true
+			return show
+	return true
 
 
 ## A scene's or ending's own atmosphere, as TramaRunner._node_atmosphere.
@@ -177,7 +323,7 @@ static func node_atmosphere(nd: Dictionary, st: Dictionary) -> void:
 
 
 ## The commands that change what is seen. Returns the @chapter title, if any.
-static func command(line: String, st: Dictionary) -> String:
+static func command(line: String, st: Dictionary, story: TramaStory = null) -> String:
 	var parts := line.substr(1).strip_edges().split(" ", false, 1)
 	if parts.is_empty():
 		return ""
@@ -193,6 +339,23 @@ static func command(line: String, st: Dictionary) -> String:
 				st["ov"][a[0]] = TramaMoods.to_json_value(TramaMoods.coerce(a[0], a[1]))
 		"set":
 			TramaScript.run(arg, st["vars"])
+		"bg":
+			if not a.is_empty():
+				st["ov"]["bg.image"] = "" if a[0] in ["none", "off", "stop"] else a[0]
+		"show", "hide":
+			if story:
+				var res := story.parse_stage(parts[0], arg)
+				if res.has("error"):
+					pass
+				elif res.get("all", false):
+					st["stage"] = {}
+				elif parts[0] == "hide":
+					st["stage"].erase(res["id"])
+				else:
+					var at: String = res["at"]
+					if at == "":
+						at = st["stage"].get(res["id"], {}).get("at", "center")
+					st["stage"][res["id"]] = {"expr": res["expr"], "at": at}
 		"chapter":
 			return arg if arg != "" else " "
 	return ""
@@ -201,8 +364,14 @@ static func command(line: String, st: Dictionary) -> String:
 # --- pages -----------------------------------------------------------------------------
 
 func _build_pages(entry: Dictionary, map: Dictionary) -> void:
+	var st := enter(d, entry, ed.story)
+	var saved := _push_visits(ed.story, st)
+	_fill_pages(st, map)
+	_pop_visits(saved)
+
+
+func _fill_pages(st: Dictionary, map: Dictionary) -> void:
 	_pages = []
-	var st := {"mood": entry["mood"], "ov": entry["ov"].duplicate(), "vars": entry["vars"].duplicate(true), "last": entry.get("last", "")}
 	var stats := ""
 	match d["type"]:
 		"start":
@@ -217,9 +386,16 @@ func _build_pages(entry: Dictionary, map: Dictionary) -> void:
 			var cues := 0
 			for l in d.get("lines", []):
 				var tx := str(l["text"]).strip_edges()
+				var c := TramaScript.split_cond(tx)
+				var shown := true
+				if c[0] != "":
+					shown = line_passes(c, st)
+					tx = str(c[2]).strip_edges()
 				if tx.begins_with("@"):
 					cues += 1
-					var chapter := command(tx, st)
+					if not shown:
+						continue
+					var chapter := command(tx, st, ed.story)
 					if chapter != "":
 						var pg := _page("chapter", st)
 						pg["text"] = chapter.strip_edges()
@@ -229,7 +405,11 @@ func _build_pages(entry: Dictionary, map: Dictionary) -> void:
 					continue
 				lines += 1
 				words += tx.split(" ", false).size()
-				_pages.append(_line_page(tx, st))
+				var pg := _line_page(tx, st)
+				if c[0] != "":
+					pg["cond"] = "else" if c[0] == "else" else "%s %s" % [c[0], c[1]]
+					pg["hidden"] = not shown
+				_pages.append(pg)
 			if lines == 0:
 				_pages.append(_page("empty", st))
 			stats = "%d line%s · %d words" % [lines, "" if lines == 1 else "s", words]
@@ -257,7 +437,8 @@ func _build_pages(entry: Dictionary, map: Dictionary) -> void:
 
 
 func _page(kind: String, st: Dictionary) -> Dictionary:
-	return {"kind": kind, "mood": st["mood"], "ov": st["ov"].duplicate(), "vars": st["vars"].duplicate(true)}
+	return {"kind": kind, "mood": st["mood"], "ov": st["ov"].duplicate(), "vars": st["vars"].duplicate(true),
+		"visited": st.get("visited", {}).duplicate(), "stage": st.get("stage", {}).duplicate(true)}
 
 
 ## A dialogue or narration line, split like TramaRunner._emit_line.
@@ -297,12 +478,29 @@ func _show_page() -> void:
 	for c in _ui.get_children():
 		_ui.remove_child(c)
 		c.queue_free()
+	var saved := _push_visits(ed.story, pg)
+	_draw_page(pg, p)
+	_pop_visits(saved)
+	var multi := n > 1
+	_prev.visible = multi
+	_next.visible = multi
+	_page_label.visible = multi
+	_prev.disabled = p == 0
+	_next.disabled = p == n - 1
+	_page_label.text = "%d / %d" % [p + 1, n]
+
+
+func _draw_page(pg: Dictionary, p: int) -> void:
+	if pg["kind"] in ["line", "empty", "choice"]:
+		_portraits(pg)
 	match pg["kind"]:
 		"line":
 			if p == 0 or (p == 1 and _pages[0]["kind"] == "chapter"):
 				_scene_title()
-			_text_box(pg)
+			var box := _text_box(pg)
 			_quick_menu()
+			if pg.has("cond"):
+				_cond_tag(box, pg)
 		"empty":
 			_scene_title()
 			var box := _text_box({})
@@ -310,7 +508,7 @@ func _show_page() -> void:
 			body.text = "[i][color=#9a9a9a]empty scene: select the node and write[/color][/i]"
 			_quick_menu()
 		"chapter":
-			var l := _label(pg["text"], 52, HORIZONTAL_ALIGNMENT_CENTER)
+			var l := _label(pg["text"], L["chapter_font"], HORIZONTAL_ALIGNMENT_CENTER)
 			l.set_anchors_preset(PRESET_FULL_RECT)
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -321,13 +519,6 @@ func _show_page() -> void:
 			_end_screen(pg)
 		"title":
 			_title_screen()
-	var multi := n > 1
-	_prev.visible = multi
-	_next.visible = multi
-	_page_label.visible = multi
-	_prev.disabled = p == 0
-	_next.disabled = p == n - 1
-	_page_label.text = "%d / %d" % [p + 1, n]
 
 
 # --- the player's screens, scaled ----------------------------------------------------------
@@ -336,8 +527,8 @@ func _scene_title() -> void:
 	var t := str(d.get("title", ""))
 	if t == "":
 		return
-	var l := _label(t, 20)
-	l.position = Vector2(48, 36) * k
+	var l := _label(t, L["scene_label_font"])
+	l.position = L["scene_label_pos"] * k
 	_ui.add_child(l)
 
 
@@ -349,16 +540,17 @@ func _text_box(pg: Dictionary, italic_text := "") -> PanelContainer:
 	box.anchor_right = 1.0
 	box.anchor_top = 1.0
 	box.anchor_bottom = 1.0
-	box.offset_left = 64 * k
-	box.offset_right = -64 * k
-	box.offset_top = -214 * k
-	box.offset_bottom = -44 * k
+	box.offset_left = L["box_left"] * k
+	box.offset_right = -L["box_right"] * k
+	box.offset_top = -L["box_top"] * k
+	box.offset_bottom = -L["box_bottom"] * k
+	box.grow_vertical = GROW_DIRECTION_BEGIN  # long text grows it upwards, as in the player
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = BOX_COLOR
 	sb.set_corner_radius_all(int(14 * k))
-	sb.set_content_margin_all(24 * k)
-	sb.content_margin_left = 32 * k
-	sb.content_margin_right = 32 * k
+	sb.set_content_margin_all(L["box_pad"] * k)
+	sb.content_margin_left = L["box_pad_x"] * k
+	sb.content_margin_right = L["box_pad_x"] * k
 	box.add_theme_stylebox_override("panel", sb)
 	_ui.add_child(box)
 	var bv := VBoxContainer.new()
@@ -376,7 +568,7 @@ func _text_box(pg: Dictionary, italic_text := "") -> PanelContainer:
 	body.name = "Body"
 	body.bbcode_enabled = true
 	body.scroll_active = false
-	body.clip_contents = true
+	body.fit_content = true
 	body.mouse_filter = MOUSE_FILTER_IGNORE
 	body.size_flags_vertical = SIZE_EXPAND_FILL
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -392,6 +584,47 @@ func _text_box(pg: Dictionary, italic_text := "") -> PanelContainer:
 	return box
 
 
+## The portraits on stage, placed like TramaPlayer._place_portrait; the one
+## speaking stays bright.
+func _portraits(pg: Dictionary) -> void:
+	var stage: Dictionary = pg.get("stage", {})
+	var speaking: String = ed.story.character_id(str(pg.get("speaker", "")))
+	for id in stage:
+		var ch: Dictionary = ed.story.get_character(id)
+		var tex := TramaMoods.load_image(str(ch.get("portraits", {}).get(stage[id].get("expr", "default"), "")))
+		if tex == null:
+			continue
+		var ph := REF.y * TramaPlayer.PORTRAIT_H
+		var pw := minf(ph * float(tex.get_width()) / maxf(1.0, tex.get_height()), REF.x * 0.45)
+		var x := REF.x * float(TramaPlayer.STAGE_X.get(stage[id].get("at", "center"), 0.5)) - pw * 0.5
+		var t := TextureRect.new()
+		t.texture = tex
+		t.mouse_filter = MOUSE_FILTER_IGNORE
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.position = Vector2(x, REF.y - ph) * k
+		t.size = Vector2(pw, ph) * k
+		if speaking != "" and speaking != id:
+			t.self_modulate = TramaPlayer.DIM
+		_ui.add_child(t)
+
+
+## A line with a condition: its tag over the box; dimmed when the condition
+## is false on the route the preview follows.
+func _cond_tag(box: Control, pg: Dictionary) -> void:
+	var tag := _label("[%s]%s" % [pg["cond"], "  ·  hidden on this route" if pg.get("hidden", false) else ""], 15)
+	tag.add_theme_color_override("font_color", Color(0.95, 0.6, 0.95))
+	tag.anchor_left = 0.0
+	tag.anchor_top = 1.0
+	tag.anchor_bottom = 1.0
+	tag.offset_left = L["box_left"] * k
+	tag.offset_top = -(L["box_top"] + 22) * k
+	tag.offset_bottom = -(L["box_top"] + 2) * k
+	_ui.add_child(tag)
+	if pg.get("hidden", false):
+		box.modulate.a = 0.4
+
+
 func _quick_menu() -> void:
 	var q := HBoxContainer.new()
 	q.mouse_filter = MOUSE_FILTER_IGNORE
@@ -399,15 +632,15 @@ func _quick_menu() -> void:
 	q.anchor_right = 1.0
 	q.anchor_top = 1.0
 	q.anchor_bottom = 1.0
-	q.offset_left = -470 * k
-	q.offset_right = -64 * k
-	q.offset_top = -40 * k
-	q.offset_bottom = -8 * k
+	q.offset_left = -(L["quick_right"] + L["quick_width"]) * k
+	q.offset_right = -L["quick_right"] * k
+	q.offset_top = -(L["quick_bottom"] + L["quick_h"]) * k
+	q.offset_bottom = -L["quick_bottom"] * k
 	q.alignment = BoxContainer.ALIGNMENT_END
 	q.add_theme_constant_override("separation", int(22 * k))
 	_ui.add_child(q)
 	for t in ["Back", "History", "Auto", "Skip", "Save", "Menu"]:
-		var l := _label(_t(t), 15)
+		var l := _label(_t(t), L["quick_font"])
 		l.modulate.a = 0.75
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		q.add_child(l)
@@ -429,31 +662,33 @@ func _choice_screen(pg: Dictionary) -> void:
 	cv.anchor_right = 0.5
 	cv.anchor_top = 0.0
 	cv.anchor_bottom = 1.0
-	cv.offset_left = -260 * k
-	cv.offset_right = 260 * k
-	cv.offset_top = 12 * k
-	cv.offset_bottom = -226 * k
+	var lc := TramaLayout.compute(REF.x, REF.y, Vector4.ZERO, d.get("options", []).size())
+	cv.offset_left = -lc["choice_w"] * 0.5 * k
+	cv.offset_right = lc["choice_w"] * 0.5 * k
+	cv.offset_top = lc["choices_top"] * k
+	cv.offset_bottom = -lc["choices_bottom"] * k
 	cv.alignment = BoxContainer.ALIGNMENT_CENTER
 	cv.clip_contents = true  # the player scrolls long lists; here they are cut
-	cv.add_theme_constant_override("separation", int(12 * k))
+	cv.add_theme_constant_override("separation", int(lc["choice_gap"] * k))
 	_ui.add_child(cv)
 	var opts: Array = d.get("options", [])
 	for i in opts.size():
 		var o: Dictionary = opts[i]
 		var cond := str(o.get("cond", "")).strip_edges()
 		var text := TramaScript.interpolate(str(o.get("text", "")), pg["vars"])
-		var b := _button(text, Vector2(520, 42 if opts.size() > 4 else 52), i == 0)
-		if cond != "":
+		var b := _button(text, Vector2(lc["choice_w"], lc["choice_h"]), i == 0)
+		if cond != "" or o.get("once", false):
 			# hidden in the game while the condition is false
-			b.modulate.a = 0.5 if not TramaScript.check(cond, pg["vars"]) else 0.85
-			var tag := _label("if " + cond, 13, HORIZONTAL_ALIGNMENT_RIGHT)
+			if cond != "":
+				b.modulate.a = 0.5 if not TramaScript.check(cond, pg["vars"]) else 0.85
+			var tag := _label(("1×  " if o.get("once", false) else "") + ("if " + cond if cond != "" else ""), 13, HORIZONTAL_ALIGNMENT_RIGHT)
 			tag.add_theme_color_override("font_color", Color(0.78, 0.65, 1.0))
 			tag.size_flags_vertical = SIZE_SHRINK_END
 			b.add_child(tag)
 		cv.add_child(b)
 	if float(d.get("timeout", 0.0)) > 0.0:
 		var bar := Panel.new()
-		bar.custom_minimum_size = Vector2(520, 6) * k
+		bar.custom_minimum_size = Vector2(lc["choice_w"], 6) * k
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = Color(1, 1, 1, 0.7)
 		sb.set_corner_radius_all(int(3 * k))
@@ -473,23 +708,24 @@ func _end_screen(pg: Dictionary) -> void:
 	kicker.modulate.a = 0.7
 	ev.add_child(kicker)
 	var title := str(d.get("title", ""))
-	var tl := _label(_t(title) if title == "The End" else title, 56, HORIZONTAL_ALIGNMENT_CENTER)
+	var tl := _label(_t(title) if title == "The End" else title, L["end_title_font"], HORIZONTAL_ALIGNMENT_CENTER)
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tl.custom_minimum_size.x = L["end_title_w"] * k
 	ev.add_child(tl)
 	var text := TramaScript.interpolate(str(d.get("text", "")), pg["vars"])
 	if text.length() > EPILOGUE_CHARS:
 		text = text.left(EPILOGUE_CHARS).strip_edges() + "…"
-	var et := _label(text, 22, HORIZONTAL_ALIGNMENT_CENTER)
+	var et := _label(text, L["end_text_font"], HORIZONTAL_ALIGNMENT_CENTER)
 	et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	et.custom_minimum_size.x = 720 * k
+	et.custom_minimum_size.x = L["end_text_w"] * k
 	ev.add_child(et)
 	var sp := Control.new()
 	sp.custom_minimum_size.y = 24 * k
 	ev.add_child(sp)
 	var credits: bool = ed.story.credits.strip_edges() != "" and bool(d.get("credits", true))
 	if credits:
-		ev.add_child(_center(_button(_t("Credits"), Vector2(300, 50), true)))
-	ev.add_child(_center(_button(_t("Back to title"), Vector2(300, 50), not credits)))
+		ev.add_child(_center(_button(_t("Credits"), Vector2(L["button_w"], L["button_h"]), true)))
+	ev.add_child(_center(_button(_t("Back to title"), Vector2(L["button_w"], L["button_h"]), not credits)))
 
 
 func _title_screen() -> void:
@@ -501,9 +737,9 @@ func _title_screen() -> void:
 	tv.add_theme_constant_override("separation", int(14 * k))
 	cc.add_child(tv)
 	var title := str(d.get("title", ""))
-	var tl := _label(title if title != "" else ed.story.get_title(), 64, HORIZONTAL_ALIGNMENT_CENTER)
+	var tl := _label(title if title != "" else ed.story.get_title(), L["title_font"], HORIZONTAL_ALIGNMENT_CENTER)
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tl.custom_minimum_size.x = 600 * k
+	tl.custom_minimum_size.x = L["title_w"] * k
 	tv.add_child(tl)
 	var total: int = ed.screen_map().get("_endings", []).size()
 	if total > 0:
@@ -517,7 +753,7 @@ func _title_screen() -> void:
 	if ed.story.credits.strip_edges() != "":
 		items.append("Credits")
 	for i in items.size():
-		tv.add_child(_center(_button(_t(items[i]), Vector2(300, 50), i == 0)))
+		tv.add_child(_center(_button(_t(items[i]), Vector2(L["button_w"], L["button_h"]), i == 0)))
 
 
 # --- small helpers ---------------------------------------------------------------------------

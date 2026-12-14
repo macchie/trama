@@ -15,12 +15,22 @@ extends RefCounted
 ##   states, truncated, min_words, max_words
 
 var max_states := 4000
+## Visits above this count look the same to the explorer.
+const MEMORY_CAP := 3
 
 var _shared_stories := {}
+var _refs := {}  # file -> node ids named by seen()/visits() in it
 
 
 func explore(story: TramaStory, overrides: Dictionary = {}, from_id := "") -> Dictionary:
 	_shared_stories = {story.path: story}
+	_refs = {}
+	for p in _all_files(story):
+		var fs := _load_story(p)
+		if fs:
+			var refs := fs.memory_refs()
+			if not refs.is_empty():
+				_refs[p] = refs
 	var report := {"endings": {}, "unreachable": [], "never_shown": [], "unvisited": [],
 		"softlocks": [], "failures": [], "states": 0, "truncated": false}
 	var visited_nodes := {}
@@ -162,7 +172,7 @@ func _register(res: Dictionary, path: Array, words: int, states: Dictionary, que
 			return key
 		"choice":
 			var s: Dictionary = res["state"]
-			var key := "%s|%s|%s|%s" % [s["story"], s["current"], _canon(s["vars"]), JSON.stringify(s["stack"])]
+			var key := "%s|%s|%s|%s|%s" % [s["story"], s["current"], _canon(s["vars"]), JSON.stringify(s["stack"]), _memory(s)]
 			if not states.has(key):
 				states[key] = {"kind": "choice", "state": s, "options": res["options"], "next": [], "path": path,
 					"words": words, "file": res["file"], "node": res["node"]}
@@ -181,6 +191,21 @@ func _note_options(res: Dictionary, shown: Dictionary, nodes: Dictionary) -> voi
 func _absorb(r: TramaRunner, visited: Dictionary) -> void:
 	for k in r.visited:
 		visited[k] = true
+
+
+## What else changes what the player can see: once-options already picked,
+## and the visits that seen()/visits() read (capped, so loops still end).
+func _memory(s: Dictionary) -> String:
+	var parts := PackedStringArray()
+	var used: Array = s.get("chosen", {}).keys()
+	used.sort()
+	parts.append(",".join(PackedStringArray(used)))
+	var visited: Dictionary = s.get("visited", {})
+	for p in _refs:
+		for id in _refs[p]:
+			var k: String = id if id.begins_with("res://") else p + ":" + id
+			parts.append("%s=%d" % [k, mini(int(visited.get(k, 0)), MEMORY_CAP)])
+	return ";".join(parts)
 
 
 static func _canon(vars: Dictionary) -> String:

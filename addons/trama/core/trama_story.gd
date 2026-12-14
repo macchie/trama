@@ -468,18 +468,42 @@ func validate(resolve: Callable = Callable()) -> Array:
 					if str(o.get("text", "")).strip_edges() == "":
 						add.call(id, "Option %d has no text." % (i + 1))
 					_check_expr(add, id, o.get("cond", ""), names, "Option %d condition" % (i + 1))
+					_check_refs(add, id, o.get("cond", ""))
 					_check_interp(add, id, o.get("text", ""), names)
+				_check_interp(add, id, d.get("prompt", ""), names)
 			"branch":
 				if str(d["cond"]).strip_edges() == "":
 					add.call(id, "Empty condition.")
 				else:
 					_check_expr(add, id, d["cond"], names, "Condition")
+					_check_refs(add, id, d["cond"])
 			"set":
 				_check_code(add, id, d.get("code", ""), names)
+			"end":
+				_check_interp(add, id, d.get("title", ""), names)
+				_check_interp(add, id, d.get("text", ""), names)
 			"scene":
+				var in_chain := false
 				for l in d["lines"]:
 					var tx: String = l["text"].strip_edges()
-					if tx.begins_with("@set "):
+					if tx.begins_with("["):
+						var c := TramaScript.split_cond(tx)
+						match c[0]:
+							"if":
+								in_chain = true
+							"elif", "else":
+								if not in_chain:
+									add.call(id, "[%s] without an [if] before it in this scene: %s" % [c[0], tx])
+						if c[0] in ["if", "elif"]:
+							_check_expr(add, id, c[1], names, "Line condition")
+							_check_refs(add, id, c[1])
+						tx = str(c[2]).strip_edges()
+					if tx.begins_with("@show") or tx.begins_with("@hide"):
+						var parts := tx.substr(1).split(" ", false, 1)
+						var res := parse_stage(parts[0], parts[1] if parts.size() > 1 else "")
+						if res.has("error"):
+							add.call(id, res["error"])
+					elif tx.begins_with("@set "):
 						_check_code(add, id, tx.substr(5), names)
 					elif tx.begins_with("@"):
 						var err := check_command(tx.substr(1))
@@ -487,6 +511,9 @@ func validate(resolve: Callable = Callable()) -> Array:
 							add.call(id, "%s  (%s)" % [err, tx])
 					elif is_text_line(tx):
 						_check_interp(add, id, tx, names)
+						var sp := speaker_warning(tx)
+						if sp != "":
+							add.call(id, sp)
 			"jump", "call":
 				var target_story := self
 				if str(d.get("story", "")) != "":
@@ -513,6 +540,11 @@ func validate(resolve: Callable = Callable()) -> Array:
 	for id in nodes:
 		if not seen.has(id):
 			add.call(id, "Can never be reached from the start.")
+	for ch in characters:
+		var portraits: Dictionary = ch.get("portraits", {})
+		for expr in portraits:
+			if not TramaMoods.image_exists(str(portraits[expr])):
+				add.call("", "Portrait '%s' of %s: image '%s' not found." % [expr, ch.get("id", ""), portraits[expr]])
 	var has_exit := not get_endings().is_empty()
 	for d in nodes.values():
 		if d["type"] in ["jump", "return"]:
@@ -522,8 +554,8 @@ func validate(resolve: Callable = Callable()) -> Array:
 	return problems
 
 
-const COMMANDS := ["mood", "set", "tweak", "music", "track", "ambience", "ambience2", "fx", "sfx",
-	"wait", "shake", "flash", "fade", "chapter", "clear"]
+const COMMANDS := ["mood", "set", "tweak", "music", "track", "ambience", "ambience2", "fx", "bg", "sfx",
+	"show", "hide", "wait", "shake", "flash", "fade", "chapter", "clear"]
 
 ## Checks one "@command args" line (without the @). "" = fine.
 static func check_command(c: String) -> String:
@@ -537,7 +569,7 @@ static func check_command(c: String) -> String:
 	if arg.find("{") != -1:
 		return ""  # depends on variables: checked when it runs
 	match cmd:
-		"mood", "tweak", "music", "track", "ambience", "ambience2", "fx":
+		"mood", "tweak", "music", "track", "ambience", "ambience2", "fx", "bg":
 			var probe := TramaRunner.new()
 			return probe.apply_atmosphere_command(cmd, arg)
 		"sfx":
@@ -562,6 +594,110 @@ static func _check_expr(add: Callable, id: String, expr: String, names: Array, w
 	var err := TramaScript.check_syntax(expr, names)
 	if err != "":
 		add.call(id, "%s: %s" % [what, err])
+
+
+# --- portraits (@show / @hide) ---------------------------------------------------
+
+## Where a portrait can stand.
+const STAGE_SPOTS := ["left", "center", "right"]
+
+
+## The id of a declared character, by id or display name ("" if none).
+func character_id(who: String) -> String:
+	for ch in characters:
+		if ch.get("id", "") == who or ch.get("name", "") == who:
+			return ch.get("id", "")
+	return ""
+
+
+func get_character(id: String) -> Dictionary:
+	for ch in characters:
+		if ch.get("id", "") == id:
+			return ch
+	return {}
+
+
+## Reads "@show who [expression] [left|center|right]" / "@hide [who|all]".
+## Returns {error} or {id, expr, at} (show) / {id} or {all: true} (hide).
+## `at` is "" when not given (the portrait keeps its place, or the centre).
+func parse_stage(cmd: String, arg: String) -> Dictionary:
+	var a := arg.strip_edges().split(" ", false)
+	if cmd == "hide":
+		if a.is_empty() or a[0] == "all":
+			return {"all": true}
+		var hid := character_id(a[0])
+		return {"id": hid} if hid != "" else {"error": "@hide: '%s' isn't a declared character." % a[0]}
+	if a.is_empty():
+		return {"error": "Use: @show <character> [expression] [left|center|right]"}
+	var id := character_id(a[0])
+	if id == "":
+		return {"error": "@show: '%s' isn't a declared character." % a[0]}
+	var out := {"id": id, "expr": "default", "at": ""}
+	for w in a.slice(1):
+		if STAGE_SPOTS.has(w):
+			out["at"] = w
+		else:
+			out["expr"] = w
+	var portraits: Dictionary = get_character(id).get("portraits", {})
+	if not portraits.has(out["expr"]):
+		if portraits.is_empty():
+			return {"error": "@show: %s has no portraits (add them in the Characters tab)." % id}
+		return {"error": "@show: %s has no '%s' portrait (has: %s)." % [id, out["expr"], ", ".join(PackedStringArray(portraits.keys()))]}
+	return out
+
+
+## Node ids passed to seen() / visits() must exist (in this file).
+func _check_refs(add: Callable, id: String, expr: String) -> void:
+	for ref in TramaScript.node_refs(expr):
+		if ref.begins_with("res://"):
+			continue
+		if not nodes.has(ref):
+			add.call(id, "seen()/visits() name a node that doesn't exist: '%s'." % ref)
+
+
+static var _speaker_line_re := RegEx.create_from_string("^([^:\\[\\]{}]{1,40}):\\s+(.+)$")
+
+## A narration line the player would read as someone speaking ("Lo
+## cancellai. Scrissi: …" becomes a speaker "Lo cancellai. Scrissi").
+## Returns a warning, or "" when the line is fine.
+func speaker_warning(line: String) -> String:
+	if line.begins_with(">"):
+		return ""
+	var m := _speaker_line_re.search(line)
+	if m == null:
+		return ""
+	var who := m.get_string(1).strip_edges()
+	for ch in characters:
+		if ch.get("id", "") == who or ch.get("name", "") == who:
+			return ""
+	if who.split(" ", false).size() > 3:
+		return ""
+	var punct := false
+	for c in [".", ",", "!", "?", ";", "«", "\"", "…"]:
+		if who.contains(c):
+			punct = true
+	if punct or who.left(1) != who.left(1).to_upper():
+		return "\"%s:\" will be shown as a speaker. Start the line with > if it's narration." % who
+	return ""
+
+
+## Every node id that a seen()/visits() call in this story names.
+func memory_refs() -> Array:
+	var out := {}
+	var add := func(expr: String):
+		for r in TramaScript.node_refs(expr):
+			out[r] = true
+	for d in nodes.values():
+		add.call(str(d.get("cond", "")))
+		for o in d.get("options", []):
+			add.call(str(o.get("cond", "")))
+			add.call(str(o.get("text", "")))
+		add.call(str(d.get("code", "")))
+		add.call(str(d.get("prompt", "")))
+		add.call(str(d.get("text", "")))
+		for l in d.get("lines", []):
+			add.call(str(l["text"]))
+	return out.keys()
 
 
 static func _check_code(add: Callable, id: String, code: String, names: Array) -> void:

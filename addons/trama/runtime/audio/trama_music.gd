@@ -198,7 +198,7 @@ func _ready() -> void:
 	playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	var gen := AudioStreamGenerator.new()
 	gen.mix_rate = RATE
-	gen.buffer_length = 0.35
+	gen.buffer_length = TramaAudio.buffer_seconds()
 	stream = gen
 	if _target.is_empty():
 		set_params(TramaMoods.get_preset("calm")["music"], true)
@@ -245,7 +245,7 @@ func _process(delta: float) -> void:
 	if _pb == null or not playing:
 		return
 	_glide(delta)
-	var n := _pb.get_frames_available()
+	var n := TramaAudio.frames_to_render(_pb.get_frames_available())
 	if n > 0:
 		if _gain < 0.0005 and _target_gain() == 0.0:
 			var silence := PackedVector2Array()

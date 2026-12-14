@@ -3,6 +3,11 @@ class_name TramaBackground
 extends Control
 ## Procedural mood background. apply() glides numeric parameters; when the
 ## style or overlay changes it cross-fades a second layer on top.
+##
+## set_quality(scale, fps): below full quality the shader draws into a
+## smaller off-screen viewport, refreshed at most `fps` times a second, and
+## is scaled up. Measured with software rendering at 1280×720: 75% at 30 fps
+## takes about 60% of the full cost, 50% about 28% (thin rain gets dotted).
 
 const SHADER := preload("res://addons/trama/runtime/mood_background.gdshader")
 const FADE := 1.8
@@ -15,6 +20,18 @@ var _fading_to: Dictionary = {}
 ## Redraw every frame even where the screen only refreshes on change
 ## (the editor), so animated overlays keep moving.
 var force_redraw := false
+## Resolution of the shader (1 = full) and its refresh rate (0 = every frame).
+var render_scale := 1.0
+var max_fps := 0.0
+
+var _vp: SubViewport
+var _view: TextureRect
+var _since_draw := 0.0
+## The picture over the shader (bg.image): two layers for cross-fades.
+var _img: TextureRect
+var _img_old: TextureRect
+var _img_path := ""
+var _img_tween: Tween
 
 
 func _init() -> void:
@@ -23,6 +40,61 @@ func _init() -> void:
 	_a = _layer()
 	_b = _layer()
 	_b.visible = false
+
+
+func _image_layer() -> TextureRect:
+	var t := TextureRect.new()
+	t.set_anchors_preset(PRESET_FULL_RECT)
+	t.mouse_filter = MOUSE_FILTER_IGNORE
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	t.modulate.a = 0.0
+	add_child(t)
+	return t
+
+
+## Shows the bg.image picture (cross-fading from the previous one).
+func _apply_image(bg: Dictionary, secs: float) -> void:
+	var path := str(bg.get("image", ""))
+	var fit := str(bg.get("image_fit", "cover"))
+	var opacity := float(bg.get("image_opacity", 1.0))
+	if _img == null and path == "":
+		return
+	if _img == null:
+		_img_old = _image_layer()
+		_img = _image_layer()
+	var mode := TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	match fit:
+		"contain": mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		"stretch": mode = TextureRect.STRETCH_SCALE
+	_img.stretch_mode = mode
+	# keep the layers above the shader (and the reduced-quality view)
+	move_child(_img_old, -1)
+	move_child(_img, -1)
+	if _img_tween and _img_tween.is_running():
+		_img_tween.kill()
+	if path == _img_path:
+		if secs <= 0.0 or not is_inside_tree():
+			_img.modulate.a = opacity if path != "" else 0.0
+		else:
+			_img_tween = create_tween()
+			_img_tween.tween_property(_img, "modulate:a", opacity if path != "" else 0.0, secs)
+		return
+	# a new picture: the current one becomes the old layer and fades out
+	_img_old.texture = _img.texture
+	_img_old.stretch_mode = _img.stretch_mode
+	_img_old.modulate.a = _img.modulate.a
+	_img.texture = TramaMoods.load_image(path) if path != "" else null
+	_img_path = path
+	_img.modulate.a = 0.0
+	var target := opacity if _img.texture else 0.0
+	if secs <= 0.0 or not is_inside_tree():
+		_img.modulate.a = target
+		_img_old.modulate.a = 0.0
+		return
+	_img_tween = create_tween().set_parallel()
+	_img_tween.tween_property(_img, "modulate:a", target, secs)
+	_img_tween.tween_property(_img_old, "modulate:a", 0.0, secs)
 
 
 func _ready() -> void:
@@ -41,11 +113,58 @@ func _layer() -> ColorRect:
 	return r
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _vp:
+		_since_draw += delta
+		if max_fps <= 0.0 or _since_draw >= 1.0 / max_fps:
+			_since_draw = 0.0
+			_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		return
 	if force_redraw and is_visible_in_tree():
 		_a.queue_redraw()
 		if _b.visible:
 			_b.queue_redraw()
+
+
+## Full quality: set_quality(1, 0). Phones and browsers: set_quality(0.5, 30).
+func set_quality(scale: float, fps := 0.0) -> void:
+	render_scale = clampf(scale, 0.2, 1.0)
+	max_fps = maxf(fps, 0.0)
+	var reduced := render_scale < 0.999 or max_fps > 0.0
+	if reduced and _vp == null:
+		_vp = SubViewport.new()
+		_vp.transparent_bg = false
+		_vp.disable_3d = true
+		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		add_child(_vp)
+		_view = TextureRect.new()
+		_view.set_anchors_preset(PRESET_FULL_RECT)
+		_view.mouse_filter = MOUSE_FILTER_IGNORE
+		_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_view.stretch_mode = TextureRect.STRETCH_SCALE
+		_view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_view.texture = _vp.get_texture()
+		add_child(_view)
+		for r in [_a, _b]:
+			r.reparent(_vp, false)
+	elif not reduced and _vp != null:
+		for r in [_a, _b]:
+			r.reparent(self, false)
+			r.set_anchors_preset(PRESET_FULL_RECT)
+		_view.queue_free()
+		_vp.queue_free()
+		_vp = null
+		_view = null
+	_resize_layers()
+
+
+func _resize_layers() -> void:
+	if _vp:
+		_vp.size = Vector2i(maxi(1, ceili(size.x * render_scale)), maxi(1, ceili(size.y * render_scale)))
+		for r in [_a, _b]:
+			r.position = Vector2.ZERO
+			r.size = Vector2(_vp.size)
+		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 ## duration: seconds for the change (< 0 = default FADE).
@@ -61,6 +180,7 @@ func apply(bg: Dictionary, instant := false, duration := -1.0) -> void:
 			_push(_a.material, _cur, 1.0)
 			_b.visible = false
 	_fading_to = {}
+	_apply_image(bg, 0.0 if instant else secs)
 	var structural: bool = _cur.is_empty() or bg.get("style") != _cur.get("style") or bg.get("overlay") != _cur.get("overlay") or bg.get("overlay2", "none") != _cur.get("overlay2", "none")
 	if instant or _cur.is_empty():
 		_cur = bg.duplicate()
@@ -99,9 +219,13 @@ func _push(m: ShaderMaterial, p: Dictionary, alpha: float) -> void:
 		m.set_shader_parameter(k, float(p.get(k, 0.0)))
 	m.set_shader_parameter("alpha", alpha)
 	m.set_shader_parameter("aspect", size.x / max(size.y, 1.0))
+	if _vp:
+		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _vp:
+		_resize_layers()
 	if what == NOTIFICATION_RESIZED and _a:
 		for r in [_a, _b]:
 			(r.material as ShaderMaterial).set_shader_parameter("aspect", size.x / max(size.y, 1.0))

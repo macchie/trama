@@ -1481,8 +1481,8 @@ func _refresh_screens() -> void:
 	for c in _graph.get_children():
 		if c is GraphNode and not c.is_queued_for_deletion():
 			var p := c.get_node_or_null("Preview")
-			if p and p.has_method("refresh"):
-				p.refresh()
+			if p and p.has_method("refresh_when_visible"):
+				p.refresh_when_visible()
 
 
 func set_screens(on: bool) -> void:
