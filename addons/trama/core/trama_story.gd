@@ -484,6 +484,7 @@ func validate(resolve: Callable = Callable()) -> Array:
 				_check_interp(add, id, d.get("text", ""), names)
 			"scene":
 				var in_chain := false
+				var after_else := false
 				for l in d["lines"]:
 					var tx: String = l["text"].strip_edges()
 					if tx.begins_with("["):
@@ -491,9 +492,13 @@ func validate(resolve: Callable = Callable()) -> Array:
 						match c[0]:
 							"if":
 								in_chain = true
+								after_else = false
 							"elif", "else":
 								if not in_chain:
 									add.call(id, "[%s] without an [if] before it in this scene: %s" % [c[0], tx])
+								elif after_else:
+									add.call(id, "[%s] after an [else] is never shown (the chain is closed): %s. Repeat the condition with [if not …]." % [c[0], tx])
+								after_else = c[0] == "else"
 						if c[0] in ["if", "elif"]:
 							_check_expr(add, id, c[1], names, "Line condition")
 							_check_refs(add, id, c[1])

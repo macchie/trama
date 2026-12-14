@@ -141,6 +141,9 @@ func test_validation() -> void:
 
 === s | scene
 [else] orphan
+[if x == 1] a
+[else] b
+[else] never shown
 [if seen("nowhere")] hi
 [if x > 1 else 2] bad
 {"a" if x else "b"}
@@ -153,6 +156,7 @@ Una signora: legit unnamed speaker
 	var msgs := s.validate().map(func(p): return p["msg"])
 	var all := "\n".join(PackedStringArray(msgs))
 	check(all.contains("[else] without an [if]"), "orphan [else]")
+	check(all.contains("never shown (the chain is closed)"), "[else] after [else]")
 	check(all.contains("'nowhere'"), "seen() of a missing node")
 	check(all.contains("pick("), "ternary refused")
 	check(all.contains("Lo cancellai. Scrissi"), "narration read as a speaker")

@@ -42,11 +42,6 @@
 			"default": false
 		},
 		{
-			"name": "nonno_visto",
-			"type": "bool",
-			"default": false
-		},
-		{
 			"name": "bozza",
 			"type": "bool",
 			"default": false
@@ -58,31 +53,6 @@
 		},
 		{
 			"name": "oropa",
-			"type": "bool",
-			"default": false
-		},
-		{
-			"name": "ratafia",
-			"type": "bool",
-			"default": false
-		},
-		{
-			"name": "visto_fede",
-			"type": "bool",
-			"default": false
-		},
-		{
-			"name": "visto_nonno",
-			"type": "bool",
-			"default": false
-		},
-		{
-			"name": "visto_birra",
-			"type": "bool",
-			"default": false
-		},
-		{
-			"name": "visto_comitato",
 			"type": "bool",
 			"default": false
 		}
@@ -148,8 +118,8 @@
 			"title": "Il ritorno",
 			"color": "#3a4a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"prologo",
@@ -164,8 +134,8 @@
 			"title": "Casa",
 			"color": "#4a3a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"casa",
@@ -181,8 +151,8 @@
 			"title": "Sabato sera",
 			"color": "#3a5a4a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"sabato_hub",
@@ -194,8 +164,8 @@
 			"title": "Il Piazzo",
 			"color": "#5a4a3a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"funicolare",
@@ -211,8 +181,8 @@
 			"title": "Il nonno",
 			"color": "#3a5a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"nonno",
@@ -226,8 +196,8 @@
 			"title": "Il birrificio",
 			"color": "#5a3a4a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"birrificio",
@@ -241,8 +211,8 @@
 			"title": "Il comitato",
 			"color": "#3a4a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"comitato",
@@ -255,8 +225,8 @@
 			"title": "La notte",
 			"color": "#4a3a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"notte",
@@ -271,8 +241,8 @@
 			"title": "Oropa",
 			"color": "#3a5a4a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"oropa_scena",
@@ -284,18 +254,11 @@
 			"title": "Domenica",
 			"color": "#5a4a3a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
-				"domenica",
-				"pubblico_zia",
-				"zia_amica",
-				"zia_nemica",
-				"pubblico_nonno",
-				"nonno_pubblico",
-				"pubblico_fede",
-				"fede_pubblico"
+				"domenica"
 			],
 			"id": "frame_10"
 		},
@@ -303,8 +266,8 @@
 			"title": "Il palco",
 			"color": "#3a5a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"palco",
@@ -339,39 +302,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "iosm6f",
+					"id": "e3lxzg",
 					"text": "@sfx footsteps 0.5"
 				},
 				{
-					"id": "7fwcnm",
+					"id": "ouybhi",
 					"text": "Fuori dalla stazione c'era un solo taxi. Il tassista mi guardò nello specchietto per sei secondi esatti."
 				},
 				{
-					"id": "hcemen",
+					"id": "3h5d3q",
 					"text": "Tassista: Lei è quello della nebbia."
 				},
 				{
-					"id": "lro1l5",
+					"id": "pl1l9p",
 					"text": "Teo: Dipende. Mi vuole lasciare in mezzo alla strada?"
 				},
 				{
-					"id": "tfv9xl",
+					"id": "s9xls7",
 					"text": "Tassista: No, no. Mia figlia l'ha guardato tutto. Ha pianto all'episodio quattro. Poi ha preso la macchina ed è andata a vedere il Piazzo di notte, per controllare se era davvero così triste."
 				},
 				{
-					"id": "26vbmz",
+					"id": "jcdio2",
 					"text": "Teo: E lo era?"
 				},
 				{
-					"id": "m1ufyl",
+					"id": "l2z6f7",
 					"text": "Tassista: Era chiusa la funicolare. Quindi sì."
 				},
 				{
-					"id": "suyd7g",
+					"id": "czx287",
 					"text": "@sfx door 0.4"
 				},
 				{
-					"id": "7n108t",
+					"id": "1l7cut",
 					"text": "Merino: Vedi? Ti amano. Ti amano in un modo che sembra odio, che è il modo in cui si ama da queste parti."
 				}
 			],
@@ -397,39 +360,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "s4gi2z",
+					"id": "4pntyx",
 					"text": "@sfx door 0.4"
 				},
 				{
-					"id": "jb0iqt",
+					"id": "j4x330",
 					"text": "Fede ha un bar sotto i portici. Metà bar, metà libreria, metà rifugio. Sono tre metà, lo so. È un bar biellese, ci stanno."
 				},
 				{
-					"id": "si9ry8",
+					"id": "7mgs8m",
 					"text": "Siamo stati compagni di banco dalla prima elementare alla maturità. Poi io sono partito. Lei no."
 				},
 				{
-					"id": "k8eib7",
+					"id": "5lklrz",
 					"text": "Fede: Guarda chi c'è. Il regista della depressione."
 				},
 				{
-					"id": "0brxmd",
+					"id": "b6mxft",
 					"text": "Teo: Ciao, Fede."
 				},
 				{
-					"id": "f6z8cj",
+					"id": "g503md",
 					"text": "Fede: Nel tuo cartone c'è una ragazza che lavora in un bar e non se ne va mai dal paese. Guarda fuori dalla vetrina, sospira, asciuga i bicchieri."
 				},
 				{
-					"id": "pivfpw",
+					"id": "8wqp6p",
 					"text": "Fede: Io i bicchieri li asciugo, Teo. È il mio lavoro. Il sospiro ce l'hai messo tu."
 				},
 				{
-					"id": "jjn0dz",
+					"id": "nky44e",
 					"text": "Merino: Questo fa male. Questo, se fossi un'ansia seria, lo metterei in cornice."
 				},
 				{
-					"id": "ohavd3",
+					"id": "nzrc4r",
 					"text": "Fede: Mi hai disegnata ferma. Io non sono ferma. Sono rimasta. È diverso."
 				}
 			],
@@ -448,23 +411,23 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "5bluv0",
+					"id": "kdyl3q",
 					"text": "@set birre += 1"
 				},
 				{
-					"id": "1l8mta",
+					"id": "lmuevd",
 					"text": "@sfx glass 0.7"
 				},
 				{
-					"id": "tuh9b6",
+					"id": "t5d5w8",
 					"text": "Brindammo all'Europa. Poi alla nebbia. Poi alla mia pecora, che i tedeschi non vedevano ma alla quale, per educazione, brindarono lo stesso."
 				},
 				{
-					"id": "tx3lyq",
+					"id": "mhrysi",
 					"text": "Merino: Prost. Questa è la cosa più sana che hai fatto in sei mesi. Non dirlo a nessuno."
 				},
 				{
-					"id": "hrli7f",
+					"id": "0o1m7m",
 					"text": "> Birre bevute: {birre}. Lucidità residua: discutibile."
 				}
 			],
@@ -482,13 +445,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "ej3a8a",
+					"id": "1tey7w",
 					"text": "Fermarsi qui. Domani hai un palco.",
 					"cond": "",
 					"next": "sabato_hub"
 				},
 				{
-					"id": "f51ugm",
+					"id": "x1jf5t",
 					"text": "Un'altra. Per la cultura. Per l'amicizia italo-tedesca.",
 					"cond": "",
 					"next": "birra_due"
@@ -507,13 +470,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "fj7rxw",
+					"id": "49x6ww",
 					"text": "Salutare tutti e tornare a casa camminando dritto",
 					"cond": "",
 					"next": "sabato_hub"
 				},
 				{
-					"id": "s2wzc8",
+					"id": "f7248z",
 					"text": "L'ultima. Giuro.",
 					"cond": "",
 					"next": "fine_menabrea"
@@ -540,43 +503,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "7zsgsx",
-					"text": "@set visto_birra = true"
-				},
-				{
-					"id": "kzefxk",
+					"id": "pzj8b8",
 					"text": "@set tempo += 1"
 				},
 				{
-					"id": "34o5fc",
+					"id": "jbv26v",
 					"text": "@set birre += 1"
 				},
 				{
-					"id": "xdkmqr",
+					"id": "m7tl78",
 					"text": "@sfx glass 0.6"
 				},
 				{
-					"id": "v0pdn7",
+					"id": "qz8nye",
 					"text": "Il birrificio più antico d'Italia ancora in attività sta qui, in città, dal 1846. L'ultimo giro di visita guidata della sera era pieno di turisti tedeschi."
 				},
 				{
-					"id": "i1hybu",
+					"id": "mswq8w",
 					"text": "Guida: Le cantine scavate sotto la collina servivano a tenere la birra al fresco quando i frigoriferi non esistevano."
 				},
 				{
-					"id": "7uv90c",
+					"id": "9avnzf",
 					"text": "Guida: E adesso, la degustazione. Lei è... lei è quello della nebbia?"
 				},
 				{
-					"id": "zj3vh0",
+					"id": "868451",
 					"text": "Un signore tedesco si girò e mi abbracciò. Aveva visto la serie doppiata. Mi disse, in un italiano bellissimo e sbagliato, che grazie a me era venuto a vedere «la città più malinconica d'Europa»."
 				},
 				{
-					"id": "tw105a",
+					"id": "a21232",
 					"text": "Merino: Hai creato un turismo della tristezza. Dovrebbero darti una percentuale."
 				},
 				{
-					"id": "5sqfz0",
+					"id": "ewh3r9",
 					"text": "> Birre bevute: {birre}."
 				}
 			],
@@ -602,43 +561,43 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "n34lgo",
+					"id": "z53ue7",
 					"text": "@sfx door 0.6"
 				},
 				{
-					"id": "3i4akz",
+					"id": "bya8wc",
 					"text": "Casa dei miei, al Vernato. L'odore arrivò prima di mia madre: burro, toma, polenta. La polenta concia, quella che un cardiologo legge come un romanzo dell'orrore."
 				},
 				{
-					"id": "ew6uay",
+					"id": "u2tniy",
 					"text": "Mamma: Teo! Sei magro. Mangia."
 				},
 				{
-					"id": "o5urjj",
+					"id": "knnkkv",
 					"text": "Teo: Ciao, mamma."
 				},
 				{
-					"id": "apkuz8",
+					"id": "malmk1",
 					"text": "Mamma: Il tuo cartone non l'ho visto, eh. Me l'ha raccontato la Piera. Mi ha detto che nel cartone la mamma dice solo «mangia»."
 				},
 				{
-					"id": "ona2lo",
+					"id": "357x92",
 					"text": "Teo: Non è vero. Dice anche «hai freddo?»."
 				},
 				{
-					"id": "99k3ii",
+					"id": "tzgk04",
 					"text": "Mamma: Ah, beh. Allora. Mangia."
 				},
 				{
-					"id": "bsgfwl",
+					"id": "oa9hxg",
 					"text": "@sfx phone 0.7"
 				},
 				{
-					"id": "q8n2zo",
+					"id": "l269wv",
 					"text": "Il telefono vibrò sul tavolo. Un vocale della zia Piera. Sette minuti e quarantadue secondi."
 				},
 				{
-					"id": "nz2n2q",
+					"id": "tp06hw",
 					"text": "Merino: Sette minuti. È un podcast. Tua zia ti ha dedicato un podcast."
 				}
 			],
@@ -656,19 +615,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "im0nf1",
+					"id": "94wj58",
 					"text": "Ascoltare il vocale, tutto, fino in fondo",
 					"cond": "",
 					"next": "vocale"
 				},
 				{
-					"id": "tfhor7",
+					"id": "xnptl8",
 					"text": "Rispondere alla zia con un meme",
 					"cond": "",
 					"next": "meme"
 				},
 				{
-					"id": "2306lg",
+					"id": "lsnlyo",
 					"text": "Mangiare. Poi mangiare ancora. Pensarci domani.",
 					"cond": "",
 					"next": "polenta"
@@ -697,51 +656,47 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "ru9yev",
-					"text": "@set visto_comitato = true"
-				},
-				{
-					"id": "btl658",
+					"id": "i2u78n",
 					"text": "@set tempo += 1"
 				},
 				{
-					"id": "ymwyhn",
+					"id": "yuwhd4",
 					"text": "Salone parrocchiale, sedie di plastica, un vassoio di canestrelli. Sul muro, uno striscione fatto a mano: BIELLA È A COLORI."
 				},
 				{
-					"id": "k47co5",
+					"id": "g9g573",
 					"text": "Mi sedetti in ultima fila. Cappuccio, occhiali da sole. Nessuno mi riconobbe, perché a Biella uno con gli occhiali da sole a dicembre è semplicemente uno di Milano."
 				},
 				{
-					"id": "5omv8x",
+					"id": "glz2fm",
 					"text": "Piera: Allora. Domenica andiamo al festival con i cartelli. Proposte?"
 				},
 				{
-					"id": "im78j8",
+					"id": "mzyq3l",
 					"text": "Un signore: «Ramella torna a Milano»."
 				},
 				{
-					"id": "h2y7ax",
+					"id": "nq88ul",
 					"text": "Piera: Troppo cattivo. È pur sempre mio nipote."
 				},
 				{
-					"id": "iczpt2",
+					"id": "f6ti5c",
 					"text": "Una ragazza: «Grigio sarai tu»."
 				},
 				{
-					"id": "50z10f",
+					"id": "ip0aoq",
 					"text": "Piera: Mi piace. Ma il font è brutto."
 				},
 				{
-					"id": "p0mmvv",
+					"id": "3r3o5b",
 					"text": "Merino: Il font è brutto davvero. Teo. Teo, non farlo."
 				},
 				{
-					"id": "v3ps38",
+					"id": "vspq4e",
 					"text": "Lo feci. Alzai la mano e dissi che lo striscione aveva poco contrasto, che da lontano non si leggeva, che il giallo sul bianco è un crimine."
 				},
 				{
-					"id": "2zd0c4",
+					"id": "om8m9v",
 					"text": "Piera: Lei è del mestiere?"
 				}
 			],
@@ -760,43 +715,43 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "hq6snl",
+					"id": "gzmzc6",
 					"text": "@set zia_ok = true"
 				},
 				{
-					"id": "frekw2",
+					"id": "8fpv9p",
 					"text": "@set ascolto += 1"
 				},
 				{
-					"id": "4rw1ef",
+					"id": "mhx2ty",
 					"text": "@sfx stinger_tense 0.4"
 				},
 				{
-					"id": "hdncvw",
+					"id": "r323bs",
 					"text": "Silenzio. Il vassoio dei canestrelli si fermò a metà strada."
 				},
 				{
-					"id": "442kfq",
+					"id": "dyet8r",
 					"text": "Piera: Teo."
 				},
 				{
-					"id": "3sj5pz",
+					"id": "2k41ao",
 					"text": "Teo: Il vocale l'ho sentito. Tutto. Anche la parte della cucina."
 				},
 				{
-					"id": "om3ldx",
+					"id": "n8wxxv",
 					"text": "La zia non disse niente. Poi si avvicinò, mi tolse gli occhiali dalla mano e me li mise in tasca, come quando avevo sei anni e perdevo i guanti."
 				},
 				{
-					"id": "50y0pw",
+					"id": "ogyp8b",
 					"text": "Piera: Sei venuto. Questo è già qualcosa."
 				},
 				{
-					"id": "z8w9rn",
+					"id": "vc06mc",
 					"text": "Piera: Ma il cartello lo portiamo lo stesso, eh. Però me lo rifai tu, col contrasto giusto."
 				},
 				{
-					"id": "9ldh3q",
+					"id": "2tmwap",
 					"text": "Merino: Questa famiglia è un'opera d'arte concettuale."
 				}
 			],
@@ -814,19 +769,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "zt4zl4",
+					"id": "tddmjy",
 					"text": "«Sì. Faccio grafica. Posso aiutarvi io.»",
 					"cond": "",
 					"next": "fine_comitato"
 				},
 				{
-					"id": "08d5b7",
+					"id": "bh0kg1",
 					"text": "Togliere gli occhiali. «Zia. Sono io.»",
 					"cond": "",
 					"next": "comitato_rivela"
 				},
 				{
-					"id": "cmp4g8",
+					"id": "rwyeom",
 					"text": "Mormorare qualcosa sul contrasto ed eclissarsi verso l'uscita",
 					"cond": "",
 					"next": "sabato_hub"
@@ -846,27 +801,27 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "04myp8",
+					"id": "qekleq",
 					"text": "@set orgoglio += 1"
 				},
 				{
-					"id": "qwfzs3",
+					"id": "ssz83q",
 					"text": "Teo: L'arte non deve piacere a tutti! Io racconto quello che sento! Se vi sentite grigi, forse..."
 				},
 				{
-					"id": "embn8j",
+					"id": "pbs2bf",
 					"text": "Mi fermai. Troppo tardi. La frase era già uscita e stava facendo il giro della sala come un piccione in chiesa."
 				},
 				{
-					"id": "cmbd96",
+					"id": "wphf8m",
 					"text": "@sfx stinger_tense 0.6"
 				},
 				{
-					"id": "usqehk",
+					"id": "iuz6f3",
 					"text": "Un mormorio. Qualcuno si alzò. Qualcun altro tirò fuori il telefono per filmare."
 				},
 				{
-					"id": "nm626h",
+					"id": "4373qa",
 					"text": "Merino: Ecco. Ci siamo. Questo è il momento in cui, nei documentari, parte la musica drammatica."
 				}
 			],
@@ -884,13 +839,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "rf894n",
+					"id": "jweilk",
 					"text": "Rincarare la dose. Hai ragione tu.",
 					"cond": "",
 					"next": "fine_muro"
 				},
 				{
-					"id": "8qm55q",
+					"id": "3oxkbu",
 					"text": "Fermarti. Respirare. Ricominciare da capo.",
 					"cond": "",
 					"next": "verita"
@@ -915,23 +870,23 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "vh4spl",
+					"id": "umjyzk",
 					"text": "@set bozza = true"
 				},
 				{
-					"id": "e7gnwe",
+					"id": "33qri8",
 					"text": "@sfx page 0.5"
 				},
 				{
-					"id": "ud6u3y",
+					"id": "9ebsc7",
 					"text": "Disegnai fino all'alba. Non la nebbia, stavolta. Le cose che avevo visto in un giorno solo, che erano più di quelle che avevo visto in tutta la serie."
 				},
 				{
-					"id": "v1b39e",
+					"id": "6sqmrr",
 					"text": "Il tassista e sua figlia. La signora della funicolare. I tedeschi commossi. La polenta, che sul foglio veniva gialla come un sole."
 				},
 				{
-					"id": "xj2a2d",
+					"id": "uxp5bq",
 					"text": "Alle sei la carta era piena. La Merino dormiva. Per la prima volta in sei mesi, ero io quello sveglio e lei quella stanca."
 				}
 			],
@@ -960,35 +915,55 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "baxb73",
+					"id": "il0sze",
 					"text": "@chapter Domenica"
 				},
 				{
-					"id": "jt7u2l",
+					"id": "03y7mb",
 					"text": "@sfx footsteps 0.5"
 				},
 				{
-					"id": "dwrgxb",
+					"id": "3mzb7j",
 					"text": "Il festival era in un ex lanificio sul Cervo. Mattoni rossi, finestre enormi, travi di ferro. Dove una volta c'erano i telai, adesso c'erano sedie pieghevoli e un palco con due poltroncine e una pianta finta."
 				},
 				{
-					"id": "al1uvk",
+					"id": "gybgfp",
 					"text": "Dario mi venne incontro a braccia aperte. Aveva la giacca di velluto e l'entusiasmo di uno che ha vinto un bando."
 				},
 				{
-					"id": "lwu5q8",
+					"id": "dawsq4",
 					"text": "Dario: Teo! Il sold out! Duecento persone! Non le avevamo neanche per la presentazione del piano parcheggi!"
 				},
 				{
-					"id": "oofw57",
+					"id": "m0w4mv",
 					"text": "Teo: Dario, ti ricordi che alle medie mi rubavi la merenda?"
 				},
 				{
-					"id": "hrvg1t",
+					"id": "qcn44k",
 					"text": "Dario: E guarda dove siamo arrivati, tutti e due. La vita."
+				},
+				{
+					"id": "td77hm",
+					"text": "[if zia_ok] In terza fila c'era il comitato. Avevano un cartello nuovo, con il contrasto giusto, che diceva: GRIGIO SARAI TU. Sotto, a pennarello, la zia ci aveva aggiunto un cuore. Piccolo. Biellese. Ma un cuore."
+				},
+				{
+					"id": "hisq08",
+					"text": "[else] In terza fila c'era il comitato. Venti persone, venti cartelli. Il più grande diceva BIELLA È A COLORI, in giallo su bianco. Da lontano non si leggeva. Mi fece male lo stesso."
+				},
+				{
+					"id": "sq445v",
+					"text": "[if not zia_ok] La zia Piera non mi guardava. Guardava un punto fisso sopra la mia testa, che è peggio."
+				},
+				{
+					"id": "o81l8r",
+					"text": "[if seen(\"nonno\")] In prima fila, con il cappello e il bastone, c'era il nonno Gildo. Non esce di casa dal 2019. Mi fece un cenno con la testa, come si fa ai colleghi al cambio turno."
+				},
+				{
+					"id": "b1syjb",
+					"text": "[if fede_ok] In fondo, appoggiata al muro di mattoni, c'era Fede. Mi mostrò una noce. Poi se la rimise in tasca."
 				}
 			],
-			"next": "pubblico_zia",
+			"next": "palco",
 			"id": "domenica",
 			"pos": [
 				0.0,
@@ -1003,19 +978,19 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "ptd0nw",
+					"id": "hw07en",
 					"text": "Mi girai verso il muro. La Merino sbuffò."
 				},
 				{
-					"id": "dv1979",
+					"id": "e03ek5",
 					"text": "Merino: Va bene. Dormi. Io resto sveglia per tutti e due, come sempre."
 				},
 				{
-					"id": "c1v7ab",
+					"id": "leueym",
 					"text": "@wait 1"
 				},
 				{
-					"id": "ayl116",
+					"id": "cyulw0",
 					"text": "Sognai una funicolare che andava solo in salita, all'infinito, e in cima c'era sempre la stessa signora che mi chiedeva l'autografo per Sofia. Con la effe."
 				}
 			],
@@ -1039,7 +1014,7 @@
 		},
 		{
 			"type": "branch",
-			"cond": "ascolto >= 5 and fede_ok and nonno_visto",
+			"cond": "ascolto >= 5 and fede_ok and seen(\"nonno\")",
 			"next_true": "fine_vero",
 			"next_false": "esito_pecora",
 			"id": "esito_verita",
@@ -1056,27 +1031,27 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "qzycuz",
+					"id": "utudks",
 					"text": "@set orgoglio += 1"
 				},
 				{
-					"id": "yilwzu",
+					"id": "v0fimn",
 					"text": "Fede annuì. Lentamente. Come si annuisce a un turista che chiede dov'è il mare."
 				},
 				{
-					"id": "mp44o8",
+					"id": "4y8ed0",
 					"text": "Fede: Certo. Fiction."
 				},
 				{
-					"id": "k2ris2",
+					"id": "5tvqnj",
 					"text": "Mi servì un caffè in silenzio. Un caffè perfetto, educatissimo, gelido."
 				},
 				{
-					"id": "6uwg6h",
+					"id": "2mhldn",
 					"text": "Fede: Allora anche il conto è fiction. Due e cinquanta."
 				},
 				{
-					"id": "acwwq1",
+					"id": "sloori",
 					"text": "Merino: L'hai persa. Non per sempre. Ma per stasera, sì."
 				}
 			],
@@ -1088,47 +1063,29 @@
 			]
 		},
 		{
-			"type": "scene",
-			"title": "",
-			"mood": "",
-			"mood_override": {},
-			"transition": -1.0,
-			"lines": [
-				{
-					"id": "piz5pa",
-					"text": "In fondo, appoggiata al muro di mattoni, c'era Fede. Mi mostrò una noce. Poi se la rimise in tasca."
-				}
-			],
-			"next": "palco",
-			"id": "fede_pubblico",
-			"pos": [
-				2300.0,
-				10030.0
-			]
-		},
-		{
 			"type": "choice",
 			"prompt": "Fede asciuga un bicchiere. Non sospira.",
 			"timeout": 0.0,
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "7oe5vb",
+					"id": "i3btxj",
 					"text": "«Hai ragione. Ti ho disegnata come avevo paura di diventare io.»",
 					"cond": "",
 					"next": "fede_vera"
 				},
 				{
-					"id": "1735m6",
+					"id": "tacc5r",
 					"text": "«È fiction, Fede. Non sei tu.»",
 					"cond": "",
 					"next": "fede_fredda"
 				},
 				{
-					"id": "2ms4dz",
+					"id": "7huy3s",
 					"text": "Ordinare un ratafià di Andorno, per prendere tempo",
-					"cond": "not ratafia",
-					"next": "ratafia_scena"
+					"cond": "",
+					"next": "ratafia_scena",
+					"once": true
 				}
 			],
 			"id": "fede_scelta",
@@ -1145,47 +1102,47 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "u6gp2n",
+					"id": "l1hej2",
 					"text": "@set ascolto += 2"
 				},
 				{
-					"id": "3ynjsm",
+					"id": "h909yn",
 					"text": "@set fede_ok = true"
 				},
 				{
-					"id": "hygv3j",
+					"id": "bjh3rp",
 					"text": "Fede smise di asciugare il bicchiere."
 				},
 				{
-					"id": "0vrr0v",
+					"id": "b1ca4e",
 					"text": "Fede: Ecco. Questa è la prima cosa vera che dici da quando sei partito."
 				},
 				{
-					"id": "42ulkw",
+					"id": "wlnqh3",
 					"text": "Fede: Sai cosa c'è fuori da quella vetrina? Una città che ha perso metà delle fabbriche e si è inventata un altro modo di stare in piedi. Dal 2019 siamo città creativa UNESCO, per la lana. Lo sapevi?"
 				},
 				{
-					"id": "8jgcvz",
+					"id": "vzqm3e",
 					"text": "Teo: Lo sapevo. Non l'ho messo nella serie."
 				},
 				{
-					"id": "oxtnnm",
+					"id": "zq2mi2",
 					"text": "Fede: Perché non era triste abbastanza?"
 				},
 				{
-					"id": "1ynyet",
+					"id": "frsavc",
 					"text": "Teo: Perché non era mio."
 				},
 				{
-					"id": "vujkzn",
+					"id": "bbfzi2",
 					"text": "Restammo zitti un po'. Il silenzio buono, quello dei compagni di banco."
 				},
 				{
-					"id": "wjx313",
+					"id": "g39t1t",
 					"text": "Fede: Il grigio, comunque, da noi è un colore serio. Grigio melange. Lo vendiamo in tutto il mondo. Tu l'hai usato per dire che non succede niente."
 				},
 				{
-					"id": "v7akxa",
+					"id": "gbf03g",
 					"text": "Fede: Domani vengo, al festival. In fondo. Se dici cretinate, ti tiro una noce."
 				}
 			],
@@ -1424,47 +1381,43 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "6gjq6r",
-					"text": "@set visto_fede = true"
-				},
-				{
-					"id": "ekm66d",
+					"id": "1sn8ag",
 					"text": "@set tempo += 1"
 				},
 				{
-					"id": "m46csy",
+					"id": "dcn3mo",
 					"text": "@sfx click 0.5"
 				},
 				{
-					"id": "wq4uzp",
+					"id": "5blnxi",
 					"text": "La funicolare del Piazzo va su e giù dal 1885. Ha visto passare re, operai, innamorati e studenti in ritardo. Adesso vedeva passare me."
 				},
 				{
-					"id": "xc5w7f",
+					"id": "71440m",
 					"text": "Nella cabina c'era una signora con la borsa della spesa. Mi fissò per tutto il tragitto, che è breve, ma quella sera durò quanto un film di Bergman."
 				},
 				{
-					"id": "sv129n",
+					"id": "ikqszp",
 					"text": "Una signora: Lei ci ha fatti grigi."
 				},
 				{
-					"id": "es5bgd",
+					"id": "zne0ht",
 					"text": "Teo: Signora, io..."
 				},
 				{
-					"id": "zoydq8",
+					"id": "fbcvnz",
 					"text": "Una signora: Mia nipote però l'ha disegnata la sua pecora. Sul diario. Me lo fa un autografo per lei? Si chiama Sofia. Con la effe."
 				},
 				{
-					"id": "13cv98",
+					"id": "fv2nvl",
 					"text": "Le feci l'autografo. Con la effe. E una pecora piccola, che sorrideva."
 				},
 				{
-					"id": "0sn6h4",
+					"id": "tdzhjf",
 					"text": "@sfx footsteps 0.5"
 				},
 				{
-					"id": "318ulw",
+					"id": "d1qbjj",
 					"text": "Piazza Cisterna. I portici, le case di pietra, i balconi con le luci di Natale. Il borgo era nella lista dei più belli d'Italia, e io l'avevo disegnato come un parcheggio sotto la pioggia."
 				}
 			],
@@ -1493,39 +1446,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "g2003g",
+					"id": "tcpqpu",
 					"text": "@set orgoglio += 1"
 				},
 				{
-					"id": "62gs7l",
+					"id": "aff3v1",
 					"text": "Le mandai un meme. Una pecora con gli occhiali da sole e la scritta «nessuno: / Biella a dicembre:»."
 				},
 				{
-					"id": "ptqtnj",
+					"id": "gmrnvq",
 					"text": "@sfx ding 0.6"
 				},
 				{
-					"id": "o211z1",
+					"id": "lojhcd",
 					"text": "Due minuti dopo, il meme era pubblicato nel gruppo BIELLA È A COLORI. Con la didascalia: «Ecco come ci risponde. Con una pecora.»"
 				},
 				{
-					"id": "5ctywn",
+					"id": "nvcxtf",
 					"text": "@sfx ding 0.6"
 				},
 				{
-					"id": "07o3ku",
+					"id": "v17btm",
 					"text": "@sfx ding 0.7"
 				},
 				{
-					"id": "ymydfz",
+					"id": "r00acc",
 					"text": "@sfx ding 0.8"
 				},
 				{
-					"id": "3hwy7x",
+					"id": "zyqzqm",
 					"text": "Trecento commenti in venti minuti. Uno diceva solo «vergogna» ventidue volte, una per riga."
 				},
 				{
-					"id": "ryfvvs",
+					"id": "xqqo2h",
 					"text": "Merino: Ehi. Quella pecora sono io. Mi hai resa virale senza il mio consenso."
 				}
 			],
@@ -1551,51 +1504,43 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "krkzvw",
-					"text": "@set visto_nonno = true"
-				},
-				{
-					"id": "cgd2y8",
-					"text": "@set nonno_visto = true"
-				},
-				{
-					"id": "unlyow",
+					"id": "qiyj7n",
 					"text": "@set tempo += 1"
 				},
 				{
-					"id": "lgczvd",
+					"id": "t6waax",
 					"text": "@sfx knock 0.5"
 				},
 				{
-					"id": "v8lqi5",
+					"id": "4w37b6",
 					"text": "Il nonno Gildo ha ottantanove anni e quarant'anni di lanificio nelle mani. Lavorava alla carda: la macchina che pettina la lana e la trasforma da nuvola sporca a nastro ordinato."
 				},
 				{
-					"id": "nguyx6",
+					"id": "onwlp1",
 					"text": "Mi aprì in pantofole, con il telecomando in mano."
 				},
 				{
-					"id": "nbs2hx",
+					"id": "itzcvh",
 					"text": "Nonno: Teo. Entra. Stavo guardando il tuo cartone."
 				},
 				{
-					"id": "e7buq0",
+					"id": "mv28t6",
 					"text": "Teo: Ancora? Nonno, sono sei mesi."
 				},
 				{
-					"id": "fjlap6",
+					"id": "ogmg1x",
 					"text": "Nonno: È la terza volta. All'episodio due c'è la nebbia sopra il Cervo. Quella l'hai fatta giusta. Esattamente così, alle sei del mattino, quando uscivamo dal turno di notte."
 				},
 				{
-					"id": "6qzray",
+					"id": "z7j4ol",
 					"text": "Merino: Questo non me l'aspettavo. Il nonno è un fan. Il nonno ha il binge-watching."
 				},
 				{
-					"id": "gjzwdf",
+					"id": "y4iw18",
 					"text": "Nonno: Tutti dicono che hai fatto Biella grigia. Ma il grigio io lo conosco. Era il colore della lana prima della tintura."
 				},
 				{
-					"id": "yhausg",
+					"id": "nq6a60",
 					"text": "Nonno: Tutti pensano che il grigio sia tristezza. Il grigio è prima. È quando le cose possono ancora diventare qualcosa."
 				}
 			],
@@ -1614,58 +1559,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "s8x32r",
-					"text": "In prima fila, con il cappello e il bastone, c'era il nonno Gildo. Non esce di casa dal 2019. Mi fece un cenno con la testa, come si fa ai colleghi al cambio turno."
-				}
-			],
-			"next": "pubblico_fede",
-			"id": "nonno_pubblico",
-			"pos": [
-				1840.0,
-				10030.0
-			]
-		},
-		{
-			"type": "scene",
-			"title": "",
-			"mood": "",
-			"mood_override": {},
-			"transition": -1.0,
-			"lines": [
-				{
-					"id": "ylgdu3",
+					"id": "tsk9h2",
 					"text": "@set ascolto += 1"
 				},
 				{
-					"id": "6ti27u",
+					"id": "599hn1",
 					"text": "@set bozza = true"
 				},
 				{
-					"id": "94v3v0",
+					"id": "lbb9iw",
 					"text": "@sfx page 0.5"
 				},
 				{
-					"id": "a5vnk3",
+					"id": "65m0b5",
 					"text": "Tirai fuori il quaderno. Lui raccontò, io disegnai."
 				},
 				{
-					"id": "2kducy",
+					"id": "boiriy",
 					"text": "Il rumore dei telai, così forte che in reparto ci si parlava a gesti. La sirena del turno. Il bar davanti ai cancelli, dove il caffè costava meno se eri del lanificio."
 				},
 				{
-					"id": "0fdd7a",
+					"id": "j1dghn",
 					"text": "Nonno: E la domenica si andava a Oropa a piedi. Non per santità, eh. Per la polenta. La santità veniva dopo, in discesa."
 				},
 				{
-					"id": "zjznad",
+					"id": "1cf5ql",
 					"text": "Nonno: Quando hanno chiuso, nel novantotto, ci hanno detto che il mondo andava avanti. Il mondo sì. Noi siamo rimasti a guardarlo andare."
 				},
 				{
-					"id": "wjzh0i",
+					"id": "nsdo5w",
 					"text": "Disegnai le sue mani. Erano la cosa meno grigia che avessi mai disegnato."
 				},
 				{
-					"id": "beu0iu",
+					"id": "uew6a7",
 					"text": "Merino: Teo. Questa è una storia. Questa è la storia che non hai raccontato."
 				}
 			],
@@ -1683,13 +1609,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "yhf45y",
+					"id": "rhpyzj",
 					"text": "Chiedergli di raccontarti la fabbrica",
 					"cond": "",
 					"next": "nonno_racconto"
 				},
 				{
-					"id": "qz79eo",
+					"id": "09nmx1",
 					"text": "Chiedergli se, secondo lui, devi chiedere scusa",
 					"cond": "",
 					"next": "nonno_scuse"
@@ -1709,31 +1635,31 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "b3wetk",
+					"id": "oe3hfz",
 					"text": "@set ascolto += 1"
 				},
 				{
-					"id": "y2nft8",
+					"id": "jf4v0g",
 					"text": "Nonno: Scusa si chiede quando hai mentito. Hai mentito?"
 				},
 				{
-					"id": "ybgtdn",
+					"id": "9dzcz6",
 					"text": "Teo: No. Ma ho guardato solo da una parte."
 				},
 				{
-					"id": "52nk4d",
+					"id": "jfrlco",
 					"text": "Nonno: Allora non ti devi scusare. Devi girarti."
 				},
 				{
-					"id": "30vfuy",
+					"id": "jii0r1",
 					"text": "Si rimise a guardare la televisione. Era il suo modo di dire che la lezione era finita."
 				},
 				{
-					"id": "y16yd9",
+					"id": "3hce8g",
 					"text": "Nonno: E porta via quella pecora. Mi sta guardando."
 				},
 				{
-					"id": "92dpeg",
+					"id": "afyyrz",
 					"text": "Merino: ...Mi vede?"
 				}
 			],
@@ -1759,31 +1685,31 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "4cftze",
+					"id": "xgzkl9",
 					"text": "@sfx clock 0.4"
 				},
 				{
-					"id": "0ny1ba",
+					"id": "ni09ds",
 					"text": "Le due di notte. Il letto della mia cameretta, con le stelle fosforescenti ancora attaccate al soffitto. Ne mancano tre: le avevo staccate nel 2006 per una ragazza. Lei non l'ha mai saputo."
 				},
 				{
-					"id": "zph9d2",
+					"id": "u8lpg7",
 					"text": "La Merino era sdraiata ai piedi del letto, come un gatto molto lanoso."
 				},
 				{
-					"id": "eu1t89",
+					"id": "l36sxi",
 					"text": "Merino: Domani salirai su un palco davanti a duecento persone che si sono sentite descritte male. E tu hai due possibilità."
 				},
 				{
-					"id": "0trxk0",
+					"id": "3g6b7t",
 					"text": "Teo: Solo due?"
 				},
 				{
-					"id": "29dcci",
+					"id": "cxjq4c",
 					"text": "Merino: No, ne hai tantissime. Ma io sono un'ansia, semplifico."
 				},
 				{
-					"id": "l349g6",
+					"id": "938nrl",
 					"text": "Fuori, nel buio, si vedevano le luci del santuario, lassù sulla montagna. Oropa. Milleduecento metri sopra il mio problema."
 				}
 			],
@@ -1801,25 +1727,25 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "0mbvzc",
+					"id": "uq2h72",
 					"text": "Prendere la macchina della mamma e salire a Oropa. Adesso.",
 					"cond": "",
 					"next": "oropa_scena"
 				},
 				{
-					"id": "6uhdb4",
+					"id": "uvexcp",
 					"text": "Disegnare fino all'alba",
 					"cond": "",
 					"next": "disegna"
 				},
 				{
-					"id": "flq6ce",
+					"id": "rcwohh",
 					"text": "Scrivere il discorso di scuse per domani",
 					"cond": "",
 					"next": "scrivi_scuse"
 				},
 				{
-					"id": "9vz3us",
+					"id": "czhqdo",
 					"text": "Dormire. Domani è un altro giorno, purtroppo.",
 					"cond": "",
 					"next": "dormi"
@@ -1838,13 +1764,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "ws0kob",
+					"id": "6oyq53",
 					"text": "Restare lassù. Il festival andrà avanti senza di te.",
 					"cond": "",
 					"next": "fine_oropa"
 				},
 				{
-					"id": "fubb3j",
+					"id": "u1kp0r",
 					"text": "Scendere. Hai un palco che ti aspetta.",
 					"cond": "",
 					"next": "domenica"
@@ -1875,51 +1801,51 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "uwy0sn",
+					"id": "zc4lc9",
 					"text": "@set oropa = true"
 				},
 				{
-					"id": "kwhjj3",
+					"id": "hdlyec",
 					"text": "@set ascolto += 1"
 				},
 				{
-					"id": "8xundo",
+					"id": "tl2tc5",
 					"text": "@sfx gust 0.5"
 				},
 				{
-					"id": "qjjmvk",
+					"id": "tqoird",
 					"text": "La strada sale nel bosco a tornanti, e a ogni tornante la città diventa più piccola e più lontana. Più giusta, quasi. Da lassù tutte le città sembrano disegnate meglio."
 				},
 				{
-					"id": "96d0cz",
+					"id": "7yv493",
 					"text": "Il santuario di notte è un gigante che dorme. Millecentocinquanta metri, i piazzali in fila, le montagne tutto intorno come i gradini di un anfiteatro senza spettatori."
 				},
 				{
-					"id": "4eox3l",
+					"id": "gssh77",
 					"text": "Mi sedetti sui gradini, nel freddo. Dentro, nella basilica antica, c'è la Madonna nera. Mia nonna mi raccontava sempre che sul suo viso e su quello del bambino la polvere non si posa mai. Mai. Da secoli."
 				},
 				{
-					"id": "kzd2lu",
+					"id": "kyu871",
 					"text": "Merino: Lo sai cosa vuol dire, vero? Che non tutto si sporca. Che certe cose restano pulite anche se ci passa sopra il tempo."
 				},
 				{
-					"id": "1xhqio",
+					"id": "mfn2ik",
 					"text": "Teo: Da quando sei così mistica?"
 				},
 				{
-					"id": "b9r3vq",
+					"id": "774wxl",
 					"text": "Merino: Sono una pecora a milleduecento metri. Il misticismo è compreso nel prezzo."
 				},
 				{
-					"id": "9cf5z7",
+					"id": "3fuejh",
 					"text": "@sfx bell 0.4"
 				},
 				{
-					"id": "7hfuvz",
+					"id": "zax0ns",
 					"text": "Pensai alle critiche. Alla Gazzetta, al gruppo, alla zia. Alla polvere. E pensai a quello che, sotto la polvere, era rimasto pulito: il motivo per cui avevo cominciato a disegnare. In questa città. Con i pennarelli che sapevano di fragola."
 				},
 				{
-					"id": "bndpmr",
+					"id": "1xb37o",
 					"text": "Il cielo, dietro il Mucrone, cominciò a diventare grigio. Grigio chiaro. Grigio prima."
 				}
 			],
@@ -1945,43 +1871,43 @@
 			"transition": 1.5,
 			"lines": [
 				{
-					"id": "5stkcy",
+					"id": "uvwgjx",
 					"text": "@sfx heartbeat 0.6"
 				},
 				{
-					"id": "qlvqbx",
+					"id": "e9fgy6",
 					"text": "Dario: Ed eccolo qui, il biellese più discusso dell'anno! Dopo la polenta concia, ovviamente."
 				},
 				{
-					"id": "rqgb45",
+					"id": "qxue2m",
 					"text": "Risatine. Mi sedetti sulla poltroncina. La pianta finta mi guardava."
 				},
 				{
-					"id": "x1hqf3",
+					"id": "wpf6lf",
 					"text": "Dario: Teo, rompiamo il ghiaccio. In sala c'è qualcuno che vuole farti una domanda."
 				},
 				{
-					"id": "l9kkwo",
+					"id": "sh35r4",
 					"text": "Si alzò un signore del comitato. Ci mise un po', perché aveva le ginocchia di chi ha fatto quarant'anni di turni."
 				},
 				{
-					"id": "5q5iat",
+					"id": "kedf5w",
 					"text": "Un signore: Perché ci odi?"
 				},
 				{
-					"id": "qf6qes",
+					"id": "z8v4kv",
 					"text": "@sfx stinger_tense 0.5"
 				},
 				{
-					"id": "tkiivi",
+					"id": "oauiui",
 					"text": "@shake 6"
 				},
 				{
-					"id": "cg8bcc",
+					"id": "pmyhgf",
 					"text": "Duecento facce. Una sala che era stata una fabbrica. La Merino, sul palco accanto a me, enorme, alta tre metri, che masticava il microfono."
 				},
 				{
-					"id": "8w9wgq",
+					"id": "srqudd",
 					"text": "Merino: Rispondi. Rispondi qualcosa. Qualsiasi cosa. Teo. TEO."
 				}
 			],
@@ -1999,25 +1925,25 @@
 			"timeout_option": 3,
 			"options": [
 				{
-					"id": "j4ccnd",
+					"id": "je776o",
 					"text": "Tirare fuori le scuse che hai scritto stanotte",
 					"cond": "scuse",
 					"next": "fine_scuse"
 				},
 				{
-					"id": "tm3i5h",
+					"id": "r91p3y",
 					"text": "«L'arte non deve piacere a tutti!»",
 					"cond": "",
 					"next": "difesa"
 				},
 				{
-					"id": "s1e44h",
+					"id": "6t1cwl",
 					"text": "Dire la verità, senza un foglio",
 					"cond": "",
 					"next": "verita"
 				},
 				{
-					"id": "qnsahx",
+					"id": "nir7uv",
 					"text": "Una battuta, e poi l'uscita di sicurezza",
 					"cond": "",
 					"next": "fine_uscita"
@@ -2037,23 +1963,23 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "r1ic06",
+					"id": "7dtmd7",
 					"text": "@sfx glass 0.3"
 				},
 				{
-					"id": "ybihtp",
+					"id": "gwfss4",
 					"text": "La prima porzione la mangiai per educazione. La seconda per affetto. La terza per non dover pensare."
 				},
 				{
-					"id": "b5no2o",
+					"id": "yyi5xu",
 					"text": "Mamma: Ce n'è ancora, eh."
 				},
 				{
-					"id": "ipp3cv",
+					"id": "4lk8fj",
 					"text": "Merino: Teo. Sta succedendo una cosa. La toma ti sta entrando nell'anima."
 				},
 				{
-					"id": "7x2jf6",
+					"id": "lzwj0i",
 					"text": "Fuori, Biella accendeva le luci del sabato sera. Dentro, io accendevo la quarta porzione."
 				}
 			],
@@ -2071,13 +1997,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "qlo2mr",
+					"id": "avs7g5",
 					"text": "Un'altra porzione. E poi il divano. E poi chissà.",
 					"cond": "",
 					"next": "fine_polenta"
 				},
 				{
-					"id": "mekzfr",
+					"id": "xdnu2h",
 					"text": "Basta. Infilare la giacca e uscire a prendere aria.",
 					"cond": "",
 					"next": "sabato_hub"
@@ -2107,75 +2033,75 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "4z1rge",
+					"id": "wns8ym",
 					"text": "@chapter Grigio Biella"
 				},
 				{
-					"id": "npplvp",
+					"id": "3mdn0l",
 					"text": "@sfx rumble 0.4"
 				},
 				{
-					"id": "ulkd6g",
+					"id": "51q6yn",
 					"text": "Mi chiamo Teo Ramella. Ho trentaquattro anni, faccio fumetti a Milano e da sei mesi sono la persona più odiata della provincia di Biella. Subito dopo chi parcheggia in doppia fila davanti al panettiere."
 				},
 				{
-					"id": "d4zd95",
+					"id": "3cw4q1",
 					"text": "Sei mesi fa è uscita la mia serie animata, Nebbia Fitta. Sei episodi su un ragazzo di provincia che passa le domeniche a guardare piovere su una città dove non succede niente."
 				},
 				{
-					"id": "3nx2dl",
+					"id": "1rt6qw",
 					"text": "La città, purtroppo, l'ho chiamata col suo nome."
 				},
 				{
-					"id": "yh2kwh",
+					"id": "fpuvno",
 					"text": "In streaming è andata benissimo. Qui, meno."
 				},
 				{
-					"id": "wu9vds",
+					"id": "d0n7yw",
 					"text": "> La Gazzetta del Cervo ha titolato: «Ramella ci disegna grigi. Ma lui, a Biella, dove viveva? In cantina?»"
 				},
 				{
-					"id": "1vboj2",
+					"id": "91ccij",
 					"text": "Mia zia Piera ha fondato un gruppo Facebook che si chiama BIELLA È A COLORI. Quattromila iscritti. Più degli abitanti di certi paesi della valle."
 				},
 				{
-					"id": "bzcju0",
+					"id": "3axap6",
 					"text": "Qualcuno ha proposto di togliere il mio nome dalla targa del concorso di disegno delle medie. Primo premio, 2003. Una mucca. Era una bella mucca."
 				},
 				{
-					"id": "dwhatq",
+					"id": "29aupa",
 					"text": "@sfx whoosh 0.3"
 				},
 				{
-					"id": "y2tyoj",
+					"id": "ch3u15",
 					"text": "E poi c'è lei."
 				},
 				{
-					"id": "omkwtn",
+					"id": "hwg0w0",
 					"text": "Merino: Beeeh. Ciao neh."
 				},
 				{
-					"id": "8701xu",
+					"id": "z7skmy",
 					"text": "Seduta di fronte a me, sul sedile del regionale, c'è una pecora. Non esiste. È la mia ansia, e ha deciso di avere la forma di una pecora merino, perché anche l'ansia, da queste parti, deve essere un prodotto tessile di qualità."
 				},
 				{
-					"id": "p7hpt9",
+					"id": "boyr27",
 					"text": "Merino: Sei ancora in tempo per non scendere, eh. Resti seduto, fai finta di dormire, e torni a Santhià."
 				},
 				{
-					"id": "3nkk00",
+					"id": "nre60m",
 					"text": "Teo: Dario mi ha invitato al festival. Domenica. Un incontro pubblico. «Biella e i suoi racconti»."
 				},
 				{
-					"id": "42bc68",
+					"id": "68ut45",
 					"text": "Merino: Dario. Quello che alle medie ti rubava la merenda e adesso fa l'assessore alla cultura. Fidati, Teo. Fidati tantissimo."
 				},
 				{
-					"id": "87v8n2",
+					"id": "qm5k4v",
 					"text": "@sfx rumble 0.6"
 				},
 				{
-					"id": "c5ojcx",
+					"id": "hxpu4g",
 					"text": "Il treno frenò. Fuori dal finestrino, il Mucrone aveva già il cappello di neve. Era bellissimo. Questo, nella serie, non l'avevo disegnato."
 				}
 			],
@@ -2187,39 +2113,6 @@
 			]
 		},
 		{
-			"type": "branch",
-			"cond": "fede_ok",
-			"next_true": "fede_pubblico",
-			"next_false": "palco",
-			"id": "pubblico_fede",
-			"pos": [
-				1840.0,
-				10440.0
-			]
-		},
-		{
-			"type": "branch",
-			"cond": "nonno_visto",
-			"next_true": "nonno_pubblico",
-			"next_false": "pubblico_fede",
-			"id": "pubblico_nonno",
-			"pos": [
-				1380.0,
-				10030.0
-			]
-		},
-		{
-			"type": "branch",
-			"cond": "zia_ok",
-			"next_true": "zia_amica",
-			"next_false": "zia_nemica",
-			"id": "pubblico_zia",
-			"pos": [
-				460.0,
-				10030.0
-			]
-		},
-		{
 			"type": "scene",
 			"title": "",
 			"mood": "",
@@ -2227,23 +2120,19 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "lfwwe9",
-					"text": "@set ratafia = true"
-				},
-				{
-					"id": "t609cw",
+					"id": "d3dvb2",
 					"text": "@sfx glass 0.5"
 				},
 				{
-					"id": "ay9cn5",
+					"id": "57p1ne",
 					"text": "Fede mi versò un ratafià. Ciliegie nere, alcool, e una ricetta che a sentire quelli di Andorno ha cinquecento anni. Più vecchia di qualsiasi mia opinione."
 				},
 				{
-					"id": "6u12cy",
+					"id": "95gfmm",
 					"text": "Fede: Prendi tempo, prendi. Tanto il tempo qui è l'unica cosa che abbiamo in abbondanza. L'hai scritto tu."
 				},
 				{
-					"id": "9surrg",
+					"id": "otcd2m",
 					"text": "Merino: Ti ha citato. Contro di te. È una professionista."
 				}
 			],
@@ -2272,31 +2161,35 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "iannna",
+					"id": "pdoz9c",
 					"text": "Salire al Piazzo con la funicolare, al bar di Fede",
-					"cond": "not visto_fede",
-					"next": "funicolare"
+					"cond": "",
+					"next": "funicolare",
+					"once": true
 				},
 				{
-					"id": "awe6a5",
+					"id": "gjgh6o",
 					"text": "Andare a trovare il nonno Gildo",
-					"cond": "not visto_nonno",
-					"next": "nonno"
+					"cond": "",
+					"next": "nonno",
+					"once": true
 				},
 				{
-					"id": "tdr4lc",
+					"id": "63esd8",
 					"text": "La visita al birrificio, l'ultimo giro con degustazione",
-					"cond": "not visto_birra",
-					"next": "birrificio"
+					"cond": "",
+					"next": "birrificio",
+					"once": true
 				},
 				{
-					"id": "m05aea",
+					"id": "x56dgg",
 					"text": "Infilarti, travestito, alla riunione del comitato della zia",
-					"cond": "incognito and not visto_comitato",
-					"next": "comitato"
+					"cond": "incognito",
+					"next": "comitato",
+					"once": true
 				},
 				{
-					"id": "yp16ek",
+					"id": "l1jv6p",
 					"text": "Tornare a casa e chiudere la giornata",
 					"cond": "",
 					"next": "notte"
@@ -2316,35 +2209,35 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "jre4s2",
+					"id": "v2x5qd",
 					"text": "@set scuse = true"
 				},
 				{
-					"id": "3lufkd",
+					"id": "izi9s7",
 					"text": "@sfx page 0.4"
 				},
 				{
-					"id": "md6bdy",
+					"id": "zzng9k",
 					"text": "Presi un foglio e scrissi: «Cari biellesi»."
 				},
 				{
-					"id": "2xnxpu",
+					"id": "ozdw9v",
 					"text": "> Lo cancellai. Scrissi: «Gentili concittadini». Sembrava un sindaco in campagna elettorale. Cancellai."
 				},
 				{
-					"id": "eac6ic",
+					"id": "8r8ogk",
 					"text": "Alla fine scrissi due pagine fitte. Chiedevo scusa per la nebbia, per la pioggia, per la ragazza del bar, per la zia, per la mucca del 2003 che non c'entrava niente ma ormai ero lanciato."
 				},
 				{
-					"id": "1rs5b4",
+					"id": "mkaj2q",
 					"text": "Merino: Rileggi. Hai chiesto scusa anche al Cervo. Il torrente."
 				},
 				{
-					"id": "1lpjfl",
+					"id": "ieiovo",
 					"text": "Teo: Non l'ho disegnato bene."
 				},
 				{
-					"id": "81zym0",
+					"id": "3of53g",
 					"text": "Merino: Il torrente non ha un gruppo Facebook, Teo."
 				}
 			],
@@ -2385,19 +2278,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "8pej7g",
+					"id": "f9ki78",
 					"text": "Su il cappuccio e giù gli occhiali da sole. A dicembre.",
 					"cond": "",
 					"next": "incognito_set"
 				},
 				{
-					"id": "90hcoo",
+					"id": "2wsvtp",
 					"text": "Scendere a testa alta: sei un artista, non un latitante",
 					"cond": "",
 					"next": "testa_alta"
 				},
 				{
-					"id": "q4avqb",
+					"id": "plt7sm",
 					"text": "Restare seduto. La pecora ha ragione.",
 					"cond": "",
 					"next": "fine_santhia"
@@ -2435,39 +2328,39 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "1ijh2j",
+					"id": "zz07zy",
 					"text": "@set ascolto += 1"
 				},
 				{
-					"id": "c4btcq",
+					"id": "t0pzkx",
 					"text": "Teo: Non vi odio."
 				},
 				{
-					"id": "t5ewp9",
+					"id": "nk5ast",
 					"text": "Teo: Me ne sono andato a diciannove anni, convinto che qui non succedesse niente. Poi per quindici anni ho raccontato questa città a gente che non c'era mai stata. E più la raccontavo, più diventava grigia."
 				},
 				{
-					"id": "fukyim",
+					"id": "9ya82g",
 					"text": "Teo: Ho disegnato il grigio perché era il mio. Non il vostro. Il vostro non lo conoscevo. Non l'ho mai chiesto."
 				},
 				{
-					"id": "ydvb0e",
+					"id": "cj1756",
 					"text": "Silenzio. Non il silenzio ostile. Quello di una sala che ascolta."
 				},
 				{
-					"id": "4uk0pm",
+					"id": "j4v83q",
 					"text": "@sfx heartbeat 0.3"
 				},
 				{
-					"id": "hl3e3j",
+					"id": "d0dlgz",
 					"text": "Merino: Teo. Mi sto rimpicciolendo. Lo senti? Sto diventando una pecora di dimensioni normali."
 				},
 				{
-					"id": "aq9g5q",
+					"id": "ssih1a",
 					"text": "Dario mi guardava come si guarda uno che sta per dire qualcosa di importante, e lui spera che non sia contro la giunta."
 				},
 				{
-					"id": "bfk52j",
+					"id": "di5fm9",
 					"text": "Dario: E... adesso? Cosa vuoi dire ai biellesi?"
 				}
 			],
@@ -2485,25 +2378,25 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "13pfi1",
+					"id": "dnjdvk",
 					"text": "«Il prossimo lo faccio qui. Con voi. E stavolta chiedo.»",
 					"cond": "fede_ok or zia_ok",
 					"next": "fine_sequel"
 				},
 				{
-					"id": "g9y93w",
+					"id": "zva1lz",
 					"text": "«Il prossimo racconta di mio nonno. E della lana.»",
-					"cond": "nonno_visto and bozza",
+					"cond": "seen(\"nonno\") and bozza",
 					"next": "fine_telaio"
 				},
 				{
-					"id": "gdrgpo",
+					"id": "j59nfc",
 					"text": "«Niente promesse. Resto. Per un po'. Qui.»",
 					"cond": "fede_ok",
 					"next": "fine_restare"
 				},
 				{
-					"id": "lrxx6f",
+					"id": "95rpfb",
 					"text": "«Niente. Volevo solo dirlo.»",
 					"cond": "",
 					"next": "esito_verita"
@@ -2525,43 +2418,43 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "s761rl",
+					"id": "6yp9m7",
 					"text": "@set ascolto += 1"
 				},
 				{
-					"id": "4r1ys5",
+					"id": "04sa8o",
 					"text": "@fx telephone 0.5"
 				},
 				{
-					"id": "q7d5p0",
+					"id": "p3c0b3",
 					"text": "Piera: Teo. Sono la zia. Non ti chiamo per litigare. Ti chiamo perché sei un ingrato."
 				},
 				{
-					"id": "flc5r6",
+					"id": "w4mykc",
 					"text": "Piera: Io ti ho comprato i primi pennarelli. Quelli col tappo che sapeva di fragola. Tu li mordevi."
 				},
 				{
-					"id": "xu4voj",
+					"id": "egjg5u",
 					"text": "Piera: E poi nel cartone c'è una zia che sa tutto di tutti e passa le giornate alla finestra. Sai chi passa le giornate alla finestra? Nessuno. Io ho il gruppo Facebook."
 				},
 				{
-					"id": "lnvgfw",
+					"id": "ygg699",
 					"text": "I minuti passavano. A un certo punto la voce cambiò. Si sentiva la televisione spenta, in sottofondo. Il silenzio di una cucina dove si mangia da soli."
 				},
 				{
-					"id": "vvbr8c",
+					"id": "p2ie4c",
 					"text": "Piera: Il tuo zio Carlo, che la buonanima riposi, diceva sempre che tu ci avresti fatto fare bella figura. E invece adesso al mercato mi chiedono se siamo davvero così tristi."
 				},
 				{
-					"id": "yvv9pv",
+					"id": "991dp2",
 					"text": "Piera: Non siamo tristi, Teo. Siamo stanchi. È diverso. Ciao."
 				},
 				{
-					"id": "2r9w5s",
+					"id": "brewbd",
 					"text": "@fx reset 1"
 				},
 				{
-					"id": "g4i5w8",
+					"id": "47eooi",
 					"text": "Rimasi con il telefono in mano. Merino, per una volta, non disse niente."
 				}
 			],
@@ -2570,48 +2463,6 @@
 			"pos": [
 				920.0,
 				2352.0
-			]
-		},
-		{
-			"type": "scene",
-			"title": "",
-			"mood": "",
-			"mood_override": {},
-			"transition": -1.0,
-			"lines": [
-				{
-					"id": "3atuag",
-					"text": "In terza fila c'era il comitato. Avevano un cartello nuovo, con il contrasto giusto, che diceva: GRIGIO SARAI TU. Sotto, a pennarello, la zia ci aveva aggiunto un cuore. Piccolo. Biellese. Ma un cuore."
-				}
-			],
-			"next": "pubblico_nonno",
-			"id": "zia_amica",
-			"pos": [
-				920.0,
-				10030.0
-			]
-		},
-		{
-			"type": "scene",
-			"title": "",
-			"mood": "",
-			"mood_override": {},
-			"transition": -1.0,
-			"lines": [
-				{
-					"id": "iin9cr",
-					"text": "In terza fila c'era il comitato. Venti persone, venti cartelli. Il più grande diceva BIELLA È A COLORI, in giallo su bianco. Da lontano non si leggeva. Mi fece male lo stesso."
-				},
-				{
-					"id": "jyc7lu",
-					"text": "La zia Piera non mi guardava. Guardava un punto fisso sopra la mia testa, che è peggio."
-				}
-			],
-			"next": "pubblico_nonno",
-			"id": "zia_nemica",
-			"pos": [
-				920.0,
-				10440.0
 			]
 		}
 	]

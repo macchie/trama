@@ -296,10 +296,18 @@ too.
 - `core/trama_text_format.gd`, `core/trama_i18n.gd`: text round trip, translation CSV
 - `runtime/trama_runner.gd`: UI-free story engine (signals + `advance()` / `choose()`)
 - `runtime/trama_explorer.gd`: exhaustive route explorer
-- `runtime/trama_player.gd`: the ready-made front-end
+- `runtime/trama_player.gd`: the ready-made front-end; its menus (pause, slots, settings,
+  history) are in `runtime/player/trama_player_menus.gd`, the rolling credits in
+  `runtime/player/trama_player_credits.gd`
+- `runtime/trama_layout.gd`: the player's responsive layout as numbers, shared with the
+  editor's screen previews so they always match the game
+- `runtime/trama_saves.gd`: autosaves, slots, endings, read lines and settings in `user://`
+  (atomic writes; saves carry a version and older ones still load)
 - `runtime/trama_library.gd`: the story library (shelf of stories, main menu)
 - `runtime/trama_background.gd` + `mood_background.gdshader`: procedural backgrounds
 - `runtime/audio/`: `TramaAudioDirector` (plays an atmosphere: music, tracks, ambience,
   effects bus), the music/ambience synthesizers, `TramaSfx` and `TramaSoundLibrary`
   (generated sound effects). Real time, about 5–11% of one CPU core for the music
-- `editor/`: the main-screen editor and its side panels
+- `editor/`: the main-screen editor and its side panels; `trama_screen_preview.gd` draws the
+  nodes' game-screen previews
+- `res://tests`: headless tests (see Tests)

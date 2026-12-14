@@ -146,11 +146,15 @@ var _chapter: Label
 var _auto_btn: Button
 var _credits_layer: Control
 var _credits_box: VBoxContainer
-var _credits_tween: Tween
-var _credits_from := ""
 var _credits_title_btn: Button
 var _credits_end_btn: Button
 var _skip_btn: Button
+
+
+const Menus := preload("res://addons/trama/runtime/player/trama_player_menus.gd")
+const Credits := preload("res://addons/trama/runtime/player/trama_player_credits.gd")
+var _menus = Menus.new(self)
+var _credits = Credits.new(self)
 
 
 func _ready() -> void:
@@ -602,99 +606,19 @@ func _on_end(id: String, title: String, text: String) -> void:
 # --- credits ----------------------------------------------------------------------------
 
 ## The story's credits (the main file's; a chapter file's if the main has none).
+# --- credits (trama_player_credits.gd) ---------------------------------------------
+
 func _credits_text() -> String:
-	if story and story.credits.strip_edges() != "":
-		return story.credits
-	if runner and runner.cur and runner.cur.credits.strip_edges() != "":
-		return runner.cur.credits
-	return ""
+	return _credits.text()
 
 
-## Rolls the credits over the current atmosphere (the ending's, or the title
-## screen's). from: "end" or "title" (where to go back afterwards).
+## Rolls the credits over the current atmosphere. from: "end" or "title".
 func _roll_credits(from: String) -> void:
-	var text := _credits_text()
-	if text == "":
-		return
-	_credits_from = from
-	_state = "credits"
-	_close_overlay()
-	_title_layer.hide()
-	_end_layer.hide()
-	for c in _credits_box.get_children():
-		c.queue_free()
-	var width := minf(720.0, _ui["w"] - 2.0 * _ui["margin"])
-	_credits_box.custom_minimum_size.x = width
-	for raw in text.split("\n"):
-		_credits_box.add_child(_credit_line(raw.strip_edges(), width))
-	_credits_box.add_child(_spacer(40))
-	_credits_layer.show()
-	_credits_layer.modulate.a = 0.0
-	_credits_box.position = Vector2((_ui["w"] - width) / 2.0, _ui["h"])
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if _state != "credits":
-		return
-	var h := _credits_box.get_combined_minimum_size().y
-	_credits_box.size.y = h
-	var secs: float = (h + float(_ui["h"])) / 42.0  # about 42 px per second
-	create_tween().tween_property(_credits_layer, "modulate:a", 1.0, 0.6)
-	_credits_tween = create_tween()
-	_credits_tween.tween_property(_credits_box, "position:y", -h, secs)
-	_credits_tween.finished.connect(_end_credits)
-
-
-## One credits line: "# Big title", "## Section", "Role: Name", text, or
-## an empty line (space).
-func _credit_line(line: String, width: float) -> Control:
-	if line == "":
-		return _spacer(28)
-	if line.begins_with("## "):
-		var h2 := _label(line.substr(3).to_upper(), 16, HORIZONTAL_ALIGNMENT_CENTER)
-		h2.modulate.a = 0.6
-		var v := VBoxContainer.new()
-		v.mouse_filter = MOUSE_FILTER_IGNORE
-		v.add_child(_spacer(18))
-		v.add_child(h2)
-		return v
-	if line.begins_with("# "):
-		var h1 := _label(line.substr(2), 44, HORIZONTAL_ALIGNMENT_CENTER)
-		h1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		h1.custom_minimum_size.x = width
-		return h1
-	var colon := line.find(": ")
-	if colon > 0 and colon < 40:
-		var row := HBoxContainer.new()
-		row.mouse_filter = MOUSE_FILTER_IGNORE
-		row.add_theme_constant_override("separation", 24)
-		var role := _label(line.substr(0, colon), 20, HORIZONTAL_ALIGNMENT_RIGHT)
-		role.modulate.a = 0.6
-		role.size_flags_horizontal = SIZE_EXPAND_FILL
-		role.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var who := _label(line.substr(colon + 2), 20, HORIZONTAL_ALIGNMENT_LEFT)
-		who.size_flags_horizontal = SIZE_EXPAND_FILL
-		who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		row.add_child(role)
-		row.add_child(who)
-		return row
-	var l := _label(line, 22, HORIZONTAL_ALIGNMENT_CENTER)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = width
-	return l
+	_credits.roll(from)
 
 
 func _end_credits() -> void:
-	if _state != "credits":
-		return
-	if _credits_tween and _credits_tween.is_valid():
-		_credits_tween.kill()
-	_credits_layer.hide()
-	if _credits_from == "end":
-		_state = "end"
-		_end_layer.show()
-		_end_layer.find_child("BackBtn", true, false).grab_focus()
-	else:
-		_show_title()
+	_credits.finish()
 
 
 func _show_error(msg: String) -> void:
@@ -732,122 +656,30 @@ func _do_rewind() -> void:
 	runner.load_state(prev["state"])
 
 
+# --- menus over the game (trama_player_menus.gd) ------------------------------------
+
 func _show_history() -> void:
-	var panel := _open_overlay("History")
-	var rt := RichTextLabel.new()
-	rt.bbcode_enabled = true
-	rt.scroll_following = true
-	rt.custom_minimum_size = Vector2(minf(760.0, _overlay_width()), minf(440.0, _ui["h"] * 0.55))
-	rt.add_theme_font_size_override("normal_font_size", int(_text_size() * 0.8))
-	rt.add_theme_font_size_override("italics_font_size", int(_text_size() * 0.8))
-	for e in _log:
-		if e["text"] == "":
-			continue
-		if e["speaker"] != "":
-			rt.append_text("[color=#%s][b]%s[/b][/color]\n" % [e["color"], e["speaker"]])
-		rt.append_text(e["text"] + "\n\n")
-	if _log.is_empty():
-		rt.append_text("[i]%s[/i]" % _t("Nothing yet."))
-	panel.add_child(rt)
-	panel.add_child(_menu_button("Close", _close_overlay))
+	_menus.show_history()
 
-
-# --- menus / overlays ---------------------------------------------------------------------
 
 func _overlay_hidden() -> bool:
-	return not _overlay.visible
+	return _menus.hidden()
 
 
 func _open_overlay(title: String) -> VBoxContainer:
-	for c in _overlay.get_children():
-		if c.name != "Dim":
-			c.queue_free()
-	_overlay.show()
-	var cc := CenterContainer.new()
-	cc.set_anchors_preset(PRESET_FULL_RECT)
-	_overlay.add_child(cc)
-	var pc := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.06, 0.08, 0.92)
-	sb.set_corner_radius_all(14)
-	sb.set_content_margin_all(18 if _ui["compact"] else 28)
-	pc.add_theme_stylebox_override("panel", sb)
-	cc.add_child(pc)
-	_overlay_scroll = ScrollContainer.new()
-	_overlay_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	pc.add_child(_overlay_scroll)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10 if _ui["compact"] else 12)
-	v.size_flags_horizontal = SIZE_EXPAND_FILL
-	_overlay_scroll.add_child(v)
-	_overlay_box = v
-	var t := _label(_t(title), 26 if _ui["compact"] else 30, HORIZONTAL_ALIGNMENT_CENTER)
-	v.add_child(t)
-	_fit_overlay.call_deferred()
-	return v
+	return _menus.open(title)
 
 
 func _close_overlay() -> void:
-	_overlay.hide()
-	for c in _overlay.get_children():
-		if c.name != "Dim":
-			c.queue_free()
-	if _state == "choice" and _choices.get_child_count() > 0:
-		(_choices.get_child(0) as Button).grab_focus.call_deferred()
+	_menus.close()
 
 
 func _show_menu() -> void:
-	var v := _open_overlay("Paused")
-	var first := _menu_button("Resume", _close_overlay)
-	v.add_child(first)
-	v.add_child(_menu_button("Save", _show_slots.bind(true)))
-	v.add_child(_menu_button("Load", _show_slots.bind(false)))
-	v.add_child(_menu_button("History", _show_history))
-	v.add_child(_menu_button("Settings", _show_settings))
-	v.add_child(_menu_button("Title screen", _show_title))
-	if exit_button:
-		v.add_child(_menu_button("Back to library", _exit))
-	elif not OS.has_feature("web"):  # browsers can't be closed by the game
-		v.add_child(_menu_button("Quit", get_tree().quit))
-	first.grab_focus.call_deferred()
+	_menus.show_menu()
 
 
 func _show_slots(saving: bool) -> void:
-	var v := _open_overlay(_t("Save game") if saving else _t("Load game"))
-	var grid := GridContainer.new()
-	grid.columns = 2 if _ui["w"] >= 820.0 else 1
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 10)
-	v.add_child(grid)
-	var slot_w := minf(360.0, (_overlay_width() - 12.0 * (grid.columns - 1)) / grid.columns)
-	var slots := _slots()
-	var first: Button
-	for i in range(1, SLOT_COUNT + 1):
-		var s = slots.get(str(i))
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(slot_w, 68 if _ui["compact"] else 76)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.clip_text = true
-		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		b.text = (_t("Slot %d") % i) + "\n" + (("%s  ·  %s" % [s["date"], s["label"]]) if s else _t("(empty)"))
-		b.disabled = not saving and s == null
-		b.pressed.connect(func():
-			if saving:
-				_save_slot(i)
-				_show_slots(true)
-				_toast(_t("Saved to slot %d") % i)
-			else:
-				_load_slot(i))
-		grid.add_child(b)
-		if first == null and not b.disabled:
-			first = b
-	var q = slots.get("0")
-	if not saving and q:
-		var qb := _menu_button(_t("Quick save  ·  %s") % q["date"], _load_slot.bind(0))
-		v.add_child(qb)
-	v.add_child(_menu_button("Back", _show_menu if _state in ["line", "choice"] else _close_overlay))
-	if first:
-		first.grab_focus.call_deferred()
+	_menus.show_slots(saving)
 
 
 func _slots() -> Dictionary:
@@ -871,65 +703,7 @@ func _load_slot(i: int) -> void:
 
 
 func _show_settings() -> void:
-	var v := _open_overlay("Settings")
-	var grid := GridContainer.new()
-	grid.columns = 2 if _ui["w"] >= 700.0 else 1
-	grid.add_theme_constant_override("h_separation", 24)
-	grid.add_theme_constant_override("v_separation", 4 if grid.columns == 1 else 6)
-	v.add_child(grid)
-	_setting_slider(grid, "Text speed", "text_speed", 0.0, 2.0)
-	_setting_slider(grid, "Text size", "text_scale", 0.75, 1.5)
-	_setting_slider(grid, "Auto speed", "auto_speed", 0.5, 2.0)
-	_setting_slider(grid, "Music volume", "music", 0.0, 1.0)
-	_setting_slider(grid, "Ambience volume", "ambience", 0.0, 1.0)
-	_setting_slider(grid, "Effects volume", "sfx", 0.0, 1.0)
-	_setting_check(grid, "Typing sounds", "blips")
-	_setting_check(grid, "Skip unread text too", "skip_unread")
-	_setting_check(grid, "Solid text box (high contrast)", "solid_box")
-	var tts_ok := not DisplayServer.tts_get_voices().is_empty()
-	_setting_check(grid, _t("Read text aloud") + ("" if tts_ok else _t(" (no voices found)")), "tts")
-	_setting_check(grid, "Fullscreen", "fullscreen")
-	var locales := TranslationServer.get_loaded_locales()
-	if locales.size() > 0:
-		var l := _label(_t("Language"), 20)
-		grid.add_child(l)
-		var ob := OptionButton.new()
-		var all := ["(default)"] + Array(locales)
-		for loc in all:
-			ob.add_item(_t(loc) if loc == "(default)" else TranslationServer.get_locale_name(loc))
-		ob.select(max(0, all.find(settings.get("locale", "(default)"))))
-		ob.item_selected.connect(func(i):
-			settings["locale"] = all[i]
-			_apply_settings()
-			_save_settings())
-		grid.add_child(ob)
-	v.add_child(_menu_button("Back", _show_menu if _state in ["line", "choice"] else _close_overlay))
-
-
-func _setting_slider(grid: GridContainer, label: String, key: String, lo: float, hi: float) -> void:
-	grid.add_child(_label(_t(label), 18 if _ui["compact"] else 20))
-	var s := HSlider.new()
-	s.min_value = lo
-	s.max_value = hi
-	s.step = 0.05
-	s.value = settings.get(key, 1.0)
-	s.custom_minimum_size = Vector2(minf(260.0, _overlay_width() * (0.45 if grid.columns == 2 else 1.0)), 32)
-	s.value_changed.connect(func(x):
-		settings[key] = x
-		_apply_settings()
-		_save_settings())
-	grid.add_child(s)
-
-
-func _setting_check(grid: GridContainer, label: String, key: String) -> void:
-	grid.add_child(_label(_t(label), 18 if _ui["compact"] else 20))
-	var c := CheckButton.new()
-	c.button_pressed = settings.get(key, false)
-	c.toggled.connect(func(on):
-		settings[key] = on
-		_apply_settings()
-		_save_settings())
-	grid.add_child(c)
+	_menus.show_settings()
 
 
 # --- settings -----------------------------------------------------------------------------
@@ -1263,18 +1037,11 @@ func _highlight_speaker(id: String) -> void:
 
 
 func _overlay_width() -> float:
-	var pad := 36.0 if _ui["compact"] else 56.0
-	return _ui["w"] - 2.0 * _ui["margin"] - _ui["ins"].x - _ui["ins"].z - pad
+	return _menus.width()
 
 
-## Caps the open menu to the screen; anything taller scrolls.
 func _fit_overlay() -> void:
-	if _overlay_scroll == null or not is_instance_valid(_overlay_scroll):
-		return
-	var content := _overlay_box.get_combined_minimum_size()
-	var pad := 36.0 if _ui["compact"] else 56.0
-	var avail := Vector2(_overlay_width(), _ui["h"] - 2.0 * _ui["margin"] - _ui["ins"].y - _ui["ins"].w - pad)
-	_overlay_scroll.custom_minimum_size = Vector2(minf(content.x, avail.x), minf(content.y, avail.y))
+	_menus.fit()
 
 
 func _fit_choices() -> void:

@@ -8,15 +8,9 @@ var birre: int = 0
 var incognito: bool = false
 var fede_ok: bool = false
 var zia_ok: bool = false
-var nonno_visto: bool = false
 var bozza: bool = false
 var scuse: bool = false
 var oropa: bool = false
-var ratafia: bool = false
-var visto_fede: bool = false
-var visto_nonno: bool = false
-var visto_birra: bool = false
-var visto_comitato: bool = false
 char Teo = "Teo" #9ad1ff blip 66
 char Merino = "La Merino" #f3ead8 blip 50
 char Mamma = "Mamma Rosanna" #ffb38a blip 60
@@ -136,14 +130,13 @@ true -> notte
 false -> sabato_scelta
 
 === sabato_scelta | choice | "Sabato sera. Biella è più viva di come l'hai disegnata. Un po'." | chapter: "Sabato sera"
-* Salire al Piazzo con la funicolare, al bar di Fede [if not visto_fede] -> funicolare
-* Andare a trovare il nonno Gildo [if not visto_nonno] -> nonno
-* La visita al birrificio, l'ultimo giro con degustazione [if not visto_birra] -> birrificio
-* Infilarti, travestito, alla riunione del comitato della zia [if incognito and not visto_comitato] -> comitato
+* Salire al Piazzo con la funicolare, al bar di Fede [once] -> funicolare
+* Andare a trovare il nonno Gildo [once] -> nonno
+* La visita al birrificio, l'ultimo giro con degustazione [once] -> birrificio
+* Infilarti, travestito, alla riunione del comitato della zia [if incognito] [once] -> comitato
 * Tornare a casa e chiudere la giornata -> notte
 
 === funicolare | scene | mood: winter | "La funicolare" | tweak: {"bg.style": "city", "bg.a": "#161a26", "bg.b": "#3a4560", "bg.c": "#ffd9a0", "bg.overlay": "snow", "bg.overlay_amount": 0.3, "ambience.type": "night", "ambience.volume": 0.3} | chapter: "Il Piazzo"
-@set visto_fede = true
 @set tempo += 1
 @sfx click 0.5
 La funicolare del Piazzo va su e giù dal 1885. Ha visto passare re, operai, innamorati e studenti in ritardo. Adesso vedeva passare me.
@@ -171,10 +164,9 @@ Fede: Mi hai disegnata ferma. Io non sono ferma. Sono rimasta. È diverso.
 === fede_scelta | choice | "Fede asciuga un bicchiere. Non sospira." | chapter: "Il Piazzo"
 * «Hai ragione. Ti ho disegnata come avevo paura di diventare io.» -> fede_vera
 * «È fiction, Fede. Non sei tu.» -> fede_fredda
-* Ordinare un ratafià di Andorno, per prendere tempo [if not ratafia] -> ratafia_scena
+* Ordinare un ratafià di Andorno, per prendere tempo [once] -> ratafia_scena
 
 === ratafia_scena | scene | chapter: "Il Piazzo"
-@set ratafia = true
 @sfx glass 0.5
 Fede mi versò un ratafià. Ciliegie nere, alcool, e una ricetta che a sentire quelli di Andorno ha cinquecento anni. Più vecchia di qualsiasi mia opinione.
 Fede: Prendi tempo, prendi. Tanto il tempo qui è l'unica cosa che abbiamo in abbondanza. L'hai scritto tu.
@@ -205,8 +197,6 @@ Merino: L'hai persa. Non per sempre. Ma per stasera, sì.
 -> sabato_hub
 
 === nonno | scene | mood: nostalgia | "Il nonno" | transition: 3 | tweak: {"bg.style": "ink", "bg.overlay": "dust", "bg.overlay_amount": 0.4, "ambience.type": "room", "ambience.volume": 0.25, "music.melody_wave": "pluck"} | chapter: "Il nonno"
-@set visto_nonno = true
-@set nonno_visto = true
 @set tempo += 1
 @sfx knock 0.5
 Il nonno Gildo ha ottantanove anni e quarant'anni di lanificio nelle mani. Lavorava alla carda: la macchina che pettina la lana e la trasforma da nuvola sporca a nastro ordinato.
@@ -246,7 +236,6 @@ Merino: ...Mi vede?
 -> sabato_hub
 
 === birrificio | scene | mood: festive | "Il birrificio" | tweak: {"bg.style": "bokeh", "bg.a": "#1e1405", "bg.b": "#7a5110", "bg.c": "#ffd86b", "bg.overlay": "bubbles", "bg.overlay_amount": 0.3} | chapter: "Il birrificio"
-@set visto_birra = true
 @set tempo += 1
 @set birre += 1
 @sfx glass 0.6
@@ -275,7 +264,6 @@ Merino: Prost. Questa è la cosa più sana che hai fatto in sei mesi. Non dirlo 
 * L'ultima. Giuro. -> fine_menabrea
 
 === comitato | scene | mood: whimsical | "Il comitato" | tweak: {"bg.style": "geometric", "bg.a": "#2b1f3a", "bg.b": "#8a4fb0", "bg.c": "#ffe08a", "bg.overlay": "confetti", "bg.overlay_amount": 0.15, "ambience.type": "crowd", "ambience.volume": 0.2} | chapter: "Il comitato"
-@set visto_comitato = true
 @set tempo += 1
 Salone parrocchiale, sedie di plastica, un vassoio di canestrelli. Sul muro, uno striscione fatto a mano: BIELLA È A COLORI.
 Mi sedetti in ultima fila. Cappuccio, occhiali da sole. Nessuno mi riconobbe, perché a Biella uno con gli occhiali da sole a dicembre è semplicemente uno di Milano.
@@ -376,35 +364,11 @@ Dario mi venne incontro a braccia aperte. Aveva la giacca di velluto e l'entusia
 Dario: Teo! Il sold out! Duecento persone! Non le avevamo neanche per la presentazione del piano parcheggi!
 Teo: Dario, ti ricordi che alle medie mi rubavi la merenda?
 Dario: E guarda dove siamo arrivati, tutti e due. La vita.
--> pubblico_zia
-
-=== pubblico_zia | branch: zia_ok | chapter: "Domenica"
-true -> zia_amica
-false -> zia_nemica
-
-=== zia_amica | scene | chapter: "Domenica"
-In terza fila c'era il comitato. Avevano un cartello nuovo, con il contrasto giusto, che diceva: GRIGIO SARAI TU. Sotto, a pennarello, la zia ci aveva aggiunto un cuore. Piccolo. Biellese. Ma un cuore.
--> pubblico_nonno
-
-=== zia_nemica | scene | chapter: "Domenica"
-In terza fila c'era il comitato. Venti persone, venti cartelli. Il più grande diceva BIELLA È A COLORI, in giallo su bianco. Da lontano non si leggeva. Mi fece male lo stesso.
-La zia Piera non mi guardava. Guardava un punto fisso sopra la mia testa, che è peggio.
--> pubblico_nonno
-
-=== pubblico_nonno | branch: nonno_visto | chapter: "Domenica"
-true -> nonno_pubblico
-false -> pubblico_fede
-
-=== nonno_pubblico | scene | chapter: "Domenica"
-In prima fila, con il cappello e il bastone, c'era il nonno Gildo. Non esce di casa dal 2019. Mi fece un cenno con la testa, come si fa ai colleghi al cambio turno.
--> pubblico_fede
-
-=== pubblico_fede | branch: fede_ok | chapter: "Domenica"
-true -> fede_pubblico
-false -> palco
-
-=== fede_pubblico | scene | chapter: "Domenica"
-In fondo, appoggiata al muro di mattoni, c'era Fede. Mi mostrò una noce. Poi se la rimise in tasca.
+[if zia_ok] In terza fila c'era il comitato. Avevano un cartello nuovo, con il contrasto giusto, che diceva: GRIGIO SARAI TU. Sotto, a pennarello, la zia ci aveva aggiunto un cuore. Piccolo. Biellese. Ma un cuore.
+[else] In terza fila c'era il comitato. Venti persone, venti cartelli. Il più grande diceva BIELLA È A COLORI, in giallo su bianco. Da lontano non si leggeva. Mi fece male lo stesso.
+[if not zia_ok] La zia Piera non mi guardava. Guardava un punto fisso sopra la mia testa, che è peggio.
+[if seen("nonno")] In prima fila, con il cappello e il bastone, c'era il nonno Gildo. Non esce di casa dal 2019. Mi fece un cenno con la testa, come si fa ai colleghi al cambio turno.
+[if fede_ok] In fondo, appoggiata al muro di mattoni, c'era Fede. Mi mostrò una noce. Poi se la rimise in tasca.
 -> palco
 
 === palco | scene | mood: tense | "Il palco" | transition: 1.5 | tweak: {"bg.style": "bokeh", "bg.a": "#120d0d", "bg.b": "#4a2a2a", "bg.c": "#ffd0a0", "ambience.type": "crowd", "ambience.volume": 0.25} | chapter: "Il palco"
@@ -453,11 +417,11 @@ Dario: E... adesso? Cosa vuoi dire ai biellesi?
 
 === verita_scelta | choice | "La sala aspetta. Questa volta non hai fretta." | chapter: "Il palco"
 * «Il prossimo lo faccio qui. Con voi. E stavolta chiedo.» [if fede_ok or zia_ok] -> fine_sequel
-* «Il prossimo racconta di mio nonno. E della lana.» [if nonno_visto and bozza] -> fine_telaio
+* «Il prossimo racconta di mio nonno. E della lana.» [if seen("nonno") and bozza] -> fine_telaio
 * «Niente promesse. Resto. Per un po'. Qui.» [if fede_ok] -> fine_restare
 * «Niente. Volevo solo dirlo.» -> esito_verita
 
-=== esito_verita | branch: ascolto >= 5 and fede_ok and nonno_visto | chapter: "Il palco"
+=== esito_verita | branch: ascolto >= 5 and fede_ok and seen("nonno") | chapter: "Il palco"
 true -> fine_vero
 false -> esito_pecora
 
