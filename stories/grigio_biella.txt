@@ -1,0 +1,591 @@
+title: Grigio Biella
+locale: it
+description: Teo Ramella fa fumetti a Milano. La sua serie animata, Nebbia Fitta, ha dipinto Biella come la città più grigia d'Italia, e Biella non l'ha presa bene. Un fine settimana di ritorno a casa, tra polenta concia, funicolari, comitati indignati, una pecora immaginaria e quattordici finali.
+var ascolto: int = 0
+var orgoglio: int = 0
+var tempo: int = 0
+var birre: int = 0
+var incognito: bool = false
+var fede_ok: bool = false
+var zia_ok: bool = false
+var nonno_visto: bool = false
+var bozza: bool = false
+var scuse: bool = false
+var oropa: bool = false
+var ratafia: bool = false
+var visto_fede: bool = false
+var visto_nonno: bool = false
+var visto_birra: bool = false
+var visto_comitato: bool = false
+char Teo = "Teo" #9ad1ff blip 66
+char Merino = "La Merino" #f3ead8 blip 50
+char Mamma = "Mamma Rosanna" #ffb38a blip 60
+char Piera = "Zia Piera" #e08aff blip 74
+char Fede = "Fede" #ff8fb8 blip 70
+char Nonno = "Nonno Gildo" #d8c49a blip 44
+char Dario = "Dario" #8affc1 blip 62
+char Tassista = "Il tassista" #c0c0c0 blip 55
+char Guida = "La guida" #ffd36b blip 68
+
+=== start | start | mood: winter | tweak: {"bg.style": "hills", "bg.a": "#2a2d33", "bg.b": "#6b707a", "bg.c": "#d9dde3", "bg.overlay": "mist", "bg.overlay_amount": 0.5, "bg.overlay2": "snow", "bg.overlay2_amount": 0.25, "music.melody_wave": "epiano"}
+-> prologo
+
+=== prologo | scene | mood: journey | "Regionale Santhià – Biella, venerdì, 18:12" | transition: 3 | tweak: {"bg.a": "#20242b", "bg.b": "#4c5563", "bg.c": "#b8c2cf", "bg.overlay": "rain", "bg.overlay_amount": 0.35, "ambience.type": "rain", "ambience.volume": 0.25, "ambience2.type": "hum", "ambience2.volume": 0.2} | chapter: "Il ritorno"
+@chapter Grigio Biella
+@sfx rumble 0.4
+Mi chiamo Teo Ramella. Ho trentaquattro anni, faccio fumetti a Milano e da sei mesi sono la persona più odiata della provincia di Biella. Subito dopo chi parcheggia in doppia fila davanti al panettiere.
+Sei mesi fa è uscita la mia serie animata, Nebbia Fitta. Sei episodi su un ragazzo di provincia che passa le domeniche a guardare piovere su una città dove non succede niente.
+La città, purtroppo, l'ho chiamata col suo nome.
+In streaming è andata benissimo. Qui, meno.
+> La Gazzetta del Cervo ha titolato: «Ramella ci disegna grigi. Ma lui, a Biella, dove viveva? In cantina?»
+Mia zia Piera ha fondato un gruppo Facebook che si chiama BIELLA È A COLORI. Quattromila iscritti. Più degli abitanti di certi paesi della valle.
+Qualcuno ha proposto di togliere il mio nome dalla targa del concorso di disegno delle medie. Primo premio, 2003. Una mucca. Era una bella mucca.
+@sfx whoosh 0.3
+E poi c'è lei.
+Merino: Beeeh. Ciao neh.
+Seduta di fronte a me, sul sedile del regionale, c'è una pecora. Non esiste. È la mia ansia, e ha deciso di avere la forma di una pecora merino, perché anche l'ansia, da queste parti, deve essere un prodotto tessile di qualità.
+Merino: Sei ancora in tempo per non scendere, eh. Resti seduto, fai finta di dormire, e torni a Santhià.
+Teo: Dario mi ha invitato al festival. Domenica. Un incontro pubblico. «Biella e i suoi racconti».
+Merino: Dario. Quello che alle medie ti rubava la merenda e adesso fa l'assessore alla cultura. Fidati, Teo. Fidati tantissimo.
+@sfx rumble 0.6
+Il treno frenò. Fuori dal finestrino, il Mucrone aveva già il cappello di neve. Era bellissimo. Questo, nella serie, non l'avevo disegnato.
+-> stazione_scelta
+
+=== stazione_scelta | choice | "Stazione di Biella San Paolo. Il binario è quasi vuoto. Il tuo stomaco no." | chapter: "Il ritorno"
+* Su il cappuccio e giù gli occhiali da sole. A dicembre. -> incognito_set
+* Scendere a testa alta: sei un artista, non un latitante -> testa_alta
+* Restare seduto. La pecora ha ragione. -> fine_santhia
+
+=== incognito_set | set | chapter: "Il ritorno"
+incognito = true
+-> arrivo
+
+=== testa_alta | set | chapter: "Il ritorno"
+orgoglio += 1
+-> arrivo
+
+=== arrivo | scene | mood: winter | "Biella, 18:40" | tweak: {"bg.style": "city", "bg.a": "#1d2230", "bg.b": "#4a5468", "bg.c": "#e6e9f0", "bg.overlay": "snow", "bg.overlay_amount": 0.35, "ambience.type": "wind", "ambience.volume": 0.25, "ambience2.type": "city", "ambience2.volume": 0.15} | chapter: "Il ritorno"
+@sfx footsteps 0.5
+Fuori dalla stazione c'era un solo taxi. Il tassista mi guardò nello specchietto per sei secondi esatti.
+Tassista: Lei è quello della nebbia.
+Teo: Dipende. Mi vuole lasciare in mezzo alla strada?
+Tassista: No, no. Mia figlia l'ha guardato tutto. Ha pianto all'episodio quattro. Poi ha preso la macchina ed è andata a vedere il Piazzo di notte, per controllare se era davvero così triste.
+Teo: E lo era?
+Tassista: Era chiusa la funicolare. Quindi sì.
+@sfx door 0.4
+Merino: Vedi? Ti amano. Ti amano in un modo che sembra odio, che è il modo in cui si ama da queste parti.
+-> casa
+
+=== casa | scene | mood: campfire | "Casa" | transition: 2 | tweak: {"bg.a": "#1a0f0a", "bg.b": "#5a3420", "bg.c": "#ffc07a", "music.melody_wave": "epiano", "ambience2.type": "room", "ambience2.volume": 0.2} | chapter: "Casa"
+@sfx door 0.6
+Casa dei miei, al Vernato. L'odore arrivò prima di mia madre: burro, toma, polenta. La polenta concia, quella che un cardiologo legge come un romanzo dell'orrore.
+Mamma: Teo! Sei magro. Mangia.
+Teo: Ciao, mamma.
+Mamma: Il tuo cartone non l'ho visto, eh. Me l'ha raccontato la Piera. Mi ha detto che nel cartone la mamma dice solo «mangia».
+Teo: Non è vero. Dice anche «hai freddo?».
+Mamma: Ah, beh. Allora. Mangia.
+@sfx phone 0.7
+Il telefono vibrò sul tavolo. Un vocale della zia Piera. Sette minuti e quarantadue secondi.
+Merino: Sette minuti. È un podcast. Tua zia ti ha dedicato un podcast.
+-> casa_scelta
+
+=== casa_scelta | choice | "La polenta fuma. Il vocale della zia aspetta." | chapter: "Casa"
+* Ascoltare il vocale, tutto, fino in fondo -> vocale
+* Rispondere alla zia con un meme -> meme
+* Mangiare. Poi mangiare ancora. Pensarci domani. -> polenta
+
+=== vocale | scene | mood: nostalgia | "Sette minuti e quarantadue secondi" | tweak: {"music.melody_wave": "flute"} | chapter: "Casa"
+@set ascolto += 1
+@fx telephone 0.5
+Piera: Teo. Sono la zia. Non ti chiamo per litigare. Ti chiamo perché sei un ingrato.
+Piera: Io ti ho comprato i primi pennarelli. Quelli col tappo che sapeva di fragola. Tu li mordevi.
+Piera: E poi nel cartone c'è una zia che sa tutto di tutti e passa le giornate alla finestra. Sai chi passa le giornate alla finestra? Nessuno. Io ho il gruppo Facebook.
+I minuti passavano. A un certo punto la voce cambiò. Si sentiva la televisione spenta, in sottofondo. Il silenzio di una cucina dove si mangia da soli.
+Piera: Il tuo zio Carlo, che la buonanima riposi, diceva sempre che tu ci avresti fatto fare bella figura. E invece adesso al mercato mi chiedono se siamo davvero così tristi.
+Piera: Non siamo tristi, Teo. Siamo stanchi. È diverso. Ciao.
+@fx reset 1
+Rimasi con il telefono in mano. Merino, per una volta, non disse niente.
+-> sabato_hub
+
+=== meme | scene | mood: whimsical | "Errore" | chapter: "Casa"
+@set orgoglio += 1
+Le mandai un meme. Una pecora con gli occhiali da sole e la scritta «nessuno: / Biella a dicembre:».
+@sfx ding 0.6
+Due minuti dopo, il meme era pubblicato nel gruppo BIELLA È A COLORI. Con la didascalia: «Ecco come ci risponde. Con una pecora.»
+@sfx ding 0.6
+@sfx ding 0.7
+@sfx ding 0.8
+Trecento commenti in venti minuti. Uno diceva solo «vergogna» ventidue volte, una per riga.
+Merino: Ehi. Quella pecora sono io. Mi hai resa virale senza il mio consenso.
+-> sabato_hub
+
+=== polenta | scene | mood: campfire | "La terza porzione" | chapter: "Casa"
+@sfx glass 0.3
+La prima porzione la mangiai per educazione. La seconda per affetto. La terza per non dover pensare.
+Mamma: Ce n'è ancora, eh.
+Merino: Teo. Sta succedendo una cosa. La toma ti sta entrando nell'anima.
+Fuori, Biella accendeva le luci del sabato sera. Dentro, io accendevo la quarta porzione.
+-> polenta_scelta
+
+=== polenta_scelta | choice | "La pentola non è ancora vuota. Tu sì, un po'." | chapter: "Casa"
+* Un'altra porzione. E poi il divano. E poi chissà. -> fine_polenta
+* Basta. Infilare la giacca e uscire a prendere aria. -> sabato_hub
+
+=== sabato_hub | branch: tempo >= 2 | chapter: "Sabato sera"
+true -> notte
+false -> sabato_scelta
+
+=== sabato_scelta | choice | "Sabato sera. Biella è più viva di come l'hai disegnata. Un po'." | chapter: "Sabato sera"
+* Salire al Piazzo con la funicolare, al bar di Fede [if not visto_fede] -> funicolare
+* Andare a trovare il nonno Gildo [if not visto_nonno] -> nonno
+* La visita al birrificio, l'ultimo giro con degustazione [if not visto_birra] -> birrificio
+* Infilarti, travestito, alla riunione del comitato della zia [if incognito and not visto_comitato] -> comitato
+* Tornare a casa e chiudere la giornata -> notte
+
+=== funicolare | scene | mood: winter | "La funicolare" | tweak: {"bg.style": "city", "bg.a": "#161a26", "bg.b": "#3a4560", "bg.c": "#ffd9a0", "bg.overlay": "snow", "bg.overlay_amount": 0.3, "ambience.type": "night", "ambience.volume": 0.3} | chapter: "Il Piazzo"
+@set visto_fede = true
+@set tempo += 1
+@sfx click 0.5
+La funicolare del Piazzo va su e giù dal 1885. Ha visto passare re, operai, innamorati e studenti in ritardo. Adesso vedeva passare me.
+Nella cabina c'era una signora con la borsa della spesa. Mi fissò per tutto il tragitto, che è breve, ma quella sera durò quanto un film di Bergman.
+Una signora: Lei ci ha fatti grigi.
+Teo: Signora, io...
+Una signora: Mia nipote però l'ha disegnata la sua pecora. Sul diario. Me lo fa un autografo per lei? Si chiama Sofia. Con la effe.
+Le feci l'autografo. Con la effe. E una pecora piccola, che sorrideva.
+@sfx footsteps 0.5
+Piazza Cisterna. I portici, le case di pietra, i balconi con le luci di Natale. Il borgo era nella lista dei più belli d'Italia, e io l'avevo disegnato come un parcheggio sotto la pioggia.
+-> bar_fede
+
+=== bar_fede | scene | mood: campfire | "Il bar di Fede" | tweak: {"bg.style": "bokeh", "bg.a": "#1e1210", "bg.b": "#5c3326", "bg.c": "#ffcf8a", "ambience2.type": "crowd", "ambience2.volume": 0.15} | chapter: "Il Piazzo"
+@sfx door 0.4
+Fede ha un bar sotto i portici. Metà bar, metà libreria, metà rifugio. Sono tre metà, lo so. È un bar biellese, ci stanno.
+Siamo stati compagni di banco dalla prima elementare alla maturità. Poi io sono partito. Lei no.
+Fede: Guarda chi c'è. Il regista della depressione.
+Teo: Ciao, Fede.
+Fede: Nel tuo cartone c'è una ragazza che lavora in un bar e non se ne va mai dal paese. Guarda fuori dalla vetrina, sospira, asciuga i bicchieri.
+Fede: Io i bicchieri li asciugo, Teo. È il mio lavoro. Il sospiro ce l'hai messo tu.
+Merino: Questo fa male. Questo, se fossi un'ansia seria, lo metterei in cornice.
+Fede: Mi hai disegnata ferma. Io non sono ferma. Sono rimasta. È diverso.
+-> fede_scelta
+
+=== fede_scelta | choice | "Fede asciuga un bicchiere. Non sospira." | chapter: "Il Piazzo"
+* «Hai ragione. Ti ho disegnata come avevo paura di diventare io.» -> fede_vera
+* «È fiction, Fede. Non sei tu.» -> fede_fredda
+* Ordinare un ratafià di Andorno, per prendere tempo [if not ratafia] -> ratafia_scena
+
+=== ratafia_scena | scene | chapter: "Il Piazzo"
+@set ratafia = true
+@sfx glass 0.5
+Fede mi versò un ratafià. Ciliegie nere, alcool, e una ricetta che a sentire quelli di Andorno ha cinquecento anni. Più vecchia di qualsiasi mia opinione.
+Fede: Prendi tempo, prendi. Tanto il tempo qui è l'unica cosa che abbiamo in abbondanza. L'hai scritto tu.
+Merino: Ti ha citato. Contro di te. È una professionista.
+-> fede_scelta
+
+=== fede_vera | scene | chapter: "Il Piazzo"
+@set ascolto += 2
+@set fede_ok = true
+Fede smise di asciugare il bicchiere.
+Fede: Ecco. Questa è la prima cosa vera che dici da quando sei partito.
+Fede: Sai cosa c'è fuori da quella vetrina? Una città che ha perso metà delle fabbriche e si è inventata un altro modo di stare in piedi. Dal 2019 siamo città creativa UNESCO, per la lana. Lo sapevi?
+Teo: Lo sapevo. Non l'ho messo nella serie.
+Fede: Perché non era triste abbastanza?
+Teo: Perché non era mio.
+Restammo zitti un po'. Il silenzio buono, quello dei compagni di banco.
+Fede: Il grigio, comunque, da noi è un colore serio. Grigio melange. Lo vendiamo in tutto il mondo. Tu l'hai usato per dire che non succede niente.
+Fede: Domani vengo, al festival. In fondo. Se dici cretinate, ti tiro una noce.
+-> sabato_hub
+
+=== fede_fredda | scene | chapter: "Il Piazzo"
+@set orgoglio += 1
+Fede annuì. Lentamente. Come si annuisce a un turista che chiede dov'è il mare.
+Fede: Certo. Fiction.
+Mi servì un caffè in silenzio. Un caffè perfetto, educatissimo, gelido.
+Fede: Allora anche il conto è fiction. Due e cinquanta.
+Merino: L'hai persa. Non per sempre. Ma per stasera, sì.
+-> sabato_hub
+
+=== nonno | scene | mood: nostalgia | "Il nonno" | transition: 3 | tweak: {"bg.style": "ink", "bg.overlay": "dust", "bg.overlay_amount": 0.4, "ambience.type": "room", "ambience.volume": 0.25, "music.melody_wave": "pluck"} | chapter: "Il nonno"
+@set visto_nonno = true
+@set nonno_visto = true
+@set tempo += 1
+@sfx knock 0.5
+Il nonno Gildo ha ottantanove anni e quarant'anni di lanificio nelle mani. Lavorava alla carda: la macchina che pettina la lana e la trasforma da nuvola sporca a nastro ordinato.
+Mi aprì in pantofole, con il telecomando in mano.
+Nonno: Teo. Entra. Stavo guardando il tuo cartone.
+Teo: Ancora? Nonno, sono sei mesi.
+Nonno: È la terza volta. All'episodio due c'è la nebbia sopra il Cervo. Quella l'hai fatta giusta. Esattamente così, alle sei del mattino, quando uscivamo dal turno di notte.
+Merino: Questo non me l'aspettavo. Il nonno è un fan. Il nonno ha il binge-watching.
+Nonno: Tutti dicono che hai fatto Biella grigia. Ma il grigio io lo conosco. Era il colore della lana prima della tintura.
+Nonno: Tutti pensano che il grigio sia tristezza. Il grigio è prima. È quando le cose possono ancora diventare qualcosa.
+-> nonno_scelta
+
+=== nonno_scelta | choice | "Il nonno abbassa il volume. Ti guarda." | chapter: "Il nonno"
+* Chiedergli di raccontarti la fabbrica -> nonno_racconto
+* Chiedergli se, secondo lui, devi chiedere scusa -> nonno_scuse
+
+=== nonno_racconto | scene | chapter: "Il nonno"
+@set ascolto += 1
+@set bozza = true
+@sfx page 0.5
+Tirai fuori il quaderno. Lui raccontò, io disegnai.
+Il rumore dei telai, così forte che in reparto ci si parlava a gesti. La sirena del turno. Il bar davanti ai cancelli, dove il caffè costava meno se eri del lanificio.
+Nonno: E la domenica si andava a Oropa a piedi. Non per santità, eh. Per la polenta. La santità veniva dopo, in discesa.
+Nonno: Quando hanno chiuso, nel novantotto, ci hanno detto che il mondo andava avanti. Il mondo sì. Noi siamo rimasti a guardarlo andare.
+Disegnai le sue mani. Erano la cosa meno grigia che avessi mai disegnato.
+Merino: Teo. Questa è una storia. Questa è la storia che non hai raccontato.
+-> sabato_hub
+
+=== nonno_scuse | scene | chapter: "Il nonno"
+@set ascolto += 1
+Nonno: Scusa si chiede quando hai mentito. Hai mentito?
+Teo: No. Ma ho guardato solo da una parte.
+Nonno: Allora non ti devi scusare. Devi girarti.
+Si rimise a guardare la televisione. Era il suo modo di dire che la lezione era finita.
+Nonno: E porta via quella pecora. Mi sta guardando.
+Merino: ...Mi vede?
+-> sabato_hub
+
+=== birrificio | scene | mood: festive | "Il birrificio" | tweak: {"bg.style": "bokeh", "bg.a": "#1e1405", "bg.b": "#7a5110", "bg.c": "#ffd86b", "bg.overlay": "bubbles", "bg.overlay_amount": 0.3} | chapter: "Il birrificio"
+@set visto_birra = true
+@set tempo += 1
+@set birre += 1
+@sfx glass 0.6
+Il birrificio più antico d'Italia ancora in attività sta qui, in città, dal 1846. L'ultimo giro di visita guidata della sera era pieno di turisti tedeschi.
+Guida: Le cantine scavate sotto la collina servivano a tenere la birra al fresco quando i frigoriferi non esistevano.
+Guida: E adesso, la degustazione. Lei è... lei è quello della nebbia?
+Un signore tedesco si girò e mi abbracciò. Aveva visto la serie doppiata. Mi disse, in un italiano bellissimo e sbagliato, che grazie a me era venuto a vedere «la città più malinconica d'Europa».
+Merino: Hai creato un turismo della tristezza. Dovrebbero darti una percentuale.
+> Birre bevute: {birre}.
+-> birra_scelta
+
+=== birra_scelta | choice | "La guida solleva la caraffa. I tedeschi ti guardano con speranza." | chapter: "Il birrificio"
+* Fermarsi qui. Domani hai un palco. -> sabato_hub
+* Un'altra. Per la cultura. Per l'amicizia italo-tedesca. -> birra_due
+
+=== birra_due | scene | chapter: "Il birrificio"
+@set birre += 1
+@sfx glass 0.7
+Brindammo all'Europa. Poi alla nebbia. Poi alla mia pecora, che i tedeschi non vedevano ma alla quale, per educazione, brindarono lo stesso.
+Merino: Prost. Questa è la cosa più sana che hai fatto in sei mesi. Non dirlo a nessuno.
+> Birre bevute: {birre}. Lucidità residua: discutibile.
+-> birra_scelta2
+
+=== birra_scelta2 | choice | "Uno dei tedeschi propone un coro." | chapter: "Il birrificio"
+* Salutare tutti e tornare a casa camminando dritto -> sabato_hub
+* L'ultima. Giuro. -> fine_menabrea
+
+=== comitato | scene | mood: whimsical | "Il comitato" | tweak: {"bg.style": "geometric", "bg.a": "#2b1f3a", "bg.b": "#8a4fb0", "bg.c": "#ffe08a", "bg.overlay": "confetti", "bg.overlay_amount": 0.15, "ambience.type": "crowd", "ambience.volume": 0.2} | chapter: "Il comitato"
+@set visto_comitato = true
+@set tempo += 1
+Salone parrocchiale, sedie di plastica, un vassoio di canestrelli. Sul muro, uno striscione fatto a mano: BIELLA È A COLORI.
+Mi sedetti in ultima fila. Cappuccio, occhiali da sole. Nessuno mi riconobbe, perché a Biella uno con gli occhiali da sole a dicembre è semplicemente uno di Milano.
+Piera: Allora. Domenica andiamo al festival con i cartelli. Proposte?
+Un signore: «Ramella torna a Milano».
+Piera: Troppo cattivo. È pur sempre mio nipote.
+Una ragazza: «Grigio sarai tu».
+Piera: Mi piace. Ma il font è brutto.
+Merino: Il font è brutto davvero. Teo. Teo, non farlo.
+Lo feci. Alzai la mano e dissi che lo striscione aveva poco contrasto, che da lontano non si leggeva, che il giallo sul bianco è un crimine.
+Piera: Lei è del mestiere?
+-> comitato_scelta
+
+=== comitato_scelta | choice | "La zia Piera ti fissa. Gli occhiali da sole scivolano sul naso." | chapter: "Il comitato"
+* «Sì. Faccio grafica. Posso aiutarvi io.» -> fine_comitato
+* Togliere gli occhiali. «Zia. Sono io.» -> comitato_rivela
+* Mormorare qualcosa sul contrasto ed eclissarsi verso l'uscita -> sabato_hub
+
+=== comitato_rivela | scene | mood: nostalgia | "Zia" | chapter: "Il comitato"
+@set zia_ok = true
+@set ascolto += 1
+@sfx stinger_tense 0.4
+Silenzio. Il vassoio dei canestrelli si fermò a metà strada.
+Piera: Teo.
+Teo: Il vocale l'ho sentito. Tutto. Anche la parte della cucina.
+La zia non disse niente. Poi si avvicinò, mi tolse gli occhiali dalla mano e me li mise in tasca, come quando avevo sei anni e perdevo i guanti.
+Piera: Sei venuto. Questo è già qualcosa.
+Piera: Ma il cartello lo portiamo lo stesso, eh. Però me lo rifai tu, col contrasto giusto.
+Merino: Questa famiglia è un'opera d'arte concettuale.
+-> sabato_hub
+
+=== notte | scene | mood: dark | "Le due di notte" | transition: 3 | tweak: {"bg.style": "fog", "bg.a": "#05070c", "bg.b": "#1a2133", "bg.c": "#6f7f99", "ambience.type": "night", "ambience.volume": 0.3} | chapter: "La notte"
+@sfx clock 0.4
+Le due di notte. Il letto della mia cameretta, con le stelle fosforescenti ancora attaccate al soffitto. Ne mancano tre: le avevo staccate nel 2006 per una ragazza. Lei non l'ha mai saputo.
+La Merino era sdraiata ai piedi del letto, come un gatto molto lanoso.
+Merino: Domani salirai su un palco davanti a duecento persone che si sono sentite descritte male. E tu hai due possibilità.
+Teo: Solo due?
+Merino: No, ne hai tantissime. Ma io sono un'ansia, semplifico.
+Fuori, nel buio, si vedevano le luci del santuario, lassù sulla montagna. Oropa. Milleduecento metri sopra il mio problema.
+-> notte_scelta
+
+=== notte_scelta | choice | "Le stelle finte del soffitto non aiutano. Quelle vere chissà." | chapter: "La notte"
+* Prendere la macchina della mamma e salire a Oropa. Adesso. -> oropa_scena
+* Disegnare fino all'alba -> disegna
+* Scrivere il discorso di scuse per domani -> scrivi_scuse
+* Dormire. Domani è un altro giorno, purtroppo. -> dormi
+
+=== disegna | scene | mood: dream | "Fino all'alba" | tweak: {"bg.style": "ink", "bg.a": "#101425", "bg.b": "#3b4a7a", "bg.c": "#c9d6ff"} | chapter: "La notte"
+@set bozza = true
+@sfx page 0.5
+Disegnai fino all'alba. Non la nebbia, stavolta. Le cose che avevo visto in un giorno solo, che erano più di quelle che avevo visto in tutta la serie.
+Il tassista e sua figlia. La signora della funicolare. I tedeschi commossi. La polenta, che sul foglio veniva gialla come un sole.
+Alle sei la carta era piena. La Merino dormiva. Per la prima volta in sei mesi, ero io quello sveglio e lei quella stanca.
+-> domenica
+
+=== scrivi_scuse | scene | chapter: "La notte"
+@set scuse = true
+@sfx page 0.4
+Presi un foglio e scrissi: «Cari biellesi».
+> Lo cancellai. Scrissi: «Gentili concittadini». Sembrava un sindaco in campagna elettorale. Cancellai.
+Alla fine scrissi due pagine fitte. Chiedevo scusa per la nebbia, per la pioggia, per la ragazza del bar, per la zia, per la mucca del 2003 che non c'entrava niente ma ormai ero lanciato.
+Merino: Rileggi. Hai chiesto scusa anche al Cervo. Il torrente.
+Teo: Non l'ho disegnato bene.
+Merino: Il torrente non ha un gruppo Facebook, Teo.
+-> domenica
+
+=== dormi | scene | chapter: "La notte"
+Mi girai verso il muro. La Merino sbuffò.
+Merino: Va bene. Dormi. Io resto sveglia per tutti e due, come sempre.
+@wait 1
+Sognai una funicolare che andava solo in salita, all'infinito, e in cima c'era sempre la stessa signora che mi chiedeva l'autografo per Sofia. Con la effe.
+-> domenica
+
+=== oropa_scena | scene | mood: sacred | "Oropa, quattro del mattino" | transition: 4 | tweak: {"bg.style": "hills", "bg.a": "#0b0f1c", "bg.b": "#2c3654", "bg.c": "#dfe6ff", "bg.overlay": "snow", "bg.overlay_amount": 0.35, "bg.overlay2": "mist", "bg.overlay2_amount": 0.4, "ambience.type": "wind", "ambience.volume": 0.35} | chapter: "Oropa"
+@set oropa = true
+@set ascolto += 1
+@sfx gust 0.5
+La strada sale nel bosco a tornanti, e a ogni tornante la città diventa più piccola e più lontana. Più giusta, quasi. Da lassù tutte le città sembrano disegnate meglio.
+Il santuario di notte è un gigante che dorme. Millecentocinquanta metri, i piazzali in fila, le montagne tutto intorno come i gradini di un anfiteatro senza spettatori.
+Mi sedetti sui gradini, nel freddo. Dentro, nella basilica antica, c'è la Madonna nera. Mia nonna mi raccontava sempre che sul suo viso e su quello del bambino la polvere non si posa mai. Mai. Da secoli.
+Merino: Lo sai cosa vuol dire, vero? Che non tutto si sporca. Che certe cose restano pulite anche se ci passa sopra il tempo.
+Teo: Da quando sei così mistica?
+Merino: Sono una pecora a milleduecento metri. Il misticismo è compreso nel prezzo.
+@sfx bell 0.4
+Pensai alle critiche. Alla Gazzetta, al gruppo, alla zia. Alla polvere. E pensai a quello che, sotto la polvere, era rimasto pulito: il motivo per cui avevo cominciato a disegnare. In questa città. Con i pennarelli che sapevano di fragola.
+Il cielo, dietro il Mucrone, cominciò a diventare grigio. Grigio chiaro. Grigio prima.
+-> oropa_scelta
+
+=== oropa_scelta | choice | "L'alba sale dietro le montagne. Il festival è alle undici." | chapter: "Oropa"
+* Restare lassù. Il festival andrà avanti senza di te. -> fine_oropa
+* Scendere. Hai un palco che ti aspetta. -> domenica
+
+=== domenica | scene | mood: festive | "Domenica, ore 11. Ex lanificio sul Cervo" | transition: 3 | tweak: {"bg.style": "city", "bg.a": "#1b1b24", "bg.b": "#5a5f78", "bg.c": "#ffe3a8", "bg.overlay": "dust", "bg.overlay_amount": 0.2, "ambience.type": "crowd", "ambience.volume": 0.35, "music.pulse": 0.1} | chapter: "Domenica"
+@chapter Domenica
+@sfx footsteps 0.5
+Il festival era in un ex lanificio sul Cervo. Mattoni rossi, finestre enormi, travi di ferro. Dove una volta c'erano i telai, adesso c'erano sedie pieghevoli e un palco con due poltroncine e una pianta finta.
+Dario mi venne incontro a braccia aperte. Aveva la giacca di velluto e l'entusiasmo di uno che ha vinto un bando.
+Dario: Teo! Il sold out! Duecento persone! Non le avevamo neanche per la presentazione del piano parcheggi!
+Teo: Dario, ti ricordi che alle medie mi rubavi la merenda?
+Dario: E guarda dove siamo arrivati, tutti e due. La vita.
+-> pubblico_zia
+
+=== pubblico_zia | branch: zia_ok | chapter: "Domenica"
+true -> zia_amica
+false -> zia_nemica
+
+=== zia_amica | scene | chapter: "Domenica"
+In terza fila c'era il comitato. Avevano un cartello nuovo, con il contrasto giusto, che diceva: GRIGIO SARAI TU. Sotto, a pennarello, la zia ci aveva aggiunto un cuore. Piccolo. Biellese. Ma un cuore.
+-> pubblico_nonno
+
+=== zia_nemica | scene | chapter: "Domenica"
+In terza fila c'era il comitato. Venti persone, venti cartelli. Il più grande diceva BIELLA È A COLORI, in giallo su bianco. Da lontano non si leggeva. Mi fece male lo stesso.
+La zia Piera non mi guardava. Guardava un punto fisso sopra la mia testa, che è peggio.
+-> pubblico_nonno
+
+=== pubblico_nonno | branch: nonno_visto | chapter: "Domenica"
+true -> nonno_pubblico
+false -> pubblico_fede
+
+=== nonno_pubblico | scene | chapter: "Domenica"
+In prima fila, con il cappello e il bastone, c'era il nonno Gildo. Non esce di casa dal 2019. Mi fece un cenno con la testa, come si fa ai colleghi al cambio turno.
+-> pubblico_fede
+
+=== pubblico_fede | branch: fede_ok | chapter: "Domenica"
+true -> fede_pubblico
+false -> palco
+
+=== fede_pubblico | scene | chapter: "Domenica"
+In fondo, appoggiata al muro di mattoni, c'era Fede. Mi mostrò una noce. Poi se la rimise in tasca.
+-> palco
+
+=== palco | scene | mood: tense | "Il palco" | transition: 1.5 | tweak: {"bg.style": "bokeh", "bg.a": "#120d0d", "bg.b": "#4a2a2a", "bg.c": "#ffd0a0", "ambience.type": "crowd", "ambience.volume": 0.25} | chapter: "Il palco"
+@sfx heartbeat 0.6
+Dario: Ed eccolo qui, il biellese più discusso dell'anno! Dopo la polenta concia, ovviamente.
+Risatine. Mi sedetti sulla poltroncina. La pianta finta mi guardava.
+Dario: Teo, rompiamo il ghiaccio. In sala c'è qualcuno che vuole farti una domanda.
+Si alzò un signore del comitato. Ci mise un po', perché aveva le ginocchia di chi ha fatto quarant'anni di turni.
+Un signore: Perché ci odi?
+@sfx stinger_tense 0.5
+@shake 6
+Duecento facce. Una sala che era stata una fabbrica. La Merino, sul palco accanto a me, enorme, alta tre metri, che masticava il microfono.
+Merino: Rispondi. Rispondi qualcosa. Qualsiasi cosa. Teo. TEO.
+-> palco_scelta
+
+=== palco_scelta | choice | "Il microfono fischia. Duecento biellesi aspettano." | timeout: 15 -> 4 | chapter: "Il palco"
+* Tirare fuori le scuse che hai scritto stanotte [if scuse] -> fine_scuse
+* «L'arte non deve piacere a tutti!» -> difesa
+* Dire la verità, senza un foglio -> verita
+* Una battuta, e poi l'uscita di sicurezza -> fine_uscita
+
+=== difesa | scene | chapter: "Il palco"
+@set orgoglio += 1
+Teo: L'arte non deve piacere a tutti! Io racconto quello che sento! Se vi sentite grigi, forse...
+Mi fermai. Troppo tardi. La frase era già uscita e stava facendo il giro della sala come un piccione in chiesa.
+@sfx stinger_tense 0.6
+Un mormorio. Qualcuno si alzò. Qualcun altro tirò fuori il telefono per filmare.
+Merino: Ecco. Ci siamo. Questo è il momento in cui, nei documentari, parte la musica drammatica.
+-> difesa_scelta
+
+=== difesa_scelta | choice | "I telefoni sono alzati. Stai già diventando un video." | chapter: "Il palco"
+* Rincarare la dose. Hai ragione tu. -> fine_muro
+* Fermarti. Respirare. Ricominciare da capo. -> verita
+
+=== verita | scene | mood: nostalgia | "La verità" | transition: 2 | tweak: {"bg.style": "fog", "bg.a": "#1a1a1e", "bg.b": "#55565f", "bg.c": "#e8e2d6", "music.melody_wave": "flute", "ambience.type": "room", "ambience.volume": 0.2} | chapter: "Il palco"
+@set ascolto += 1
+Teo: Non vi odio.
+Teo: Me ne sono andato a diciannove anni, convinto che qui non succedesse niente. Poi per quindici anni ho raccontato questa città a gente che non c'era mai stata. E più la raccontavo, più diventava grigia.
+Teo: Ho disegnato il grigio perché era il mio. Non il vostro. Il vostro non lo conoscevo. Non l'ho mai chiesto.
+Silenzio. Non il silenzio ostile. Quello di una sala che ascolta.
+@sfx heartbeat 0.3
+Merino: Teo. Mi sto rimpicciolendo. Lo senti? Sto diventando una pecora di dimensioni normali.
+Dario mi guardava come si guarda uno che sta per dire qualcosa di importante, e lui spera che non sia contro la giunta.
+Dario: E... adesso? Cosa vuoi dire ai biellesi?
+-> verita_scelta
+
+=== verita_scelta | choice | "La sala aspetta. Questa volta non hai fretta." | chapter: "Il palco"
+* «Il prossimo lo faccio qui. Con voi. E stavolta chiedo.» [if fede_ok or zia_ok] -> fine_sequel
+* «Il prossimo racconta di mio nonno. E della lana.» [if nonno_visto and bozza] -> fine_telaio
+* «Niente promesse. Resto. Per un po'. Qui.» [if fede_ok] -> fine_restare
+* «Niente. Volevo solo dirlo.» -> esito_verita
+
+=== esito_verita | branch: ascolto >= 5 and fede_ok and nonno_visto | chapter: "Il palco"
+true -> fine_vero
+false -> esito_pecora
+
+=== esito_pecora | branch: oropa | chapter: "Il palco"
+true -> fine_pecora
+false -> fine_tiepido
+
+=== fine_santhia | end | "Fuga a Santhià" | mood: journey | transition: 3 | credits: off
+Restai seduto. Il treno ripartì, io feci finta di dormire, e a Santhià presi la coincidenza per Milano come uno che scappa da un matrimonio.
+Il festival, la domenica, fece un incontro su di me. Senza di me. Dicono che sia andato benissimo: la zia Piera parlò per un'ora e mezza, con le slide.
+La Merino, sul treno del ritorno, si addormentò sulla mia spalla.
+«Visto?» disse. «Con me non succede mai niente di brutto. Non succede mai niente e basta.»
+
+=== fine_polenta | end | "Polenta eterna" | mood: campfire | transition: 3 | credits: off
+Non uscii più. Né il sabato, né la domenica, né il lunedì.
+La mamma continuava a cucinare, io continuavo a mangiare, e la polenta concia continuava a esistere, come una legge della fisica.
+Al festival mandai un video registrato dal divano, con una coperta sulle gambe. Dissi che ero indisposto. Ero indisposto a muovermi, tecnicamente.
+Sul gruppo della zia, per la prima volta, qualcuno scrisse: «Almeno mangia bene. Si vede che è dei nostri.»
+
+=== fine_comitato | end | "Il grafico del comitato" | mood: whimsical | transition: 3
+Rifeci lo striscione. Poi i cartelli. Poi il logo del gruppo, le storie su Instagram, un adesivo, una spilla.
+La domenica il comitato BIELLA È A COLORI si presentò al festival con la campagna di comunicazione più bella che la provincia avesse mai visto. Contro di me.
+Io non c'ero. Ero in ultima fila, con gli occhiali da sole, a guardare la gente fotografare i miei cartelli.
+A febbraio la campagna vinse un premio regionale di grafica. La zia Piera salì sul palco a ritirarlo e ringraziò «un giovane volontario di Milano che preferisce restare anonimo».
+La Merino dice che è la cosa più biellese che abbia mai fatto: lavorare tantissimo, bene, e non dirlo a nessuno.
+
+=== fine_menabrea | end | "Il coro della funicolare" | mood: festive | transition: 2 | tweak: {"bg.overlay": "confetti", "bg.overlay_amount": 0.4}
+Le birre, alla fine, furono tre. Più una che nessuno contò.
+Uscimmo dal birrificio in quattordici: io, dodici tedeschi e una pecora immaginaria. Prendemmo l'ultima funicolare e cantammo per tutto il tragitto un coro che i tedeschi giuravano fosse una canzone popolare piemontese, e che io giuro di non aver mai sentito.
+Qualcuno filmò. Il video fece mezzo milione di visualizzazioni in una notte.
+La domenica non riuscii a salire sul palco, ma non ce ne fu bisogno. Il gruppo della zia aveva cambiato nome in BIELLA CANTA. Al festival proiettarono il video due volte, a richiesta.
+Non è la redenzione che sognavo. Ma è l'unica con il ritornello.
+
+=== fine_oropa | end | "Milleduecento metri" | mood: dawn | transition: 5
+Restai lassù. Guardai l'alba salire sulle montagne, una cima alla volta, come qualcuno che accende le luci di una casa grande.
+Alle undici, giù in città, il festival cominciò senza di me. Dario lesse un mio messaggio: «Scusate, sono a Oropa. Sto guardando Biella da lontano per vederla meglio. Credo di averne bisogno ancora per un po'.»
+Dicono che qualcuno abbia riso. Dicono che qualcuno, invece, abbia capito.
+Scesi nel pomeriggio, a piedi, come faceva il nonno. Per la polenta. La santità, eventualmente, in discesa.
+
+=== fine_scuse | end | "Le scuse" | mood: sad | transition: 3
+Lessi le due pagine. Tutte. Chiesi scusa per la nebbia, per la pioggia, per la zia, per il bar, per il Cervo e per la mucca del 2003.
+La sala ascoltò in silenzio. Alla fine applaudirono, educatamente, come si applaude al saggio di fine anno del figlio di un altro.
+La Gazzetta del Cervo il giorno dopo titolò: «Ramella chiede scusa. Anche al torrente.»
+Era tutto vero, quello che avevo scritto. Solo che chiedere scusa a tutti è un modo elegante per non parlare con nessuno.
+La Merino, sul treno, non disse niente. Anche lei, credo, si aspettava di più.
+
+=== fine_muro | end | "Il muro di lana" | mood: storm | transition: 2 | credits: off
+Rincarai. Dissi che la provincia ha paura di guardarsi allo specchio, che l'artista ha il dovere di disturbare, che se si offendevano forse avevo colpito nel segno.
+Il video fece il giro d'Italia. Metà dei commenti dicevano che avevo ragione. L'altra metà disegnava pecore con la mia faccia.
+La zia Piera chiuse il gruppo. Non perché avesse vinto. Perché non aveva più voglia.
+Tornai a Milano con la sensazione di aver vinto una discussione e perso una casa. La Merino, sul treno, era enorme. Occupava due posti. Pagai il biglietto anche per lei.
+
+=== fine_uscita | end | "L'uscita di sicurezza" | mood: whimsical | transition: 2 | credits: off
+Dissi: «Odiarvi? Io? Ma se sono l'unico che ha messo Biella in streaming!» Due persone risero. Una era Dario.
+Poi mi alzai, salutai con la mano come un papa, e uscii dall'uscita di sicurezza.
+L'allarme suonò per venti minuti. I vigili del fuoco arrivarono, controllarono, e se ne andarono dicendo che era tutto a posto: era solo un uomo in fuga dalle sue responsabilità.
+Nella seconda stagione di Nebbia Fitta, se mai ci sarà, c'è una scena con un allarme antincendio. Ancora non so se farla ridere o piangere.
+
+=== fine_sequel | end | "Nebbia Fitta, a colori" | mood: joyful | transition: 3
+Annunciai la seconda stagione. Ambientata a Biella. Scritta a Biella. Con un laboratorio aperto, ogni sabato, nel bar di Fede, per chiunque volesse raccontarmi la sua città.
+Il primo sabato vennero in sei. Il secondo in trenta. Il terzo la zia Piera portò il comitato, con i canestrelli e una lista di quarantadue correzioni.
+Nella seconda stagione la nebbia c'è ancora. Ma ogni tanto si alza, e sotto ci sono il Piazzo con le luci di Natale, la funicolare con la signora della spesa, una zia che manda vocali troppo lunghi.
+Il gruppo Facebook ha cambiato nome. Adesso si chiama BIELLA È A COLORI (MA ANCHE UN PO' GRIGIA, VA BENE).
+
+=== fine_telaio | end | "Il telaio" | mood: nostalgia | transition: 4 | tweak: {"bg.style": "ink"}
+Il fumetto uscì un anno dopo. Si chiamava Il grigio è prima. Raccontava di un ragazzo che lavorava alla carda in un lanificio sul Cervo, dagli anni Cinquanta alla chiusura.
+Le mani le disegnai dalle sue. Le parole le presi dalle sue. Il titolo anche.
+Il nonno lo lesse in una sera, con la lente d'ingrandimento. Alla fine chiuse il libro e disse solo: «La sirena del turno era più forte.»
+La presentazione la facemmo nell'ex lanificio. Venne tanta gente che avevano lavorato lì. Qualcuno piangeva, qualcuno correggeva le date. Nessuno parlò di nebbia.
+La Merino, quella sera, si addormentò in fondo alla sala. Sembrava un batuffolo di lana grezza. Grigia. Pronta a diventare qualcosa.
+
+=== fine_restare | end | "Rimasto" | mood: dawn | transition: 4 | tweak: {"bg.style": "hills"}
+Non feci promesse. Disdissi l'affitto a Milano a gennaio, a febbraio presi in affitto una stanza sopra il bar di Fede, al Piazzo.
+Disegno al tavolino vicino alla vetrina. Fede asciuga i bicchieri. Nessuno dei due sospira.
+Ogni tanto lei mi dice che sono rimasto per comodità, perché il caffè me lo fa a metà prezzo. Ogni tanto io le dico che non sono rimasto: sono tornato. È diverso.
+La funicolare, la mattina presto, passa sotto la mia finestra. Ha visto passare re, operai, innamorati e studenti in ritardo. E adesso, ogni giorno, uno che è tornato.
+
+=== fine_vero | end | "Grigio melange" | mood: dawn | transition: 5 | tweak: {"bg.style": "sky", "bg.overlay": "clouds", "bg.overlay_amount": 0.3}
+Non dissi altro. Non serviva.
+Il signore del comitato, quello delle ginocchia, si rimise seduto. Poi disse, abbastanza forte perché lo sentissero tutti: «Allora la prossima volta vieni a chiedere.»
+Dal fondo, Fede tirò la noce. Non a me: a Dario, che stava per fare una battuta sui parcheggi.
+Il nonno, in prima fila, si tolse il cappello. È il gesto più grande che abbia mai visto fare a un biellese.
+Quella sera, sul treno, la Merino c'era ancora. Ma era piccola. Stava sul mio ginocchio, grigia, morbida.
+«Non me ne vado, eh» disse. «Sono la tua ansia. Ti servo.»
+«Lo so» dissi io. «Ma adesso so di che colore sei.»
+Grigio melange. Lo vendiamo in tutto il mondo.
+
+=== fine_pecora | end | "La pecora scende a valle" | mood: magic | transition: 5 | tweak: {"bg.style": "hills", "bg.overlay": "sparkles", "bg.overlay_amount": 0.3}
+Non aggiunsi altro. Mi alzai e ringraziai, e la gente applaudì in un modo strano: senza entusiasmo, ma senza fretta di smettere.
+Quando mi girai, la Merino non era più sul palco.
+La vidi dalla finestra dell'ex lanificio. Camminava lungo il Cervo, verso le montagne, verso Oropa, con quel passo storto da pecora che non ha mai fretta.
+Si voltò una volta sola. Non disse niente. Credo che, da quando ero salito lassù quella notte, sapesse di non servirmi più nello stesso modo.
+Tornerà, probabilmente. Le ansie tornano sempre, come le pecore la sera.
+Ma quel giorno scesi dal palco da solo. Ed era la prima volta che la parola «solo» non mi faceva paura.
+
+=== fine_tiepido | end | "Applauso tiepido" | mood: sad | transition: 3
+Mi alzai, ringraziai, scesi dal palco.
+L'applauso fu tiepido. Non freddo, non caldo. Tiepido come il ratafià lasciato sul bancone.
+Avevo detto la cosa giusta, credo. Ma l'avevo detta a persone che non avevo mai cercato davvero, e una frase giusta non basta a riempire quindici anni di assenza.
+In stazione, aspettando il regionale, la Merino mi disse: «Non è andata male.» E io capii che era la cosa più biellese che potesse dirmi.
+La prossima volta, forse, comincerò dal sabato. Dal bar, dal nonno, dalla zia. Prima del palco.
+
+=== credits
+# Grigio Biella
+Una storia in quattordici finali
+
+## Il cast
+Teo Ramella: fumettista, emigrato a Milano
+La Merino: la sua ansia, in forma di pecora
+Mamma Rosanna: polenta concia
+Zia Piera: presidente del comitato
+Fede: il bar del Piazzo
+Nonno Gildo: quarant'anni alla carda
+Dario: assessore alla cultura, ex ladro di merende
+
+## I luoghi
+La funicolare del Piazzo, dal 1885
+Il santuario di Oropa, a milleduecento metri
+Un ex lanificio sul Cervo
+Una cameretta con tre stelle in meno
+
+## Avvertenze
+Tutti i personaggi sono inventati.
+Biella, purtroppo per Teo, no.
+
+## Musica e suoni
+Musica: composta in tempo reale
+Suoni: sintetizzati, nessuna pecora è stata tosata
+
+## Grazie
+A chi parte, a chi resta, e a chi torna.
