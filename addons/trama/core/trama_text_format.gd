@@ -507,16 +507,13 @@ static func _auto_layout(s: TramaStory, placed: Dictionary, chapters: Array = []
 
 ## Roughly how tall the editor draws a node (for the automatic layout).
 static func _estimated_height(d: Dictionary) -> float:
+	# sized for the editor's screen previews (a 400x225 picture of the game
+	# screen on start, scene, choice and end nodes); compact nodes are shorter
 	match d["type"]:
-		"start": return 150.0
-		"scene":
-			var text := 0
-			for l in d.get("lines", []):
-				if TramaStory.is_text_line(l["text"]):
-					text += 1
-			return 190.0 + mini(text, 3) * 44.0 + 22.0
-		"choice": return 110.0 + 34.0 * d.get("options", []).size()
-		"end": return 230.0
+		"start": return 380.0
+		"scene": return 370.0
+		"choice": return 330.0 + 34.0 * d.get("options", []).size()
+		"end": return 350.0
 		"branch", "set": return 130.0
 		"jump", "call": return 140.0
 	return 90.0

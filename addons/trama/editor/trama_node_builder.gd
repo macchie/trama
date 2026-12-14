@@ -18,6 +18,7 @@ const TYPE_ICONS := {"start": "Play", "scene": "Script", "choice": "Tools", "bra
 	"set": "Edit", "jump": "ArrowRight", "call": "AnimationTrackList", "return": "Back", "end": "Favorites"}
 const PLAYABLE := ["start", "scene", "choice", "end"]
 const Gallery := preload("res://addons/trama/editor/trama_mood_gallery.gd")
+const Screen := preload("res://addons/trama/editor/trama_screen_preview.gd")
 static var _speaker_re := RegEx.create_from_string("^\\s*([^:\\[\\]{}>@#]{1,40}):\\s+(.*)$")
 
 var ed  # trama_editor.gd
@@ -40,7 +41,12 @@ func build(d: Dictionary) -> GraphNode:
 	gn.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.double_click and e.button_index == MOUSE_BUTTON_LEFT and ed.has_method("open_script"):
 			ed.open_script.call_deferred(id))
-	if type in ["start", "scene", "end"]:
+	var screens: bool = ed != null and "screens_enabled" in ed and ed.screens_enabled
+	# with screens, the picture of the game screen is the node's first row
+	# (no slot), in place of the colour strip
+	if screens and type in ["start", "scene", "end", "choice"]:
+		gn.add_child(Screen.new(ed, d))
+	elif type in ["start", "scene", "end"]:
 		var strip := TextureRect.new()
 		strip.name = "Strip"
 		strip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -67,11 +73,13 @@ func build(d: Dictionary) -> GraphNode:
 			atmo.add_theme_font_size_override("font_size", 12)
 			update_atmosphere(atmo, d)
 			gn.add_child(atmo)
-			gn.add_child(preview(d))
+			if not screens:
+				gn.add_child(preview(d))
 			gn.set_slot(1, true, 0, col_in, true, 0, col_out)
 		"choice":
+			var base := 1 if screens else 0
 			gn.add_child(line_edit(d, "prompt", "Question shown to the player (optional)"))
-			gn.set_slot(0, true, 0, col_in, false, 0, col_out)
+			gn.set_slot(base, true, 0, col_in, false, 0, col_out)
 			var opts: Array = d["options"]
 			for i in opts.size():
 				var r := HBoxContainer.new()
@@ -95,7 +103,7 @@ func build(d: Dictionary) -> GraphNode:
 					ed.rebuild_node.call_deferred(id))
 				r.add_child(del)
 				gn.add_child(r)
-				gn.set_slot(i + 1, false, 0, col_in, true, 0, col_out)
+				gn.set_slot(base + i + 1, false, 0, col_in, true, 0, col_out)
 			var add := Button.new()
 			add.text = "+ Option"
 			add.pressed.connect(func():
@@ -140,7 +148,8 @@ func build(d: Dictionary) -> GraphNode:
 			gn.add_child(row("Mood", mood_picker(d, "(keep the scene's)")))
 			if not bool(d.get("credits", true)):
 				gn.add_child(hint("no credits for this ending"))
-			gn.add_child(preview(d))
+			if not screens:
+				gn.add_child(preview(d))
 			gn.set_slot(1, true, 0, col_in, false, 0, col_out)
 	var prob := Label.new()
 	prob.name = "Problem"
@@ -304,14 +313,18 @@ func update_atmosphere(l: Label, d: Dictionary) -> void:
 	l.visible = not parts.is_empty()
 
 
-func update_preview(l: RichTextLabel, d: Dictionary) -> void:
+func update_preview(l: Control, d: Dictionary) -> void:
+	if l.has_method("refresh"):
+		l.set("d", d)
+		l.call("refresh")
+		return
 	var colors := {}
 	for ch in ed.story.characters:
 		if str(ch.get("color", "")) != "":
 			colors[str(ch.get("id", ""))] = Color(str(ch["color"]))
 			if str(ch.get("name", "")) != "":
 				colors[str(ch["name"])] = Color(str(ch["color"]))
-	l.text = preview_text(d, colors)
+	(l as RichTextLabel).text = preview_text(d, colors)
 
 
 ## mark: "" normal, "visited" (green border), "current" (yellow border),

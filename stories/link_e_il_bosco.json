@@ -1,7 +1,7 @@
 {
 	"format": "trama",
 	"version": 2,
-	"uid": "g536bw7w",
+	"uid": "l7dlwmbj",
 	"locale": "it",
 	"description": "Sagliano Micca, una sera d'ottobre. Link, il gatto tutto nero di Alex, non è tornato per cena. Per ritrovarlo bisogna salire nel bosco della Valle Cervo, tra castagni, torrenti, nebbia e vecchie storie di masche.",
 	"credits": "# Link e il Bosco della Bürsch\nUna storia demo per Trama, in sei finali\n\n## Il cast\nAlex: abitante di Sagliano Micca\nLink: se stesso, tutto nero\nMargherita: quella del lavatoio\nIl Renzo: nessun segreto sui funghi rivelato\n\n## I luoghi\nSagliano Micca · Valle Cervo · il torrente Cervo\nI gatti di Sagliano: interpretati da se stessi\n\n## Musica e suoni\nMusica: composta in tempo reale, ogni partita diversa\nSuoni: sintetizzati, nessuna caviglia è stata davvero maltrattata\n\n## Grazie\nA tutti i gatti neri, che al buio non si vedono ma ci sono sempre.",
@@ -37,25 +37,25 @@
 			"id": "Alex",
 			"name": "Alex",
 			"color": "#8fd3a8",
-			"blip": 64.0
+			"blip": 64
 		},
 		{
 			"id": "Link",
 			"name": "Link",
 			"color": "#b9a7ff",
-			"blip": 82.0
+			"blip": 82
 		},
 		{
 			"id": "Renzo",
 			"name": "Il Renzo",
 			"color": "#e0b072",
-			"blip": 50.0
+			"blip": 50
 		},
 		{
 			"id": "Margherita",
 			"name": "Margherita",
 			"color": "#f2c6a0",
-			"blip": 58.0
+			"blip": 58
 		}
 	],
 	"frames": [
@@ -63,8 +63,8 @@
 			"title": "Sagliano",
 			"color": "#3a4a5a",
 			"pos": [
-				-40.0,
-				628.0
+				0,
+				0
 			],
 			"nodes": [
 				"prologo",
@@ -83,8 +83,8 @@
 			"title": "Il bosco",
 			"color": "#4a3a5a",
 			"pos": [
-				-40.0,
-				1512.0
+				0,
+				0
 			],
 			"nodes": [
 				"bosco",
@@ -99,8 +99,8 @@
 			"title": "Il torrente",
 			"color": "#3a5a4a",
 			"pos": [
-				-40.0,
-				2056.0
+				0,
+				0
 			],
 			"nodes": [
 				"torrente",
@@ -116,8 +116,8 @@
 			"title": "Le luci",
 			"color": "#5a4a3a",
 			"pos": [
-				-40.0,
-				2984.0
+				0,
+				0
 			],
 			"nodes": [
 				"luci",
@@ -131,8 +131,8 @@
 			"title": "La nebbia",
 			"color": "#3a5a5a",
 			"pos": [
-				-40.0,
-				3912.0
+				0,
+				0
 			],
 			"nodes": [
 				"nebbia",
@@ -145,8 +145,8 @@
 			"title": "La baita",
 			"color": "#5a3a4a",
 			"pos": [
-				-40.0,
-				4456.0
+				0,
+				0
 			],
 			"nodes": [
 				"baita",
@@ -166,43 +166,43 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "r68kjx",
+					"id": "wrguvy",
 					"text": "@set fiducia += 1"
 				},
 				{
-					"id": "ool0kh",
+					"id": "85xhap",
 					"text": "Mi fermai. Chiusi gli occhi. Feci l'unica cosa sensata della serata: stare in silenzio."
 				},
 				{
-					"id": "om2480",
+					"id": "hpwmzw",
 					"text": "Il vento. Le gocce. Il torrente, lontano, a sinistra."
 				},
 				{
-					"id": "7o47g1",
+					"id": "hebgp6",
 					"text": "@wait 1.5"
 				},
 				{
-					"id": "th0tc4",
+					"id": "4duwbn",
 					"text": "@sfx purr 0.4"
 				},
 				{
-					"id": "y57q4k",
+					"id": "g7fuog",
 					"text": "E poi, vicinissimo, un rumore di motorino. Un motorino piccolo, peloso, inconfondibile."
 				},
 				{
-					"id": "9t2ths",
+					"id": "enrpxs",
 					"text": "Qualcosa di caldo mi si strusciò contro le caviglie."
 				},
 				{
-					"id": "ux1w4u",
+					"id": "5yluix",
 					"text": "Link: Mrrr."
 				},
 				{
-					"id": "8jhs8f",
+					"id": "36n5rt",
 					"text": "Alex: Tu. Tu, brutto... vieni qui."
 				},
 				{
-					"id": "i4wcn8",
+					"id": "hxbwb0",
 					"text": "Provai ad abbracciarlo. Scivolò via, fece due passi nella nebbia e si fermò ad aspettarmi. Una macchia nera che vedevo solo perché era più nera di tutto il resto."
 				}
 			],
@@ -210,7 +210,7 @@
 			"id": "ascolta",
 			"pos": [
 				920.0,
-				3984.0
+				4540.0
 			]
 		},
 		{
@@ -221,39 +221,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "ptaqpc",
+					"id": "rzn8ep",
 					"text": "@set fiducia += 1"
 				},
 				{
-					"id": "1q4mfu",
+					"id": "ycu7zq",
 					"text": "Mi sedetti su un sasso asciutto, a braccia conserte. In due si può giocare a questo gioco."
 				},
 				{
-					"id": "pbuqdq",
+					"id": "ggm6zk",
 					"text": "@wait 1.5"
 				},
 				{
-					"id": "hoyh9h",
+					"id": "xly833",
 					"text": "Link mi fissò. Io lo fissai. Il torrente continuò a scorrere, indifferente alla tensione."
 				},
 				{
-					"id": "4veosk",
+					"id": "hotrbf",
 					"text": "@sfx meow 0.5 1.1"
 				},
 				{
-					"id": "y7j2ey",
+					"id": "p6qyss",
 					"text": "Alla fine sospirò, come sospirano solo i gatti e gli impiegati delle poste, e tornò indietro di sasso in sasso senza bagnarsi nemmeno un baffo."
 				},
 				{
-					"id": "eejpg7",
+					"id": "nklos0",
 					"text": "Ma non venne da me. Mi passò accanto, si fermò sul sentiero che costeggia la riva e si voltò."
 				},
 				{
-					"id": "qi2p57",
+					"id": "ovozb0",
 					"text": "Link: Mrau."
 				},
 				{
-					"id": "rbxf1z",
+					"id": "x7g97q",
 					"text": "Era un invito. O un ordine. Con Link la differenza non è mai stata chiara."
 				}
 			],
@@ -261,7 +261,7 @@
 			"id": "attesa",
 			"pos": [
 				920.0,
-				2298.0
+				2750.0
 			]
 		},
 		{
@@ -281,59 +281,59 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "ea049u",
+					"id": "btg0g5",
 					"text": "Link mi portò fino a una baita di pietra mezza mangiata dall'edera, che non avevo mai notato. Dalla finestrella usciva una luce gialla, tremolante."
 				},
 				{
-					"id": "25fe2z",
+					"id": "tjm1jx",
 					"text": "@sfx knock 0.6"
 				},
 				{
-					"id": "j8qbg8",
+					"id": "b28f3m",
 					"text": "La porta era socchiusa. Link entrò come se fosse casa sua."
 				},
 				{
-					"id": "zuls0k",
+					"id": "q6bsdg",
 					"text": "Margherita: Carbone! Sei tornato! E chi mi hai portato?"
 				},
 				{
-					"id": "rwwoty",
+					"id": "2s95lk",
 					"text": "Seduta per terra, appoggiata al muro accanto a una lanterna a petrolio, c'era una signora anziana con un fazzoletto in testa e una caviglia gonfia come una pagnotta."
 				},
 				{
-					"id": "ual0a3",
+					"id": "d9i7i6",
 					"text": "Margherita: Non mi guardi così. Sono la Margherita, abito in fondo al paese, vicino al lavatoio. Ero salita per le ultime castagne e ho messo il piede in un buco."
 				},
 				{
-					"id": "zhdxby",
+					"id": "er0udl",
 					"text": "Margherita: Qui il telefono non prende. Ma il Carbone è rimasto con me tutto il pomeriggio. Poi a un certo punto è uscito, e ho pensato che mi avesse abbandonata."
 				},
 				{
-					"id": "tybqm2",
+					"id": "trfld5",
 					"text": "Alex: Carbone?"
 				},
 				{
-					"id": "f8o53s",
+					"id": "aak1sk",
 					"text": "Margherita: Viene a trovarmi tutti i pomeriggi, da un anno. Gli do un pezzetto di toma. È suo, il gatto?"
 				},
 				{
-					"id": "0dprfq",
+					"id": "syeaa2",
 					"text": "Guardai Link. Link guardò altrove, con la dignità di chi è appena stato scoperto con una doppia vita e una doppia cena."
 				},
 				{
-					"id": "4uvpv9",
+					"id": "qmvfq7",
 					"text": "Alex: Diciamo che divide il divano con me. Si chiama Link."
 				},
 				{
-					"id": "fwplxd",
+					"id": "jhg9nf",
 					"text": "Margherita: Link. Che nome strano. Carbone gli sta meglio."
 				},
 				{
-					"id": "fxj91g",
+					"id": "n1sqfj",
 					"text": "@sfx purr 0.5"
 				},
 				{
-					"id": "kdouvt",
+					"id": "d9p831",
 					"text": "Link le si accoccolò in grembo. Traditore."
 				}
 			],
@@ -341,7 +341,7 @@
 			"id": "baita",
 			"pos": [
 				0.0,
-				4528.0
+				5138.0
 			]
 		},
 		{
@@ -351,13 +351,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "u0etfd",
+					"id": "609vej",
 					"text": "Aiutarla a scendere fino al paese, appoggiata alla tua spalla",
 					"cond": "",
 					"next": "scendere"
 				},
 				{
-					"id": "gx36cn",
+					"id": "07zrqu",
 					"text": "Uscire a cercare campo, chiamare il 112 e restare con lei",
 					"cond": "",
 					"next": "fine_soccorso"
@@ -366,7 +366,7 @@
 			"id": "baita_scelta",
 			"pos": [
 				460.0,
-				4528.0
+				5138.0
 			]
 		},
 		{
@@ -387,47 +387,47 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "bmsbpw",
+					"id": "rzkyp4",
 					"text": "@sfx footsteps 0.6"
 				},
 				{
-					"id": "36sahi",
+					"id": "nq7zzq",
 					"text": "La mulattiera saliva tra i muretti a secco. Poi i muretti finivano e cominciavano i castagni."
 				},
 				{
-					"id": "3w4fhe",
+					"id": "1gv8sq",
 					"text": "Sotto i piedi i ricci scricchiolavano come carta. Le foglie avevano già quell'odore dolce e marcio che in valle vuol dire novembre in arrivo."
 				},
 				{
-					"id": "4yjpm3",
+					"id": "2qa9hu",
 					"text": "Alex: Link! Liiink!"
 				},
 				{
-					"id": "dy5lmv",
+					"id": "8z5e2z",
 					"text": "@sfx gust 0.4"
 				},
 				{
-					"id": "kh5yk2",
+					"id": "39aojo",
 					"text": "Il bosco rispose con il vento, con un ramo che cadeva da qualche parte, con il Cervo che brontolava più in basso."
 				},
 				{
-					"id": "8zbx2q",
+					"id": "siyzt3",
 					"text": "@wait 1"
 				},
 				{
-					"id": "4edgdk",
+					"id": "wrntdc",
 					"text": "@sfx meow 0.35 0.9"
 				},
 				{
-					"id": "p7clb1",
+					"id": "ohx3rv",
 					"text": "Poi, lontano, un miagolio. Corto, deciso. Il suo."
 				},
 				{
-					"id": "73zfb2",
+					"id": "ju5i94",
 					"text": "Alex: Link?"
 				},
 				{
-					"id": "1musfh",
+					"id": "s6yp0n",
 					"text": "Il miagolio veniva dal torrente. Ma dall'altra parte, in alto tra i faggi, vidi qualcosa che non doveva esserci. Una luce, piccola, bassa. Ferma. Poi non più ferma."
 				}
 			],
@@ -435,7 +435,7 @@
 			"id": "bosco",
 			"pos": [
 				0.0,
-				1584.0
+				1948.0
 			]
 		},
 		{
@@ -445,19 +445,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "ttzkrs",
+					"id": "83d10g",
 					"text": "Scendere verso il torrente, da dove veniva il miagolio",
 					"cond": "",
 					"next": "torrente"
 				},
 				{
-					"id": "5oaope",
+					"id": "sugleq",
 					"text": "Salire tra i faggi, verso la luce",
 					"cond": "",
 					"next": "luci"
 				},
 				{
-					"id": "cm5exy",
+					"id": "zghq5o",
 					"text": "Scuotere la scatola delle crocchette",
 					"cond": "crocchette",
 					"next": "crocchette_scena"
@@ -466,7 +466,7 @@
 			"id": "bosco_scelta",
 			"pos": [
 				460.0,
-				1584.0
+				1948.0
 			]
 		},
 		{
@@ -477,47 +477,47 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "2j6x26",
+					"id": "0lvmgt",
 					"text": "@set fiducia += 1"
 				},
 				{
-					"id": "ohxsds",
+					"id": "ro4h32",
 					"text": "@sfx click 0.6"
 				},
 				{
-					"id": "3uxkap",
+					"id": "i7u506",
 					"text": "Scossi la scatola. Il suono più bello del mondo, se sei un gatto."
 				},
 				{
-					"id": "wjl0xa",
+					"id": "g81i8p",
 					"text": "@wait 1.5"
 				},
 				{
-					"id": "qgwjfi",
+					"id": "i4jbz5",
 					"text": "Due occhi gialli si accesero su un masso, a pochi metri da me. Non si avvicinarono."
 				},
 				{
-					"id": "f3ezuh",
+					"id": "k2vk1c",
 					"text": "@sfx purr 0.5"
 				},
 				{
-					"id": "yrvj8i",
+					"id": "fpwhwa",
 					"text": "Link: Mrrr."
 				},
 				{
-					"id": "hpb91d",
+					"id": "7486m8",
 					"text": "Era lui. Seduto, la coda arrotolata sulle zampe. Mi guardò, guardò la scatola, guardò di nuovo me."
 				},
 				{
-					"id": "eyt0i3",
+					"id": "knsrvw",
 					"text": "Poi fece una cosa che non aveva mai fatto. Si alzò, fece tre passi verso il bosco e si girò ad aspettarmi."
 				},
 				{
-					"id": "k6i5he",
+					"id": "7jww2v",
 					"text": "Link: Mrau."
 				},
 				{
-					"id": "l06vh2",
+					"id": "wjvwep",
 					"text": "Il messaggio era chiaro anche senza sottotitoli. Le crocchette dopo. Adesso vieni."
 				}
 			],
@@ -525,7 +525,7 @@
 			"id": "crocchette_scena",
 			"pos": [
 				920.0,
-				1584.0
+				1948.0
 			]
 		},
 		{
@@ -536,31 +536,31 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "blpp97",
+					"id": "3pquhc",
 					"text": "Mi sedetti sul divano con una coperta e il telefono, a fissare la porta come si fissa una pentola che non bolle."
 				},
 				{
-					"id": "n4ommk",
+					"id": "7ckvjx",
 					"text": "@sfx clock 0.5"
 				},
 				{
-					"id": "14vr88",
+					"id": "kfn6ni",
 					"text": "Le otto. Le nove. Alla tv un signore vendeva materassi con un entusiasmo sospetto."
 				},
 				{
-					"id": "6qm38c",
+					"id": "23apjr",
 					"text": "@sfx gust 0.6"
 				},
 				{
-					"id": "5b0gha",
+					"id": "bf6ng2",
 					"text": "@ambience2 wind 0.3"
 				},
 				{
-					"id": "59eiww",
+					"id": "m2r9b4",
 					"text": "Fuori si alzò il vento. Pensai a Link, piccolo e nero, in un bosco grande e nero."
 				},
 				{
-					"id": "7wje72",
+					"id": "840i7a",
 					"text": "Alex: Va bene. Va bene, ho capito."
 				}
 			],
@@ -568,7 +568,7 @@
 			"id": "divano",
 			"pos": [
 				920.0,
-				1040.0
+				1280.0
 			]
 		},
 		{
@@ -578,13 +578,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "uu5ydl",
+					"id": "j5dkmp",
 					"text": "Resistere. È un gatto, non un bambino.",
 					"cond": "",
 					"next": "fine_divano"
 				},
 				{
-					"id": "1zk8o9",
+					"id": "ixk12z",
 					"text": "Infilare le scarpe e uscire",
 					"cond": "",
 					"next": "piazza"
@@ -593,7 +593,7 @@
 			"id": "divano_scelta",
 			"pos": [
 				1380.0,
-				700.0
+				940.0
 			]
 		},
 		{
@@ -603,7 +603,7 @@
 			"id": "esci_subito",
 			"pos": [
 				920.0,
-				870.0
+				1110.0
 			]
 		},
 		{
@@ -659,7 +659,7 @@
 			"id": "fine_nebbia",
 			"pos": [
 				5980.0,
-				270.0
+				390.0
 			]
 		},
 		{
@@ -698,7 +698,7 @@
 			"id": "guado",
 			"pos": [
 				920.0,
-				2128.0
+				2580.0
 			]
 		},
 		{
@@ -709,39 +709,39 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "8bzzfe",
+					"id": "rz0i9t",
 					"text": "@set coraggio -= 1"
 				},
 				{
-					"id": "nmm5e1",
+					"id": "jyb98n",
 					"text": "Sasso. Sasso. Sasso sbagliato."
 				},
 				{
-					"id": "eytn92",
+					"id": "kwi190",
 					"text": "@sfx splash 1"
 				},
 				{
-					"id": "kueflm",
+					"id": "ps2yh0",
 					"text": "@shake 14"
 				},
 				{
-					"id": "964wwv",
+					"id": "7ocbis",
 					"text": "Finii nel Cervo fino alle ginocchia. L'acqua di ottobre, che scende dalle montagne sopra Piedicavallo, ha un'opinione molto precisa sulle ginocchia della gente."
 				},
 				{
-					"id": "4taijt",
+					"id": "etalr7",
 					"text": "Alex: Freddo, freddo, FREDDO!"
 				},
 				{
-					"id": "lrzzi2",
+					"id": "3pbeg2",
 					"text": "Quando riuscii a tirarmi fuori, sull'altra riva, Link era sparito."
 				},
 				{
-					"id": "vt6o1x",
+					"id": "8077ep",
 					"text": "@mood eerie 3"
 				},
 				{
-					"id": "78dl2d",
+					"id": "u1azqv",
 					"text": "E intanto, dal fondo della valle, saliva la nebbia."
 				}
 			],
@@ -749,7 +749,7 @@
 			"id": "guado_caduta",
 			"pos": [
 				1380.0,
-				2512.0
+				2990.0
 			]
 		},
 		{
@@ -760,31 +760,31 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "96r0vw",
+					"id": "n7gnhd",
 					"text": "@set coraggio += 1"
 				},
 				{
-					"id": "c1i5q5",
+					"id": "tgre5i",
 					"text": "@set fiducia += 1"
 				},
 				{
-					"id": "751nzj",
+					"id": "juaqbb",
 					"text": "Sasso. Sasso. Respiro. Sasso."
 				},
 				{
-					"id": "h5bnyx",
+					"id": "lpns51",
 					"text": "@sfx splash 0.25"
 				},
 				{
-					"id": "ghev3p",
+					"id": "heepeb",
 					"text": "L'acqua mi sfiorò le scarpe, ma non mi prese. Arrivai dall'altra parte con il cuore che batteva più forte del torrente."
 				},
 				{
-					"id": "xb3vx8",
+					"id": "ewftpe",
 					"text": "Link non mi fece i complimenti. Si voltò e partì nel bosco, sicuro che lo avrei seguito."
 				},
 				{
-					"id": "lusyhg",
+					"id": "qocgy9",
 					"text": "Lo seguii."
 				}
 			],
@@ -792,7 +792,7 @@
 			"id": "guado_ok",
 			"pos": [
 				1380.0,
-				2128.0
+				2580.0
 			]
 		},
 		{
@@ -806,27 +806,27 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "gre5wq",
+					"id": "zbohtv",
 					"text": "@set leggenda = true"
 				},
 				{
-					"id": "xqsndh",
+					"id": "mgcf8d",
 					"text": "Renzo: Mia nonna diceva che nel bosco sopra il Cervo, nelle sere d'autunno, si accendono delle luci. Piccole, basse, che ballano."
 				},
 				{
-					"id": "puwe9a",
+					"id": "stsgtn",
 					"text": "Renzo: Diceva che erano le masche. E che i gatti neri sono gli unici che le masche lasciano andare dietro di loro."
 				},
 				{
-					"id": "z4qoi3",
+					"id": "ljfkta",
 					"text": "Alex: Renzo. Sul serio?"
 				},
 				{
-					"id": "pxalde",
+					"id": "t9qsc1",
 					"text": "Renzo: Io ti dico solo quello che diceva mia nonna. Se vedi le luci, non correre. E se il gatto ti guarda, fidati del gatto."
 				},
 				{
-					"id": "adrmbs",
+					"id": "s2ckdh",
 					"text": "Tornò alla sua pipa. Io tornai alla mia paura, che adesso aveva anche un po' di folklore."
 				}
 			],
@@ -834,7 +834,7 @@
 			"id": "leggenda_scena",
 			"pos": [
 				2300.0,
-				700.0
+				940.0
 			]
 		},
 		{
@@ -844,13 +844,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "z5dxms",
+					"id": "up8xbd",
 					"text": "Seguirlo, anche se va dalla parte sbagliata",
 					"cond": "",
 					"next": "segui"
 				},
 				{
-					"id": "5yhvi7",
+					"id": "b4q2u6",
 					"text": "Prenderlo in braccio e riportarlo a casa",
 					"cond": "",
 					"next": "fine_in_braccio"
@@ -859,7 +859,7 @@
 			"id": "link_guida",
 			"pos": [
 				1380.0,
-				1584.0
+				1948.0
 			]
 		},
 		{
@@ -880,27 +880,27 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "yky9vj",
+					"id": "sekh5r",
 					"text": "Salii tra i faggi. Lassù le foglie erano già rosse e coprivano il sentiero come un tappeto."
 				},
 				{
-					"id": "powuxz",
+					"id": "ikfd8z",
 					"text": "La luce c'era ancora. Anzi, adesso erano tre. Poi cinque. Piccole, dorate, a mezzo metro da terra, si spostavano piano tra i tronchi."
 				},
 				{
-					"id": "g0swtv",
+					"id": "05wn66",
 					"text": "@sfx stinger_magic 0.4"
 				},
 				{
-					"id": "bne7ms",
+					"id": "pfcso1",
 					"text": "Ripensai a tutte le storie di masche che si raccontano in valle, d'inverno, davanti alla stufa. Non ci avevo mai creduto. Non ci credevo neanche adesso. Ma ci stavo pensando parecchio."
 				},
 				{
-					"id": "xm2ex9",
+					"id": "xdc0z7",
 					"text": "@sfx meow 0.3 1.2"
 				},
 				{
-					"id": "48o7r4",
+					"id": "j8wmj3",
 					"text": "E da qualche parte, in mezzo a quelle luci, un miagolio."
 				}
 			],
@@ -908,7 +908,7 @@
 			"id": "luci",
 			"pos": [
 				0.0,
-				3056.0
+				3560.0
 			]
 		},
 		{
@@ -927,31 +927,31 @@
 			"transition": 4.0,
 			"lines": [
 				{
-					"id": "992igq",
+					"id": "09v5au",
 					"text": "Non corsi. Camminai piano, un passo alla volta, come aveva detto il Renzo."
 				},
 				{
-					"id": "t1pp8u",
+					"id": "ptnxar",
 					"text": "E le luci, stranamente, mi aspettarono."
 				},
 				{
-					"id": "c33j2c",
+					"id": "025jqk",
 					"text": "Mi portarono in una radura che non avevo mai visto, con in mezzo un castagno vecchissimo, cavo come una casa."
 				},
 				{
-					"id": "zjl0lc",
+					"id": "qqj3pf",
 					"text": "@sfx stinger_magic 0.6"
 				},
 				{
-					"id": "sfcm60",
+					"id": "urdhuu",
 					"text": "Intorno al castagno, seduti in cerchio, c'erano dei gatti. Il rosso del panettiere. La tigrata della farmacia. Il grigio enorme che dorme sempre sul cofano delle auto in piazza. Una decina di gatti di Sagliano, e qualcuno che non avevo mai visto."
 				},
 				{
-					"id": "qixk82",
+					"id": "p7ywql",
 					"text": "@sfx purr 0.6"
 				},
 				{
-					"id": "m9po2a",
+					"id": "es0ue3",
 					"text": "E al centro, sul ceppo più alto, composto come un sindaco, c'era Link."
 				}
 			],
@@ -959,7 +959,7 @@
 			"id": "luci_piano",
 			"pos": [
 				920.0,
-				3440.0
+				3970.0
 			]
 		},
 		{
@@ -969,19 +969,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "prfh7t",
+					"id": "ec4x7s",
 					"text": "Correre dietro alle luci",
 					"cond": "",
 					"next": "luci_segui"
 				},
 				{
-					"id": "xeyvtj",
+					"id": "knpg2n",
 					"text": "Seguirle piano, come ha detto il Renzo",
 					"cond": "leggenda",
 					"next": "luci_piano"
 				},
 				{
-					"id": "m78rwy",
+					"id": "3z0vrb",
 					"text": "Tornare indietro e scendere verso il torrente",
 					"cond": "",
 					"next": "torrente"
@@ -990,7 +990,7 @@
 			"id": "luci_scelta",
 			"pos": [
 				460.0,
-				3056.0
+				3560.0
 			]
 		},
 		{
@@ -1001,31 +1001,31 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "z1ohcn",
+					"id": "4rap6l",
 					"text": "@sfx footsteps 0.7"
 				},
 				{
-					"id": "st9rkc",
+					"id": "9g2gmn",
 					"text": "Corsi. Le luci correvano più di me."
 				},
 				{
-					"id": "7vzw15",
+					"id": "6sv3x1",
 					"text": "Inciampai in una radice, mi rialzai, corsi ancora. Ogni volta che sembravo raggiungerle, erano già un po' più in là."
 				},
 				{
-					"id": "ek0tje",
+					"id": "eihi7c",
 					"text": "@sfx whoosh 0.5"
 				},
 				{
-					"id": "dod1my",
+					"id": "80dwq7",
 					"text": "Poi, di colpo, si spensero tutte insieme. Come le candeline di una torta."
 				},
 				{
-					"id": "273yda",
+					"id": "kz641a",
 					"text": "@mood eerie 3"
 				},
 				{
-					"id": "jdf5ue",
+					"id": "kq8n73",
 					"text": "Ero in mezzo al bosco, al buio, senza la minima idea di dove fosse il sentiero. E dal basso saliva la nebbia."
 				}
 			],
@@ -1033,7 +1033,7 @@
 			"id": "luci_segui",
 			"pos": [
 				920.0,
-				3056.0
+				3560.0
 			]
 		},
 		{
@@ -1050,31 +1050,31 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "zftn01",
+					"id": "fi8ee4",
 					"text": "La nebbia, in Valle Cervo, non arriva. Ti ci ritrovi dentro e basta."
 				},
 				{
-					"id": "kvv17s",
+					"id": "ozmnbj",
 					"text": "In due minuti non vedevo più gli alberi a tre metri. Ogni tronco era uguale all'altro, ogni sasso era il sasso di prima."
 				},
 				{
-					"id": "0sl3in",
+					"id": "7q11ny",
 					"text": "@sfx heartbeat 0.4"
 				},
 				{
-					"id": "wvtaa2",
+					"id": "9ol8zk",
 					"text": "Alex: Link? ...Link, scusa. Torna. Ti compro quelle crocchette care, quelle al salmone."
 				},
 				{
-					"id": "pif4z8",
+					"id": "ktf2zj",
 					"text": "@wait 1.5"
 				},
 				{
-					"id": "3byl9l",
+					"id": "5z1d71",
 					"text": "@sfx drip 0.4"
 				},
 				{
-					"id": "yibgt5",
+					"id": "b7bv70",
 					"text": "Niente. Solo il gocciolio della nebbia sulle foglie."
 				}
 			],
@@ -1082,7 +1082,7 @@
 			"id": "nebbia",
 			"pos": [
 				0.0,
-				3984.0
+				4540.0
 			]
 		},
 		{
@@ -1092,13 +1092,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "sgzet4",
+					"id": "jv7tts",
 					"text": "Fermarti, chiudere gli occhi e ascoltare",
 					"cond": "",
 					"next": "ascolta"
 				},
 				{
-					"id": "6e4uzg",
+					"id": "j27fia",
 					"text": "Scendere a caso. Prima o poi si arriva al paese.",
 					"cond": "",
 					"next": "fine_nebbia"
@@ -1107,7 +1107,7 @@
 			"id": "nebbia_scelta",
 			"pos": [
 				460.0,
-				3984.0
+				4540.0
 			]
 		},
 		{
@@ -1123,35 +1123,35 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "gpix1f",
+					"id": "3to0rq",
 					"text": "@sfx footsteps 0.5"
 				},
 				{
-					"id": "tawefj",
+					"id": "snzmhu",
 					"text": "Scesi in piazza. Pietro Micca, dall'alto del suo monumento, guardava lontano come sempre, verso Torino e verso la sua miccia corta."
 				},
 				{
-					"id": "eirlq0",
+					"id": "vvzqwd",
 					"text": "Al bar stavano tirando giù la serranda. Fuori, con le mani in tasca e il berretto calato sugli occhi, c'era il Renzo."
 				},
 				{
-					"id": "wcl2qe",
+					"id": "t30c67",
 					"text": "Il Renzo ha ottantadue anni, conosce ogni sentiero della Bürsch e ogni fungo che ci cresce, ma non ti dirà mai dove."
 				},
 				{
-					"id": "ng0x4v",
+					"id": "zvn45p",
 					"text": "Renzo: Alex! Cosa fai in giro a quest'ora, con quella faccia?"
 				},
 				{
-					"id": "4nadet",
+					"id": "v2yik9",
 					"text": "Alex: Link non è tornato. L'hai visto?"
 				},
 				{
-					"id": "n9xti1",
+					"id": "5wkrxv",
 					"text": "Renzo: Il gatto nero? Lo vedo tutti i pomeriggi. Sale per la mulattiera, verso il bosco, dritto come uno che va a lavorare."
 				},
 				{
-					"id": "3rfr39",
+					"id": "v93cxg",
 					"text": "Renzo: Anche stasera l'ho visto, all'imbrunire. Andava su. Non scendeva."
 				}
 			],
@@ -1159,7 +1159,7 @@
 			"id": "piazza",
 			"pos": [
 				1380.0,
-				918.0
+				1378.0
 			]
 		},
 		{
@@ -1169,13 +1169,13 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "2ixogv",
+					"id": "okd6wq",
 					"text": "«Cosa c'è, Renzo?»",
 					"cond": "",
 					"next": "leggenda_scena"
 				},
 				{
-					"id": "en0hnr",
+					"id": "9ryd0s",
 					"text": "Ringraziarlo e correre verso il bosco",
 					"cond": "",
 					"next": "bosco"
@@ -1184,7 +1184,7 @@
 			"id": "piazza_scelta",
 			"pos": [
 				1840.0,
-				700.0
+				940.0
 			]
 		},
 		{
@@ -1194,7 +1194,7 @@
 			"id": "prepara",
 			"pos": [
 				920.0,
-				700.0
+				940.0
 			]
 		},
 		{
@@ -1209,63 +1209,63 @@
 			"transition": 3.0,
 			"lines": [
 				{
-					"id": "ftvecp",
+					"id": "f8bw5b",
 					"text": "@chapter Link e il Bosco della Bürsch"
 				},
 				{
-					"id": "kft9d9",
+					"id": "eu8480",
 					"text": "@sfx clock 0.4"
 				},
 				{
-					"id": "bhhc70",
+					"id": "m0ejg6",
 					"text": "Ottobre, a Sagliano Micca, ha un odore preciso. Legna nella stufa, castagne sul fuoco e foglie bagnate che il Cervo si porta giù a valle."
 				},
 				{
-					"id": "lekglb",
+					"id": "g0r06j",
 					"text": "Mi chiamo Alex. Abito in una casa di pietra poco sopra la piazza, e divido il divano con un coinquilino che non paga l'affitto."
 				},
 				{
-					"id": "7dnmhu",
+					"id": "2yis4w",
 					"text": "Si chiama Link. È un gatto. Nero dalla punta delle orecchie alla punta della coda, senza nemmeno un pelo bianco per sbaglio."
 				},
 				{
-					"id": "2nlsdt",
+					"id": "gvoft7",
 					"text": "Quando chiude gli occhi, al buio, sparisce. In cucina, di notte, lo trovo solo pestandolo."
 				},
 				{
-					"id": "ynvllm",
+					"id": "qjb5ka",
 					"text": "@sfx bell 0.5"
 				},
 				{
-					"id": "6zh8qj",
+					"id": "f4dyy9",
 					"text": "Le campane battevano le sette. A quell'ora Link è sempre sulla porta, seduto composto, con l'aria di chi aspetta un treno in ritardo. Il treno è la sua ciotola."
 				},
 				{
-					"id": "xwdn8v",
+					"id": "hf2fxk",
 					"text": "Stasera la porta era vuota."
 				},
 				{
-					"id": "lxfla6",
+					"id": "vb6fxu",
 					"text": "@sfx click 0.5"
 				},
 				{
-					"id": "uxqqzo",
+					"id": "r6pub5",
 					"text": "Scossi la scatola delle crocchette, il suono che di solito lo fa comparire anche dal piano di sopra."
 				},
 				{
-					"id": "tpfwqq",
+					"id": "ounffd",
 					"text": "Niente."
 				},
 				{
-					"id": "qz0l4h",
+					"id": "a815h0",
 					"text": "Alex: Link? Liiink?"
 				},
 				{
-					"id": "31pcst",
+					"id": "8wrogb",
 					"text": "@wait 1"
 				},
 				{
-					"id": "ykkr3z",
+					"id": "ezygb7",
 					"text": "Fuori, il bosco cominciava a diventare blu. Poi grigio. Poi di un colore che non ha nome e che non mi piace."
 				}
 			],
@@ -1273,7 +1273,7 @@
 			"id": "prologo",
 			"pos": [
 				0.0,
-				700.0
+				940.0
 			]
 		},
 		{
@@ -1283,19 +1283,19 @@
 			"timeout_option": 0,
 			"options": [
 				{
-					"id": "2rtqxy",
+					"id": "hwxm6m",
 					"text": "Prendere la frontale, una giacca e la scatola delle crocchette",
 					"cond": "",
 					"next": "prepara"
 				},
 				{
-					"id": "1hvwq1",
+					"id": "ho3ar0",
 					"text": "Uscire subito, anche in ciabatte",
 					"cond": "",
 					"next": "esci_subito"
 				},
 				{
-					"id": "k8kpm8",
+					"id": "dylzif",
 					"text": "Aspettarlo sul divano. Torna sempre.",
 					"cond": "",
 					"next": "divano"
@@ -1304,7 +1304,7 @@
 			"id": "scelta_casa",
 			"pos": [
 				460.0,
-				700.0
+				940.0
 			]
 		},
 		{
@@ -1315,7 +1315,7 @@
 			"id": "scendere",
 			"pos": [
 				920.0,
-				4528.0
+				5138.0
 			]
 		},
 		{
@@ -1326,27 +1326,27 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "tnsl2p",
+					"id": "ut7zcm",
 					"text": "Ci provammo. Lei appoggiata alla mia spalla, la lanterna nella mia mano libera."
 				},
 				{
-					"id": "md2k2w",
+					"id": "cy8512",
 					"text": "Dopo cinquanta metri la lanterna fece un singhiozzo e si spense."
 				},
 				{
-					"id": "ky4fqx",
+					"id": "u8nq8k",
 					"text": "@sfx gust 0.5"
 				},
 				{
-					"id": "qs3d5u",
+					"id": "hsbf0g",
 					"text": "Margherita: Eh. Il petrolio. Lo sapevo che dovevo riempirla."
 				},
 				{
-					"id": "cukanx",
+					"id": "twk32p",
 					"text": "Nel buio, la sua caviglia e le mie gambe votarono all'unanimità. Si torna alla baita."
 				},
 				{
-					"id": "kj2bac",
+					"id": "vvhjwn",
 					"text": "Tornammo indietro a tentoni. Link ci precedeva, miagolando ogni tanto, come un faro con i baffi."
 				}
 			],
@@ -1354,7 +1354,7 @@
 			"id": "scendere_buio",
 			"pos": [
 				1380.0,
-				4528.0
+				5138.0
 			]
 		},
 		{
@@ -1365,23 +1365,23 @@
 			"transition": -1.0,
 			"lines": [
 				{
-					"id": "mrleas",
+					"id": "c4323r",
 					"text": "@set fiducia += 1"
 				},
 				{
-					"id": "lxfnnw",
+					"id": "mqqhsq",
 					"text": "Lo seguii. Link camminava davanti a me, la coda dritta come un'antenna, e ogni tanto si voltava a controllare che non mi perdessi."
 				},
 				{
-					"id": "u4vnb1",
+					"id": "j69nc9",
 					"text": "Mi portò giù verso il Cervo, poi lungo la riva, su un sentiero che non conoscevo nonostante anni di passeggiate."
 				},
 				{
-					"id": "cnkq3u",
+					"id": "c64lfq",
 					"text": "@sfx splash 0.3"
 				},
 				{
-					"id": "p5urmo",
+					"id": "7jn0kh",
 					"text": "Superò un rigagnolo con un balzo elegante. Io ci misi dentro un piede. Lui non commentò, ma lo pensò fortissimo."
 				}
 			],
@@ -1389,7 +1389,7 @@
 			"id": "segui",
 			"pos": [
 				1840.0,
-				1584.0
+				1948.0
 			]
 		},
 		{
@@ -1432,35 +1432,35 @@
 			"transition": 2.0,
 			"lines": [
 				{
-					"id": "ane16e",
+					"id": "wp8nwl",
 					"text": "@sfx footsteps 0.5"
 				},
 				{
-					"id": "xalrbt",
+					"id": "3dzr3b",
 					"text": "Scesi tra le felci fino al torrente. Il Cervo, d'autunno, non scherza. Corre grigio e veloce tra i massi di sienite, quelli chiari e lisci su cui d'estate ci si stende al sole."
 				},
 				{
-					"id": "lhbq33",
+					"id": "i33aps",
 					"text": "Sull'altra riva, su un sasso piatto, c'era una macchia più nera della notte."
 				},
 				{
-					"id": "f4l9uc",
+					"id": "18iq6w",
 					"text": "@sfx meow 0.8"
 				},
 				{
-					"id": "owjusw",
+					"id": "dveh7i",
 					"text": "Link: MRAU!"
 				},
 				{
-					"id": "bxe1lo",
+					"id": "ehwnh7",
 					"text": "Alex: Link! Vieni qua! Subito!"
 				},
 				{
-					"id": "23kgn0",
+					"id": "77edvp",
 					"text": "Non si mosse. Mi guardava, poi guardava alle sue spalle, verso il bosco dall'altra parte. Come per dire che il problema non era lui."
 				},
 				{
-					"id": "l2rbrm",
+					"id": "sid0w3",
 					"text": "Tra noi due, una fila di sassi che spuntavano dall'acqua. Bagnati. Scivolosi. Messi lì apposta per farsi odiare."
 				}
 			],
@@ -1468,7 +1468,7 @@
 			"id": "torrente",
 			"pos": [
 				0.0,
-				2128.0
+				2580.0
 			]
 		},
 		{
@@ -1478,19 +1478,19 @@
 			"timeout_option": 1,
 			"options": [
 				{
-					"id": "79h36n",
+					"id": "zzd6xi",
 					"text": "Attraversare sui sassi",
 					"cond": "",
 					"next": "guado"
 				},
 				{
-					"id": "lkoza0",
+					"id": "v2cgvm",
 					"text": "Aspettare che sia lui a tornare",
 					"cond": "",
 					"next": "attesa"
 				},
 				{
-					"id": "reon63",
+					"id": "awwlxt",
 					"text": "Risalire nel bosco, verso la luce tra i faggi",
 					"cond": "",
 					"next": "luci"
@@ -1499,7 +1499,7 @@
 			"id": "torrente_scelta",
 			"pos": [
 				460.0,
-				2128.0
+				2580.0
 			]
 		}
 	]

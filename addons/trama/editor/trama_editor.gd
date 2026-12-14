@@ -15,6 +15,7 @@ const SoundsPanel := preload("res://addons/trama/editor/trama_sounds_panel.gd")
 const Palette := preload("res://addons/trama/editor/trama_node_palette.gd")
 const MoodGallery := preload("res://addons/trama/editor/trama_mood_gallery.gd")
 const ScriptView := preload("res://addons/trama/editor/trama_script_view.gd")
+const Screen := preload("res://addons/trama/editor/trama_screen_preview.gd")
 
 const PLAYER_SCENE := "res://addons/trama/runtime/trama_player.tscn"
 const DEBUG_PATH := "res://.godot/trama_debug.json"
@@ -83,6 +84,13 @@ var _coverage := {}  # node id -> true while the preview runs
 var _coverage_current := ""
 var preview
 var routes
+## Scene, choice, ending and start nodes show a scaled picture of the game
+## screen (Screens button); off: the compact text preview.
+var screens_enabled := true
+var _screens_btn: Button
+var _screen_map: Dictionary = {}
+var _screen_dirty := true
+var _screens_queued := false
 var moods
 var characters
 var sounds
@@ -93,6 +101,8 @@ static var _clipboard: Array = []
 func _ready() -> void:
 	size_flags_vertical = SIZE_EXPAND_FILL
 	builder = NodeBuilder.new(self)
+	if Engine.is_editor_hint():
+		screens_enabled = bool(EditorInterface.get_editor_settings().get_project_metadata("trama", "screens", true))
 	_build_toolbar()
 	var split := HSplitContainer.new()
 	split.size_flags_vertical = SIZE_EXPAND_FILL
@@ -188,6 +198,7 @@ func commit(action: String, merge := false) -> void:
 		undo_redo.commit_action(false)
 	_mark_dirty()
 	_validate_timer.start()
+	queue_screens()
 	story_changed.emit()
 
 
@@ -220,6 +231,7 @@ func rebuild_node(id: String) -> void:
 
 
 func refresh_preview(id: String) -> void:
+	queue_screens()
 	var gn := _graph.get_node_or_null(NodePath(id))
 	if gn and gn.has_node("Preview"):
 		builder.update_preview(gn.get_node("Preview"), story.nodes[id])
@@ -631,6 +643,7 @@ func _build_toolbar() -> void:
 	sm.add_separator()
 	sm.add_item("Story Details (title, language, library card)…", 5)
 	sm.add_item("Credits…", 7)
+	sm.add_item("Arrange Nodes (automatic layout)", 9)
 	sm.add_separator()
 	sm.add_item("Import From Text…", 0)
 	sm.add_item("Export As Text…", 1)
@@ -660,6 +673,11 @@ func _build_toolbar() -> void:
 	_script_btn.toggle_mode = true
 	_script_btn.tooltip_text = "Write the whole story as text beside the graph (double-click a node to jump to it)"
 	bar.add_child(_script_btn)
+	_screens_btn = _tool_button("Screens", "SubViewport", func(): set_screens(_screens_btn.button_pressed))
+	_screens_btn.toggle_mode = true
+	_screens_btn.button_pressed = screens_enabled
+	_screens_btn.tooltip_text = "Show every scene, choice, ending and the title as a small picture of the game screen\n(real atmosphere, text box, choices). Off: compact text nodes."
+	bar.add_child(_screens_btn)
 	bar.add_child(VSeparator.new())
 	bar.add_child(_tool_button("Check", "StatusSuccess", _on_check))
 	bar.add_child(_tool_button("Play", "Play", _on_play.bind(false)))
@@ -784,6 +802,7 @@ func _set_story(s: TramaStory) -> void:
 
 
 func _rebuild_all() -> void:
+	_screen_dirty = true
 	for c in _graph.get_children():
 		if c is GraphElement:
 			_free_element(c)
@@ -1286,6 +1305,8 @@ func _on_story_menu(id: int) -> void:
 			_save_dialog.popup_centered_ratio(0.6)
 		4:
 			_export_web()
+		9:
+			arrange_nodes()
 		7:
 			# the credits are edited on the Start node, with the title screen's mood
 			var sid := story.get_start_id()
@@ -1430,3 +1451,55 @@ func _update_path_label() -> void:
 
 func _set_status(t: String) -> void:
 	_status.text = t
+
+
+# --- screen previews -------------------------------------------------------------------------
+
+## The state (atmosphere, variables, last line) every node is first reached
+## with, for the screen previews. Worked out again after each change.
+func screen_map() -> Dictionary:
+	if _screen_dirty:
+		_screen_map = Screen.resolve(story)
+		_screen_dirty = false
+	return _screen_map
+
+
+## A change can alter the atmosphere of every node after it: refresh all the
+## screens once, at the end of the frame.
+func queue_screens() -> void:
+	_screen_dirty = true
+	if _screens_queued or not screens_enabled:
+		return
+	_screens_queued = true
+	_refresh_screens.call_deferred()
+
+
+func _refresh_screens() -> void:
+	_screens_queued = false
+	if not screens_enabled or _graph == null:
+		return
+	for c in _graph.get_children():
+		if c is GraphNode and not c.is_queued_for_deletion():
+			var p := c.get_node_or_null("Preview")
+			if p and p.has_method("refresh"):
+				p.refresh()
+
+
+func set_screens(on: bool) -> void:
+	screens_enabled = on
+	if _screens_btn and _screens_btn.button_pressed != on:
+		_screens_btn.set_pressed_no_signal(on)
+	if Engine.is_editor_hint():
+		EditorInterface.get_editor_settings().set_project_metadata("trama", "screens", on)
+	_rebuild_all()
+
+
+## Lays out every node again (columns by distance from the start, one band
+## per chapter), sized for the current node style. Undoable.
+func arrange_nodes() -> void:
+	var chapters := []
+	for f in story.frames:
+		chapters.append([str(f.get("title", "")), f.get("nodes", []).duplicate()])
+	TramaTextFormat._auto_layout(story, {}, chapters)
+	_rebuild_all()
+	commit("Arrange nodes")
