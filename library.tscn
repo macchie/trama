@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cicarpwltgk5w"]
 
-[ext_resource type="Script" path="res://addons/trama/runtime/trama_library.gd" id="1_library"]
+[ext_resource type="Script" uid="uid://c2euk2yujyusf" path="res://addons/trama/runtime/trama_library.gd" id="1_library"]
 
-[node name="Library" type="Control"]
+[node name="Library" type="Control" unique_id=1998168407]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,6 +10,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_library")
-stories_folder = "res://stories"
 library_title = "Biblioteca dei Racconti"
 ui_locale = "it"

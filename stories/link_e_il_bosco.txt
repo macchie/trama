@@ -1,0 +1,339 @@
+title: Link e il Bosco della Bürsch
+locale: it
+description: Sagliano Micca, una sera d'ottobre. Link, il gatto tutto nero di Alex, non è tornato per cena. Per ritrovarlo bisogna salire nel bosco della Valle Cervo, tra castagni, torrenti, nebbia e vecchie storie di masche.
+var coraggio: int = 1
+var fiducia: int = 0
+var torcia: bool = false
+var crocchette: bool = false
+var leggenda: bool = false
+char Alex = "Alex" #8fd3a8 blip 64
+char Link = "Link" #b9a7ff blip 82
+char Renzo = "Il Renzo" #e0b072 blip 50
+char Margherita = "Margherita" #f2c6a0 blip 58
+
+=== start | start | mood: forest | tweak: {"bg.overlay": "leaves", "bg.overlay_amount": 0.45, "ambience.type": "forest", "ambience.volume": 0.35, "music.melody_wave": "flute"}
+-> prologo
+
+=== prologo | scene | mood: campfire | "Sagliano Micca, ore 19" | transition: 3 | tweak: {"music.melody_wave": "epiano", "bg.overlay2": "leaves", "bg.overlay2_amount": 0.15} | chapter: "Sagliano"
+@chapter Link e il Bosco della Bürsch
+@sfx clock 0.4
+Ottobre, a Sagliano Micca, ha un odore preciso. Legna nella stufa, castagne sul fuoco e foglie bagnate che il Cervo si porta giù a valle.
+Mi chiamo Alex. Abito in una casa di pietra poco sopra la piazza, e divido il divano con un coinquilino che non paga l'affitto.
+Si chiama Link. È un gatto. Nero dalla punta delle orecchie alla punta della coda, senza nemmeno un pelo bianco per sbaglio.
+Quando chiude gli occhi, al buio, sparisce. In cucina, di notte, lo trovo solo pestandolo.
+@sfx bell 0.5
+Le campane battevano le sette. A quell'ora Link è sempre sulla porta, seduto composto, con l'aria di chi aspetta un treno in ritardo. Il treno è la sua ciotola.
+Stasera la porta era vuota.
+@sfx click 0.5
+Scossi la scatola delle crocchette, il suono che di solito lo fa comparire anche dal piano di sopra.
+Niente.
+Alex: Link? Liiink?
+@wait 1
+Fuori, il bosco cominciava a diventare blu. Poi grigio. Poi di un colore che non ha nome e che non mi piace.
+-> scelta_casa
+
+=== scelta_casa | choice | "La ciotola è piena. La porta è vuota." | chapter: "Sagliano"
+* Prendere la frontale, una giacca e la scatola delle crocchette -> prepara
+* Uscire subito, anche in ciabatte -> esci_subito
+* Aspettarlo sul divano. Torna sempre. -> divano
+
+=== prepara | set | chapter: "Sagliano"
+torcia = true
+crocchette = true
+-> piazza
+
+=== esci_subito | set | chapter: "Sagliano"
+coraggio += 1
+-> piazza
+
+=== divano | scene | "Il divano" | chapter: "Sagliano"
+Mi sedetti sul divano con una coperta e il telefono, a fissare la porta come si fissa una pentola che non bolle.
+@sfx clock 0.5
+Le otto. Le nove. Alla tv un signore vendeva materassi con un entusiasmo sospetto.
+@sfx gust 0.6
+@ambience2 wind 0.3
+Fuori si alzò il vento. Pensai a Link, piccolo e nero, in un bosco grande e nero.
+Alex: Va bene. Va bene, ho capito.
+-> divano_scelta
+
+=== divano_scelta | choice | "Il vento scuote le finestre." | chapter: "Sagliano"
+* Resistere. È un gatto, non un bambino. -> fine_divano
+* Infilare le scarpe e uscire -> piazza
+
+=== piazza | scene | mood: nostalgia | "La piazza" | tweak: {"bg.style": "city", "ambience.type": "night", "ambience.volume": 0.35, "music.melody_wave": "epiano"} | chapter: "Sagliano"
+@sfx footsteps 0.5
+Scesi in piazza. Pietro Micca, dall'alto del suo monumento, guardava lontano come sempre, verso Torino e verso la sua miccia corta.
+Al bar stavano tirando giù la serranda. Fuori, con le mani in tasca e il berretto calato sugli occhi, c'era il Renzo.
+Il Renzo ha ottantadue anni, conosce ogni sentiero della Bürsch e ogni fungo che ci cresce, ma non ti dirà mai dove.
+Renzo: Alex! Cosa fai in giro a quest'ora, con quella faccia?
+Alex: Link non è tornato. L'hai visto?
+Renzo: Il gatto nero? Lo vedo tutti i pomeriggi. Sale per la mulattiera, verso il bosco, dritto come uno che va a lavorare.
+Renzo: Anche stasera l'ho visto, all'imbrunire. Andava su. Non scendeva.
+-> piazza_scelta
+
+=== piazza_scelta | choice | "Il Renzo si accende la pipa. Ha l'aria di chi ha ancora qualcosa da dire." | chapter: "Sagliano"
+* «Cosa c'è, Renzo?» -> leggenda_scena
+* Ringraziarlo e correre verso il bosco -> bosco
+
+=== leggenda_scena | scene | mood: mystery | "La storia del Renzo" | tweak: {"ambience.type": "night", "ambience.volume": 0.3} | chapter: "Sagliano"
+@set leggenda = true
+Renzo: Mia nonna diceva che nel bosco sopra il Cervo, nelle sere d'autunno, si accendono delle luci. Piccole, basse, che ballano.
+Renzo: Diceva che erano le masche. E che i gatti neri sono gli unici che le masche lasciano andare dietro di loro.
+Alex: Renzo. Sul serio?
+Renzo: Io ti dico solo quello che diceva mia nonna. Se vedi le luci, non correre. E se il gatto ti guarda, fidati del gatto.
+Tornò alla sua pipa. Io tornai alla mia paura, che adesso aveva anche un po' di folklore.
+-> bosco
+
+=== bosco | scene | mood: forest | "Il bosco sopra il paese" | transition: 3 | tweak: {"bg.a": "#0c1a16", "bg.b": "#24443a", "bg.overlay": "leaves", "bg.overlay_amount": 0.35, "bg.overlay2": "mist", "bg.overlay2_amount": 0.25, "ambience.type": "forest", "ambience.volume": 0.45, "music.tempo": 66.0} | chapter: "Il bosco"
+@sfx footsteps 0.6
+La mulattiera saliva tra i muretti a secco. Poi i muretti finivano e cominciavano i castagni.
+Sotto i piedi i ricci scricchiolavano come carta. Le foglie avevano già quell'odore dolce e marcio che in valle vuol dire novembre in arrivo.
+Alex: Link! Liiink!
+@sfx gust 0.4
+Il bosco rispose con il vento, con un ramo che cadeva da qualche parte, con il Cervo che brontolava più in basso.
+@wait 1
+@sfx meow 0.35 0.9
+Poi, lontano, un miagolio. Corto, deciso. Il suo.
+Alex: Link?
+Il miagolio veniva dal torrente. Ma dall'altra parte, in alto tra i faggi, vidi qualcosa che non doveva esserci. Una luce, piccola, bassa. Ferma. Poi non più ferma.
+-> bosco_scelta
+
+=== bosco_scelta | choice | "Il miagolio, il torrente, la luce." | chapter: "Il bosco"
+* Scendere verso il torrente, da dove veniva il miagolio -> torrente
+* Salire tra i faggi, verso la luce -> luci
+* Scuotere la scatola delle crocchette [if crocchette] -> crocchette_scena
+
+=== crocchette_scena | scene | chapter: "Il bosco"
+@set fiducia += 1
+@sfx click 0.6
+Scossi la scatola. Il suono più bello del mondo, se sei un gatto.
+@wait 1.5
+Due occhi gialli si accesero su un masso, a pochi metri da me. Non si avvicinarono.
+@sfx purr 0.5
+Link: Mrrr.
+Era lui. Seduto, la coda arrotolata sulle zampe. Mi guardò, guardò la scatola, guardò di nuovo me.
+Poi fece una cosa che non aveva mai fatto. Si alzò, fece tre passi verso il bosco e si girò ad aspettarmi.
+Link: Mrau.
+Il messaggio era chiaro anche senza sottotitoli. Le crocchette dopo. Adesso vieni.
+-> link_guida
+
+=== link_guida | choice | "Link ti aspetta, mezzo nel buio." | chapter: "Il bosco"
+* Seguirlo, anche se va dalla parte sbagliata -> segui
+* Prenderlo in braccio e riportarlo a casa -> fine_in_braccio
+
+=== segui | scene | chapter: "Il bosco"
+@set fiducia += 1
+Lo seguii. Link camminava davanti a me, la coda dritta come un'antenna, e ogni tanto si voltava a controllare che non mi perdessi.
+Mi portò giù verso il Cervo, poi lungo la riva, su un sentiero che non conoscevo nonostante anni di passeggiate.
+@sfx splash 0.3
+Superò un rigagnolo con un balzo elegante. Io ci misi dentro un piede. Lui non commentò, ma lo pensò fortissimo.
+-> baita
+
+=== torrente | scene | mood: forest | "Il Cervo" | transition: 2 | tweak: {"bg.a": "#0b1418", "bg.b": "#20363c", "bg.overlay": "ripples", "bg.overlay_amount": 0.3, "bg.overlay2": "mist", "bg.overlay2_amount": 0.4, "ambience.type": "rain", "ambience.volume": 0.35, "ambience2.type": "wind", "ambience2.volume": 0.2, "music.scale": "dorian", "music.density": 0.3} | chapter: "Il torrente"
+@sfx footsteps 0.5
+Scesi tra le felci fino al torrente. Il Cervo, d'autunno, non scherza. Corre grigio e veloce tra i massi di sienite, quelli chiari e lisci su cui d'estate ci si stende al sole.
+Sull'altra riva, su un sasso piatto, c'era una macchia più nera della notte.
+@sfx meow 0.8
+Link: MRAU!
+Alex: Link! Vieni qua! Subito!
+Non si mosse. Mi guardava, poi guardava alle sue spalle, verso il bosco dall'altra parte. Come per dire che il problema non era lui.
+Tra noi due, una fila di sassi che spuntavano dall'acqua. Bagnati. Scivolosi. Messi lì apposta per farsi odiare.
+-> torrente_scelta
+
+=== torrente_scelta | choice | "Il Cervo scorre forte, tra te e Link." | timeout: 12 -> 2 | chapter: "Il torrente"
+* Attraversare sui sassi -> guado
+* Aspettare che sia lui a tornare -> attesa
+* Risalire nel bosco, verso la luce tra i faggi -> luci
+
+=== guado | branch: torcia or coraggio >= 2 | chapter: "Il torrente"
+true -> guado_ok
+false -> guado_caduta
+
+=== guado_ok | scene | chapter: "Il torrente"
+@set coraggio += 1
+@set fiducia += 1
+Sasso. Sasso. Respiro. Sasso.
+@sfx splash 0.25
+L'acqua mi sfiorò le scarpe, ma non mi prese. Arrivai dall'altra parte con il cuore che batteva più forte del torrente.
+Link non mi fece i complimenti. Si voltò e partì nel bosco, sicuro che lo avrei seguito.
+Lo seguii.
+-> baita
+
+=== guado_caduta | scene | "Splash" | chapter: "Il torrente"
+@set coraggio -= 1
+Sasso. Sasso. Sasso sbagliato.
+@sfx splash 1
+@shake 14
+Finii nel Cervo fino alle ginocchia. L'acqua di ottobre, che scende dalle montagne sopra Piedicavallo, ha un'opinione molto precisa sulle ginocchia della gente.
+Alex: Freddo, freddo, FREDDO!
+Quando riuscii a tirarmi fuori, sull'altra riva, Link era sparito.
+@mood eerie 3
+E intanto, dal fondo della valle, saliva la nebbia.
+-> nebbia
+
+=== attesa | scene | chapter: "Il torrente"
+@set fiducia += 1
+Mi sedetti su un sasso asciutto, a braccia conserte. In due si può giocare a questo gioco.
+@wait 1.5
+Link mi fissò. Io lo fissai. Il torrente continuò a scorrere, indifferente alla tensione.
+@sfx meow 0.5 1.1
+Alla fine sospirò, come sospirano solo i gatti e gli impiegati delle poste, e tornò indietro di sasso in sasso senza bagnarsi nemmeno un baffo.
+Ma non venne da me. Mi passò accanto, si fermò sul sentiero che costeggia la riva e si voltò.
+Link: Mrau.
+Era un invito. O un ordine. Con Link la differenza non è mai stata chiara.
+-> baita
+
+=== luci | scene | mood: mystery | "Le luci tra i faggi" | transition: 3 | tweak: {"bg.style": "forest", "bg.overlay": "fireflies", "bg.overlay_amount": 0.55, "bg.overlay2": "mist", "bg.overlay2_amount": 0.3, "ambience.type": "forest", "ambience.volume": 0.3, "ambience2.type": "wind", "ambience2.volume": 0.2} | chapter: "Le luci"
+Salii tra i faggi. Lassù le foglie erano già rosse e coprivano il sentiero come un tappeto.
+La luce c'era ancora. Anzi, adesso erano tre. Poi cinque. Piccole, dorate, a mezzo metro da terra, si spostavano piano tra i tronchi.
+@sfx stinger_magic 0.4
+Ripensai a tutte le storie di masche che si raccontano in valle, d'inverno, davanti alla stufa. Non ci avevo mai creduto. Non ci credevo neanche adesso. Ma ci stavo pensando parecchio.
+@sfx meow 0.3 1.2
+E da qualche parte, in mezzo a quelle luci, un miagolio.
+-> luci_scelta
+
+=== luci_scelta | choice | "Le luci si allontanano, lente." | chapter: "Le luci"
+* Correre dietro alle luci -> luci_segui
+* Seguirle piano, come ha detto il Renzo [if leggenda] -> luci_piano
+* Tornare indietro e scendere verso il torrente -> torrente
+
+=== luci_segui | scene | chapter: "Le luci"
+@sfx footsteps 0.7
+Corsi. Le luci correvano più di me.
+Inciampai in una radice, mi rialzai, corsi ancora. Ogni volta che sembravo raggiungerle, erano già un po' più in là.
+@sfx whoosh 0.5
+Poi, di colpo, si spensero tutte insieme. Come le candeline di una torta.
+@mood eerie 3
+Ero in mezzo al bosco, al buio, senza la minima idea di dove fosse il sentiero. E dal basso saliva la nebbia.
+-> nebbia
+
+=== luci_piano | scene | mood: magic | "Il consiglio" | transition: 4 | tweak: {"bg.style": "forest", "bg.overlay": "fireflies", "bg.overlay_amount": 0.7, "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.3, "ambience.type": "forest", "ambience.volume": 0.25} | chapter: "Le luci"
+Non corsi. Camminai piano, un passo alla volta, come aveva detto il Renzo.
+E le luci, stranamente, mi aspettarono.
+Mi portarono in una radura che non avevo mai visto, con in mezzo un castagno vecchissimo, cavo come una casa.
+@sfx stinger_magic 0.6
+Intorno al castagno, seduti in cerchio, c'erano dei gatti. Il rosso del panettiere. La tigrata della farmacia. Il grigio enorme che dorme sempre sul cofano delle auto in piazza. Una decina di gatti di Sagliano, e qualcuno che non avevo mai visto.
+@sfx purr 0.6
+E al centro, sul ceppo più alto, composto come un sindaco, c'era Link.
+-> fine_consiglio
+
+=== nebbia | scene | mood: eerie | "Nebbia" | tweak: {"bg.style": "forest", "bg.overlay": "mist", "bg.overlay_amount": 0.8, "ambience.type": "wind", "ambience.volume": 0.4} | chapter: "La nebbia"
+La nebbia, in Valle Cervo, non arriva. Ti ci ritrovi dentro e basta.
+In due minuti non vedevo più gli alberi a tre metri. Ogni tronco era uguale all'altro, ogni sasso era il sasso di prima.
+@sfx heartbeat 0.4
+Alex: Link? ...Link, scusa. Torna. Ti compro quelle crocchette care, quelle al salmone.
+@wait 1.5
+@sfx drip 0.4
+Niente. Solo il gocciolio della nebbia sulle foglie.
+-> nebbia_scelta
+
+=== nebbia_scelta | choice | "Non vedi niente. Il telefono non prende. Fa freddo." | chapter: "La nebbia"
+* Fermarti, chiudere gli occhi e ascoltare -> ascolta
+* Scendere a caso. Prima o poi si arriva al paese. -> fine_nebbia
+
+=== ascolta | scene | chapter: "La nebbia"
+@set fiducia += 1
+Mi fermai. Chiusi gli occhi. Feci l'unica cosa sensata della serata: stare in silenzio.
+Il vento. Le gocce. Il torrente, lontano, a sinistra.
+@wait 1.5
+@sfx purr 0.4
+E poi, vicinissimo, un rumore di motorino. Un motorino piccolo, peloso, inconfondibile.
+Qualcosa di caldo mi si strusciò contro le caviglie.
+Link: Mrrr.
+Alex: Tu. Tu, brutto... vieni qui.
+Provai ad abbracciarlo. Scivolò via, fece due passi nella nebbia e si fermò ad aspettarmi. Una macchia nera che vedevo solo perché era più nera di tutto il resto.
+-> baita
+
+=== baita | scene | mood: campfire | "La baita" | transition: 3 | tweak: {"bg.style": "forest", "bg.a": "#140c08", "bg.b": "#4a2a14", "bg.c": "#ffb060", "bg.overlay": "embers", "bg.overlay_amount": 0.35, "ambience2.type": "wind", "ambience2.volume": 0.15} | chapter: "La baita"
+Link mi portò fino a una baita di pietra mezza mangiata dall'edera, che non avevo mai notato. Dalla finestrella usciva una luce gialla, tremolante.
+@sfx knock 0.6
+La porta era socchiusa. Link entrò come se fosse casa sua.
+Margherita: Carbone! Sei tornato! E chi mi hai portato?
+Seduta per terra, appoggiata al muro accanto a una lanterna a petrolio, c'era una signora anziana con un fazzoletto in testa e una caviglia gonfia come una pagnotta.
+Margherita: Non mi guardi così. Sono la Margherita, abito in fondo al paese, vicino al lavatoio. Ero salita per le ultime castagne e ho messo il piede in un buco.
+Margherita: Qui il telefono non prende. Ma il Carbone è rimasto con me tutto il pomeriggio. Poi a un certo punto è uscito, e ho pensato che mi avesse abbandonata.
+Alex: Carbone?
+Margherita: Viene a trovarmi tutti i pomeriggi, da un anno. Gli do un pezzetto di toma. È suo, il gatto?
+Guardai Link. Link guardò altrove, con la dignità di chi è appena stato scoperto con una doppia vita e una doppia cena.
+Alex: Diciamo che divide il divano con me. Si chiama Link.
+Margherita: Link. Che nome strano. Carbone gli sta meglio.
+@sfx purr 0.5
+Link le si accoccolò in grembo. Traditore.
+-> baita_scelta
+
+=== baita_scelta | choice | "La caviglia di Margherita non promette niente di buono. Fuori è notte fonda." | chapter: "La baita"
+* Aiutarla a scendere fino al paese, appoggiata alla tua spalla -> scendere
+* Uscire a cercare campo, chiamare il 112 e restare con lei -> fine_soccorso
+
+=== scendere | branch: torcia or coraggio >= 2 | chapter: "La baita"
+true -> fine_strada
+false -> scendere_buio
+
+=== scendere_buio | scene | chapter: "La baita"
+Ci provammo. Lei appoggiata alla mia spalla, la lanterna nella mia mano libera.
+Dopo cinquanta metri la lanterna fece un singhiozzo e si spense.
+@sfx gust 0.5
+Margherita: Eh. Il petrolio. Lo sapevo che dovevo riempirla.
+Nel buio, la sua caviglia e le mie gambe votarono all'unanimità. Si torna alla baita.
+Tornammo indietro a tentoni. Link ci precedeva, miagolando ogni tanto, come un faro con i baffi.
+-> fine_soccorso
+
+=== fine_strada | end | "La strada di casa" | mood: dawn | transition: 4
+Scendemmo piano, un passo alla volta. Margherita appoggiata alla mia spalla, una luce che tagliava il buio e Link davanti, a fare strada. Non sbagliò una curva.
+Alle undici eravamo in piazza. Il Renzo, che non dorme mai, ci vide dalla finestra e scese ad aiutare. Guardò Link, poi me, e disse solo: «Te l'avevo detto, di fidarti del gatto.»
+La caviglia di Margherita è guarita in un mese. Adesso la domenica viene a pranzo da me, con un pezzetto di toma per Carbone. Cioè, per Link.
+Link non ha smesso di sparire, il pomeriggio. Ma adesso so dove va.
+E la sera, alle sette, è sempre sulla porta. Seduto composto, ad aspettare il suo treno.
+
+=== fine_soccorso | end | "Una notte alla baita" | mood: campfire | transition: 3
+Trovai campo su un masso, con il telefono alzato verso il cielo come un'offerta. Il 112 rispose al secondo squillo.
+Il Soccorso Alpino arrivò dopo un'ora e mezza, con le lampade frontali e una barella. Nel frattempo avevamo acceso la stufa, diviso un pezzo di toma e scoperto che Margherita conosce tutte le canzoni di montagna, e le canta tutte stonate.
+Link le dormì in grembo per tutto il tempo. Quando la portarono via, la seguì fino alla porta e rimase seduto a guardarla andare.
+Poi tornò da me, mi salì sulle ginocchia e cominciò a fare le fusa. Come per dire: va bene, adesso puoi portarmi a casa.
+
+=== fine_consiglio | end | "Il consiglio dei gatti" | mood: magic | transition: 4
+Non so quanto rimasi lì, al margine della radura, senza fiatare. Link miagolava, gli altri ascoltavano. Ogni tanto qualcuno annuiva. Giuro: annuivano.
+Poi le luci si spensero, i gatti si alzarono tutti insieme e sparirono nel bosco, ognuno per la sua strada.
+Link mi passò accanto senza guardarmi e prese il sentiero per il paese. Lo seguii. Non ci dicemmo niente per tutta la discesa.
+A casa mangiò le crocchette come se niente fosse. Il giorno dopo il Renzo mi chiese se avevo visto le luci. Gli dissi di no.
+Lui sorrise e si riaccese la pipa.
+
+=== fine_nebbia | end | "Nebbia sul Cervo" | mood: dawn | transition: 4
+Scesi a caso, poi a casissimo. Verso le due trovai una vecchia baita vuota, mi ci rintanai e tremai fino all'alba tra il fieno vecchio e i cattivi pensieri.
+Quando la nebbia si alzò, ero a cinquecento metri da casa. Si vedeva il campanile di Sagliano. Si vedeva il mio tetto.
+E sulla soglia della baita, seduto composto, con l'aria di chi aspetta un treno in ritardo, c'era Link.
+Più tardi, in piazza, seppi che la Margherita del lavatoio era stata trovata nel bosco con una caviglia storta. Aveva passato la notte in compagnia di un gatto nero.
+Guardai Link. Link si leccò una zampa. Certe cose, un gatto non le racconta.
+
+=== fine_divano | end | "Il divano" | mood: dawn | credits: off
+Resistetti. Mi addormentai sul divano verso l'una, con la tv accesa che vendeva pentole.
+Alle sei e mezza mi svegliò un peso sul petto. Quattro chili e mezzo di gatto nero, umido di nebbia, con una foglia di castagno incastrata nel pelo.
+Più tardi, in piazza, il Renzo mi raccontò che la Margherita del lavatoio era stata trovata nel bosco con una caviglia storta. Diceva di aver passato la notte in compagnia di un gatto nero.
+Guardai Link. Link sbadigliò. Non saprò mai cosa sia successo quella notte, lassù.
+
+=== fine_in_braccio | end | "In braccio" | mood: campfire | credits: off
+Lo presi in braccio. Si irrigidì come un'asse da stiro e protestò per tutta la discesa, con miagolii sempre più offesi.
+A casa mangiò, si lavò e andò a sedersi davanti alla porta. Ci rimase tutta la notte, a fissarla.
+Il giorno dopo, in piazza, seppi che la Margherita del lavatoio era stata trovata nel bosco con una caviglia storta, dopo una notte al freddo. Diceva che un gatto nero le aveva fatto compagnia tutto il pomeriggio. Poi se n'era andato, e non era più tornato.
+Link non mi ha rivolto la parola per una settimana. Credo di essermelo meritato.
+
+=== credits
+# Link e il Bosco della Bürsch
+Una storia demo per Trama, in sei finali
+
+## Il cast
+Alex: abitante di Sagliano Micca
+Link: se stesso, tutto nero
+Margherita: quella del lavatoio
+Il Renzo: nessun segreto sui funghi rivelato
+
+## I luoghi
+Sagliano Micca · Valle Cervo · il torrente Cervo
+I gatti di Sagliano: interpretati da se stessi
+
+## Musica e suoni
+Musica: composta in tempo reale, ogni partita diversa
+Suoni: sintetizzati, nessuna caviglia è stata davvero maltrattata
+
+## Grazie
+A tutti i gatti neri, che al buio non si vedono ma ci sono sempre.
