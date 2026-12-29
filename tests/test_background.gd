@@ -22,17 +22,17 @@ func test_quality_switch() -> void:
 	bg.queue_free()
 
 
-func test_3d_reduced_resolution() -> void:
+func test_3d_supersampling() -> void:
 	var bg := TramaBackground.new()
 	(Engine.get_main_loop() as SceneTree).root.add_child(bg)
 	bg.size = Vector2(1000, 500)
 	# a flat 2D style at full quality draws directly on screen
 	bg.apply({"style": "fog"}, true)
 	check(bg._vp == null, "2D style draws directly at full quality")
-	# a raymarched 3D style forces the off-screen viewport even at full quality
+	# a raymarched 3D style renders off screen at a higher resolution (SSAA)
 	bg.apply({"style": "peaks"}, true)
 	check(bg._vp != null, "3D style renders off screen")
-	eq(bg._vp.size, Vector2i(600, 300), "3D style at 0.6 resolution")
+	eq(bg._vp.size, Vector2i(1500, 750), "3D style supersampled at 1.5x")
 	eq(bg._a.get_parent(), bg._vp, "layers moved into the viewport")
 	# switching back to a 2D style restores full-resolution direct drawing
 	bg.apply({"style": "fog"}, true)

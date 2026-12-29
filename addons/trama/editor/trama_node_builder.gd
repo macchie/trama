@@ -51,7 +51,7 @@ func build(d: Dictionary) -> GraphNode:
 		strip.name = "Strip"
 		strip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		strip.stretch_mode = TextureRect.STRETCH_SCALE
-		strip.custom_minimum_size.y = 6
+		strip.custom_minimum_size.y = 22
 		strip.mouse_filter = Control.MOUSE_FILTER_PASS
 		gn.add_child(strip)
 		update_strip(strip, d)
@@ -253,7 +253,11 @@ func update_strip(strip: TextureRect, d: Dictionary) -> void:
 		m = "calm"
 	strip.visible = m != "" or not ov.is_empty()
 	if strip.visible:
-		strip.texture = Gallery.swatch(TramaMoods.get_preset(m if m != "" else "calm", ov), 64, 4)
+		var preset := TramaMoods.get_preset(m if m != "" else "calm", ov)
+		# a real frame of the mood's 3D scene (cached); gradient until it renders
+		strip.texture = Gallery.thumb(preset, func(t):
+			if is_instance_valid(strip):
+				strip.texture = t)
 		strip.tooltip_text = ("Mood: " + m if m != "" else "Keeps the previous atmosphere") + (" (+%d changes)" % ov.size() if not ov.is_empty() else "")
 
 
@@ -416,7 +420,10 @@ static func mood_button(editor, mood: String, overrides: Dictionary, empty_label
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.text = (mood if mood != "" else empty_label) + "  ▾"
 	b.tooltip_text = (mood + ": " + TramaMoods.describe(mood) if mood != "" else empty_label) + "\nClick to pick a mood from the gallery"
-	b.icon = Gallery.swatch(TramaMoods.get_preset(mood if mood != "" else "calm", overrides))
+	b.add_theme_constant_override("icon_max_width", 32)
+	b.icon = Gallery.thumb(TramaMoods.get_preset(mood if mood != "" else "calm", overrides), func(t):
+		if is_instance_valid(b):
+			b.icon = t)
 	if mood == "":
 		b.modulate.a = 0.75
 	b.pressed.connect(func():

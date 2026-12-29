@@ -9,17 +9,19 @@ extends Control
 ## is scaled up. Measured with software rendering at 1280×720: 75% at 30 fps
 ## takes about 60% of the full cost, 50% about 28% (thin rain gets dotted).
 ##
-## The raymarched 3D styles (STYLE_3D_SCALE) cost far more per pixel, so they
-## are always drawn into that off-screen viewport at a reduced resolution and
-## upscaled — the cheap 2D styles keep drawing at the chosen full resolution.
+## The raymarched 3D styles (STYLE_3D_SCALE) are instead drawn into an
+## off-screen viewport at a *higher* resolution and downsampled, so their hard
+## edges are antialiased (supersampling). The cheap 2D styles draw straight at
+## the chosen resolution.
 
 const SHADER := preload("res://addons/trama/runtime/mood_background.gdshader")
 const FADE := 1.8
 ## Styles from this index up in TramaMoods.BG_STYLES are the raymarched 3D
-## scenes (peaks, monoliths, …). They cost far more per pixel, so they render
-## into the off-screen viewport at a lower resolution and are upscaled.
+## scenes (peaks, monoliths, …). They are rendered at STYLE_3D_SCALE times the
+## chosen resolution and downsampled with a linear filter, which antialiases
+## and sharpens their silhouettes, grid lines and fine detail.
 const FIRST_3D_STYLE := 15
-const STYLE_3D_SCALE := 0.6
+const STYLE_3D_SCALE := 1.5
 
 var _a: ColorRect
 var _b: ColorRect
@@ -148,8 +150,10 @@ func set_quality(scale: float, fps := 0.0) -> void:
 
 
 ## Effective render resolution: the user's quality scale times the 3D factor.
+## Above 1.0 for the 3D styles (supersampling), capped so huge displays stay
+## affordable; below 1.0 when a low quality level is chosen.
 func _effective_scale() -> float:
-	return clampf(render_scale * _style_scale, 0.2, 1.0)
+	return clampf(render_scale * _style_scale, 0.2, 2.0)
 
 
 ## Creates or tears down the off-screen viewport to match the current effective
@@ -160,7 +164,9 @@ func _refresh_quality() -> void:
 	if not is_inside_tree():
 		_quality_dirty = true
 		return
-	var reduced := _effective_scale() < 0.999 or max_fps > 0.0
+	# off screen whenever we render at a non-native resolution (to downsample
+	# for AA, or upscale for speed) or cap the refresh rate
+	var reduced := not is_equal_approx(_effective_scale(), 1.0) or max_fps > 0.0
 	if reduced and _vp == null:
 		_vp = SubViewport.new()
 		_vp.transparent_bg = false

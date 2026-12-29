@@ -168,9 +168,10 @@ Project changes, new moods and sound names are saved in `res://trama_moods.json`
 No audio or image files are needed: everything except your own tracks and pictures is
 generated in real time. On phones and in browsers the background is drawn at 75% resolution
 and 30 fps (`background_quality` on the TramaPlayer node: Auto, Full, Balanced, Low). The
-raymarched 3D styles (peaks, monoliths, dunes, sea, metropolis, crystals, cloudscape) cost
-much more per pixel, so they always render into a smaller off-screen buffer and are upscaled,
-on top of whatever quality is chosen. The generated music and ambience render in chunks with
+raymarched 3D styles (peaks, monoliths, dunes, sea, metropolis, crystals, cloudscape, woods,
+reef, grid) are rendered into an off-screen buffer at 1.5× the chosen resolution and
+downsampled, which antialiases their edges (supersampling); lower the TramaPlayer's
+`background_quality` on weak devices. The generated music and ambience render in chunks with
 a longer buffer there, so a slow frame doesn't make them crackle.
 
 ## Title screen and credits

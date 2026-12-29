@@ -8,6 +8,11 @@ extends PopupPanel
 
 const TILE := Vector2(138, 112)
 const THUMB := Vector2(130, 70)
+const SHADER := preload("res://addons/trama/runtime/mood_background.gdshader")
+## Size of the rendered single-frame mood thumbnails (reused for node banners
+## and the small picker icons). Rendered high enough that the node banner
+## downsamples it (crisp, antialiased) rather than stretching a tiny image.
+const THUMB_PX := Vector2i(384, 72)
 
 ## Remembered while the editor runs.
 static var listen := false
@@ -107,6 +112,98 @@ static func swatch(preset: Dictionary, w := 26, h := 14) -> GradientTexture2D:
 	t.height = h
 	t.fill_to = Vector2(1, 0.35)
 	return t
+
+
+# --- single-frame mood thumbnails ---------------------------------------------
+# A real frame of the mood's 3D shader, rendered once into an off-screen
+# viewport and cached, so node banners and picker icons match the gallery
+# without the cost of a live preview per node.
+
+static var _thumb_cache := {}      # key -> ImageTexture
+static var _thumb_queue := []      # [{key, bg, targets}]
+static var _thumb_idx := {}        # key -> queue entry (dedupe)
+static var _thumb_busy := false
+static var _thumb_vp: SubViewport
+static var _thumb_rect: ColorRect
+
+
+static func _thumb_key(bg: Dictionary) -> String:
+	var parts := PackedStringArray()
+	for k in ["style", "overlay", "overlay2"]:
+		parts.append(str(bg.get(k, "")))
+	for k in ["speed", "scale", "grain", "vignette", "overlay_amount", "overlay2_amount"]:
+		parts.append(str(bg.get(k, 0.0)))
+	for k in ["a", "b", "c"]:
+		parts.append(Color(bg.get(k, Color.BLACK)).to_html())
+	return "|".join(parts)
+
+
+## A rendered frame of this mood. Returns the cached texture if ready, else a
+## gradient placeholder now and calls on_ready(texture) once the frame is drawn.
+static func thumb(preset: Dictionary, on_ready: Callable) -> Texture2D:
+	var bg: Dictionary = preset.get("bg", {})
+	var key := _thumb_key(bg)
+	if _thumb_cache.has(key):
+		return _thumb_cache[key]
+	if _thumb_idx.has(key):
+		_thumb_idx[key].targets.append(on_ready)
+	else:
+		var e := {"key": key, "bg": bg.duplicate(true), "targets": [on_ready]}
+		_thumb_idx[key] = e
+		_thumb_queue.append(e)
+	if not _thumb_busy:
+		_thumb_run()
+	return swatch(preset, THUMB_PX.x, THUMB_PX.y)
+
+
+static func _thumb_run() -> void:
+	_thumb_busy = true
+	_thumb_ensure_vp()
+	while not _thumb_queue.is_empty():
+		var e: Dictionary = _thumb_queue.pop_front()
+		_thumb_idx.erase(e.key)
+		if not _thumb_cache.has(e.key):
+			_thumb_push(_thumb_rect.material, e.bg)
+			_thumb_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+			await RenderingServer.frame_post_draw
+			var img := _thumb_vp.get_texture().get_image()
+			_thumb_cache[e.key] = ImageTexture.create_from_image(img)
+		var tex: Texture2D = _thumb_cache[e.key]
+		for cb in e.targets:
+			if cb is Callable and cb.is_valid():
+				cb.call(tex)
+	_thumb_busy = false
+
+
+static func _thumb_ensure_vp() -> void:
+	if is_instance_valid(_thumb_vp):
+		return
+	_thumb_vp = SubViewport.new()
+	_thumb_vp.transparent_bg = false
+	_thumb_vp.disable_3d = true
+	_thumb_vp.size = THUMB_PX
+	_thumb_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_thumb_rect = ColorRect.new()
+	_thumb_rect.position = Vector2.ZERO
+	_thumb_rect.size = Vector2(THUMB_PX)
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADER
+	_thumb_rect.material = mat
+	_thumb_vp.add_child(_thumb_rect)
+	(Engine.get_main_loop() as SceneTree).root.add_child(_thumb_vp)
+
+
+static func _thumb_push(m: ShaderMaterial, p: Dictionary) -> void:
+	m.set_shader_parameter("style", max(0, TramaMoods.BG_STYLES.find(p.get("style", "fog"))))
+	m.set_shader_parameter("overlay", max(0, TramaMoods.OVERLAYS.find(p.get("overlay", "none"))))
+	m.set_shader_parameter("overlay2", max(0, TramaMoods.OVERLAYS.find(p.get("overlay2", "none"))))
+	m.set_shader_parameter("color_a", p.get("a", Color.BLACK))
+	m.set_shader_parameter("color_b", p.get("b", Color.BLACK))
+	m.set_shader_parameter("color_c", p.get("c", Color.WHITE))
+	for k in ["speed", "scale", "grain", "vignette", "overlay_amount", "overlay2_amount"]:
+		m.set_shader_parameter(k, float(p.get(k, 0.0)))
+	m.set_shader_parameter("alpha", 1.0)
+	m.set_shader_parameter("aspect", float(THUMB_PX.x) / float(THUMB_PX.y))
 
 
 func _build() -> void:
