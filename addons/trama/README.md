@@ -134,9 +134,11 @@ Each scene has an atmosphere that changes smoothly from scene to scene. Full gui
   ambient occlusion and volumetric lighting (the sun scatters through the fog and casts real
   light shafts between the shapes): peaks (mountains), monoliths (stone pillars), dunes
   (sand), sea (ocean with sky reflection and foam), metropolis (a skyline of lit towers),
-  crystals (glowing shards), cloudscape (fully volumetric clouds), woods (a grove with sun
-  through the canopy), reef (a sea floor with caustics and light shafts) and grid (a neon
-  plane running to a horizon sun). Fifteen flat 2D styles are also available to pick by hand:
+  crystals (glowing shards), cloudscape (fully volumetric clouds), reef (a sea floor with
+  caustics and light shafts) and grid (a neon plane running to a horizon sun). The forest,
+  campfire and horror moods use **woods**, a real-3D grove: code-generated low-poly tree
+  meshes scattered procedurally and rendered with a camera, a directional light and Godot's
+  own ambient occlusion and depth fog (see `runtime/trama_woods3d.gd`). Fifteen flat 2D styles are also available to pick by hand:
   fog, gradient, geometric, waves, aurora, bokeh, plasma, cells (stained glass), tunnel, ink
   (watercolour), hills, city, sky, nebula and forest (layered trees).
   **Overlays (23), two slots that stack** (e.g. rain + lightning): rain, snow, stars,

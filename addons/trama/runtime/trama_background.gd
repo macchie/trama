@@ -22,6 +22,10 @@ const FADE := 1.8
 ## and sharpens their silhouettes, grid lines and fine detail.
 const FIRST_3D_STYLE := 15
 const STYLE_3D_SCALE := 1.5
+## The "woods" style is drawn with real 3D meshes (see trama_woods3d.gd) on a
+## layer of its own, not the fragment shader, so it is handled separately.
+const WOODS_STYLE := "woods"
+const WOODS := preload("res://addons/trama/runtime/trama_woods3d.gd")
 
 var _a: ColorRect
 var _b: ColorRect
@@ -39,6 +43,9 @@ var max_fps := 0.0
 var _style_scale := 1.0
 ## Set when a quality/style change was requested before we were in the tree.
 var _quality_dirty := false
+## The real-3D forest layer (lazily created), shown on top for woods moods.
+var _woods: WOODS
+var _woods_tween: Tween
 
 var _vp: SubViewport
 var _view: TextureRect
@@ -146,6 +153,8 @@ func _process(delta: float) -> void:
 func set_quality(scale: float, fps := 0.0) -> void:
 	render_scale = clampf(scale, 0.2, 1.0)
 	max_fps = maxf(fps, 0.0)
+	if _woods:
+		_woods.set_quality(render_scale)
 	_refresh_quality()
 
 
@@ -183,22 +192,29 @@ func _refresh_quality() -> void:
 		add_child(_view)
 		for r in [_a, _b]:
 			r.reparent(_vp, false)
-		# the upscaled view must sit under any picture (bg.image) layers
-		if _img:
-			move_child(_img_old, -1)
-			move_child(_img, -1)
 	elif not reduced and _vp != null:
 		for r in [_a, _b]:
 			r.reparent(self, false)
 			r.set_anchors_preset(PRESET_FULL_RECT)
-		# keep the shader layers at the bottom, below any picture layers
+		# keep the shader layers at the bottom, below the other layers
 		move_child(_a, 0)
 		move_child(_b, 1)
 		_view.queue_free()
 		_vp.queue_free()
 		_vp = null
 		_view = null
+	_restack()
 	_resize_layers()
+
+
+## Keeps the layer order: shader / upscaled view at the bottom, then the woods
+## 3D layer, then any picture (bg.image) layers on top.
+func _restack() -> void:
+	if _woods:
+		move_child(_woods, -1)
+	if _img:
+		move_child(_img_old, -1)
+		move_child(_img, -1)
 
 
 func _resize_layers() -> void:
@@ -210,8 +226,15 @@ func _resize_layers() -> void:
 		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
+## True for the shader-raymarched 3D styles (which supersample off-screen).
+## "woods" is excluded: it is drawn by the separate 3D mesh layer, not the shader.
 func _is_3d_bg(bg: Dictionary) -> bool:
-	return TramaMoods.BG_STYLES.find(str(bg.get("style", "fog"))) >= FIRST_3D_STYLE
+	var s := str(bg.get("style", "fog"))
+	return s != WOODS_STYLE and TramaMoods.BG_STYLES.find(s) >= FIRST_3D_STYLE
+
+
+func _style_of(d: Dictionary) -> String:
+	return str(d.get("style", "fog"))
 
 
 ## Picks the 3D resolution factor from the current (and in-flight) style and
@@ -239,6 +262,13 @@ func apply(bg: Dictionary, instant := false, duration := -1.0) -> void:
 			_b.visible = false
 	_fading_to = {}
 	_apply_image(bg, 0.0 if instant else secs)
+	# the mesh-rendered woods style lives on its own layer, not the shader
+	if _style_of(bg) == WOODS_STYLE or _style_of(_cur) == WOODS_STYLE:
+		_apply_woods(bg, instant, secs)
+		return
+	if _woods:
+		_woods.visible = false
+	_set_shader_visible(true)
 	var structural: bool = _cur.is_empty() or bg.get("style") != _cur.get("style") or bg.get("overlay") != _cur.get("overlay") or bg.get("overlay2", "none") != _cur.get("overlay2", "none")
 	if instant or _cur.is_empty():
 		_cur = bg.duplicate()
@@ -269,6 +299,62 @@ func apply(bg: Dictionary, instant := false, duration := -1.0) -> void:
 	# reduce resolution as soon as a 3D style starts fading in (and restore it
 	# at the end of a fade back to a 2D style, from the callback above)
 	_apply_style_scale()
+
+
+func _ensure_woods() -> void:
+	if _woods:
+		return
+	_woods = WOODS.new()
+	_woods.set_anchors_preset(PRESET_FULL_RECT)
+	_woods.mouse_filter = MOUSE_FILTER_IGNORE
+	_woods.modulate.a = 0.0
+	_woods.set_quality(render_scale)
+	add_child(_woods)
+
+
+## Shows/hides the fragment-shader layers (used while the woods layer is up).
+func _set_shader_visible(v: bool) -> void:
+	_a.visible = v
+	if not v:
+		_b.visible = false
+	if _view:
+		_view.visible = v
+
+
+func _tween_woods(target: float, secs: float, on_done: Callable) -> void:
+	if _woods_tween and _woods_tween.is_running():
+		_woods_tween.kill()
+	if secs <= 0.0 or not is_inside_tree():
+		_woods.modulate.a = target
+		on_done.call()
+		return
+	_woods_tween = create_tween()
+	_woods_tween.tween_property(_woods, "modulate:a", target, secs)
+	_woods_tween.tween_callback(on_done)
+
+
+## Transition into or out of the real-3D woods layer, cross-fading its opacity
+## over whatever the shader is showing underneath.
+func _apply_woods(bg: Dictionary, instant: bool, secs: float) -> void:
+	_ensure_woods()
+	_cur = bg.duplicate()
+	if _style_of(bg) == WOODS_STYLE:
+		# into woods: configure and fade the 3D layer in over the old shader
+		_woods.apply_mood(bg)
+		_woods.visible = true
+		_apply_style_scale()  # woods isn't a shader-3D style, so this frees _vp
+		_restack()
+		_tween_woods(1.0, 0.0 if instant else secs, func(): _set_shader_visible(false))
+	else:
+		# out of woods: snap the shader to the new style, fade the 3D layer out
+		_set_shader_visible(true)
+		_push(_a.material, _cur, 1.0)
+		_b.visible = false
+		_apply_style_scale()
+		_restack()
+		_tween_woods(0.0, 0.0 if instant else secs, func():
+			if _woods:
+				_woods.visible = false)
 
 
 func _push(m: ShaderMaterial, p: Dictionary, alpha: float) -> void:
