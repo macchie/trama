@@ -103,37 +103,37 @@ look and sound the same; pick the closest one and tweak it.
 
 | Group | Mood | For | Looks / sounds like |
 |---|---|---|---|
-| Feelings | calm | quiet moments, everyday life | teal fog, soft pads |
-| | joyful | good news, light comedy | warm waves, bright major tune |
-| | sad | loss, rain at the window | blue-grey, slow, rain |
-| | romantic | love, tenderness | pink bokeh, petals |
-| | tense | suspense indoors, a countdown | red shapes, faint heartbeat, fast pulse |
-| | dark | grim and heavy, not frightening | near black, dust, low drone |
-| | horror | fear, monsters | red ink, low dissonant music |
-| Mind | dream | dreams, softness, floating | violet shapes, clouds, chorus |
-| | delirium | fever, intoxication, madness | warped plasma, ripples, wobbly pitch |
-| | nostalgia | memories, flashbacks | sepia ink, dust, muffled sound |
-| | mystery | curiosity, investigation | dim violet bokeh, glass melody |
-| | eerie | liminal places, "something is wrong" | pale green fog, hum, slightly out of tune |
-| Wonder | magic | wonder, spells, sparkles | aurora, stars |
-| | sacred | temples, rituals, revelations | light shafts, organ, big reverb |
-| | space | the cosmos, sci-fi exploration | nebula, shooting stars, hum |
-| Action | heroic | victory, rescue, big decisions | gold waves, light shafts, strings |
-| | battle | fights, chases, sieges | smoke and embers, drums, crowd |
-| Fun | whimsical | comedy, mischief, children's stories | pastel shapes, bubbles, swing |
-| | festive | parties, holidays, weddings | confetti, epiano, crowd |
-| Places | underwater | under the sea | caustics, bubbles, muffled |
-| | storm | weather outside | rain and lightning, thunder |
-| | winter | snow and cold | snowy hills, bells, wind |
-| | desert | heat, sand, ruins | dunes, blowing sand |
-| | forest | woods and nature | trees, falling leaves, birds |
-| | campfire | warmth, stories by the fire | embers, crackling fire |
-| | journey | travel, open roads | hills at sunset |
-| | dawn | new beginnings, epilogues | sunrise sky, clouds, birds |
-| | noir | detective, city at night | skyline, rain |
-| | cyber | hacking, neon tech | tunnel, falling code, machine hum |
-| | retro | synthwave, old screens | scanlines, arcade music |
-| | sterile | hospitals, labs, offices | cold white, sparse, hum |
+| Feelings | calm | quiet moments, everyday life | 3D calm sea, soft pads |
+| | joyful | good news, light comedy | bright volumetric clouds, fireflies, major tune |
+| | sad | loss, rain at the window | 3D grey sea, slow, rain |
+| | romantic | love, tenderness | 3D dusk sea, petals |
+| | tense | suspense indoors, a countdown | 3D red crystal shards, faint heartbeat, fast pulse |
+| | dark | grim and heavy, not frightening | 3D black monoliths, dust, low drone |
+| | horror | fear, monsters | 3D black woods in mist, low dissonant music |
+| Mind | dream | dreams, softness, floating | volumetric violet clouds, chorus |
+| | delirium | fever, intoxication, madness | 3D warped reef, ripples, wobbly pitch |
+| | nostalgia | memories, flashbacks | 3D sepia dunes, dust, muffled sound |
+| | mystery | curiosity, investigation | 3D violet monoliths in fog, glass melody |
+| | eerie | liminal places, "something is wrong" | 3D pale green peaks in mist, hum, out of tune |
+| Wonder | magic | wonder, spells, sparkles | 3D glowing crystals, sparkles, stars |
+| | sacred | temples, rituals, revelations | 3D stone monoliths, light shafts, organ, big reverb |
+| | space | the cosmos, sci-fi exploration | volumetric cosmic clouds, shooting stars, hum |
+| Action | heroic | victory, rescue, big decisions | golden volumetric clouds, light shafts, strings |
+| | battle | fights, chases, sieges | 3D ruined monoliths, smoke and embers, drums |
+| Fun | whimsical | comedy, mischief, children's stories | 3D pastel crystals, bubbles, swing |
+| | festive | parties, holidays, weddings | 3D festive skyline, confetti, epiano, crowd |
+| Places | underwater | under the sea | 3D reef with caustics and light shafts, bubbles |
+| | storm | weather outside | 3D stormy sea, rain and lightning, thunder |
+| | winter | snow and cold | 3D snowy peaks, bells, wind |
+| | desert | heat, sand, ruins | 3D dunes, blowing sand |
+| | forest | woods and nature | 3D woods with sun through the canopy, falling leaves, birds |
+| | campfire | warmth, stories by the fire | 3D night woods, embers, crackling fire |
+| | journey | travel, open roads | 3D mountains at sunset, fog in the valleys |
+| | dawn | new beginnings, epilogues | sunrise volumetric clouds, light shafts, birds |
+| | noir | detective, city at night | 3D city skyline, rain |
+| | cyber | hacking, neon tech | 3D neon city, falling code, machine hum |
+| | retro | synthwave, old screens | 3D neon grid, scanlines, arcade music |
+| | sterile | hospitals, labs, offices | 3D cold grid, sparse, hum |
 
 Some of them use effects already (underwater is muffled, nostalgia is filtered, sacred and
 dream have reverb, eerie and delirium bend the pitch).
@@ -265,7 +265,7 @@ melody feed a tempo-synced ping-pong echo (*Reverb* sets its amount).
 
 | Key | Setting | Values | Default | What it does |
 |---|---|---|---|---|
-| `bg.style` | Style | fog, gradient, geometric, waves, aurora, bokeh, plasma, cells, tunnel, ink, hills, city, sky, nebula, forest | `"fog"` | The kind of procedural background. |
+| `bg.style` | Style | fog, gradient, geometric, waves, aurora, bokeh, plasma, cells, tunnel, ink, hills, city, sky, nebula, forest, peaks, monoliths, dunes, sea, metropolis, crystals, cloudscape, woods, reef, grid | `"fog"` | The kind of procedural background. The last ten (peaks, monoliths, dunes, sea, metropolis, crystals, cloudscape, woods, reef, grid) are raymarched 3D scenes with ambient occlusion and volumetric lighting — the sun scatters through the fog and casts real light shafts (god rays) between the shapes; cloudscape is fully volumetric clouds. Every built-in mood now uses one of these 3D scenes. |
 | `bg.a` | Dark colour | `#rrggbb` | `#12293b` | Darkest colour of the background. |
 | `bg.b` | Mid colour | `#rrggbb` | `#2e6e7d` | Main colour of the background. |
 | `bg.c` | Light colour | `#rrggbb` | `#9ed4c7` | Highlights, lights and overlay colour. |

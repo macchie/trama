@@ -244,11 +244,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "romantic",
-			"mood_override": {
-				"fx.chorus": 0.2,
-				"music.arp_pattern": "updown",
-				"music.swing": 0.25
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -284,9 +279,6 @@
 			"title": "Ritorno a Biella",
 			"text": "Presi il primo treno del mattino. A Santhià cambiai, come si è sempre fatto. A Biella non pioveva: nevicava, che è diverso. La mamma aveva tenuto la polenta in caldo. Roxas si addormentò sul termosifone in undici secondi. Raptor trovò un topo in cantina in dieci minuti. Milano può aspettare. Gli affitti, a quanto pare, no.",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.style": "hills"
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "biella",
@@ -299,17 +291,6 @@
 			"type": "scene",
 			"title": "Brera, 23:10",
 			"mood": "noir",
-			"mood_override": {
-				"music.melody_wave": "epiano",
-				"music.swing": 0.22,
-				"music.pad_wave": "organ",
-				"bg.style": "city",
-				"bg.a": "#120e08",
-				"bg.b": "#5a4020",
-				"bg.c": "#ffd28a",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -368,9 +349,6 @@
 			"type": "scene",
 			"title": "La perizia di Roxas",
 			"mood": "whimsical",
-			"mood_override": {
-				"bg.c": "#ffd28a"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -476,11 +454,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"music.pulse": 0.2,
-				"bg.overlay2": "heartbeat",
-				"bg.overlay2_amount": 0.2
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -520,7 +493,6 @@
 			"title": "Casa, finalmente",
 			"text": "Terzo piano, terrazzino, settecentottanta euro spese comprese. Roxas dorme sul davanzale di destra. Raptor caccia i piccioni dal terrazzino senza prenderne mai uno. Nebbia passa a controllare ogni sera. La domenica la signora Ornella sale con il caffè, e tu porti la Menabrea. Fuori piove. Dentro, per la prima volta, no.",
 			"mood": "campfire",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "casa",
@@ -556,7 +528,6 @@
 			"title": "Head of Cats",
 			"text": "Hai una stanza. Hai anche cinque coinquilini, un'iguana e un nuovo ruolo su LinkedIn. A colazione qualcuno dice «sinergia». Raptor ed Equity hanno firmato una tregua armata. Roxas dorme sul router, perché è caldo. Il Wi-Fi non funziona più. Nessuno sa perché.",
 			"mood": "festive",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "coinquilini",
@@ -579,10 +550,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -619,13 +586,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "battle",
-			"mood_override": {
-				"ambience.type": "room",
-				"ambience.volume": 0.3,
-				"music.tempo": 140.0,
-				"bg.overlay2": "confetti",
-				"bg.overlay2_amount": 0.35
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -668,7 +628,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -707,7 +666,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -738,14 +696,6 @@
 			"type": "scene",
 			"title": "Terzo piano, interno 7",
 			"mood": "campfire",
-			"mood_override": {
-				"ambience2.type": "fire",
-				"ambience2.volume": 0.3,
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.4,
-				"music.melody_wave": "pluck",
-				"music.arp_wave": "epiano"
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -809,7 +759,6 @@
 			"title": "Raptor innamorato",
 			"text": "Hai la casa, per grazia ricevuta. Raptor passa le notti sul ballatoio a guardare la porta di Nebbia, come un poeta maledetto. Roxas finge di non conoscerlo. Il tappo di sughero è ancora lì, sullo zerbino. Nessuno ha il coraggio di toglierlo.",
 			"mood": "romantic",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_amore",
@@ -823,7 +772,6 @@
 			"title": "Il Regno di Nebbia",
 			"text": "Hai la casa. Hai anche due padroni. Il divano è loro, il letto è loro, il terrazzino è zona diplomatica. Raptor dorme nella vasca da bagno, in esilio politico. Tu dormi dove capita. Ma dormi a Isola, a settecentottanta euro. Nessuno si lamenta. Tranne Raptor.",
 			"mood": "magic",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_nebbia",
@@ -836,17 +784,6 @@
 			"type": "scene",
 			"title": "Isola, l'una di notte",
 			"mood": "mystery",
-			"mood_override": {
-				"bg.style": "fog",
-				"bg.a": "#0e1420",
-				"bg.b": "#3a5a6a",
-				"bg.c": "#c0e0d0",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.25,
-				"ambience.type": "rain",
-				"ambience.volume": 0.2,
-				"music.melody_wave": "glass"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -893,11 +830,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.3,
-				"music.melody_wave": "flute"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -977,7 +909,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1012,15 +943,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.45,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3,
-				"music.melody_wave": "epiano",
-				"music.swing": 0.2,
-				"music.pad_wave": "organ"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1046,12 +968,7 @@
 		{
 			"type": "scene",
 			"title": "Il terzo piano",
-			"mood": "storm",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.overlay2": "lightning",
-				"bg.overlay2_amount": 0.35
-			},
+			"mood": "tense",
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1110,7 +1027,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1133,15 +1049,6 @@
 			"type": "scene",
 			"title": "Lambrate, mezzanotte",
 			"mood": "retro",
-			"mood_override": {
-				"bg.style": "geometric",
-				"bg.a": "#101830",
-				"bg.b": "#3aa0a0",
-				"bg.c": "#f0f080",
-				"music.melody_wave": "square",
-				"music.arp_wave": "square",
-				"music.pulse": 0.35
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1196,7 +1103,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1256,15 +1162,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.45,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3,
-				"music.melody_wave": "epiano",
-				"music.swing": 0.2,
-				"music.pad_wave": "organ"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1291,10 +1188,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "retro",
-			"mood_override": {
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.3
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1325,11 +1218,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "whimsical",
-			"mood_override": {
-				"music.pulse": 0.5,
-				"bg.overlay2": "heartbeat",
-				"bg.overlay2_amount": 0.25
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1389,9 +1277,6 @@
 			"type": "scene",
 			"title": "Una telefonata da casa",
 			"mood": "nostalgia",
-			"mood_override": {
-				"music.melody_wave": "flute"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1468,19 +1353,7 @@
 		{
 			"type": "scene",
 			"title": "NoLo, 22:30",
-			"mood": "dark",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.a": "#0a0a12",
-				"bg.b": "#3a3050",
-				"bg.c": "#ff7a5a",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.3,
-				"ambience2.type": "city",
-				"ambience2.volume": 0.25,
-				"music.melody_wave": "saw",
-				"music.pulse": 0.2
-			},
+			"mood": "noir",
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1582,11 +1455,6 @@
 			"type": "scene",
 			"title": "Plic",
 			"mood": "underwater",
-			"mood_override": {
-				"fx.lowpass": 900.0,
-				"bg.overlay2": "bubbles",
-				"bg.overlay2_amount": 0.5
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1653,16 +1521,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.45,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3,
-				"music.melody_wave": "epiano",
-				"music.swing": 0.2,
-				"music.pad_wave": "organ",
-				"bg.style": "city"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1693,17 +1551,6 @@
 			"type": "scene",
 			"title": "Milano Centrale, 21:47",
 			"mood": "noir",
-			"mood_override": {
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.55,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3,
-				"music.melody_wave": "epiano",
-				"music.swing": 0.2,
-				"music.pad_wave": "organ",
-				"bg.overlay2": "lightning",
-				"bg.overlay2_amount": 0.25
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1877,12 +1724,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "magic",
-			"mood_override": {
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.4,
-				"fx.reverb": 0.35,
-				"fx.room": 0.8
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1967,10 +1808,6 @@
 			"title": "Il Seminterrato",
 			"text": "Hai firmato. Hai una casa. Col tempo, i gatti hanno sviluppato occhi enormi, come pesci degli abissi. Raptor caccia caviglie dalla finestrella. Roxas ha smesso di parlarti. Il secchio fa ancora plic. Lo hai chiamato Brando.",
 			"mood": "dark",
-			"mood_override": {
-				"bg.overlay": "bubbles",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "seminterrato",
@@ -1983,12 +1820,6 @@
 			"type": "start",
 			"title": "Il Bilocale Maltese",
 			"mood": "noir",
-			"mood_override": {
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.5,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3
-			},
 			"transition": -1.0,
 			"next": "prologo",
 			"id": "start",
@@ -2002,7 +1833,6 @@
 			"title": "Raptor & Equity",
 			"text": "Raptor saltò. Equity non scappò. Si guardarono. E nacque un'amicizia. Tommy filmò tutto: tre milioni di visualizzazioni in una notte. Oggi «Raptor & Equity» è un marchio di crocchette. Tu hai il trenta per cento delle quote e un attico a CityLife. A volte, di notte, rimpiangi il secchio.",
 			"mood": "retro",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "startup",
@@ -2016,11 +1846,6 @@
 			"title": "Il Tram delle 2:14",
 			"text": "I nervi cedettero alle due e quattordici, su un tram della linea 9 che girava intorno alla città come un pensiero fisso. Mi addormentai con un trasportino per braccio. Mi svegliò il tranviere, al deposito. «Signorina, capolinea.» Lo era, in tutti i sensi. Ma i gatti dormivano, e la pioggia aveva smesso. Domani, mi dissi. Domani ci riprovo.",
 			"mood": "sad",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.4
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "tram",
@@ -2034,7 +1859,6 @@
 			"title": "La Truffa di Brera",
 			"text": "Il bonifico partì. Il Dottor Ferretti anche. Il monolocale di Brera, scoprirai dopo, è una galleria d'arte che espone un'installazione intitolata «Caparra». Roxas non ti rivolge la parola da tre giorni. Raptor ti guarda come si guarda una preda ferita.",
 			"mood": "noir",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "truffa",
@@ -2047,19 +1871,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "noir",
-			"mood_override": {
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.45,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3,
-				"music.melody_wave": "epiano",
-				"music.swing": 0.2,
-				"music.pad_wave": "organ",
-				"bg.style": "city",
-				"ambience2.type": "city",
-				"ambience2.volume": 0.2,
-				"music.density": 0.25
-			},
 			"transition": -1.0,
 			"lines": [
 				{

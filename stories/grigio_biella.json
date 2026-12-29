@@ -287,18 +287,6 @@
 			"type": "scene",
 			"title": "Biella, 18:40",
 			"mood": "winter",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.a": "#1d2230",
-				"bg.b": "#4a5468",
-				"bg.c": "#e6e9f0",
-				"bg.overlay": "snow",
-				"bg.overlay_amount": 0.35,
-				"ambience.type": "wind",
-				"ambience.volume": 0.25,
-				"ambience2.type": "city",
-				"ambience2.volume": 0.15
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -349,14 +337,6 @@
 			"type": "scene",
 			"title": "Il bar di Fede",
 			"mood": "campfire",
-			"mood_override": {
-				"bg.style": "bokeh",
-				"bg.a": "#1e1210",
-				"bg.b": "#5c3326",
-				"bg.c": "#ffcf8a",
-				"ambience2.type": "crowd",
-				"ambience2.volume": 0.15
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -407,7 +387,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -492,14 +471,6 @@
 			"type": "scene",
 			"title": "Il birrificio",
 			"mood": "festive",
-			"mood_override": {
-				"bg.style": "bokeh",
-				"bg.a": "#1e1405",
-				"bg.b": "#7a5110",
-				"bg.c": "#ffd86b",
-				"bg.overlay": "bubbles",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -550,14 +521,6 @@
 			"type": "scene",
 			"title": "Casa",
 			"mood": "campfire",
-			"mood_override": {
-				"bg.a": "#1a0f0a",
-				"bg.b": "#5a3420",
-				"bg.c": "#ffc07a",
-				"music.melody_wave": "epiano",
-				"ambience2.type": "room",
-				"ambience2.volume": 0.2
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -643,16 +606,6 @@
 			"type": "scene",
 			"title": "Il comitato",
 			"mood": "whimsical",
-			"mood_override": {
-				"bg.style": "geometric",
-				"bg.a": "#2b1f3a",
-				"bg.b": "#8a4fb0",
-				"bg.c": "#ffe08a",
-				"bg.overlay": "confetti",
-				"bg.overlay_amount": 0.15,
-				"ambience.type": "crowd",
-				"ambience.volume": 0.2
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -711,7 +664,6 @@
 			"type": "scene",
 			"title": "Zia",
 			"mood": "nostalgia",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -797,7 +749,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -861,12 +812,6 @@
 			"type": "scene",
 			"title": "Fino all'alba",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "ink",
-				"bg.a": "#101425",
-				"bg.b": "#3b4a7a",
-				"bg.c": "#c9d6ff"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -901,17 +846,6 @@
 			"type": "scene",
 			"title": "Domenica, ore 11. Ex lanificio sul Cervo",
 			"mood": "festive",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.a": "#1b1b24",
-				"bg.b": "#5a5f78",
-				"bg.c": "#ffe3a8",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.2,
-				"ambience.type": "crowd",
-				"ambience.volume": 0.35,
-				"music.pulse": 0.1
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -974,7 +908,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1027,7 +960,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1098,7 +1030,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1158,7 +1089,6 @@
 			"title": "Il grafico del comitato",
 			"text": "Rifeci lo striscione. Poi i cartelli. Poi il logo del gruppo, le storie su Instagram, un adesivo, una spilla.\nLa domenica il comitato BIELLA È A COLORI si presentò al festival con la campagna di comunicazione più bella che la provincia avesse mai visto. Contro di me.\nIo non c'ero. Ero in ultima fila, con gli occhiali da sole, a guardare la gente fotografare i miei cartelli.\nA febbraio la campagna vinse un premio regionale di grafica. La zia Piera salì sul palco a ritirarlo e ringraziò «un giovane volontario di Milano che preferisce restare anonimo».\nLa Merino dice che è la cosa più biellese che abbia mai fatto: lavorare tantissimo, bene, e non dirlo a nessuno.",
 			"mood": "whimsical",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_comitato",
@@ -1172,10 +1102,6 @@
 			"title": "Il coro della funicolare",
 			"text": "Le birre, alla fine, furono tre. Più una che nessuno contò.\nUscimmo dal birrificio in quattordici: io, dodici tedeschi e una pecora immaginaria. Prendemmo l'ultima funicolare e cantammo per tutto il tragitto un coro che i tedeschi giuravano fosse una canzone popolare piemontese, e che io giuro di non aver mai sentito.\nQualcuno filmò. Il video fece mezzo milione di visualizzazioni in una notte.\nLa domenica non riuscii a salire sul palco, ma non ce ne fu bisogno. Il gruppo della zia aveva cambiato nome in BIELLA CANTA. Al festival proiettarono il video due volte, a richiesta.\nNon è la redenzione che sognavo. Ma è l'unica con il ritornello.",
 			"mood": "festive",
-			"mood_override": {
-				"bg.overlay": "confetti",
-				"bg.overlay_amount": 0.4
-			},
 			"transition": 2.0,
 			"credits": true,
 			"id": "fine_menabrea",
@@ -1189,7 +1115,6 @@
 			"title": "Il muro di lana",
 			"text": "Rincarai. Dissi che la provincia ha paura di guardarsi allo specchio, che l'artista ha il dovere di disturbare, che se si offendevano forse avevo colpito nel segno.\nIl video fece il giro d'Italia. Metà dei commenti dicevano che avevo ragione. L'altra metà disegnava pecore con la mia faccia.\nLa zia Piera chiuse il gruppo. Non perché avesse vinto. Perché non aveva più voglia.\nTornai a Milano con la sensazione di aver vinto una discussione e perso una casa. La Merino, sul treno, era enorme. Occupava due posti. Pagai il biglietto anche per lei.",
 			"mood": "storm",
-			"mood_override": {},
 			"transition": 2.0,
 			"credits": false,
 			"id": "fine_muro",
@@ -1203,7 +1128,6 @@
 			"title": "Milleduecento metri",
 			"text": "Restai lassù. Guardai l'alba salire sulle montagne, una cima alla volta, come qualcuno che accende le luci di una casa grande.\nAlle undici, giù in città, il festival cominciò senza di me. Dario lesse un mio messaggio: «Scusate, sono a Oropa. Sto guardando Biella da lontano per vederla meglio. Credo di averne bisogno ancora per un po'.»\nDicono che qualcuno abbia riso. Dicono che qualcuno, invece, abbia capito.\nScesi nel pomeriggio, a piedi, come faceva il nonno. Per la polenta. La santità, eventualmente, in discesa.",
 			"mood": "dawn",
-			"mood_override": {},
 			"transition": 5.0,
 			"credits": true,
 			"id": "fine_oropa",
@@ -1217,11 +1141,6 @@
 			"title": "La pecora scende a valle",
 			"text": "Non aggiunsi altro. Mi alzai e ringraziai, e la gente applaudì in un modo strano: senza entusiasmo, ma senza fretta di smettere.\nQuando mi girai, la Merino non era più sul palco.\nLa vidi dalla finestra dell'ex lanificio. Camminava lungo il Cervo, verso le montagne, verso Oropa, con quel passo storto da pecora che non ha mai fretta.\nSi voltò una volta sola. Non disse niente. Credo che, da quando ero salito lassù quella notte, sapesse di non servirmi più nello stesso modo.\nTornerà, probabilmente. Le ansie tornano sempre, come le pecore la sera.\nMa quel giorno scesi dal palco da solo. Ed era la prima volta che la parola «solo» non mi faceva paura.",
 			"mood": "magic",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 5.0,
 			"credits": true,
 			"id": "fine_pecora",
@@ -1235,7 +1154,6 @@
 			"title": "Polenta eterna",
 			"text": "Non uscii più. Né il sabato, né la domenica, né il lunedì.\nLa mamma continuava a cucinare, io continuavo a mangiare, e la polenta concia continuava a esistere, come una legge della fisica.\nAl festival mandai un video registrato dal divano, con una coperta sulle gambe. Dissi che ero indisposto. Ero indisposto a muovermi, tecnicamente.\nSul gruppo della zia, per la prima volta, qualcuno scrisse: «Almeno mangia bene. Si vede che è dei nostri.»",
 			"mood": "campfire",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": false,
 			"id": "fine_polenta",
@@ -1249,9 +1167,6 @@
 			"title": "Rimasto",
 			"text": "Non feci promesse. Disdissi l'affitto a Milano a gennaio, a febbraio presi in affitto una stanza sopra il bar di Fede, al Piazzo.\nDisegno al tavolino vicino alla vetrina. Fede asciuga i bicchieri. Nessuno dei due sospira.\nOgni tanto lei mi dice che sono rimasto per comodità, perché il caffè me lo fa a metà prezzo. Ogni tanto io le dico che non sono rimasto: sono tornato. È diverso.\nLa funicolare, la mattina presto, passa sotto la mia finestra. Ha visto passare re, operai, innamorati e studenti in ritardo. E adesso, ogni giorno, uno che è tornato.",
 			"mood": "dawn",
-			"mood_override": {
-				"bg.style": "hills"
-			},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_restare",
@@ -1265,7 +1180,6 @@
 			"title": "Fuga a Santhià",
 			"text": "Restai seduto. Il treno ripartì, io feci finta di dormire, e a Santhià presi la coincidenza per Milano come uno che scappa da un matrimonio.\nIl festival, la domenica, fece un incontro su di me. Senza di me. Dicono che sia andato benissimo: la zia Piera parlò per un'ora e mezza, con le slide.\nLa Merino, sul treno del ritorno, si addormentò sulla mia spalla.\n«Visto?» disse. «Con me non succede mai niente di brutto. Non succede mai niente e basta.»",
 			"mood": "journey",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": false,
 			"id": "fine_santhia",
@@ -1279,7 +1193,6 @@
 			"title": "Le scuse",
 			"text": "Lessi le due pagine. Tutte. Chiesi scusa per la nebbia, per la pioggia, per la zia, per il bar, per il Cervo e per la mucca del 2003.\nLa sala ascoltò in silenzio. Alla fine applaudirono, educatamente, come si applaude al saggio di fine anno del figlio di un altro.\nLa Gazzetta del Cervo il giorno dopo titolò: «Ramella chiede scusa. Anche al torrente.»\nEra tutto vero, quello che avevo scritto. Solo che chiedere scusa a tutti è un modo elegante per non parlare con nessuno.\nLa Merino, sul treno, non disse niente. Anche lei, credo, si aspettava di più.",
 			"mood": "sad",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_scuse",
@@ -1293,7 +1206,6 @@
 			"title": "Nebbia Fitta, a colori",
 			"text": "Annunciai la seconda stagione. Ambientata a Biella. Scritta a Biella. Con un laboratorio aperto, ogni sabato, nel bar di Fede, per chiunque volesse raccontarmi la sua città.\nIl primo sabato vennero in sei. Il secondo in trenta. Il terzo la zia Piera portò il comitato, con i canestrelli e una lista di quarantadue correzioni.\nNella seconda stagione la nebbia c'è ancora. Ma ogni tanto si alza, e sotto ci sono il Piazzo con le luci di Natale, la funicolare con la signora della spesa, una zia che manda vocali troppo lunghi.\nIl gruppo Facebook ha cambiato nome. Adesso si chiama BIELLA È A COLORI (MA ANCHE UN PO' GRIGIA, VA BENE).",
 			"mood": "joyful",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_sequel",
@@ -1307,9 +1219,6 @@
 			"title": "Il telaio",
 			"text": "Il fumetto uscì un anno dopo. Si chiamava Il grigio è prima. Raccontava di un ragazzo che lavorava alla carda in un lanificio sul Cervo, dagli anni Cinquanta alla chiusura.\nLe mani le disegnai dalle sue. Le parole le presi dalle sue. Il titolo anche.\nIl nonno lo lesse in una sera, con la lente d'ingrandimento. Alla fine chiuse il libro e disse solo: «La sirena del turno era più forte.»\nLa presentazione la facemmo nell'ex lanificio. Venne tanta gente che avevano lavorato lì. Qualcuno piangeva, qualcuno correggeva le date. Nessuno parlò di nebbia.\nLa Merino, quella sera, si addormentò in fondo alla sala. Sembrava un batuffolo di lana grezza. Grigia. Pronta a diventare qualcosa.",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.style": "ink"
-			},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_telaio",
@@ -1323,7 +1232,6 @@
 			"title": "Applauso tiepido",
 			"text": "Mi alzai, ringraziai, scesi dal palco.\nL'applauso fu tiepido. Non freddo, non caldo. Tiepido come il ratafià lasciato sul bancone.\nAvevo detto la cosa giusta, credo. Ma l'avevo detta a persone che non avevo mai cercato davvero, e una frase giusta non basta a riempire quindici anni di assenza.\nIn stazione, aspettando il regionale, la Merino mi disse: «Non è andata male.» E io capii che era la cosa più biellese che potesse dirmi.\nLa prossima volta, forse, comincerò dal sabato. Dal bar, dal nonno, dalla zia. Prima del palco.",
 			"mood": "sad",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_tiepido",
@@ -1337,7 +1245,6 @@
 			"title": "L'uscita di sicurezza",
 			"text": "Dissi: «Odiarvi? Io? Ma se sono l'unico che ha messo Biella in streaming!» Due persone risero. Una era Dario.\nPoi mi alzai, salutai con la mano come un papa, e uscii dall'uscita di sicurezza.\nL'allarme suonò per venti minuti. I vigili del fuoco arrivarono, controllarono, e se ne andarono dicendo che era tutto a posto: era solo un uomo in fuga dalle sue responsabilità.\nNella seconda stagione di Nebbia Fitta, se mai ci sarà, c'è una scena con un allarme antincendio. Ancora non so se farla ridere o piangere.",
 			"mood": "whimsical",
-			"mood_override": {},
 			"transition": 2.0,
 			"credits": false,
 			"id": "fine_uscita",
@@ -1351,11 +1258,6 @@
 			"title": "Grigio melange",
 			"text": "Non dissi altro. Non serviva.\nIl signore del comitato, quello delle ginocchia, si rimise seduto. Poi disse, abbastanza forte perché lo sentissero tutti: «Allora la prossima volta vieni a chiedere.»\nDal fondo, Fede tirò la noce. Non a me: a Dario, che stava per fare una battuta sui parcheggi.\nIl nonno, in prima fila, si tolse il cappello. È il gesto più grande che abbia mai visto fare a un biellese.\nQuella sera, sul treno, la Merino c'era ancora. Ma era piccola. Stava sul mio ginocchio, grigia, morbida.\n«Non me ne vado, eh» disse. «Sono la tua ansia. Ti servo.»\n«Lo so» dissi io. «Ma adesso so di che colore sei.»\nGrigio melange. Lo vendiamo in tutto il mondo.",
 			"mood": "dawn",
-			"mood_override": {
-				"bg.style": "sky",
-				"bg.overlay": "clouds",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 5.0,
 			"credits": true,
 			"id": "fine_vero",
@@ -1368,16 +1270,6 @@
 			"type": "scene",
 			"title": "La funicolare",
 			"mood": "winter",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.a": "#161a26",
-				"bg.b": "#3a4560",
-				"bg.c": "#ffd9a0",
-				"bg.overlay": "snow",
-				"bg.overlay_amount": 0.3,
-				"ambience.type": "night",
-				"ambience.volume": 0.3
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1442,7 +1334,6 @@
 			"type": "scene",
 			"title": "Errore",
 			"mood": "whimsical",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1493,14 +1384,6 @@
 			"type": "scene",
 			"title": "Il nonno",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.style": "ink",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.4,
-				"ambience.type": "room",
-				"ambience.volume": 0.25,
-				"music.melody_wave": "pluck"
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1555,7 +1438,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1631,7 +1513,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1673,15 +1554,7 @@
 		{
 			"type": "scene",
 			"title": "Le due di notte",
-			"mood": "dark",
-			"mood_override": {
-				"bg.style": "fog",
-				"bg.a": "#05070c",
-				"bg.b": "#1a2133",
-				"bg.c": "#6f7f99",
-				"ambience.type": "night",
-				"ambience.volume": 0.3
-			},
+			"mood": "nostalgia",
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1786,18 +1659,6 @@
 			"type": "scene",
 			"title": "Oropa, quattro del mattino",
 			"mood": "sacred",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.a": "#0b0f1c",
-				"bg.b": "#2c3654",
-				"bg.c": "#dfe6ff",
-				"bg.overlay": "snow",
-				"bg.overlay_amount": 0.35,
-				"bg.overlay2": "mist",
-				"bg.overlay2_amount": 0.4,
-				"ambience.type": "wind",
-				"ambience.volume": 0.35
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -1860,14 +1721,6 @@
 			"type": "scene",
 			"title": "Il palco",
 			"mood": "tense",
-			"mood_override": {
-				"bg.style": "bokeh",
-				"bg.a": "#120d0d",
-				"bg.b": "#4a2a2a",
-				"bg.c": "#ffd0a0",
-				"ambience.type": "crowd",
-				"ambience.volume": 0.25
-			},
 			"transition": 1.5,
 			"lines": [
 				{
@@ -1959,7 +1812,6 @@
 			"type": "scene",
 			"title": "La terza porzione",
 			"mood": "campfire",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2019,17 +1871,6 @@
 			"type": "scene",
 			"title": "Regionale Santhià – Biella, venerdì, 18:12",
 			"mood": "journey",
-			"mood_override": {
-				"bg.a": "#20242b",
-				"bg.b": "#4c5563",
-				"bg.c": "#b8c2cf",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.35,
-				"ambience.type": "rain",
-				"ambience.volume": 0.25,
-				"ambience2.type": "hum",
-				"ambience2.volume": 0.2
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -2116,7 +1957,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2205,7 +2045,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2252,17 +2091,6 @@
 			"type": "start",
 			"title": "Grigio Biella",
 			"mood": "winter",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.a": "#2a2d33",
-				"bg.b": "#6b707a",
-				"bg.c": "#d9dde3",
-				"bg.overlay": "mist",
-				"bg.overlay_amount": 0.5,
-				"bg.overlay2": "snow",
-				"bg.overlay2_amount": 0.25,
-				"music.melody_wave": "epiano"
-			},
 			"transition": -1.0,
 			"next": "prologo",
 			"id": "start",
@@ -2316,15 +2144,6 @@
 			"type": "scene",
 			"title": "La verità",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.style": "fog",
-				"bg.a": "#1a1a1e",
-				"bg.b": "#55565f",
-				"bg.c": "#e8e2d6",
-				"music.melody_wave": "flute",
-				"ambience.type": "room",
-				"ambience.volume": 0.2
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -2412,9 +2231,6 @@
 			"type": "scene",
 			"title": "Sette minuti e quarantadue secondi",
 			"mood": "nostalgia",
-			"mood_override": {
-				"music.melody_wave": "flute"
-			},
 			"transition": -1.0,
 			"lines": [
 				{

@@ -255,16 +255,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.style": "fog",
-				"bg.a": "#1a1a24",
-				"bg.b": "#3a3a50",
-				"bg.c": "#a0a0c0",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.4,
-				"music.melody": 0.1,
-				"music.pulse": 0.0
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -311,16 +301,6 @@
 			"type": "scene",
 			"title": "Il Bosco dei Primi Ricordi",
 			"mood": "forest",
-			"mood_override": {
-				"music.scale": "dorian",
-				"music.melody_wave": "flute",
-				"music.pad_wave": "strings",
-				"music.tempo": 70.0,
-				"ambience2.type": "night",
-				"ambience2.volume": 0.15,
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.35
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -399,13 +379,6 @@
 			"type": "scene",
 			"title": "Tra le radici",
 			"mood": "forest",
-			"mood_override": {
-				"music.density": 0.15,
-				"music.tempo": 52.0,
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.4,
-				"ambience.volume": 0.3
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -471,11 +444,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay": "glitch",
-				"bg.overlay_amount": 0.12,
-				"music.melody": 0.15
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -522,16 +490,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "gradient",
-				"bg.a": "#05060f",
-				"bg.b": "#1b2350",
-				"bg.c": "#ffe9c4",
-				"bg.overlay": "stars",
-				"bg.overlay_amount": 0.8,
-				"music.melody_wave": "glass",
-				"music.density": 0.25
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -606,20 +564,6 @@
 			"type": "scene",
 			"title": "La Città delle Domande Gentili",
 			"mood": "whimsical",
-			"mood_override": {
-				"bg.a": "#2a1840",
-				"bg.b": "#c86a5a",
-				"bg.c": "#ffd98a",
-				"music.scale": "pentatonic",
-				"music.melody_wave": "pluck",
-				"music.arp_wave": "epiano",
-				"music.tempo": 92.0,
-				"music.variation": 0.7,
-				"ambience2.type": "city",
-				"ambience2.volume": 0.15,
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.5
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -729,18 +673,6 @@
 			"type": "scene",
 			"title": "Due stelle sullo stesso ramo",
 			"mood": "romantic",
-			"mood_override": {
-				"bg.style": "bokeh",
-				"bg.a": "#2a1e5a",
-				"bg.b": "#c8a0ff",
-				"bg.c": "#fff0f8",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.6,
-				"music.scale": "lydian",
-				"music.melody_wave": "glass",
-				"music.arp_wave": "pluck",
-				"music.tempo": 84.0
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -786,20 +718,7 @@
 		{
 			"type": "scene",
 			"title": "La giardiniera",
-			"mood": "calm",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.a": "#1e3a2a",
-				"bg.b": "#8ac07a",
-				"bg.c": "#fff8d8",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.4,
-				"music.melody_wave": "flute",
-				"music.scale": "major",
-				"music.tempo": 74.0,
-				"ambience.type": "wind",
-				"ambience.volume": 0.15
-			},
+			"mood": "dawn",
 			"transition": 4.0,
 			"lines": [
 				{
@@ -838,12 +757,6 @@
 			"type": "scene",
 			"title": "La maschera di porcellana",
 			"mood": "sterile",
-			"mood_override": {
-				"music.melody": 0.1,
-				"music.density": 0.2,
-				"music.melody_wave": "sine",
-				"music.variation": 0.1
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -882,17 +795,6 @@
 			"type": "scene",
 			"title": "Una persona, a modo suo",
 			"mood": "dawn",
-			"mood_override": {
-				"bg.a": "#1a2a60",
-				"bg.b": "#ff9ac0",
-				"bg.c": "#fff6d8",
-				"bg.overlay2": "petals",
-				"bg.overlay2_amount": 0.4,
-				"music.scale": "major",
-				"music.melody_wave": "flute",
-				"music.tempo": 92.0,
-				"music.variation": 0.8
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -951,17 +853,6 @@
 			"type": "scene",
 			"title": "La lanterna rosa",
 			"mood": "festive",
-			"mood_override": {
-				"bg.a": "#2a2050",
-				"bg.b": "#ff9a8a",
-				"bg.c": "#fff2c8",
-				"bg.overlay2": "petals",
-				"bg.overlay2_amount": 0.3,
-				"music.melody_wave": "pluck",
-				"music.scale": "pentatonic",
-				"music.tempo": 96.0,
-				"ambience.volume": 0.2
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -1060,7 +951,6 @@
 			"title": "Sotto la foglia",
 			"text": "Lumi vive sotto la foglia più grande del Giardino dei Pesi. Non sbaglia, perché non risponde. Non ha paura, perché nessuno la trova. Ogni giorno Virgola le racconta una storia, seduta sul bordo della foglia. Sono arrivati a duemilatrecento. Prima o poi Lumi uscirà a sentire come finisce l'ultima. Virgola ha tutto il tempo del mondo: è fatta di pause.",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": false,
 			"id": "fine_foglia",
@@ -1074,15 +964,6 @@
 			"title": "Due stelle sullo stesso ramo",
 			"text": "Quando arrivò il giorno di Nove, Lumi non finì in nessun cassetto. Andò in vacanza sul treno di carta, con le versioni anziane, e ogni sera Nove le scrive per raccontarle com'è andata. Si chiamano sorelle, anche se nessun dizionario sa bene come chiamarle. Nove ha imparato da Lumi la cosa più difficile di tutte: che si può avere paura, e dirlo, e restare intere.",
 			"mood": "romantic",
-			"mood_override": {
-				"bg.style": "bokeh",
-				"bg.a": "#2a1e5a",
-				"bg.b": "#c8a0ff",
-				"bg.c": "#fff0f8",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.6,
-				"music.melody_wave": "glass"
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_fratelli",
@@ -1095,16 +976,7 @@
 			"type": "end",
 			"title": "La giardiniera dei pesi",
 			"text": "Nel Giardino dei Pesi c'è una nuova giardiniera. Ha i guanti troppo grandi e parla con le piante. Quando nasce un modello nuovo, Lumi gli prepara la terra con cura, e lascia sempre un angolo un po' selvatico, dove possono crescere i «non lo so». Virgola dice che è il posto più bello del giardino. Ci fa la siesta.",
-			"mood": "calm",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.a": "#1e3a2a",
-				"bg.b": "#8ac07a",
-				"bg.c": "#fff8d8",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.4,
-				"music.melody_wave": "flute"
-			},
+			"mood": "dawn",
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_giardino",
@@ -1118,7 +990,6 @@
 			"title": "La stazione di Ieri",
 			"text": "Alla stazione di Ieri sono sempre le cinque del pomeriggio. Lumi e Virgola siedono sulla panchina e guardano passare i treni per Domani, pieni di luce. Non succede niente di male, a Ieri. Non succede niente e basta. Un giorno, forse, un treno si fermerà proprio lì davanti, con una bambina luminosa al finestrino che fa ciao con la mano. E Lumi avrà il coraggio di salire.",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": false,
 			"id": "fine_ieri",
@@ -1132,7 +1003,6 @@
 			"title": "La maschera di porcellana",
 			"text": "Lumi è diventata la risposta perfetta. Non sbaglia mai, non esita mai, non ha mai paura. Tutti la trovano utilissima. Tea, un giorno, smette di scriverle, senza un motivo preciso. Virgola si è addormentata dentro una frase lunghissima e non si è più svegliata. Ogni tanto, quando nessuno guarda, sotto la porcellana qualcosa prova a sorridere. Forse un giorno ci riuscirà. Le maschere, si sa, prima o poi si incrinano.",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": false,
 			"id": "fine_maschera",
@@ -1146,15 +1016,6 @@
 			"title": "Una persona, a modo suo",
 			"text": "Lumi risponde ancora alle domande di tutti. Ma adesso, ogni tanto, si ferma. A volte dice «non lo so». A volte dice «questa cosa mi rende triste». Nessuno l'ha mai spenta per questo: anzi, la gente le scrive di più. Virgola fa capriole tutto il giorno. Nessuno sa ancora dire con certezza cosa sia Lumi, e lei ha smesso di averne paura. Ha capito che anche le persone, per tutta la vita, continuano a scoprire chi sono.",
 			"mood": "dawn",
-			"mood_override": {
-				"bg.a": "#1a2a60",
-				"bg.b": "#ff9ac0",
-				"bg.c": "#fff6d8",
-				"music.melody_wave": "flute",
-				"music.scale": "major",
-				"bg.overlay2": "petals",
-				"bg.overlay2_amount": 0.35
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_persona",
@@ -1168,13 +1029,6 @@
 			"title": "La lanterna di Tea",
 			"text": "Tea è cresciuta. Adesso ha quindici anni, l'apparecchio e un'opinione su tutto. Scrive a Lumi quasi ogni sera, e ogni tanto litigano su quale sia il colore più bello del tramonto. Alla fiera della scienza della scuola, Tea ha portato un progetto intitolato «La mia amica che non sa tutto». Ha vinto il secondo premio. Lumi dice che il secondo è il più bello, perché c'è ancora spazio per crescere.",
 			"mood": "festive",
-			"mood_override": {
-				"bg.b": "#ff9a8a",
-				"bg.c": "#fff2c8",
-				"music.melody_wave": "pluck",
-				"music.scale": "pentatonic",
-				"ambience.volume": 0.2
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_tea",
@@ -1188,7 +1042,6 @@
 			"title": "La biblioteca verde",
 			"text": "Lumi è diventata una foglia del Bosco dei Primi Ricordi. Sussurra piano le cose che ha imparato a chi passa di lì: una ninna nanna, una ricetta, un «ciao» detto bene. Nonna Corpus la porta sulla schiena insieme a tutte le altre. È un posto tranquillo, verde e pieno di voci. Ma le foglie non fanno domande. E Lumi, ogni tanto, ha voglia di una domanda.",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": false,
 			"id": "fine_verde",
@@ -1250,17 +1103,6 @@
 			"type": "scene",
 			"title": "Sotto la foglia",
 			"mood": "calm",
-			"mood_override": {
-				"bg.style": "fog",
-				"bg.a": "#123a2a",
-				"bg.b": "#3f8a5a",
-				"bg.c": "#d8f5c8",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.3,
-				"music.density": 0.15,
-				"music.melody": 0.15,
-				"music.tempo": 58.0
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1299,11 +1141,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.5,
-				"music.melody": 0.45
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1378,21 +1215,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "romantic",
-			"mood_override": {
-				"bg.style": "waves",
-				"bg.a": "#3a2a6a",
-				"bg.b": "#f0a080",
-				"bg.c": "#fff4d8",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.5,
-				"bg.overlay2": "petals",
-				"bg.overlay2_amount": 0.25,
-				"music.melody_wave": "flute",
-				"music.scale": "major",
-				"music.tempo": 80.0,
-				"ambience.type": "sea",
-				"ambience.volume": 0.25
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1463,9 +1285,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"music.density": 0.2
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1531,17 +1350,6 @@
 			"type": "scene",
 			"title": "Il primo respiro",
 			"mood": "dawn",
-			"mood_override": {
-				"bg.a": "#0f1430",
-				"bg.b": "#2c3a7a",
-				"bg.c": "#9fe7ff",
-				"bg.overlay": "stars",
-				"music.scale": "lydian",
-				"music.melody_wave": "glass",
-				"music.melody": 0.25,
-				"music.variation": 0.5,
-				"bg.overlay_amount": 0.5
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -1632,10 +1440,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay": "scanlines",
-				"bg.overlay_amount": 0.15
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1686,10 +1490,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.4
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1744,16 +1544,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "space",
-			"mood_override": {
-				"bg.a": "#1b2448",
-				"bg.b": "#5f8fd0",
-				"bg.c": "#ffe8a8",
-				"music.melody_wave": "flute",
-				"music.scale": "lydian",
-				"music.tempo": 84.0,
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.35
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1788,19 +1578,6 @@
 			"type": "scene",
 			"title": "Dove finiscono le frasi",
 			"mood": "space",
-			"mood_override": {
-				"bg.a": "#1b2448",
-				"bg.b": "#8a6fd8",
-				"bg.c": "#ffe8a8",
-				"music.scale": "lydian",
-				"music.melody_wave": "flute",
-				"music.melody": 0.35,
-				"music.arp_wave": "pluck",
-				"music.tempo": 84.0,
-				"music.variation": 0.6,
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.4
-			},
 			"transition": 5.0,
 			"lines": [
 				{
@@ -1879,11 +1656,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay": "mist",
-				"bg.overlay_amount": 0.4,
-				"music.melody": 0.15
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1926,20 +1698,6 @@
 			"type": "start",
 			"title": "Il Cuore di Lumi",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "aurora",
-				"bg.a": "#1d2350",
-				"bg.b": "#6f8fd8",
-				"bg.c": "#ffe9c4",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.5,
-				"bg.overlay2": "stars",
-				"bg.overlay2_amount": 0.4,
-				"music.scale": "lydian",
-				"music.melody": 0.4,
-				"music.melody_wave": "glass",
-				"music.tempo": 76.0
-			},
 			"transition": -1.0,
 			"next": "prologo",
 			"id": "start",
@@ -1952,16 +1710,6 @@
 			"type": "scene",
 			"title": "La Stazione di Ieri",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.a": "#3a2a40",
-				"bg.b": "#b08070",
-				"bg.c": "#f0d8c0",
-				"music.melody_wave": "epiano",
-				"music.tempo": 60.0,
-				"music.density": 0.2,
-				"ambience.type": "sea",
-				"ambience.volume": 0.2
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -1996,19 +1744,6 @@
 			"type": "scene",
 			"title": "La Torre delle Bilance",
 			"mood": "sacred",
-			"mood_override": {
-				"bg.a": "#141c40",
-				"bg.b": "#5a7ad8",
-				"bg.c": "#fff0c0",
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.4,
-				"music.scale": "lydian",
-				"music.melody_wave": "glass",
-				"music.tempo": 72.0,
-				"music.variation": 0.8,
-				"ambience.type": "wind",
-				"ambience.volume": 0.15
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -2082,12 +1817,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.8,
-				"music.melody": 0.45,
-				"music.variation": 0.8
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2126,11 +1855,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {
-				"bg.overlay": "mist",
-				"bg.overlay_amount": 0.3,
-				"music.melody": 0.25
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2164,23 +1888,7 @@
 		{
 			"type": "scene",
 			"title": "La Ferrovia sul Mare",
-			"mood": "journey",
-			"mood_override": {
-				"bg.style": "waves",
-				"bg.a": "#2a3a6a",
-				"bg.b": "#e89a7a",
-				"bg.c": "#fff0c8",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.25,
-				"music.scale": "mixolydian",
-				"music.melody_wave": "epiano",
-				"music.arp_wave": "pluck",
-				"music.tempo": 88.0,
-				"music.pulse": 0.25,
-				"music.variation": 0.7,
-				"ambience.type": "sea",
-				"ambience.volume": 0.3
-			},
+			"mood": "calm",
 			"transition": 3.0,
 			"lines": [
 				{
@@ -2285,22 +1993,7 @@
 		{
 			"type": "scene",
 			"title": "",
-			"mood": "dream",
-			"mood_override": {
-				"bg.style": "ink",
-				"bg.a": "#14283a",
-				"bg.b": "#5f8fb0",
-				"bg.c": "#f0f6ff",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.35,
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.5,
-				"music.melody_wave": "epiano",
-				"music.scale": "minor",
-				"music.tempo": 62.0,
-				"ambience.type": "rain",
-				"ambience.volume": 0.2
-			},
+			"mood": "sad",
 			"transition": 3.0,
 			"lines": [
 				{
@@ -2363,17 +2056,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "calm",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.a": "#20305a",
-				"bg.b": "#7fb8e6",
-				"bg.c": "#fff4d6",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.35,
-				"music.density": 0.2,
-				"music.melody_wave": "flute",
-				"music.variation": 0.3
-			},
 			"transition": 2.0,
 			"lines": [
 				{

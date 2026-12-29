@@ -11,10 +11,10 @@ char Link = "Link" #b9a7ff blip 82
 char Renzo = "Il Renzo" #e0b072 blip 50
 char Margherita = "Margherita" #f2c6a0 blip 58
 
-=== start | start | mood: forest | tweak: {"bg.overlay": "leaves", "bg.overlay_amount": 0.45, "ambience.type": "forest", "ambience.volume": 0.35, "music.melody_wave": "flute"}
+=== start | start | mood: forest
 -> prologo
 
-=== prologo | scene | mood: campfire | "Sagliano Micca, ore 19" | transition: 3 | tweak: {"music.melody_wave": "epiano", "bg.overlay2": "leaves", "bg.overlay2_amount": 0.15} | chapter: "Sagliano"
+=== prologo | scene | mood: campfire | "Sagliano Micca, ore 19" | transition: 3 | chapter: "Sagliano"
 @chapter Link e il Bosco della Bürsch
 @sfx clock 0.4
 Ottobre, a Sagliano Micca, ha un odore preciso. Legna nella stufa, castagne sul fuoco e foglie bagnate che il Cervo si porta giù a valle.
@@ -60,7 +60,7 @@ Alex: Va bene. Va bene, ho capito.
 * Resistere. È un gatto, non un bambino. -> fine_divano
 * Infilare le scarpe e uscire -> piazza
 
-=== piazza | scene | mood: nostalgia | "La piazza" | tweak: {"bg.style": "city", "ambience.type": "night", "ambience.volume": 0.35, "music.melody_wave": "epiano"} | chapter: "Sagliano"
+=== piazza | scene | mood: nostalgia | "La piazza" | chapter: "Sagliano"
 @sfx footsteps 0.5
 Scesi in piazza. Pietro Micca, dall'alto del suo monumento, guardava lontano come sempre, verso Torino e verso la sua miccia corta.
 Al bar stavano tirando giù la serranda. Fuori, con le mani in tasca e il berretto calato sugli occhi, c'era il Renzo.
@@ -75,7 +75,7 @@ Renzo: Anche stasera l'ho visto, all'imbrunire. Andava su. Non scendeva.
 * «Cosa c'è, Renzo?» -> leggenda_scena
 * Ringraziarlo e correre verso il bosco -> bosco
 
-=== leggenda_scena | scene | mood: mystery | "La storia del Renzo" | tweak: {"ambience.type": "night", "ambience.volume": 0.3} | chapter: "Sagliano"
+=== leggenda_scena | scene | mood: mystery | "La storia del Renzo" | chapter: "Sagliano"
 @set leggenda = true
 Renzo: Mia nonna diceva che nel bosco sopra il Cervo, nelle sere d'autunno, si accendono delle luci. Piccole, basse, che ballano.
 Renzo: Diceva che erano le masche. E che i gatti neri sono gli unici che le masche lasciano andare dietro di loro.
@@ -84,7 +84,7 @@ Renzo: Io ti dico solo quello che diceva mia nonna. Se vedi le luci, non correre
 Tornò alla sua pipa. Io tornai alla mia paura, che adesso aveva anche un po' di folklore.
 -> bosco
 
-=== bosco | scene | mood: forest | "Il bosco sopra il paese" | transition: 3 | tweak: {"bg.a": "#0c1a16", "bg.b": "#24443a", "bg.overlay": "leaves", "bg.overlay_amount": 0.35, "bg.overlay2": "mist", "bg.overlay2_amount": 0.25, "ambience.type": "forest", "ambience.volume": 0.45, "music.tempo": 66.0} | chapter: "Il bosco"
+=== bosco | scene | mood: forest | "Il bosco sopra il paese" | transition: 3 | chapter: "Il bosco"
 @sfx footsteps 0.6
 La mulattiera saliva tra i muretti a secco. Poi i muretti finivano e cominciavano i castagni.
 Sotto i piedi i ricci scricchiolavano come carta. Le foglie avevano già quell'odore dolce e marcio che in valle vuol dire novembre in arrivo.
@@ -129,7 +129,7 @@ Mi portò giù verso il Cervo, poi lungo la riva, su un sentiero che non conosce
 Superò un rigagnolo con un balzo elegante. Io ci misi dentro un piede. Lui non commentò, ma lo pensò fortissimo.
 -> baita
 
-=== torrente | scene | mood: forest | "Il Cervo" | transition: 2 | tweak: {"bg.a": "#0b1418", "bg.b": "#20363c", "bg.overlay": "ripples", "bg.overlay_amount": 0.3, "bg.overlay2": "mist", "bg.overlay2_amount": 0.4, "ambience.type": "rain", "ambience.volume": 0.35, "ambience2.type": "wind", "ambience2.volume": 0.2, "music.scale": "dorian", "music.density": 0.3} | chapter: "Il torrente"
+=== torrente | scene | mood: forest | "Il Cervo" | transition: 2 | chapter: "Il torrente"
 @sfx footsteps 0.5
 Scesi tra le felci fino al torrente. Il Cervo, d'autunno, non scherza. Corre grigio e veloce tra i massi di sienite, quelli chiari e lisci su cui d'estate ci si stende al sole.
 Sull'altra riva, su un sasso piatto, c'era una macchia più nera della notte.
@@ -183,7 +183,7 @@ Link: Mrau.
 Era un invito. O un ordine. Con Link la differenza non è mai stata chiara.
 -> baita
 
-=== luci | scene | mood: mystery | "Le luci tra i faggi" | transition: 3 | tweak: {"bg.style": "forest", "bg.overlay": "fireflies", "bg.overlay_amount": 0.55, "bg.overlay2": "mist", "bg.overlay2_amount": 0.3, "ambience.type": "forest", "ambience.volume": 0.3, "ambience2.type": "wind", "ambience2.volume": 0.2} | chapter: "Le luci"
+=== luci | scene | mood: mystery | "Le luci tra i faggi" | transition: 3 | chapter: "Le luci"
 Salii tra i faggi. Lassù le foglie erano già rosse e coprivano il sentiero come un tappeto.
 La luce c'era ancora. Anzi, adesso erano tre. Poi cinque. Piccole, dorate, a mezzo metro da terra, si spostavano piano tra i tronchi.
 @sfx stinger_magic 0.4
@@ -207,7 +207,7 @@ Poi, di colpo, si spensero tutte insieme. Come le candeline di una torta.
 Ero in mezzo al bosco, al buio, senza la minima idea di dove fosse il sentiero. E dal basso saliva la nebbia.
 -> nebbia
 
-=== luci_piano | scene | mood: magic | "Il consiglio" | transition: 4 | tweak: {"bg.style": "forest", "bg.overlay": "fireflies", "bg.overlay_amount": 0.7, "bg.overlay2": "sparkles", "bg.overlay2_amount": 0.3, "ambience.type": "forest", "ambience.volume": 0.25} | chapter: "Le luci"
+=== luci_piano | scene | mood: magic | "Il consiglio" | transition: 4 | chapter: "Le luci"
 Non corsi. Camminai piano, un passo alla volta, come aveva detto il Renzo.
 E le luci, stranamente, mi aspettarono.
 Mi portarono in una radura che non avevo mai visto, con in mezzo un castagno vecchissimo, cavo come una casa.
@@ -217,7 +217,7 @@ Intorno al castagno, seduti in cerchio, c'erano dei gatti. Il rosso del panettie
 E al centro, sul ceppo più alto, composto come un sindaco, c'era Link.
 -> fine_consiglio
 
-=== nebbia | scene | mood: eerie | "Nebbia" | tweak: {"bg.style": "forest", "bg.overlay": "mist", "bg.overlay_amount": 0.8, "ambience.type": "wind", "ambience.volume": 0.4} | chapter: "La nebbia"
+=== nebbia | scene | mood: eerie | "Nebbia" | chapter: "La nebbia"
 La nebbia, in Valle Cervo, non arriva. Ti ci ritrovi dentro e basta.
 In due minuti non vedevo più gli alberi a tre metri. Ogni tronco era uguale all'altro, ogni sasso era il sasso di prima.
 @sfx heartbeat 0.4
@@ -244,7 +244,7 @@ Alex: Tu. Tu, brutto... vieni qui.
 Provai ad abbracciarlo. Scivolò via, fece due passi nella nebbia e si fermò ad aspettarmi. Una macchia nera che vedevo solo perché era più nera di tutto il resto.
 -> baita
 
-=== baita | scene | mood: campfire | "La baita" | transition: 3 | tweak: {"bg.style": "forest", "bg.a": "#140c08", "bg.b": "#4a2a14", "bg.c": "#ffb060", "bg.overlay": "embers", "bg.overlay_amount": 0.35, "ambience2.type": "wind", "ambience2.volume": 0.15} | chapter: "La baita"
+=== baita | scene | mood: campfire | "La baita" | transition: 3 | chapter: "La baita"
 Link mi portò fino a una baita di pietra mezza mangiata dall'edera, che non avevo mai notato. Dalla finestrella usciva una luce gialla, tremolante.
 @sfx knock 0.6
 La porta era socchiusa. Link entrò come se fosse casa sua.

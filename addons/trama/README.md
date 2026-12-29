@@ -130,9 +130,15 @@ player picks them: hubs need no "visited" variables.
 Each scene has an atmosphere that changes smoothly from scene to scene. Full guide:
 **[docs/ATMOSPHERE.md](docs/ATMOSPHERE.md)**.
 
-- **Background (15 styles):** fog, gradient, geometric, waves, aurora, bokeh, plasma, cells
-  (stained glass), tunnel, ink (watercolour), hills (landscape with sun), city (skyline with
-  lit windows), sky (sunrise with clouds), nebula (space), forest (layered trees).
+- **Background (25 styles).** Every built-in mood uses one of ten raymarched 3D scenes with
+  ambient occlusion and volumetric lighting (the sun scatters through the fog and casts real
+  light shafts between the shapes): peaks (mountains), monoliths (stone pillars), dunes
+  (sand), sea (ocean with sky reflection and foam), metropolis (a skyline of lit towers),
+  crystals (glowing shards), cloudscape (fully volumetric clouds), woods (a grove with sun
+  through the canopy), reef (a sea floor with caustics and light shafts) and grid (a neon
+  plane running to a horizon sun). Fifteen flat 2D styles are also available to pick by hand:
+  fog, gradient, geometric, waves, aurora, bokeh, plasma, cells (stained glass), tunnel, ink
+  (watercolour), hills, city, sky, nebula and forest (layered trees).
   **Overlays (23), two slots that stack** (e.g. rain + lightning): rain, snow, stars,
   fireflies, dust, embers, bubbles, petals, lightning, mist, scanlines, glitch, sparkles,
   heartbeat, rays (light shafts), clouds, smoke, confetti, leaves, sand, shooting_stars,
@@ -161,9 +167,11 @@ which one is for what.
 Project changes, new moods and sound names are saved in `res://trama_moods.json`.
 No audio or image files are needed: everything except your own tracks and pictures is
 generated in real time. On phones and in browsers the background is drawn at 75% resolution
-and 30 fps (`background_quality` on the TramaPlayer node: Auto, Full, Balanced, Low); the
-generated music and ambience render in chunks with a longer buffer there, so a slow frame
-doesn't make them crackle.
+and 30 fps (`background_quality` on the TramaPlayer node: Auto, Full, Balanced, Low). The
+raymarched 3D styles (peaks, monoliths, dunes, sea, metropolis, crystals, cloudscape) cost
+much more per pixel, so they always render into a smaller off-screen buffer and are upscaled,
+on top of whatever quality is chosen. The generated music and ambience render in chunks with
+a longer buffer there, so a slow frame doesn't make them crackle.
 
 ## Title screen and credits
 - **Title screen atmosphere:** select the **Start** node and pick a mood (plus any setting)

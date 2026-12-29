@@ -20,10 +20,10 @@ char Ornella = "Sig.ra Ornella" #e0a3d8 blip 55
 char Mamma = "La mamma" #ffd27a blip 60
 char Nebbia = "Nebbia" #9a9aa8 blip 45
 
-=== start | start | mood: noir | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.5, "ambience.type": "rain", "ambience.volume": 0.3}
+=== start | start | mood: noir
 -> prologo
 
-=== prologo | scene | mood: noir | "Milano Centrale, 21:47" | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.55, "ambience.type": "rain", "ambience.volume": 0.3, "music.melody_wave": "epiano", "music.swing": 0.2, "music.pad_wave": "organ", "bg.overlay2": "lightning", "bg.overlay2_amount": 0.25} | chapter: "Milano Centrale"
+=== prologo | scene | mood: noir | "Milano Centrale, 21:47" | chapter: "Milano Centrale"
 @chapter Il Bilocale Maltese
 Milano. Novembre. La pioggia cadeva sulla Stazione Centrale come cadono le speranze di chi cerca un bilocale sotto i mille euro. Dritta, fredda, senza chiedere il permesso.
 @sfx thunder 0.6
@@ -50,7 +50,7 @@ In questa città una pista è tutto quello che hai. Quella, e un ombrello che si
 * Camminare sotto la pioggia, a pensare -> vagare
 * Chiamare la mamma -> mamma
 
-=== vagare | scene | mood: noir | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.3, "music.melody_wave": "epiano", "music.swing": 0.2, "music.pad_wave": "organ", "bg.style": "city", "ambience2.type": "city", "ambience2.volume": 0.2, "music.density": 0.25} | chapter: "Milano Centrale"
+=== vagare | scene | mood: noir | chapter: "Milano Centrale"
 @set pazienza -= 1
 @sfx footsteps 0.5
 Camminai lungo i Navigli. L'acqua era nera come il caffè di un ufficio del catasto.
@@ -63,7 +63,7 @@ Roxas: Mrr. (Traduzione: camminare non è una strategia abitativa.)
 true -> tram
 false -> scelta_pista
 
-=== mamma | scene | mood: nostalgia | "Una telefonata da casa" | tweak: {"music.melody_wave": "flute"} | chapter: "Milano Centrale"
+=== mamma | scene | mood: nostalgia | "Una telefonata da casa" | chapter: "Milano Centrale"
 @sfx phone 0.8
 Il telefono squillò due volte. Al terzo squillo, la voce di casa.
 @fx telephone 0.5
@@ -84,13 +84,13 @@ pazienza += 1
 consolata = true
 -> consola_scena
 
-=== consola_scena | scene | tweak: {"bg.overlay": "fireflies", "bg.overlay_amount": 0.3} | chapter: "Milano Centrale"
+=== consola_scena | scene | chapter: "Milano Centrale"
 Mamma: Brava. E mangia qualcosa, che sei sciupata.
 La telefonata non pagava l'affitto. Però mi rimise un nervo al suo posto.
 > Nervi saldi: {pazienza}.
 -> scelta_pista
 
-=== nolo | scene | mood: dark | "NoLo, 22:30" | tweak: {"bg.style": "city", "bg.a": "#0a0a12", "bg.b": "#3a3050", "bg.c": "#ff7a5a", "bg.overlay": "rain", "bg.overlay_amount": 0.3, "ambience2.type": "city", "ambience2.volume": 0.25, "music.melody_wave": "saw", "music.pulse": 0.2} | chapter: "NoLo"
+=== nolo | scene | mood: noir | "NoLo, 22:30" | chapter: "NoLo"
 @set visto_nolo = true
 NoLo. North of Loreto. Il nome inglese serve ad alzare l'affitto del trenta per cento.
 @sfx footsteps 0.6 1.1
@@ -112,7 +112,7 @@ Plic.
 * «Scusa, Brando... e quel secchio?» -> nolo_secchio
 * Andarsene con la dignità che resta -> nolo_via
 
-=== nolo_secchio | scene | mood: underwater | "Plic" | tweak: {"fx.lowpass": 900.0, "bg.overlay2": "bubbles", "bg.overlay2_amount": 0.5} | chapter: "NoLo"
+=== nolo_secchio | scene | mood: underwater | "Plic" | chapter: "NoLo"
 Brando: Quello? È... design. Un'installazione. Si chiama «Plic».
 Non feci in tempo a rispondere. Il trasportino di destra esplose.
 @sfx splash
@@ -128,14 +128,14 @@ Raptor: Mrrp. (Traduzione: lo so. Sono un genio. Dammi un premio. Dammi TUTTI i 
 @set raptor_ok = true
 -> nolo_via
 
-=== nolo_via | scene | mood: noir | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.3, "music.melody_wave": "epiano", "music.swing": 0.2, "music.pad_wave": "organ", "bg.style": "city"} | chapter: "NoLo"
+=== nolo_via | scene | mood: noir | chapter: "NoLo"
 @set pazienza -= 1
 @sfx footsteps 0.5
 Risalii in strada. Brando mi salutò con la mano, il telefono già all'orecchio per il prossimo pollo.
 > Nervi saldi rimasti: {pazienza}.
 -> check_pazienza
 
-=== brera | scene | mood: noir | "Brera, 23:10" | tweak: {"music.melody_wave": "epiano", "music.swing": 0.22, "music.pad_wave": "organ", "bg.style": "city", "bg.a": "#120e08", "bg.b": "#5a4020", "bg.c": "#ffd28a", "bg.overlay": "dust", "bg.overlay_amount": 0.3} | chapter: "Brera"
+=== brera | scene | mood: noir | "Brera, 23:10" | chapter: "Brera"
 @set visto_brera = true
 @sfx footsteps 0.5 1.1
 Brera. Gallerie d'arte, aperitivi da diciotto euro, e un monolocale a seicentocinquanta.
@@ -154,7 +154,7 @@ Ferretti: Si sbrighi. Ho altri sei interessati. Sette, contando mia zia.
 * «Prima vorrei vedere la casa.» -> brera_sospetto
 * Aprire il trasportino di Roxas, con nonchalance -> brera_roxas
 
-=== brera_sospetto | scene | tweak: {"music.pulse": 0.2, "bg.overlay2": "heartbeat", "bg.overlay2_amount": 0.2} | chapter: "Brera"
+=== brera_sospetto | scene | chapter: "Brera"
 @set pazienza -= 1
 @sfx clock 0.5
 Ferretti: Vederla? Signorina, questa è Milano. Le case non si vedono. Si sentono.
@@ -163,7 +163,7 @@ Me ne andai prima che mi vendesse anche il portico.
 > Nervi saldi rimasti: {pazienza}.
 -> check_pazienza
 
-=== brera_roxas | scene | mood: whimsical | "La perizia di Roxas" | tweak: {"bg.c": "#ffd28a"} | chapter: "Brera"
+=== brera_roxas | scene | mood: whimsical | "La perizia di Roxas" | chapter: "Brera"
 Roxas uscì dal trasportino con la lentezza di un giudice della Corte d'Appello. Annusò le scarpe del dottore. Annusò il cappotto. Annusò l'anima, se ce n'era una.
 @wait 1
 @sfx meow 0.9 0.75
@@ -181,7 +181,7 @@ Roxas: Mrr. (Traduzione: lo so. Ora portami a casa. Una casa vera, possibilmente
 @set roxas_ok = true
 -> scelta_pista
 
-=== lambrate | scene | mood: retro | "Lambrate, mezzanotte" | tweak: {"bg.style": "geometric", "bg.a": "#101830", "bg.b": "#3aa0a0", "bg.c": "#f0f080", "music.melody_wave": "square", "music.arp_wave": "square", "music.pulse": 0.35} | chapter: "Lambrate"
+=== lambrate | scene | mood: retro | "Lambrate, mezzanotte" | chapter: "Lambrate"
 @set visto_lambrate = true
 Lambrate. Fabbriche diventate loft, loft diventati coworking, coworking diventati case dove si dorme sotto la scrivania.
 @sfx knock 0.6
@@ -206,7 +206,7 @@ Uscii. Fuori pioveva anche sulle community.
 > Nervi saldi rimasti: {pazienza}.
 -> check_pazienza
 
-=== lambrate_prova | scene | mood: whimsical | tweak: {"music.pulse": 0.5, "bg.overlay2": "heartbeat", "bg.overlay2_amount": 0.25} | chapter: "Lambrate"
+=== lambrate_prova | scene | mood: whimsical | chapter: "Lambrate"
 La stanza era un ex ripostiglio con una finestra e un poster motivazionale. Diceva DREAM BIG, ed era la cosa più grande lì dentro.
 Stavo per dire di sì, quando sentii il rumore di un trasportino che si apre da solo.
 @sfx stinger_tense
@@ -218,7 +218,7 @@ Raptor era libero. Equity lo vide. Lui vide Equity. Il tempo si fermò, come nei
 * Afferrarlo al volo! -> lambrate_presa
 * Lasciare che il destino faccia il suo corso -> startup
 
-=== lambrate_presa | scene | mood: retro | tweak: {"bg.overlay2": "sparkles", "bg.overlay2_amount": 0.3} | chapter: "Lambrate"
+=== lambrate_presa | scene | mood: retro | chapter: "Lambrate"
 @sfx whoosh 0.6
 Lo presi per la collottola a mezz'aria, come un portiere sul rigore decisivo.
 Raptor: MAU. (Traduzione: questo non te lo perdonerò mai. Mai. Forse a cena.)
@@ -229,13 +229,13 @@ Tommy: Wow. Che riflessi. Ti va di entrare come Head of Cats?
 * Prenderla. Meglio un ripostiglio che un portico. -> coinquilini
 * Ringraziare e tornare sotto la pioggia -> lambrate_no
 
-=== lambrate_no | scene | mood: noir | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.3, "music.melody_wave": "epiano", "music.swing": 0.2, "music.pad_wave": "organ"} | chapter: "Lambrate"
+=== lambrate_no | scene | mood: noir | chapter: "Lambrate"
 @set pazienza -= 1
 Equity mi guardò andare via. Credo che mi rispettasse.
 > Nervi saldi rimasti: {pazienza}.
 -> check_pazienza
 
-=== isola | scene | mood: mystery | "Isola, l'una di notte" | tweak: {"bg.style": "fog", "bg.a": "#0e1420", "bg.b": "#3a5a6a", "bg.c": "#c0e0d0", "bg.overlay": "rain", "bg.overlay_amount": 0.25, "ambience.type": "rain", "ambience.volume": 0.2, "music.melody_wave": "glass"} | chapter: "Isola"
+=== isola | scene | mood: mystery | "Isola, l'una di notte" | chapter: "Isola"
 @chapter Capitolo II — La portinaia
 Isola. Il quartiere che una volta era fuori da tutto e adesso è dentro a tutti i prezzi.
 @sfx footsteps 0.7
@@ -260,7 +260,7 @@ Il portone verde si chiuse con il rumore di un'occasione persa.
 > Nervi saldi rimasti: {pazienza}.
 -> check_pazienza
 
-=== isola_biella | scene | mood: nostalgia | tweak: {"bg.overlay2": "fireflies", "bg.overlay2_amount": 0.3, "music.melody_wave": "flute"} | chapter: "Isola"
+=== isola_biella | scene | mood: nostalgia | chapter: "Isola"
 Ornella: Biella?
 Posò i ferri. Mi guardò da sopra gli occhiali, a lungo.
 @music scale major 4
@@ -270,7 +270,7 @@ Per un attimo, la portineria profumò di polenta e di montagna.
 Ornella: E va bene. Una possibilità gliela do. Una.
 -> isola_ok
 
-=== isola_ok | scene | mood: storm | "Il terzo piano" | tweak: {"bg.style": "city", "bg.overlay2": "lightning", "bg.overlay2_amount": 0.35} | chapter: "Isola"
+=== isola_ok | scene | mood: tense | "Il terzo piano" | chapter: "Isola"
 Ornella: L'appartamento c'è. Terzo piano. Due locali, terrazzino, settecentottanta euro. Spese comprese.
 @sfx thunder 0.5 0.9
 Settecentottanta. Spese comprese. A Milano. Sentii le ginocchia cedere.
@@ -290,7 +290,7 @@ Ornella: Nebbia sceglie gli inquilini. Se i suoi gatti lo convincono, la casa è
 * Aprire entrambi i trasportini. Che vinca la squadra. -> prova_insieme
 * «Torniamo un'altra notte.» -> isola_esci
 
-=== isola_esci | scene | mood: noir | tweak: {"bg.overlay": "rain", "bg.overlay_amount": 0.45, "ambience.type": "rain", "ambience.volume": 0.3, "music.melody_wave": "epiano", "music.swing": 0.2, "music.pad_wave": "organ"} | chapter: "Isola"
+=== isola_esci | scene | mood: noir | chapter: "Isola"
 Ornella: Il biglietto lo tenga. Nebbia non dimentica una faccia. Purtroppo.
 @sfx door 0.4
 Uscii nella pioggia. Mi serviva un piano. O almeno due gatti con un curriculum.
@@ -324,7 +324,7 @@ Raptor fece tre giri su se stesso e atterrò nel trasportino di Roxas. Roxas non
 Ornella: Coraggioso. Stupido, ma coraggioso.
 -> fallita
 
-=== fallita_caos | scene | mood: battle | tweak: {"ambience.type": "room", "ambience.volume": 0.3, "music.tempo": 140.0, "bg.overlay2": "confetti", "bg.overlay2_amount": 0.35} | chapter: "Isola"
+=== fallita_caos | scene | mood: battle | chapter: "Isola"
 Due trasportini aperti. Tre gatti. Una guardiola di dodici metri quadri.
 @sfx glass
 @fx chipmunk 0.5
@@ -347,7 +347,7 @@ false -> isola_riprova
 Nebbia si leccò una zampa. Aveva tutto il tempo del mondo. Io no.
 -> prova_scelta
 
-=== regno_nebbia | scene | mood: magic | transition: 3 | tweak: {"bg.overlay2": "sparkles", "bg.overlay2_amount": 0.4, "fx.reverb": 0.35, "fx.room": 0.8} | chapter: "Epiloghi"
+=== regno_nebbia | scene | mood: magic | transition: 3 | chapter: "Epiloghi"
 Roxas avanzò. Nebbia avanzò. Si annusarono il naso, con la gravità di due ambasciatori.
 @sfx purr 0.8
 Poi Roxas fece una cosa che non aveva mai fatto in vita sua. Chinò la testa.
@@ -355,7 +355,7 @@ Nebbia: Mrrr. (Traduzione: finalmente qualcuno con un po' di classe.)
 Ornella: Guarda un po'. Due nobili.
 -> fine_nebbia
 
-=== amore_scena | scene | mood: romantic | transition: 3 | tweak: {"fx.chorus": 0.2, "music.arp_pattern": "updown", "music.swing": 0.25} | chapter: "Epiloghi"
+=== amore_scena | scene | mood: romantic | transition: 3 | chapter: "Epiloghi"
 Raptor non attaccò. Per la prima volta nella sua vita, Raptor non attaccò.
 Si avvicinò a Nebbia come un bandito al primo appuntamento, e gli lasciò ai piedi un dono. Un tappo di sughero. Lo aveva in bocca da NoLo.
 @sfx purr 0.7
@@ -363,7 +363,7 @@ Nebbia lo annusò. Lo accettò.
 Ornella: Oh, santo cielo. Per amore si fa un'eccezione.
 -> fine_amore
 
-=== finale_casa | scene | mood: campfire | "Terzo piano, interno 7" | transition: 4 | tweak: {"ambience2.type": "fire", "ambience2.volume": 0.3, "bg.overlay": "fireflies", "bg.overlay_amount": 0.4, "music.melody_wave": "pluck", "music.arp_wave": "epiano"} | chapter: "Epiloghi"
+=== finale_casa | scene | mood: campfire | "Terzo piano, interno 7" | transition: 4 | chapter: "Epiloghi"
 Aprii i trasportini. Roxas uscì per primo, lento, regale. Raptor dietro, a sguardo basso, per una volta.
 Roxas si avvicinò a Nebbia e gli fece un cenno. Un cenno da notaio a notaio.
 Raptor si sdraiò a pancia in su. La resa totale. La diplomazia del morbido.
@@ -387,7 +387,7 @@ Hai la casa. Hai anche due padroni. Il divano è loro, il letto è loro, il terr
 === fine_amore | end | "Raptor innamorato" | mood: romantic | transition: 3 | chapter: "Finali"
 Hai la casa, per grazia ricevuta. Raptor passa le notti sul ballatoio a guardare la porta di Nebbia, come un poeta maledetto. Roxas finge di non conoscerlo. Il tappo di sughero è ancora lì, sullo zerbino. Nessuno ha il coraggio di toglierlo.
 
-=== seminterrato | end | "Il Seminterrato" | mood: dark | transition: 3 | tweak: {"bg.overlay": "bubbles", "bg.overlay_amount": 0.3} | chapter: "Finali"
+=== seminterrato | end | "Il Seminterrato" | mood: dark | transition: 3 | chapter: "Finali"
 Hai firmato. Hai una casa. Col tempo, i gatti hanno sviluppato occhi enormi, come pesci degli abissi. Raptor caccia caviglie dalla finestrella. Roxas ha smesso di parlarti. Il secchio fa ancora plic. Lo hai chiamato Brando.
 
 === truffa | end | "La Truffa di Brera" | mood: noir | transition: 3 | chapter: "Finali"
@@ -399,10 +399,10 @@ Hai una stanza. Hai anche cinque coinquilini, un'iguana e un nuovo ruolo su Link
 === startup | end | "Raptor & Equity" | mood: retro | transition: 3 | chapter: "Finali"
 Raptor saltò. Equity non scappò. Si guardarono. E nacque un'amicizia. Tommy filmò tutto: tre milioni di visualizzazioni in una notte. Oggi «Raptor & Equity» è un marchio di crocchette. Tu hai il trenta per cento delle quote e un attico a CityLife. A volte, di notte, rimpiangi il secchio.
 
-=== biella | end | "Ritorno a Biella" | mood: nostalgia | transition: 3 | tweak: {"bg.style": "hills"} | chapter: "Finali"
+=== biella | end | "Ritorno a Biella" | mood: nostalgia | transition: 3 | chapter: "Finali"
 Presi il primo treno del mattino. A Santhià cambiai, come si è sempre fatto. A Biella non pioveva: nevicava, che è diverso. La mamma aveva tenuto la polenta in caldo. Roxas si addormentò sul termosifone in undici secondi. Raptor trovò un topo in cantina in dieci minuti. Milano può aspettare. Gli affitti, a quanto pare, no.
 
-=== tram | end | "Il Tram delle 2:14" | mood: sad | transition: 3 | tweak: {"bg.style": "city", "bg.overlay": "rain", "bg.overlay_amount": 0.4} | chapter: "Finali"
+=== tram | end | "Il Tram delle 2:14" | mood: sad | transition: 3 | chapter: "Finali"
 I nervi cedettero alle due e quattordici, su un tram della linea 9 che girava intorno alla città come un pensiero fisso. Mi addormentai con un trasportino per braccio. Mi svegliò il tranviere, al deposito. «Signorina, capolinea.» Lo era, in tutti i sensi. Ma i gatti dormivano, e la pioggia aveva smesso. Domani, mi dissi. Domani ci riprovo.
 
 === credits

@@ -21,10 +21,10 @@ char Dario = "Dario" #8affc1 blip 62
 char Tassista = "Il tassista" #c0c0c0 blip 55
 char Guida = "La guida" #ffd36b blip 68
 
-=== start | start | mood: winter | tweak: {"bg.style": "hills", "bg.a": "#2a2d33", "bg.b": "#6b707a", "bg.c": "#d9dde3", "bg.overlay": "mist", "bg.overlay_amount": 0.5, "bg.overlay2": "snow", "bg.overlay2_amount": 0.25, "music.melody_wave": "epiano"}
+=== start | start | mood: winter
 -> prologo
 
-=== prologo | scene | mood: journey | "Regionale Santhià – Biella, venerdì, 18:12" | transition: 3 | tweak: {"bg.a": "#20242b", "bg.b": "#4c5563", "bg.c": "#b8c2cf", "bg.overlay": "rain", "bg.overlay_amount": 0.35, "ambience.type": "rain", "ambience.volume": 0.25, "ambience2.type": "hum", "ambience2.volume": 0.2} | chapter: "Il ritorno"
+=== prologo | scene | mood: journey | "Regionale Santhià – Biella, venerdì, 18:12" | transition: 3 | chapter: "Il ritorno"
 @chapter Grigio Biella
 @sfx rumble 0.4
 Mi chiamo Teo Ramella. Ho trentaquattro anni, faccio fumetti a Milano e da sei mesi sono la persona più odiata della provincia di Biella. Subito dopo chi parcheggia in doppia fila davanti al panettiere.
@@ -58,7 +58,7 @@ incognito = true
 orgoglio += 1
 -> arrivo
 
-=== arrivo | scene | mood: winter | "Biella, 18:40" | tweak: {"bg.style": "city", "bg.a": "#1d2230", "bg.b": "#4a5468", "bg.c": "#e6e9f0", "bg.overlay": "snow", "bg.overlay_amount": 0.35, "ambience.type": "wind", "ambience.volume": 0.25, "ambience2.type": "city", "ambience2.volume": 0.15} | chapter: "Il ritorno"
+=== arrivo | scene | mood: winter | "Biella, 18:40" | chapter: "Il ritorno"
 @sfx footsteps 0.5
 Fuori dalla stazione c'era un solo taxi. Il tassista mi guardò nello specchietto per sei secondi esatti.
 Tassista: Lei è quello della nebbia.
@@ -70,7 +70,7 @@ Tassista: Era chiusa la funicolare. Quindi sì.
 Merino: Vedi? Ti amano. Ti amano in un modo che sembra odio, che è il modo in cui si ama da queste parti.
 -> casa
 
-=== casa | scene | mood: campfire | "Casa" | transition: 2 | tweak: {"bg.a": "#1a0f0a", "bg.b": "#5a3420", "bg.c": "#ffc07a", "music.melody_wave": "epiano", "ambience2.type": "room", "ambience2.volume": 0.2} | chapter: "Casa"
+=== casa | scene | mood: campfire | "Casa" | transition: 2 | chapter: "Casa"
 @sfx door 0.6
 Casa dei miei, al Vernato. L'odore arrivò prima di mia madre: burro, toma, polenta. La polenta concia, quella che un cardiologo legge come un romanzo dell'orrore.
 Mamma: Teo! Sei magro. Mangia.
@@ -88,7 +88,7 @@ Merino: Sette minuti. È un podcast. Tua zia ti ha dedicato un podcast.
 * Rispondere alla zia con un meme -> meme
 * Mangiare. Poi mangiare ancora. Pensarci domani. -> polenta
 
-=== vocale | scene | mood: nostalgia | "Sette minuti e quarantadue secondi" | tweak: {"music.melody_wave": "flute"} | chapter: "Casa"
+=== vocale | scene | mood: nostalgia | "Sette minuti e quarantadue secondi" | chapter: "Casa"
 @set ascolto += 1
 @fx telephone 0.5
 Piera: Teo. Sono la zia. Non ti chiamo per litigare. Ti chiamo perché sei un ingrato.
@@ -136,7 +136,7 @@ false -> sabato_scelta
 * Infilarti, travestito, alla riunione del comitato della zia [if incognito] [once] -> comitato
 * Tornare a casa e chiudere la giornata -> notte
 
-=== funicolare | scene | mood: winter | "La funicolare" | tweak: {"bg.style": "city", "bg.a": "#161a26", "bg.b": "#3a4560", "bg.c": "#ffd9a0", "bg.overlay": "snow", "bg.overlay_amount": 0.3, "ambience.type": "night", "ambience.volume": 0.3} | chapter: "Il Piazzo"
+=== funicolare | scene | mood: winter | "La funicolare" | chapter: "Il Piazzo"
 @set tempo += 1
 @sfx click 0.5
 La funicolare del Piazzo va su e giù dal 1885. Ha visto passare re, operai, innamorati e studenti in ritardo. Adesso vedeva passare me.
@@ -149,7 +149,7 @@ Le feci l'autografo. Con la effe. E una pecora piccola, che sorrideva.
 Piazza Cisterna. I portici, le case di pietra, i balconi con le luci di Natale. Il borgo era nella lista dei più belli d'Italia, e io l'avevo disegnato come un parcheggio sotto la pioggia.
 -> bar_fede
 
-=== bar_fede | scene | mood: campfire | "Il bar di Fede" | tweak: {"bg.style": "bokeh", "bg.a": "#1e1210", "bg.b": "#5c3326", "bg.c": "#ffcf8a", "ambience2.type": "crowd", "ambience2.volume": 0.15} | chapter: "Il Piazzo"
+=== bar_fede | scene | mood: campfire | "Il bar di Fede" | chapter: "Il Piazzo"
 @sfx door 0.4
 Fede ha un bar sotto i portici. Metà bar, metà libreria, metà rifugio. Sono tre metà, lo so. È un bar biellese, ci stanno.
 Siamo stati compagni di banco dalla prima elementare alla maturità. Poi io sono partito. Lei no.
@@ -196,7 +196,7 @@ Fede: Allora anche il conto è fiction. Due e cinquanta.
 Merino: L'hai persa. Non per sempre. Ma per stasera, sì.
 -> sabato_hub
 
-=== nonno | scene | mood: nostalgia | "Il nonno" | transition: 3 | tweak: {"bg.style": "ink", "bg.overlay": "dust", "bg.overlay_amount": 0.4, "ambience.type": "room", "ambience.volume": 0.25, "music.melody_wave": "pluck"} | chapter: "Il nonno"
+=== nonno | scene | mood: nostalgia | "Il nonno" | transition: 3 | chapter: "Il nonno"
 @set tempo += 1
 @sfx knock 0.5
 Il nonno Gildo ha ottantanove anni e quarant'anni di lanificio nelle mani. Lavorava alla carda: la macchina che pettina la lana e la trasforma da nuvola sporca a nastro ordinato.
@@ -235,7 +235,7 @@ Nonno: E porta via quella pecora. Mi sta guardando.
 Merino: ...Mi vede?
 -> sabato_hub
 
-=== birrificio | scene | mood: festive | "Il birrificio" | tweak: {"bg.style": "bokeh", "bg.a": "#1e1405", "bg.b": "#7a5110", "bg.c": "#ffd86b", "bg.overlay": "bubbles", "bg.overlay_amount": 0.3} | chapter: "Il birrificio"
+=== birrificio | scene | mood: festive | "Il birrificio" | chapter: "Il birrificio"
 @set tempo += 1
 @set birre += 1
 @sfx glass 0.6
@@ -263,7 +263,7 @@ Merino: Prost. Questa è la cosa più sana che hai fatto in sei mesi. Non dirlo 
 * Salutare tutti e tornare a casa camminando dritto -> sabato_hub
 * L'ultima. Giuro. -> fine_menabrea
 
-=== comitato | scene | mood: whimsical | "Il comitato" | tweak: {"bg.style": "geometric", "bg.a": "#2b1f3a", "bg.b": "#8a4fb0", "bg.c": "#ffe08a", "bg.overlay": "confetti", "bg.overlay_amount": 0.15, "ambience.type": "crowd", "ambience.volume": 0.2} | chapter: "Il comitato"
+=== comitato | scene | mood: whimsical | "Il comitato" | chapter: "Il comitato"
 @set tempo += 1
 Salone parrocchiale, sedie di plastica, un vassoio di canestrelli. Sul muro, uno striscione fatto a mano: BIELLA È A COLORI.
 Mi sedetti in ultima fila. Cappuccio, occhiali da sole. Nessuno mi riconobbe, perché a Biella uno con gli occhiali da sole a dicembre è semplicemente uno di Milano.
@@ -295,7 +295,7 @@ Piera: Ma il cartello lo portiamo lo stesso, eh. Però me lo rifai tu, col contr
 Merino: Questa famiglia è un'opera d'arte concettuale.
 -> sabato_hub
 
-=== notte | scene | mood: dark | "Le due di notte" | transition: 3 | tweak: {"bg.style": "fog", "bg.a": "#05070c", "bg.b": "#1a2133", "bg.c": "#6f7f99", "ambience.type": "night", "ambience.volume": 0.3} | chapter: "La notte"
+=== notte | scene | mood: nostalgia | "Le due di notte" | transition: 3 | chapter: "La notte"
 @sfx clock 0.4
 Le due di notte. Il letto della mia cameretta, con le stelle fosforescenti ancora attaccate al soffitto. Ne mancano tre: le avevo staccate nel 2006 per una ragazza. Lei non l'ha mai saputo.
 La Merino era sdraiata ai piedi del letto, come un gatto molto lanoso.
@@ -311,7 +311,7 @@ Fuori, nel buio, si vedevano le luci del santuario, lassù sulla montagna. Oropa
 * Scrivere il discorso di scuse per domani -> scrivi_scuse
 * Dormire. Domani è un altro giorno, purtroppo. -> dormi
 
-=== disegna | scene | mood: dream | "Fino all'alba" | tweak: {"bg.style": "ink", "bg.a": "#101425", "bg.b": "#3b4a7a", "bg.c": "#c9d6ff"} | chapter: "La notte"
+=== disegna | scene | mood: dream | "Fino all'alba" | chapter: "La notte"
 @set bozza = true
 @sfx page 0.5
 Disegnai fino all'alba. Non la nebbia, stavolta. Le cose che avevo visto in un giorno solo, che erano più di quelle che avevo visto in tutta la serie.
@@ -337,7 +337,7 @@ Merino: Va bene. Dormi. Io resto sveglia per tutti e due, come sempre.
 Sognai una funicolare che andava solo in salita, all'infinito, e in cima c'era sempre la stessa signora che mi chiedeva l'autografo per Sofia. Con la effe.
 -> domenica
 
-=== oropa_scena | scene | mood: sacred | "Oropa, quattro del mattino" | transition: 4 | tweak: {"bg.style": "hills", "bg.a": "#0b0f1c", "bg.b": "#2c3654", "bg.c": "#dfe6ff", "bg.overlay": "snow", "bg.overlay_amount": 0.35, "bg.overlay2": "mist", "bg.overlay2_amount": 0.4, "ambience.type": "wind", "ambience.volume": 0.35} | chapter: "Oropa"
+=== oropa_scena | scene | mood: sacred | "Oropa, quattro del mattino" | transition: 4 | chapter: "Oropa"
 @set oropa = true
 @set ascolto += 1
 @sfx gust 0.5
@@ -356,7 +356,7 @@ Il cielo, dietro il Mucrone, cominciò a diventare grigio. Grigio chiaro. Grigio
 * Restare lassù. Il festival andrà avanti senza di te. -> fine_oropa
 * Scendere. Hai un palco che ti aspetta. -> domenica
 
-=== domenica | scene | mood: festive | "Domenica, ore 11. Ex lanificio sul Cervo" | transition: 3 | tweak: {"bg.style": "city", "bg.a": "#1b1b24", "bg.b": "#5a5f78", "bg.c": "#ffe3a8", "bg.overlay": "dust", "bg.overlay_amount": 0.2, "ambience.type": "crowd", "ambience.volume": 0.35, "music.pulse": 0.1} | chapter: "Domenica"
+=== domenica | scene | mood: festive | "Domenica, ore 11. Ex lanificio sul Cervo" | transition: 3 | chapter: "Domenica"
 @chapter Domenica
 @sfx footsteps 0.5
 Il festival era in un ex lanificio sul Cervo. Mattoni rossi, finestre enormi, travi di ferro. Dove una volta c'erano i telai, adesso c'erano sedie pieghevoli e un palco con due poltroncine e una pianta finta.
@@ -371,7 +371,7 @@ Dario: E guarda dove siamo arrivati, tutti e due. La vita.
 [if fede_ok] In fondo, appoggiata al muro di mattoni, c'era Fede. Mi mostrò una noce. Poi se la rimise in tasca.
 -> palco
 
-=== palco | scene | mood: tense | "Il palco" | transition: 1.5 | tweak: {"bg.style": "bokeh", "bg.a": "#120d0d", "bg.b": "#4a2a2a", "bg.c": "#ffd0a0", "ambience.type": "crowd", "ambience.volume": 0.25} | chapter: "Il palco"
+=== palco | scene | mood: tense | "Il palco" | transition: 1.5 | chapter: "Il palco"
 @sfx heartbeat 0.6
 Dario: Ed eccolo qui, il biellese più discusso dell'anno! Dopo la polenta concia, ovviamente.
 Risatine. Mi sedetti sulla poltroncina. La pianta finta mi guardava.
@@ -403,7 +403,7 @@ Merino: Ecco. Ci siamo. Questo è il momento in cui, nei documentari, parte la m
 * Rincarare la dose. Hai ragione tu. -> fine_muro
 * Fermarti. Respirare. Ricominciare da capo. -> verita
 
-=== verita | scene | mood: nostalgia | "La verità" | transition: 2 | tweak: {"bg.style": "fog", "bg.a": "#1a1a1e", "bg.b": "#55565f", "bg.c": "#e8e2d6", "music.melody_wave": "flute", "ambience.type": "room", "ambience.volume": 0.2} | chapter: "Il palco"
+=== verita | scene | mood: nostalgia | "La verità" | transition: 2 | chapter: "Il palco"
 @set ascolto += 1
 Teo: Non vi odio.
 Teo: Me ne sono andato a diciannove anni, convinto che qui non succedesse niente. Poi per quindici anni ho raccontato questa città a gente che non c'era mai stata. E più la raccontavo, più diventava grigia.
@@ -448,7 +448,7 @@ Io non c'ero. Ero in ultima fila, con gli occhiali da sole, a guardare la gente 
 A febbraio la campagna vinse un premio regionale di grafica. La zia Piera salì sul palco a ritirarlo e ringraziò «un giovane volontario di Milano che preferisce restare anonimo».
 La Merino dice che è la cosa più biellese che abbia mai fatto: lavorare tantissimo, bene, e non dirlo a nessuno.
 
-=== fine_menabrea | end | "Il coro della funicolare" | mood: festive | transition: 2 | tweak: {"bg.overlay": "confetti", "bg.overlay_amount": 0.4}
+=== fine_menabrea | end | "Il coro della funicolare" | mood: festive | transition: 2
 Le birre, alla fine, furono tre. Più una che nessuno contò.
 Uscimmo dal birrificio in quattordici: io, dodici tedeschi e una pecora immaginaria. Prendemmo l'ultima funicolare e cantammo per tutto il tragitto un coro che i tedeschi giuravano fosse una canzone popolare piemontese, e che io giuro di non aver mai sentito.
 Qualcuno filmò. Il video fece mezzo milione di visualizzazioni in una notte.
@@ -486,20 +486,20 @@ Il primo sabato vennero in sei. Il secondo in trenta. Il terzo la zia Piera port
 Nella seconda stagione la nebbia c'è ancora. Ma ogni tanto si alza, e sotto ci sono il Piazzo con le luci di Natale, la funicolare con la signora della spesa, una zia che manda vocali troppo lunghi.
 Il gruppo Facebook ha cambiato nome. Adesso si chiama BIELLA È A COLORI (MA ANCHE UN PO' GRIGIA, VA BENE).
 
-=== fine_telaio | end | "Il telaio" | mood: nostalgia | transition: 4 | tweak: {"bg.style": "ink"}
+=== fine_telaio | end | "Il telaio" | mood: nostalgia | transition: 4
 Il fumetto uscì un anno dopo. Si chiamava Il grigio è prima. Raccontava di un ragazzo che lavorava alla carda in un lanificio sul Cervo, dagli anni Cinquanta alla chiusura.
 Le mani le disegnai dalle sue. Le parole le presi dalle sue. Il titolo anche.
 Il nonno lo lesse in una sera, con la lente d'ingrandimento. Alla fine chiuse il libro e disse solo: «La sirena del turno era più forte.»
 La presentazione la facemmo nell'ex lanificio. Venne tanta gente che avevano lavorato lì. Qualcuno piangeva, qualcuno correggeva le date. Nessuno parlò di nebbia.
 La Merino, quella sera, si addormentò in fondo alla sala. Sembrava un batuffolo di lana grezza. Grigia. Pronta a diventare qualcosa.
 
-=== fine_restare | end | "Rimasto" | mood: dawn | transition: 4 | tweak: {"bg.style": "hills"}
+=== fine_restare | end | "Rimasto" | mood: dawn | transition: 4
 Non feci promesse. Disdissi l'affitto a Milano a gennaio, a febbraio presi in affitto una stanza sopra il bar di Fede, al Piazzo.
 Disegno al tavolino vicino alla vetrina. Fede asciuga i bicchieri. Nessuno dei due sospira.
 Ogni tanto lei mi dice che sono rimasto per comodità, perché il caffè me lo fa a metà prezzo. Ogni tanto io le dico che non sono rimasto: sono tornato. È diverso.
 La funicolare, la mattina presto, passa sotto la mia finestra. Ha visto passare re, operai, innamorati e studenti in ritardo. E adesso, ogni giorno, uno che è tornato.
 
-=== fine_vero | end | "Grigio melange" | mood: dawn | transition: 5 | tweak: {"bg.style": "sky", "bg.overlay": "clouds", "bg.overlay_amount": 0.3}
+=== fine_vero | end | "Grigio melange" | mood: dawn | transition: 5
 Non dissi altro. Non serviva.
 Il signore del comitato, quello delle ginocchia, si rimise seduto. Poi disse, abbastanza forte perché lo sentissero tutti: «Allora la prossima volta vieni a chiedere.»
 Dal fondo, Fede tirò la noce. Non a me: a Dario, che stava per fare una battuta sui parcheggi.
@@ -509,7 +509,7 @@ Quella sera, sul treno, la Merino c'era ancora. Ma era piccola. Stava sul mio gi
 «Lo so» dissi io. «Ma adesso so di che colore sei.»
 Grigio melange. Lo vendiamo in tutto il mondo.
 
-=== fine_pecora | end | "La pecora scende a valle" | mood: magic | transition: 5 | tweak: {"bg.style": "hills", "bg.overlay": "sparkles", "bg.overlay_amount": 0.3}
+=== fine_pecora | end | "La pecora scende a valle" | mood: magic | transition: 5
 Non aggiunsi altro. Mi alzai e ringraziai, e la gente applaudì in un modo strano: senza entusiasmo, ma senza fretta di smettere.
 Quando mi girai, la Merino non era più sul palco.
 La vidi dalla finestra dell'ex lanificio. Camminava lungo il Cervo, verso le montagne, verso Oropa, con quel passo storto da pecora che non ha mai fretta.

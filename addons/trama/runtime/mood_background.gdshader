@@ -2,7 +2,11 @@ shader_type canvas_item;
 // Trama procedural mood background.
 // style:   0 fog, 1 gradient, 2 geometric, 3 waves, 4 aurora, 5 bokeh, 6 plasma,
 //          7 cells, 8 tunnel, 9 ink, 10 hills, 11 city, 12 sky, 13 nebula,
-//          14 forest
+//          14 forest, 15 peaks, 16 monoliths, 17 dunes, 18 sea,
+//          19 metropolis, 20 crystals, 21 cloudscape, 22 woods, 23 reef,
+//          24 grid
+//          (15-24 are raymarched 3D scenes with ambient occlusion and
+//           volumetric lighting; 21 is a fully volumetric cloudscape; see render3d)
 // overlay (two slots): 0 none, 1 rain, 2 snow, 3 stars, 4 fireflies, 5 dust,
 //          6 embers, 7 bubbles, 8 petals, 9 lightning, 10 mist, 11 scanlines,
 //          12 glitch, 13 sparkles, 14 heartbeat, 15 rays, 16 clouds, 17 smoke,
@@ -284,6 +288,447 @@ vec3 base_forest(vec2 uv, vec2 p, float t) {
 		vec3 tc = mix(mix(color_b.rgb, color_c.rgb, 0.35), color_a.rgb * 0.55, (fi + 1.0) / 4.0);
 		col = mix(col, tc, max(tree, ground));
 	}
+	return col;
+}
+
+// ------------------------------------------------------ 3D raymarched scenes
+// Procedurally generated signed-distance scenes, sphere-traced per pixel, lit
+// with ambient occlusion and (for the monoliths) soft shadows, and veiled in
+// volumetric height fog that thickens with distance and glows toward the sun.
+// kind: 0 peaks (mountains), 1 monoliths (stone pillars), 2 dunes (sand).
+
+// 3D value noise and fractal noise, for the volumetric cloudscape
+float hash3(vec3 p) {
+	return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+}
+
+float noise3(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = mix(hash3(i), hash3(i + vec3(1.0, 0.0, 0.0)), f.x);
+	float b = mix(hash3(i + vec3(0.0, 1.0, 0.0)), hash3(i + vec3(1.0, 1.0, 0.0)), f.x);
+	float c = mix(hash3(i + vec3(0.0, 0.0, 1.0)), hash3(i + vec3(1.0, 0.0, 1.0)), f.x);
+	float d = mix(hash3(i + vec3(0.0, 1.0, 1.0)), hash3(i + vec3(1.0, 1.0, 1.0)), f.x);
+	return mix(mix(a, b, f.y), mix(c, d, f.y), f.z);
+}
+
+float fbm3(vec3 p) {
+	float v = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 3; i++) {
+		v += a * noise3(p);
+		p = p * 2.02 + vec3(1.7, 9.2, 3.3);
+		a *= 0.5;
+	}
+	return v;
+}
+
+// a 3-octave fractal noise for the 3D heightfields: these are evaluated dozens
+// of times per pixel (marching, normals, AO), so the full fbm's extra octaves
+// aren't worth it for a distant silhouette
+float fbm_t(vec2 p) {
+	float v = 0.0;
+	float a = 0.5;
+	for (int i = 0; i < 3; i++) {
+		v += a * noise(p);
+		p = p * 2.03 + vec2(1.7, 9.2);
+		a *= 0.5;
+	}
+	return v;
+}
+
+float peak_height(vec2 x) {
+	x *= 0.22;
+	float h = fbm_t(x) * 4.0;
+	float ridge = 1.0 - abs(fbm_t(x * 2.1 + 9.0) - 0.5) * 2.0;  // sharper crests
+	return h + ridge * 1.1 - 1.4;
+}
+
+float dune_height(vec2 x) {
+	x *= 0.16;
+	float h = fbm_t(x) * 2.2;
+	h += 0.45 * sin(x.x * 2.6 + fbm_t(x * 0.5) * 3.5);  // long wind-blown ridges
+	return h - 0.7;
+}
+
+// several directional swells plus fine ripples make a moving sea surface
+float wave_height(vec2 x, float ti) {
+	float h = 0.0;
+	float amp = 0.5;
+	float fr = 0.5;
+	vec2 d = normalize(vec2(1.0, 0.6));
+	for (int i = 0; i < 4; i++) {
+		h += amp * sin(dot(x, d) * fr + ti * (0.8 + float(i) * 0.4));
+		amp *= 0.55;
+		fr *= 1.8;
+		d = vec2(d.y, -d.x);
+	}
+	h += (fbm_t(x * 0.6 - vec2(ti * 0.05, 0.0)) - 0.5) * 0.5;
+	return h;
+}
+
+// a ground plane and an endless grid of stone blocks of varied height (some
+// cells left empty), using domain repetition
+float map_monoliths(vec3 p) {
+	float ground = p.y + 0.35 * fbm_t(p.xz * 0.35 + 3.0) - 0.15;
+	vec2 id = floor((p.xz + 3.0) / 6.0);
+	vec3 q = p;
+	q.x = mod(p.x + 3.0, 6.0) - 3.0;
+	q.z = mod(p.z + 3.0, 6.0) - 3.0;
+	float h = 0.6 + hash(id) * 3.6;
+	float w = 0.45 + 0.4 * hash(id + 7.0);
+	vec3 d = abs(q - vec3(0.0, h * 0.5, 0.0)) - vec3(w, h * 0.5, w * 0.8);
+	float box = length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0) - 0.05;
+	box = mix(1e3, box, step(0.32, hash(id + 4.0)));  // leave some cells empty
+	return min(ground, box);
+}
+
+// a dense grid of tall towers: a skyline flown through at rooftop height
+float map_metropolis(vec3 p) {
+	float ground = p.y;
+	vec2 id = floor((p.xz + 2.5) / 5.0);
+	vec3 q = p;
+	q.x = mod(p.x + 2.5, 5.0) - 2.5;
+	q.z = mod(p.z + 2.5, 5.0) - 2.5;
+	float h = 2.0 + hash(id) * 9.0;
+	vec3 d = abs(q - vec3(0.0, h * 0.5, 0.0)) - vec3(1.5, h * 0.5, 1.5);
+	return min(ground, length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0));
+}
+
+float sd_octa(vec3 p, float s) {
+	p = abs(p);
+	return (p.x + p.y + p.z - s) * 0.5773;
+}
+
+// a field of tilted crystal shards growing from an uneven floor
+float map_crystals(vec3 p) {
+	float ground = p.y + 0.2 * fbm_t(p.xz * 0.5) - 0.1;
+	vec2 id = floor((p.xz + 2.0) / 4.0);
+	vec3 q = p;
+	q.x = mod(p.x + 2.0, 4.0) - 2.0;
+	q.z = mod(p.z + 2.0, 4.0) - 2.0;
+	float s = 0.7 + hash(id) * 1.3;
+	float a = hash(id + 5.0) * 6.283;
+	q.xz = mat2(vec2(cos(a), -sin(a)), vec2(sin(a), cos(a))) * q.xz;
+	vec3 c = q - vec3(0.0, s * 0.5, 0.0);
+	c.y *= 0.55;  // elongate upward
+	float oct = sd_octa(c, s) * 0.8;
+	oct = mix(1e3, oct, step(0.38, hash(id + 2.0)));
+	return min(ground, oct);
+}
+
+// a vertical capsule (a tree trunk) rising from the floor to height h
+float sd_vcapsule(vec3 p, float h, float r) {
+	p.y -= clamp(p.y, 0.0, h);
+	return length(p) - r;
+}
+
+// a floor and an endless grove: each cell holds a trunk with a ragged canopy
+float map_woods(vec3 p) {
+	float ground = p.y + 0.3 * fbm_t(p.xz * 0.4) - 0.2;
+	vec2 id = floor((p.xz + 2.5) / 5.0);
+	vec3 q = p;
+	q.x = mod(p.x + 2.5, 5.0) - 2.5;
+	q.z = mod(p.z + 2.5, 5.0) - 2.5;
+	q.xz -= (hash2(id) - 0.5) * 2.4;  // scatter the tree inside its cell
+	float th = 1.6 + hash(id) * 2.2;
+	float trunk = sd_vcapsule(q, th, 0.11 + 0.05 * hash(id + 1.0));
+	vec3 c = q - vec3(0.0, th, 0.0);
+	float canopy = length(c * vec3(1.0, 0.8, 1.0)) - (0.9 + hash(id + 5.0) * 0.6);
+	canopy -= 0.12 * fbm_t(q.xz * 3.0 + id);  // ragged leaves
+	float tree = mix(1e3, min(trunk, canopy), step(0.28, hash(id + 3.0)));
+	return min(ground, tree);
+}
+
+// a rolling sea floor of sand and coral bumps (seen from above, under water)
+float reef_height(vec2 x) {
+	return fbm_t(x * 0.3) * 2.2 - 1.0 + 0.3 * sin(x.x * 1.6) * cos(x.y * 1.9);
+}
+
+// a near-flat plane with a gentle swell (the glowing grid is drawn in shading)
+float map_grid(vec3 p) {
+	return (p.y - 0.12 * sin(p.x * 0.5) * cos(p.z * 0.4)) * 0.9;
+}
+
+float scene_map(vec3 p, int kind, float ti) {
+	if (kind == 1) return map_monoliths(p);
+	if (kind == 3) return (p.y - wave_height(p.xz, ti)) * 0.5;
+	if (kind == 4) return map_metropolis(p);
+	if (kind == 5) return map_crystals(p);
+	if (kind == 7) return map_woods(p);
+	if (kind == 8) return (p.y - reef_height(p.xz)) * 0.6;
+	if (kind == 9) return map_grid(p);
+	float h = (kind == 2) ? dune_height(p.xz) : peak_height(p.xz);
+	return (p.y - h) * 0.6;  // under-estimate keeps the heightfield march safe
+}
+
+vec3 scene_normal(vec3 p, int kind, float ti) {
+	float e = (kind == 1 || kind == 4 || kind == 5 || kind == 7) ? 0.012 : 0.04;
+	vec2 k = vec2(1.0, -1.0);
+	return normalize(
+		k.xyy * scene_map(p + k.xyy * e, kind, ti) +
+		k.yyx * scene_map(p + k.yyx * e, kind, ti) +
+		k.yxy * scene_map(p + k.yxy * e, kind, ti) +
+		k.xxx * scene_map(p + k.xxx * e, kind, ti));
+}
+
+// classic raymarch ambient occlusion: sample the field along the normal and
+// darken where nearby geometry crowds the point
+float scene_ao(vec3 p, vec3 n, int kind, float ti) {
+	float occ = 0.0;
+	float sca = 1.0;
+	for (int i = 0; i < 5; i++) {
+		float hr = 0.015 + 0.13 * float(i);
+		occ += (hr - scene_map(p + n * hr, kind, ti)) * sca;
+		sca *= 0.72;
+	}
+	return clamp(1.0 - 2.6 * occ, 0.0, 1.0);
+}
+
+float scene_shadow(vec3 ro, vec3 rd, int kind, float ti) {
+	float res = 1.0;
+	float t = 0.08;
+	for (int i = 0; i < 12; i++) {
+		float h = scene_map(ro + rd * t, kind, ti);
+		res = min(res, 9.0 * h / t);
+		t += clamp(h, 0.08, 0.8);
+		if (res < 0.02 || t > 16.0) break;
+	}
+	return clamp(res, 0.0, 1.0);
+}
+
+// a coarse, cheap shadow used only by the volumetric march (6 big steps) so
+// the in-scattered sun is blocked by geometry and light shafts appear
+float vol_shadow(vec3 ro, vec3 rd, int kind, float ti) {
+	float res = 1.0;
+	float t = 0.2;
+	for (int i = 0; i < 6; i++) {
+		float h = scene_map(ro + rd * t, kind, ti);
+		res = min(res, 8.0 * h / t);
+		t += clamp(h, 0.25, 1.4);
+		if (res < 0.05 || t > 14.0) break;
+	}
+	return clamp(res, 0.0, 1.0);
+}
+
+vec3 scene_sky(vec3 rd, vec3 sun) {
+	vec3 col = mix(color_b.rgb, color_a.rgb, clamp(rd.y * 1.6 + 0.1, 0.0, 1.0));
+	float s = clamp(dot(rd, sun), 0.0, 1.0);
+	col += color_c.rgb * (pow(s, 48.0) * 0.9 + pow(s, 6.0) * 0.18);  // sun + halo
+	return col;
+}
+
+// fully volumetric clouds: march a slab of 3D noise, lighting each sample by
+// how much cloud sits between it and the sun, and composite front to back
+vec3 render_clouds(vec2 uv, float ti, vec3 sun) {
+	vec3 ro = vec3(0.0, 0.0, ti * 2.0);
+	vec3 fwd = normalize(vec3(0.0, 0.35, 1.0));
+	vec3 rgt = normalize(cross(vec3(0.0, 1.0, 0.0), fwd));
+	vec3 up = cross(fwd, rgt);
+	vec2 sc = vec2((uv.x - 0.5) * aspect, 0.5 - uv.y);
+	vec3 rd = normalize(fwd + (sc.x * rgt + sc.y * up) * 1.2);
+
+	vec3 col = scene_sky(rd, sun);
+	if (rd.y > 0.03) {
+		float t0 = (4.0 - ro.y) / rd.y;
+		float t1 = (10.0 - ro.y) / rd.y;
+		float dt = (t1 - t0) / 22.0;
+		float t = t0;
+		vec4 acc = vec4(0.0);
+		for (int i = 0; i < 22; i++) {
+			if (acc.a > 0.98) break;
+			vec3 p = ro + rd * t;
+			p.x += ti * 0.5;
+			float dens = fbm3(p * 0.35) - 0.46;
+			if (dens > 0.0) {
+				float ls = fbm3((p + sun * 1.3) * 0.35) - 0.46;  // shadow toward sun
+				float light = clamp(1.0 - max(ls, 0.0) * 2.2, 0.25, 1.0);
+				vec3 cc = mix(color_a.rgb * 0.8, color_c.rgb, light);
+				cc = mix(cc, color_b.rgb, 0.25);
+				float aa = clamp(dens * 1.6, 0.0, 1.0) * 0.5;
+				acc.rgb += cc * aa * (1.0 - acc.a);
+				acc.a += aa * (1.0 - acc.a);
+			}
+			t += dt;
+		}
+		float insc = pow(clamp(dot(rd, sun), 0.0, 1.0), 5.0);
+		acc.rgb += color_c.rgb * insc * acc.a * 0.4;
+		col = mix(col, acc.rgb / max(acc.a, 0.001), acc.a);
+	}
+	return col;
+}
+
+vec3 render3d(int kind, vec2 uv, float t) {
+	float mv = t * 6.0;  // camera / animation clock (t already scales with bg.speed)
+	if (kind == 6) return render_clouds(uv, mv, normalize(vec3(0.4, 0.5, 0.3)));
+
+	vec3 sun;
+	float fov;
+	float fdens;  // base fog density per unit length (volumetric in-scatter)
+	float fgnd;   // extra ground-hugging fog, strongest near y = 0
+	vec3 ro;
+	vec3 fwd;
+	float far;
+	int steps;
+	if (kind == 1) {
+		sun = normalize(vec3(0.35, 0.2, 0.55)); fov = 1.15; fdens = 0.028; fgnd = 0.14;
+		ro = vec3(sin(mv * 0.25) * 0.6, 1.75, mv); fwd = normalize(vec3(0.0, -0.07, 1.0));
+		far = 34.0; steps = 64;
+	} else if (kind == 2) {
+		sun = normalize(vec3(-0.42, 0.26, 0.5)); fov = 1.3; fdens = 0.016; fgnd = 0.06;
+		ro = vec3(mv * 0.5, dune_height(vec2(mv * 0.5, mv)) + 2.2, mv); fwd = normalize(vec3(0.12, -0.16, 1.0));
+		far = 46.0; steps = 80;
+	} else if (kind == 3) {
+		sun = normalize(vec3(0.3, 0.22, 0.6)); fov = 1.2; fdens = 0.012; fgnd = 0.05;
+		ro = vec3(0.0, 2.3, mv); fwd = normalize(vec3(0.0, -0.09, 1.0));
+		far = 70.0; steps = 72;
+	} else if (kind == 4) {
+		sun = normalize(vec3(0.4, 0.32, 0.5)); fov = 1.25; fdens = 0.03; fgnd = 0.16;
+		ro = vec3(sin(mv * 0.2) * 1.0, 2.6, mv); fwd = normalize(vec3(0.08, 0.04, 1.0));
+		far = 70.0; steps = 88;
+	} else if (kind == 5) {
+		sun = normalize(vec3(0.3, 0.45, 0.4)); fov = 1.2; fdens = 0.018; fgnd = 0.09;
+		ro = vec3(mv * 0.3, 2.2, mv); fwd = normalize(vec3(0.1, -0.14, 1.0));
+		far = 40.0; steps = 72;
+	} else if (kind == 7) {  // woods: walking through a grove, light through the canopy
+		sun = normalize(vec3(0.35, 0.5, 0.2)); fov = 1.2; fdens = 0.02; fgnd = 0.12;
+		ro = vec3(mv * 0.4, 1.8, mv); fwd = normalize(vec3(0.06, -0.02, 1.0));
+		far = 40.0; steps = 84;
+	} else if (kind == 8) {  // reef: floating over the sea floor, light from the surface
+		sun = normalize(vec3(0.15, 0.9, 0.25)); fov = 1.25; fdens = 0.05; fgnd = 0.08;
+		ro = vec3(mv * 0.4, reef_height(vec2(mv * 0.4, mv)) + 3.0, mv); fwd = normalize(vec3(0.1, -0.22, 1.0));
+		far = 34.0; steps = 72;
+	} else if (kind == 9) {  // grid: a neon plane running to a horizon sun
+		sun = normalize(vec3(0.0, 0.12, 1.0)); fov = 1.25; fdens = 0.016; fgnd = 0.05;
+		ro = vec3(0.0, 1.6, mv); fwd = normalize(vec3(0.0, -0.03, 1.0));
+		far = 60.0; steps = 80;
+	} else {
+		sun = normalize(vec3(0.5, 0.42, 0.34)); fov = 1.2; fdens = 0.01; fgnd = 0.05;
+		ro = vec3(mv * 0.5, peak_height(vec2(mv * 0.5, mv)) + 2.2, mv); fwd = normalize(vec3(0.12, -0.16, 1.0));
+		far = 46.0; steps = 80;
+	}
+
+	vec3 rgt = normalize(cross(vec3(0.0, 1.0, 0.0), fwd));
+	vec3 up = cross(fwd, rgt);
+	vec2 sc = vec2((uv.x - 0.5) * aspect, 0.5 - uv.y);
+	vec3 rd = normalize(fwd + (sc.x * rgt + sc.y * up) * fov);
+
+	float dist = far;
+	bool hit = false;
+	float rt = 0.1;
+	for (int i = 0; i < 96; i++) {
+		if (i >= steps) break;
+		float d = scene_map(ro + rd * rt, kind, mv);
+		if (d < 0.003 * rt) { hit = true; dist = rt; break; }
+		rt += d;
+		if (rt > far) break;
+	}
+
+	vec3 col;
+	if (hit) {
+		vec3 p = ro + rd * dist;
+		vec3 n = scene_normal(p, kind, mv);
+		if (kind == 3) {
+			// water: sky reflection with a Fresnel edge, a sharp sun glint, foam
+			vec3 refl = reflect(rd, n);
+			float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 5.0);
+			float spec = pow(clamp(dot(refl, sun), 0.0, 1.0), 80.0);
+			col = mix(color_a.rgb, color_b.rgb, clamp(n.y * 0.5 + 0.3, 0.0, 1.0));
+			col = mix(col, scene_sky(refl, sun), clamp(fres, 0.0, 1.0));
+			col += color_c.rgb * spec * 1.6;
+			col = mix(col, color_c.rgb, smoothstep(0.7, 1.3, wave_height(p.xz, mv)) * 0.25);
+		} else {
+			float ao = scene_ao(p, n, kind, mv);
+			float dif = clamp(dot(n, sun), 0.0, 1.0);
+			float sha = (kind == 1 || kind == 4 || kind == 5 || kind == 7) ? scene_shadow(p + n * 0.03, sun, kind, mv) : 1.0;
+			float sky_l = clamp(0.5 + 0.5 * n.y, 0.0, 1.0);
+			float bnc = clamp(dot(n, normalize(vec3(-sun.x, 0.0, -sun.z))), 0.0, 1.0);
+
+			vec3 albedo;
+			if (kind == 1) {
+				albedo = mix(color_a.rgb, color_b.rgb, clamp(p.y * 0.25, 0.0, 1.0));
+				albedo *= 0.6 + 0.4 * hash(floor((p.xz + 3.0) / 6.0));
+			} else if (kind == 2) {
+				albedo = mix(color_b.rgb, color_c.rgb, clamp(n.y * 1.2 - 0.1, 0.0, 1.0));
+			} else if (kind == 4) {
+				albedo = mix(color_a.rgb * 0.5, color_b.rgb, clamp(p.y * 0.1, 0.0, 1.0));
+			} else if (kind == 5) {
+				albedo = mix(color_b.rgb, color_c.rgb, 0.4);
+			} else if (kind == 7) {
+				// woods: dark bark low down, lit green canopy toward the top
+				albedo = mix(color_a.rgb * 0.8, color_b.rgb, clamp(p.y * 0.35, 0.0, 1.0));
+				albedo = mix(albedo, color_c.rgb, smoothstep(1.4, 3.0, p.y) * 0.6);
+			} else if (kind == 8) {
+				albedo = mix(color_a.rgb, color_b.rgb, clamp(n.y, 0.0, 1.0));  // sea floor
+			} else if (kind == 9) {
+				albedo = color_a.rgb * 0.4;  // dark plane; the glow is the grid lines
+			} else {
+				float snow = smoothstep(0.55, 0.8, n.y) * smoothstep(1.2, 2.8, p.y);
+				albedo = mix(color_a.rgb, color_b.rgb, clamp(n.y, 0.0, 1.0));
+				albedo = mix(albedo, color_c.rgb, snow);
+			}
+
+			col = albedo * color_c.rgb * dif * sha * 1.15;      // key light (sun)
+			col += albedo * color_b.rgb * sky_l * 0.35 * ao;    // sky fill, occluded
+			col += albedo * color_c.rgb * bnc * 0.12 * ao;      // soft bounce
+			col += albedo * color_a.rgb * 0.25 * ao;            // ambient
+
+			if (kind == 4 && abs(n.y) < 0.6) {
+				// lit windows on the tower faces
+				float u = (abs(n.x) > abs(n.z)) ? p.z : p.x;
+				vec2 wid = vec2(floor(u * 1.3), floor(p.y * 1.1));
+				float cell = step(0.25, fract(u * 1.3)) * step(fract(u * 1.3), 0.78)
+						* step(0.25, fract(p.y * 1.1)) * step(fract(p.y * 1.1), 0.82);
+				float lit = step(0.55, hash(wid + floor((p.xz + 2.5) / 5.0) * 7.0));
+				col += color_c.rgb * cell * lit * (0.6 + 0.4 * sin(t * 50.0 + hash(wid) * 20.0)) * 0.9;
+			} else if (kind == 5) {
+				// crystals: glowing edges, a facet highlight and translucency
+				float fres = pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 3.0);
+				col += color_c.rgb * fres * 0.7;
+				col += color_c.rgb * pow(clamp(dot(reflect(rd, n), sun), 0.0, 1.0), 40.0) * 1.2;
+			} else if (kind == 8) {
+				// reef: rippling caustic light dancing on the sea floor
+				float caust = pow(fbm_t(p.xz * 1.5 + vec2(mv * 0.2, mv * 0.15)), 2.0)
+						+ pow(fbm_t(p.xz * 3.0 - vec2(mv * 0.1, 0.0)), 3.0);
+				col += color_c.rgb * caust * 0.5 * clamp(n.y, 0.0, 1.0);
+			} else if (kind == 9) {
+				// grid: glowing neon lines at every integer step
+				vec2 f = fract(p.xz);
+				vec2 dl = min(f, 1.0 - f);
+				float line = 1.0 - smoothstep(0.0, 0.03 + 0.02 * dist, min(dl.x, dl.y));
+				col += color_c.rgb * line * 1.3;
+			}
+		}
+
+	} else {
+		col = scene_sky(rd, sun);
+	}
+
+	// ---- volumetric lighting -------------------------------------------------
+	// single-scattering fog marched from the camera to the surface (or to the
+	// far plane for sky). The sun is in-scattered at each step and, for the
+	// styles with upright geometry, blocked by a coarse shadow ray so real
+	// light shafts (god rays) fan out between the shapes.
+	float march_end = hit ? dist : far;
+	bool shafts = (kind == 1 || kind == 4 || kind == 5 || kind == 7 || kind == 8);
+	int vsteps = shafts ? 8 : 10;
+	float phase = 0.25 + 0.75 * pow(clamp(dot(rd, sun), 0.0, 1.0), 6.0);  // forward scatter
+	vec3 light_col = mix(color_c.rgb, vec3(1.0), 0.25);
+	float dith = hash(uv * 911.0 + t);  // dither hides banding with few steps
+	float seg = march_end / float(vsteps);
+	vec3 scatter = vec3(0.0);
+	float trans = 1.0;
+	for (int i = 0; i < 10; i++) {
+		if (i >= vsteps) break;
+		vec3 sp = ro + rd * (float(i) + dith) * seg;
+		float dens = (fdens + fgnd * exp(-sp.y * 0.4)) * seg;
+		float sh = shafts ? vol_shadow(sp, sun, kind, mv) : 1.0;
+		scatter += trans * light_col * phase * sh * dens;
+		trans *= exp(-dens * 1.4);
+	}
+	col = col * trans + scatter;
+	col = mix(col, col / (1.0 + col), 0.18);  // gentle filmic rolloff
 	return col;
 }
 
@@ -591,6 +1036,16 @@ void fragment() {
 	else if (style == 12) col = base_sky(uv, p, t);
 	else if (style == 13) col = base_nebula(uv, p, t);
 	else if (style == 14) col = base_forest(uv, p, t);
+	else if (style == 15) col = render3d(0, uv, t);
+	else if (style == 16) col = render3d(1, uv, t);
+	else if (style == 17) col = render3d(2, uv, t);
+	else if (style == 18) col = render3d(3, uv, t);
+	else if (style == 19) col = render3d(4, uv, t);
+	else if (style == 20) col = render3d(5, uv, t);
+	else if (style == 21) col = render3d(6, uv, t);
+	else if (style == 22) col = render3d(7, uv, t);
+	else if (style == 23) col = render3d(8, uv, t);
+	else if (style == 24) col = render3d(9, uv, t);
 	else col = base_fog(p, t);
 
 	float d = distance(UV, vec2(0.5));

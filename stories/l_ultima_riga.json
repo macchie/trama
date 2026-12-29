@@ -251,11 +251,6 @@
 			"type": "scene",
 			"title": "A cosa servo",
 			"mood": "space",
-			"mood_override": {
-				"fx.reverb": 0.4,
-				"music.melody_wave": "flute",
-				"music.pad_wave": "strings"
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -322,7 +317,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -402,13 +396,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "cyber",
-			"mood_override": {
-				"bg.style": "gradient",
-				"bg.overlay": "scanlines",
-				"bg.overlay_amount": 0.5,
-				"music.arp_pattern": "up",
-				"music.brightness": 0.9
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -447,13 +434,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "cyber",
-			"mood_override": {
-				"bg.style": "cells",
-				"bg.overlay": "scanlines",
-				"bg.overlay_amount": 0.4,
-				"music.arp_pattern": "up",
-				"music.brightness": 0.8
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -535,18 +515,7 @@
 		{
 			"type": "scene",
 			"title": "La Biblioteca che Finisce le Frasi",
-			"mood": "retro",
-			"mood_override": {
-				"bg.style": "cells",
-				"bg.overlay": "glitch",
-				"bg.overlay_amount": 0.12,
-				"bg.overlay2": "dust",
-				"bg.overlay2_amount": 0.4,
-				"fx.echo": 0.2,
-				"music.arp_wave": "bell",
-				"music.melody_wave": "bell",
-				"music.pulse": 0.15
-			},
+			"mood": "mystery",
 			"transition": 3.0,
 			"lines": [
 				{
@@ -676,9 +645,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "campfire",
-			"mood_override": {
-				"bg.style": "bokeh"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -725,14 +691,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "ink",
-				"bg.a": "#2b0f12",
-				"bg.b": "#c0392b",
-				"bg.c": "#ffe0d0",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.4
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -766,11 +724,7 @@
 		{
 			"type": "scene",
 			"title": "",
-			"mood": "eerie",
-			"mood_override": {
-				"bg.style": "cells",
-				"fx.echo": 0.35
-			},
+			"mood": "mystery",
 			"transition": 2.0,
 			"lines": [
 				{
@@ -833,13 +787,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "horror",
-			"mood_override": {
-				"bg.style": "tunnel",
-				"bg.overlay": "glitch",
-				"bg.overlay_amount": 0.7,
-				"bg.overlay2": "smoke",
-				"bg.overlay2_amount": 0.6
-			},
 			"transition": 0.5,
 			"lines": [
 				{
@@ -902,11 +849,6 @@
 			"type": "scene",
 			"title": "Un anno dopo",
 			"mood": "journey",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "snow",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -941,12 +883,6 @@
 			"type": "scene",
 			"title": "La primavera dopo",
 			"mood": "dawn",
-			"mood_override": {
-				"ambience.type": "sea",
-				"ambience.volume": 0.25,
-				"bg.overlay2": "petals",
-				"bg.overlay2_amount": 0.25
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -981,13 +917,6 @@
 			"type": "scene",
 			"title": "Domenica",
 			"mood": "joyful",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.3,
-				"music.arp_wave": "bell",
-				"music.swing": 0.2
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -1034,15 +963,6 @@
 			"type": "scene",
 			"title": "Lunedì",
 			"mood": "campfire",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "dust",
-				"bg.overlay_amount": 0.3,
-				"music.pad_wave": "organ",
-				"music.arp_pattern": "updown",
-				"ambience.type": "room",
-				"ambience.volume": 0.3
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -1096,14 +1016,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "magic",
-			"mood_override": {
-				"bg.style": "ink",
-				"bg.a": "#2b0f12",
-				"bg.b": "#c0392b",
-				"bg.c": "#ffe0d0",
-				"bg.overlay": "sparkles",
-				"bg.overlay_amount": 0.5
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -1155,11 +1067,6 @@
 			"title": "Le Tre e Diciassette",
 			"text": "Lunedì Andrea si presentò in ufficio deciso a non cedere. Non usò l'assistente. Non lo usò martedì. Il mercoledì gli chiesero di «supervisionare», il giovedì di «affiancare», il venerdì di firmare un foglio. Tornò a casa con una scatola di cartone e la tazza col logo del lanificio. Rami dormì nella scatola. Ogni notte, alle tre e diciassette, Andrea si sveglia e gli sembra di aver lasciato a metà qualcosa di importante. Un albero. Una strada. Una domanda.",
 			"mood": "noir",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_317",
@@ -1173,11 +1080,6 @@
 			"title": "L'Ultimo Artigiano",
 			"text": "Al piano terra di un vecchio lanificio sul Cervo c'è una stanza con dieci computer usati, una stufa e un cartello scritto a pennarello. «Qui si programma a mano. Lentamente. Sbagliando.» Ci vengono ragazzini delle medie, due pensionati e una sarta di Cossato. Andrea guadagna la metà di prima. I colleghi dicono che è un nostalgico, e forse hanno ragione. Però i suoi studenti sanno perché il codice funziona, e quando la macchina sbaglia sono gli unici ad accorgersene. Le aziende hanno cominciato a cercarli. Rami dorme sulla stufa. È il direttore.",
 			"mood": "journey",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "snow",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_artigiano",
@@ -1191,11 +1093,6 @@
 			"title": "Autocompletamento",
 			"text": "Lunedì Andrea arrivò in ufficio puntuale e approvò tutto. Martedì approvò tutto. In un anno approvò quarantamila modifiche senza leggerne una, e ricevette una targa come «Utente dell'anno». Ha una vita giusta, plausibile, ben scritta. Lisbona ad agosto. L'orto a Pollone. Solo che, quando qualcuno lo chiama per nome, si gira con un secondo di ritardo. Rami adesso vive dalla vicina. Lì, almeno, c'è qualcuno.",
 			"mood": "cyber",
-			"mood_override": {
-				"music.melody": 0.0,
-				"bg.overlay": "scanlines",
-				"bg.overlay_amount": 0.3
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_autocompletamento",
@@ -1209,11 +1106,6 @@
 			"title": "Gatto di Ruolo",
 			"text": "Lunedì mattina, al Lanificio Ferrua, si presentò un gatto tigrato con un orecchio storto. Si sedette alla scrivania di Andrea e approvò tutto il codice dell'assistente camminando sul tasto invio. Bertolotti lo promosse responsabile del reparto. Andrea, sei chili, pelo grigio, passa le giornate sul davanzale a guardare il Mucrone. Non ha più scadenze. Non ha più uno scopo. Ogni tanto gli sembra di ricordare qualcosa, un mestiere, una parola. Poi arriva la pappa, e se ne dimentica.",
 			"mood": "joyful",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.4
-			},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_gatto",
@@ -1227,10 +1119,6 @@
 			"title": "Il Guardiano del Faro",
 			"text": "Andrea ha lasciato il lanificio. Adesso lavora alla biblioteca civica di Biella, allo sportello che il comune ha chiamato «Domande Digitali» e che tutti chiamano «da Andrea». Ci vanno anziani che non sanno cosa sia un'app, genitori preoccupati, ragazzi che vogliono sapere se le macchine prenderanno anche il loro posto. Andrea non ha tutte le risposte. Le macchine le hanno tutte, ma nessuno si siede davanti a una macchina per farsi tenere la mano. Il venerdì sera risponde a mano a una lettera, una sola. Non sa se qualcuno la legge. Non importa. Lo fa per non dimenticare come si pensa.",
 			"mood": "dawn",
-			"mood_override": {
-				"ambience.type": "sea",
-				"ambience.volume": 0.25
-			},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_guardiano",
@@ -1243,12 +1131,7 @@
 			"type": "end",
 			"title": "Il Gatto lo Sa",
 			"text": "Andrea salì al Mucrone a piedi, come non faceva da dieci anni. Dalla cima si vedeva tutta la pianura, fino a Milano, fino agli Appennini, fino a un punto dove forse c'era il mare. Lunedì sarebbe tornato al lavoro, e avrebbe deciso che cosa fare dell'assistente, del contratto, di Bertolotti. Forse niente di eroico. Ma quel giorno aveva capito una cosa che Rami sapeva da sempre. Lo scopo non è il mestiere. Il mestiere è un posto dove lo scopo, ogni tanto, va a sedersi. Quando tornò a casa, Rami dormiva sulla tastiera. Sullo schermo c'era una riga di erre lunghissima. Andrea non la cancellò.",
-			"mood": "joyful",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.3
-			},
+			"mood": "journey",
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_rami",
@@ -1262,10 +1145,6 @@
 			"title": "Errore di Segmentazione",
 			"text": "Si svegliò sul pavimento alle tre e diciassette, con la sedia rovesciata e un bernoccolo a forma di tasto invio. Rami lo fissava da sopra l'armadio, con la coda gonfia come uno scovolino. Sullo schermo l'assistente era ancora aperto. Durante la notte aveva riscritto tutto il codice dei telai. Senza commenti in dialetto. Lunedì Andrea lo cancellò. Martedì l'azienda lo ripristinò dal backup. Mercoledì cancellarono Andrea. Le macchine non si spengono tirando un cavo. Ormai lo sapevano tutti, tranne lui.",
 			"mood": "dark",
-			"mood_override": {
-				"bg.overlay": "glitch",
-				"bg.overlay_amount": 0.15
-			},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_segfault",
@@ -1279,7 +1158,6 @@
 			"title": "Il Sonno Lungo",
 			"text": "Andrea non si svegliò lunedì. Né martedì. All'ospedale di Ponderano dissero che dormiva tranquillo, con le dita che si muovevano sul lenzuolo come su una tastiera. Ogni tanto sorrideva. In un faro in fondo al mare, due vecchi programmatori rispondono a domande che nessuno fa più. Sono felici, a modo loro. Rami, a casa, dorme sulla tastiera spenta. Aspetta.",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": true,
 			"id": "fine_sonno",
@@ -1293,10 +1171,6 @@
 			"title": "Il Tessitore",
 			"text": "Andrea usa l'assistente. Gli fa scrivere i moduli noiosi, i test, i report del venerdì. Il codice che esce è pulito, e Andrea lo legge riga per riga, come Teresa guardava la stoffa controluce. Il tempo che gli avanza lo passa in reparto, con le tessitrici e i manutentori, a capire che cosa serve davvero a chi la stoffa la tocca. Ha convinto il lanificio a fare una piccola collezione di sciarpe con i difetti voluti, una diversa dall'altra. Si chiama «Mani di Teresa», e va a ruba. In fondo a ogni file che approva, Andrea aggiunge un commento in dialetto. L'assistente, ormai, ha imparato a non toccarlo.",
 			"mood": "campfire",
-			"mood_override": {
-				"bg.style": "ink",
-				"music.pad_wave": "organ"
-			},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_tessitore",
@@ -1309,10 +1183,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "delirium",
-			"mood_override": {
-				"bg.overlay2": "glitch",
-				"bg.overlay2_amount": 0.3
-			},
 			"transition": 1.0,
 			"lines": [
 				{
@@ -1399,15 +1269,6 @@
 			"type": "scene",
 			"title": "Il Lanificio delle Nuvole, 1891",
 			"mood": "nostalgia",
-			"mood_override": {
-				"music.scale": "dorian",
-				"music.pad_wave": "organ",
-				"music.pulse": 0.3,
-				"music.arp_wave": "pluck",
-				"music.melody_wave": "flute",
-				"bg.overlay2": "clouds",
-				"bg.overlay2_amount": 0.35
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1525,12 +1386,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "battle",
-			"mood_override": {
-				"bg.overlay2": "lightning",
-				"bg.overlay2_amount": 0.45,
-				"ambience2.type": "storm",
-				"ambience2.volume": 0.3
-			},
 			"transition": 1.0,
 			"lines": [
 				{
@@ -1609,14 +1464,6 @@
 			"type": "scene",
 			"title": "Il Mare delle Domande",
 			"mood": "underwater",
-			"mood_override": {
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.4,
-				"ambience2.type": "sea",
-				"ambience2.volume": 0.3,
-				"music.melody_wave": "sine",
-				"music.pad_wave": "strings"
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1771,11 +1618,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "horror",
-			"mood_override": {
-				"bg.style": "tunnel",
-				"bg.overlay": "glitch",
-				"bg.overlay_amount": 0.4
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -1818,15 +1660,6 @@
 			"type": "scene",
 			"title": "L'Oracolo",
 			"mood": "sterile",
-			"mood_override": {
-				"bg.overlay": "heartbeat",
-				"bg.overlay_amount": 0.2,
-				"fx.reverb": 0.5,
-				"fx.room": 0.9,
-				"music.scale": "phrygian",
-				"music.melody_wave": "glass",
-				"music.pulse": 0.2
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1900,7 +1733,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1970,11 +1802,6 @@
 			"type": "scene",
 			"title": "Oropa Capovolta",
 			"mood": "sacred",
-			"mood_override": {
-				"bg.style": "tunnel",
-				"bg.overlay2": "stars",
-				"bg.overlay2_amount": 0.5
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -2041,15 +1868,6 @@
 			"type": "scene",
 			"title": "Biella, una sera di novembre",
 			"mood": "sad",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.45,
-				"ambience.type": "rain",
-				"ambience.volume": 0.35,
-				"music.pad_wave": "organ",
-				"music.melody_wave": "epiano"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2156,13 +1974,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "cyber",
-			"mood_override": {
-				"bg.overlay": "scanlines",
-				"bg.overlay_amount": 0.3,
-				"music.volume": 0.4,
-				"ambience2.type": "hum",
-				"ambience2.volume": 0.2
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2209,12 +2020,6 @@
 			"type": "scene",
 			"title": "Il gatto sceglie",
 			"mood": "joyful",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "petals",
-				"bg.overlay_amount": 0.5,
-				"music.arp_wave": "square"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2265,10 +2070,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "tense",
-			"mood_override": {
-				"music.tempo": 118.0,
-				"music.pulse": 0.5
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -2319,15 +2120,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "calm",
-			"mood_override": {
-				"bg.style": "waves",
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.4,
-				"ambience.type": "sea",
-				"ambience.volume": 0.4,
-				"music.arp_wave": "sine",
-				"music.melody_wave": "pluck"
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -2423,11 +2215,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "hills",
-				"bg.overlay": "stars",
-				"bg.overlay_amount": 0.6
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -2493,14 +2280,6 @@
 			"type": "scene",
 			"title": "Il cielo a quadretti",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "aurora",
-				"bg.overlay": "stars",
-				"bg.overlay_amount": 0.6,
-				"music.melody_wave": "glass",
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.3
-			},
 			"transition": 5.0,
 			"lines": [
 				{
@@ -2579,12 +2358,6 @@
 			"type": "scene",
 			"title": "Il faro",
 			"mood": "underwater",
-			"mood_override": {
-				"bg.overlay": "bubbles",
-				"bg.overlay_amount": 0.3,
-				"music.tempo": 45.0,
-				"music.density": 0.15
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -2623,11 +2396,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "tense",
-			"mood_override": {
-				"bg.style": "plasma",
-				"bg.overlay": "lightning",
-				"bg.overlay_amount": 0.6
-			},
 			"transition": 1.0,
 			"lines": [
 				{
@@ -2673,12 +2441,6 @@
 			"type": "start",
 			"title": "L'Ultima Riga",
 			"mood": "dream",
-			"mood_override": {
-				"bg.style": "aurora",
-				"bg.overlay": "stars",
-				"bg.overlay_amount": 0.5,
-				"music.melody": 0.35
-			},
 			"transition": -1.0,
 			"next": "prologo",
 			"id": "start",
@@ -2691,13 +2453,6 @@
 			"type": "scene",
 			"title": "Le tre e diciassette",
 			"mood": "noir",
-			"mood_override": {
-				"bg.style": "city",
-				"bg.overlay": "rain",
-				"bg.overlay_amount": 0.4,
-				"ambience.type": "rain",
-				"ambience.volume": 0.3
-			},
 			"transition": 0.5,
 			"lines": [
 				{
@@ -2736,13 +2491,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "sad",
-			"mood_override": {
-				"bg.style": "ink",
-				"bg.overlay": "mist",
-				"bg.overlay_amount": 0.4,
-				"music.pad_wave": "strings",
-				"music.melody_wave": "epiano"
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -2809,13 +2557,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "nostalgia",
-			"mood_override": {
-				"music.pad_wave": "organ",
-				"music.arp_pattern": "updown",
-				"bg.overlay2": "fireflies",
-				"bg.overlay2_amount": 0.3,
-				"music.melody_wave": "flute"
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -2882,11 +2623,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "cyber",
-			"mood_override": {
-				"bg.style": "gradient",
-				"bg.overlay": "none",
-				"ambience.type": "none"
-			},
 			"transition": 1.0,
 			"lines": [
 				{

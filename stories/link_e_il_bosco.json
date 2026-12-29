@@ -37,25 +37,25 @@
 			"id": "Alex",
 			"name": "Alex",
 			"color": "#8fd3a8",
-			"blip": 64
+			"blip": 64.0
 		},
 		{
 			"id": "Link",
 			"name": "Link",
 			"color": "#b9a7ff",
-			"blip": 82
+			"blip": 82.0
 		},
 		{
 			"id": "Renzo",
 			"name": "Il Renzo",
 			"color": "#e0b072",
-			"blip": 50
+			"blip": 50.0
 		},
 		{
 			"id": "Margherita",
 			"name": "Margherita",
 			"color": "#f2c6a0",
-			"blip": 58
+			"blip": 58.0
 		}
 	],
 	"frames": [
@@ -63,8 +63,8 @@
 			"title": "Sagliano",
 			"color": "#3a4a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"prologo",
@@ -83,8 +83,8 @@
 			"title": "Il bosco",
 			"color": "#4a3a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"bosco",
@@ -99,8 +99,8 @@
 			"title": "Il torrente",
 			"color": "#3a5a4a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"torrente",
@@ -116,8 +116,8 @@
 			"title": "Le luci",
 			"color": "#5a4a3a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"luci",
@@ -131,8 +131,8 @@
 			"title": "La nebbia",
 			"color": "#3a5a5a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"nebbia",
@@ -145,8 +145,8 @@
 			"title": "La baita",
 			"color": "#5a3a4a",
 			"pos": [
-				0,
-				0
+				0.0,
+				0.0
 			],
 			"nodes": [
 				"baita",
@@ -162,7 +162,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -211,13 +210,13 @@
 			"pos": [
 				920.0,
 				4540.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -262,22 +261,13 @@
 			"pos": [
 				920.0,
 				2750.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "La baita",
 			"mood": "campfire",
-			"mood_override": {
-				"bg.style": "forest",
-				"bg.a": "#140c08",
-				"bg.b": "#4a2a14",
-				"bg.c": "#ffb060",
-				"bg.overlay": "embers",
-				"bg.overlay_amount": 0.35,
-				"ambience2.type": "wind",
-				"ambience2.volume": 0.15
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -342,7 +332,8 @@
 			"pos": [
 				0.0,
 				5138.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -373,17 +364,6 @@
 			"type": "scene",
 			"title": "Il bosco sopra il paese",
 			"mood": "forest",
-			"mood_override": {
-				"bg.a": "#0c1a16",
-				"bg.b": "#24443a",
-				"bg.overlay": "leaves",
-				"bg.overlay_amount": 0.35,
-				"bg.overlay2": "mist",
-				"bg.overlay2_amount": 0.25,
-				"ambience.type": "forest",
-				"ambience.volume": 0.45,
-				"music.tempo": 66.0
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -436,7 +416,8 @@
 			"pos": [
 				0.0,
 				1948.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -473,7 +454,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -526,13 +506,13 @@
 			"pos": [
 				920.0,
 				1948.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "Il divano",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -569,7 +549,8 @@
 			"pos": [
 				920.0,
 				1280.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -611,84 +592,84 @@
 			"title": "Il consiglio dei gatti",
 			"text": "Non so quanto rimasi lì, al margine della radura, senza fiatare. Link miagolava, gli altri ascoltavano. Ogni tanto qualcuno annuiva. Giuro: annuivano.\nPoi le luci si spensero, i gatti si alzarono tutti insieme e sparirono nel bosco, ognuno per la sua strada.\nLink mi passò accanto senza guardarmi e prese il sentiero per il paese. Lo seguii. Non ci dicemmo niente per tutta la discesa.\nA casa mangiò le crocchette come se niente fosse. Il giorno dopo il Renzo mi chiese se avevo visto le luci. Gli dissi di no.\nLui sorrise e si riaccese la pipa.",
 			"mood": "magic",
-			"mood_override": {},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_consiglio",
 			"pos": [
 				5060.0,
 				0.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "end",
 			"title": "Il divano",
 			"text": "Resistetti. Mi addormentai sul divano verso l'una, con la tv accesa che vendeva pentole.\nAlle sei e mezza mi svegliò un peso sul petto. Quattro chili e mezzo di gatto nero, umido di nebbia, con una foglia di castagno incastrata nel pelo.\nPiù tardi, in piazza, il Renzo mi raccontò che la Margherita del lavatoio era stata trovata nel bosco con una caviglia storta. Diceva di aver passato la notte in compagnia di un gatto nero.\nGuardai Link. Link sbadigliò. Non saprò mai cosa sia successo quella notte, lassù.",
 			"mood": "dawn",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": false,
 			"id": "fine_divano",
 			"pos": [
 				2300.0,
 				0.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "end",
 			"title": "In braccio",
 			"text": "Lo presi in braccio. Si irrigidì come un'asse da stiro e protestò per tutta la discesa, con miagolii sempre più offesi.\nA casa mangiò, si lavò e andò a sedersi davanti alla porta. Ci rimase tutta la notte, a fissarla.\nIl giorno dopo, in piazza, seppi che la Margherita del lavatoio era stata trovata nel bosco con una caviglia storta, dopo una notte al freddo. Diceva che un gatto nero le aveva fatto compagnia tutto il pomeriggio. Poi se n'era andato, e non era più tornato.\nLink non mi ha rivolto la parola per una settimana. Credo di essermelo meritato.",
 			"mood": "campfire",
-			"mood_override": {},
 			"transition": -1.0,
 			"credits": false,
 			"id": "fine_in_braccio",
 			"pos": [
 				4600.0,
 				0.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "end",
 			"title": "Nebbia sul Cervo",
 			"text": "Scesi a caso, poi a casissimo. Verso le due trovai una vecchia baita vuota, mi ci rintanai e tremai fino all'alba tra il fieno vecchio e i cattivi pensieri.\nQuando la nebbia si alzò, ero a cinquecento metri da casa. Si vedeva il campanile di Sagliano. Si vedeva il mio tetto.\nE sulla soglia della baita, seduto composto, con l'aria di chi aspetta un treno in ritardo, c'era Link.\nPiù tardi, in piazza, seppi che la Margherita del lavatoio era stata trovata nel bosco con una caviglia storta. Aveva passato la notte in compagnia di un gatto nero.\nGuardai Link. Link si leccò una zampa. Certe cose, un gatto non le racconta.",
 			"mood": "dawn",
-			"mood_override": {},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_nebbia",
 			"pos": [
 				5980.0,
 				390.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "end",
 			"title": "Una notte alla baita",
 			"text": "Trovai campo su un masso, con il telefono alzato verso il cielo come un'offerta. Il 112 rispose al secondo squillo.\nIl Soccorso Alpino arrivò dopo un'ora e mezza, con le lampade frontali e una barella. Nel frattempo avevamo acceso la stufa, diviso un pezzo di toma e scoperto che Margherita conosce tutte le canzoni di montagna, e le canta tutte stonate.\nLink le dormì in grembo per tutto il tempo. Quando la portarono via, la seguì fino alla porta e rimase seduto a guardarla andare.\nPoi tornò da me, mi salì sulle ginocchia e cominciò a fare le fusa. Come per dire: va bene, adesso puoi portarmi a casa.",
 			"mood": "campfire",
-			"mood_override": {},
 			"transition": 3.0,
 			"credits": true,
 			"id": "fine_soccorso",
 			"pos": [
 				5980.0,
 				0.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "end",
 			"title": "La strada di casa",
 			"text": "Scendemmo piano, un passo alla volta. Margherita appoggiata alla mia spalla, una luce che tagliava il buio e Link davanti, a fare strada. Non sbagliò una curva.\nAlle undici eravamo in piazza. Il Renzo, che non dorme mai, ci vide dalla finestra e scese ad aiutare. Guardò Link, poi me, e disse solo: «Te l'avevo detto, di fidarti del gatto.»\nLa caviglia di Margherita è guarita in un mese. Adesso la domenica viene a pranzo da me, con un pezzetto di toma per Carbone. Cioè, per Link.\nLink non ha smesso di sparire, il pomeriggio. Ma adesso so dove va.\nE la sera, alle sette, è sempre sulla porta. Seduto composto, ad aspettare il suo treno.",
 			"mood": "dawn",
-			"mood_override": {},
 			"transition": 4.0,
 			"credits": true,
 			"id": "fine_strada",
 			"pos": [
 				6440.0,
 				0.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "branch",
@@ -705,7 +686,6 @@
 			"type": "scene",
 			"title": "Splash",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -750,13 +730,13 @@
 			"pos": [
 				1380.0,
 				2990.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -793,16 +773,13 @@
 			"pos": [
 				1380.0,
 				2580.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "La storia del Renzo",
 			"mood": "mystery",
-			"mood_override": {
-				"ambience.type": "night",
-				"ambience.volume": 0.3
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -835,7 +812,8 @@
 			"pos": [
 				2300.0,
 				940.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -866,17 +844,6 @@
 			"type": "scene",
 			"title": "Le luci tra i faggi",
 			"mood": "mystery",
-			"mood_override": {
-				"bg.style": "forest",
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.55,
-				"bg.overlay2": "mist",
-				"bg.overlay2_amount": 0.3,
-				"ambience.type": "forest",
-				"ambience.volume": 0.3,
-				"ambience2.type": "wind",
-				"ambience2.volume": 0.2
-			},
 			"transition": 3.0,
 			"lines": [
 				{
@@ -909,21 +876,13 @@
 			"pos": [
 				0.0,
 				3560.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "Il consiglio",
 			"mood": "magic",
-			"mood_override": {
-				"bg.style": "forest",
-				"bg.overlay": "fireflies",
-				"bg.overlay_amount": 0.7,
-				"bg.overlay2": "sparkles",
-				"bg.overlay2_amount": 0.3,
-				"ambience.type": "forest",
-				"ambience.volume": 0.25
-			},
 			"transition": 4.0,
 			"lines": [
 				{
@@ -960,7 +919,8 @@
 			"pos": [
 				920.0,
 				3970.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -997,7 +957,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1034,19 +993,13 @@
 			"pos": [
 				920.0,
 				3560.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "Nebbia",
 			"mood": "eerie",
-			"mood_override": {
-				"bg.style": "forest",
-				"bg.overlay": "mist",
-				"bg.overlay_amount": 0.8,
-				"ambience.type": "wind",
-				"ambience.volume": 0.4
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1083,7 +1036,8 @@
 			"pos": [
 				0.0,
 				4540.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -1114,12 +1068,6 @@
 			"type": "scene",
 			"title": "La piazza",
 			"mood": "nostalgia",
-			"mood_override": {
-				"bg.style": "city",
-				"ambience.type": "night",
-				"ambience.volume": 0.35,
-				"music.melody_wave": "epiano"
-			},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1160,7 +1108,8 @@
 			"pos": [
 				1380.0,
 				1378.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -1200,12 +1149,7 @@
 		{
 			"type": "scene",
 			"title": "Sagliano Micca, ore 19",
-			"mood": "campfire",
-			"mood_override": {
-				"music.melody_wave": "epiano",
-				"bg.overlay2": "leaves",
-				"bg.overlay2_amount": 0.15
-			},
+			"mood": "forest",
 			"transition": 3.0,
 			"lines": [
 				{
@@ -1274,7 +1218,8 @@
 			"pos": [
 				0.0,
 				940.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",
@@ -1322,7 +1267,6 @@
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1355,13 +1299,13 @@
 			"pos": [
 				1380.0,
 				5138.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "",
 			"mood": "",
-			"mood_override": {},
 			"transition": -1.0,
 			"lines": [
 				{
@@ -1390,45 +1334,26 @@
 			"pos": [
 				1840.0,
 				1948.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "start",
 			"title": "Link e il Bosco della Bürsch",
 			"mood": "forest",
-			"mood_override": {
-				"bg.overlay": "leaves",
-				"bg.overlay_amount": 0.45,
-				"ambience.type": "forest",
-				"ambience.volume": 0.35,
-				"music.melody_wave": "flute"
-			},
 			"transition": -1.0,
 			"next": "prologo",
 			"id": "start",
 			"pos": [
 				0.0,
 				0.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "scene",
 			"title": "Il Cervo",
 			"mood": "forest",
-			"mood_override": {
-				"bg.a": "#0b1418",
-				"bg.b": "#20363c",
-				"bg.overlay": "ripples",
-				"bg.overlay_amount": 0.3,
-				"bg.overlay2": "mist",
-				"bg.overlay2_amount": 0.4,
-				"ambience.type": "rain",
-				"ambience.volume": 0.35,
-				"ambience2.type": "wind",
-				"ambience2.volume": 0.2,
-				"music.scale": "dorian",
-				"music.density": 0.3
-			},
 			"transition": 2.0,
 			"lines": [
 				{
@@ -1469,7 +1394,8 @@
 			"pos": [
 				0.0,
 				2580.0
-			]
+			],
+			"mood_override": {}
 		},
 		{
 			"type": "choice",

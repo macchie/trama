@@ -8,9 +8,18 @@ extends Control
 ## smaller off-screen viewport, refreshed at most `fps` times a second, and
 ## is scaled up. Measured with software rendering at 1280×720: 75% at 30 fps
 ## takes about 60% of the full cost, 50% about 28% (thin rain gets dotted).
+##
+## The raymarched 3D styles (STYLE_3D_SCALE) cost far more per pixel, so they
+## are always drawn into that off-screen viewport at a reduced resolution and
+## upscaled — the cheap 2D styles keep drawing at the chosen full resolution.
 
 const SHADER := preload("res://addons/trama/runtime/mood_background.gdshader")
 const FADE := 1.8
+## Styles from this index up in TramaMoods.BG_STYLES are the raymarched 3D
+## scenes (peaks, monoliths, …). They cost far more per pixel, so they render
+## into the off-screen viewport at a lower resolution and are upscaled.
+const FIRST_3D_STYLE := 15
+const STYLE_3D_SCALE := 0.6
 
 var _a: ColorRect
 var _b: ColorRect
@@ -23,6 +32,11 @@ var force_redraw := false
 ## Resolution of the shader (1 = full) and its refresh rate (0 = every frame).
 var render_scale := 1.0
 var max_fps := 0.0
+## Extra resolution factor applied on top of render_scale for the 3D styles
+## (1.0 = the cheap 2D styles draw at full resolution).
+var _style_scale := 1.0
+## Set when a quality/style change was requested before we were in the tree.
+var _quality_dirty := false
 
 var _vp: SubViewport
 var _view: TextureRect
@@ -130,7 +144,23 @@ func _process(delta: float) -> void:
 func set_quality(scale: float, fps := 0.0) -> void:
 	render_scale = clampf(scale, 0.2, 1.0)
 	max_fps = maxf(fps, 0.0)
-	var reduced := render_scale < 0.999 or max_fps > 0.0
+	_refresh_quality()
+
+
+## Effective render resolution: the user's quality scale times the 3D factor.
+func _effective_scale() -> float:
+	return clampf(render_scale * _style_scale, 0.2, 1.0)
+
+
+## Creates or tears down the off-screen viewport to match the current effective
+## resolution and refresh cap. Called when the quality or the style changes.
+func _refresh_quality() -> void:
+	# the viewport can only render and the layers can only be reparented once we
+	# are in the tree; defer until then (e.g. gallery tiles built detached)
+	if not is_inside_tree():
+		_quality_dirty = true
+		return
+	var reduced := _effective_scale() < 0.999 or max_fps > 0.0
 	if reduced and _vp == null:
 		_vp = SubViewport.new()
 		_vp.transparent_bg = false
@@ -147,10 +177,17 @@ func set_quality(scale: float, fps := 0.0) -> void:
 		add_child(_view)
 		for r in [_a, _b]:
 			r.reparent(_vp, false)
+		# the upscaled view must sit under any picture (bg.image) layers
+		if _img:
+			move_child(_img_old, -1)
+			move_child(_img, -1)
 	elif not reduced and _vp != null:
 		for r in [_a, _b]:
 			r.reparent(self, false)
 			r.set_anchors_preset(PRESET_FULL_RECT)
+		# keep the shader layers at the bottom, below any picture layers
+		move_child(_a, 0)
+		move_child(_b, 1)
 		_view.queue_free()
 		_vp.queue_free()
 		_vp = null
@@ -160,11 +197,26 @@ func set_quality(scale: float, fps := 0.0) -> void:
 
 func _resize_layers() -> void:
 	if _vp:
-		_vp.size = Vector2i(maxi(1, ceili(size.x * render_scale)), maxi(1, ceili(size.y * render_scale)))
+		_vp.size = Vector2i(maxi(1, ceili(size.x * _effective_scale())), maxi(1, ceili(size.y * _effective_scale())))
 		for r in [_a, _b]:
 			r.position = Vector2.ZERO
 			r.size = Vector2(_vp.size)
 		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _is_3d_bg(bg: Dictionary) -> bool:
+	return TramaMoods.BG_STYLES.find(str(bg.get("style", "fog"))) >= FIRST_3D_STYLE
+
+
+## Picks the 3D resolution factor from the current (and in-flight) style and
+## rebuilds the viewport if it changed.
+func _apply_style_scale() -> void:
+	var is3d := _is_3d_bg(_cur) or (not _fading_to.is_empty() and _is_3d_bg(_fading_to))
+	var s := STYLE_3D_SCALE if is3d else 1.0
+	if is_equal_approx(s, _style_scale):
+		return
+	_style_scale = s
+	_refresh_quality()
 
 
 ## duration: seconds for the change (< 0 = default FADE).
@@ -186,6 +238,7 @@ func apply(bg: Dictionary, instant := false, duration := -1.0) -> void:
 		_cur = bg.duplicate()
 		_push(_a.material, _cur, 1.0)
 		_b.visible = false
+		_apply_style_scale()
 		return
 	_tween = create_tween()
 	if structural:
@@ -197,7 +250,8 @@ func apply(bg: Dictionary, instant := false, duration := -1.0) -> void:
 			_cur = bg.duplicate()
 			_fading_to = {}
 			_push(_a.material, _cur, 1.0)
-			_b.visible = false)
+			_b.visible = false
+			_apply_style_scale())
 	else:
 		var from := _cur.duplicate()
 		_tween.tween_method(func(w):
@@ -206,6 +260,9 @@ func apply(bg: Dictionary, instant := false, duration := -1.0) -> void:
 				if x is float or x is int or x is Color:
 					_cur[k] = lerp(x, bg[k], w)
 			_push(_a.material, _cur, 1.0), 0.0, 1.0, secs).set_trans(Tween.TRANS_SINE)
+	# reduce resolution as soon as a 3D style starts fading in (and restore it
+	# at the end of a fade back to a 2D style, from the callback above)
+	_apply_style_scale()
 
 
 func _push(m: ShaderMaterial, p: Dictionary, alpha: float) -> void:
@@ -224,6 +281,9 @@ func _push(m: ShaderMaterial, p: Dictionary, alpha: float) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_ENTER_TREE and _quality_dirty:
+		_quality_dirty = false
+		_refresh_quality.call_deferred()
 	if what == NOTIFICATION_RESIZED and _vp:
 		_resize_layers()
 	if what == NOTIFICATION_RESIZED and _a:
